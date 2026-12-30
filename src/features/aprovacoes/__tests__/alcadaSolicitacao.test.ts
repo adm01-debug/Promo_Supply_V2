@@ -1,7 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
   ALCADA_SOLICITACAO_DD135,
-  calcularEscalonamentoAlcada,
   decidirAlcadaSolicitacao,
   ehPedidoRepetidoComPrecoEstavel,
   rotuloInformativoAlcada,
@@ -37,32 +36,19 @@ describe('alcada da solicitacao - faixas por valor', () => {
     expect(decidirAlcadaSolicitacao(base(0.01)).modo).toBe('auto_aprovada');
   });
 
-  it('R$ 2.500,01 passa para Assistente + Coordenador (ate R$ 5.000), que sobe ao diretor em 4 h', () => {
+  it('R$ 2.500,01 passa para o Coordenador (ate R$ 10.000), que sobe ao diretor em 4 h', () => {
     expect(decidirAlcadaSolicitacao(base(2500.01))).toEqual({
-      modo: 'aprovacao',
-      motivo: 'faixa_assistente_e_coordenador',
-      aprovadores: ['assistente', 'coordenador_compras'],
-      escalonamento: { paraPapel: 'diretor', aposHoras: 4 },
-      cotacoesMinimas: 0,
-      cotacoesFaltantes: 0,
-    });
-  });
-
-  it('R$ 5.000,00 (borda) ainda e Assistente + Coordenador', () => {
-    expect(decidirAlcadaSolicitacao(base(5000))).toMatchObject({
-      motivo: 'faixa_assistente_e_coordenador',
-      aprovadores: ['assistente', 'coordenador_compras'],
-    });
-  });
-
-  it('R$ 5.000,01 passa a ser so do Coordenador (assistente nao atua mais acima disto)', () => {
-    expect(decidirAlcadaSolicitacao(base(5000.01))).toEqual({
       modo: 'aprovacao',
       motivo: 'faixa_coordenador',
       aprovadores: ['coordenador_compras'],
       escalonamento: { paraPapel: 'diretor', aposHoras: 4 },
-      cotacoesMinimas: 0,
-      cotacoesFaltantes: 0,
+    });
+  });
+
+  it('R$ 5.000,01 continua so do Coordenador (o assistente saiu da alcada)', () => {
+    expect(decidirAlcadaSolicitacao(base(5000.01))).toMatchObject({
+      motivo: 'faixa_coordenador',
+      aprovadores: ['coordenador_compras'],
     });
   });
 
@@ -71,46 +57,38 @@ describe('alcada da solicitacao - faixas por valor', () => {
     expect(d).toMatchObject({ modo: 'aprovacao', motivo: 'faixa_coordenador', aprovadores: ['coordenador_compras'] });
   });
 
-  it('R$ 10.000,01 exige Coordenador + diretor; diretor e o teto, nao sobe mais', () => {
+  it('R$ 10.000,01 exige Coordenador + diretor, com subida aos socios em 12 h', () => {
     expect(decidirAlcadaSolicitacao(base(10000.01))).toEqual({
       modo: 'aprovacao',
       motivo: 'faixa_coordenador_e_diretor',
       aprovadores: ['coordenador_compras', 'diretor'],
-      escalonamento: null,
-      cotacoesMinimas: 0,
-      cotacoesFaltantes: 0,
+      escalonamento: { paraPapel: 'diretor', aposHoras: 12 },
     });
   });
 
-  it('R$ 50.000,00 (borda) ainda nao exige cotacoes', () => {
+  it('R$ 50.000,00 (borda) ainda e Coordenador + diretor', () => {
     expect(decidirAlcadaSolicitacao(base(50000))).toMatchObject({
       motivo: 'faixa_coordenador_e_diretor',
-      cotacoesMinimas: 0,
-      cotacoesFaltantes: 0,
-    });
-  });
-
-  it('R$ 50.000,01 exige Coordenador + diretor e no minimo 3 cotacoes anexadas', () => {
-    expect(decidirAlcadaSolicitacao(base(50000.01, { cotacoesAnexadas: 3 }))).toEqual({
-      modo: 'aprovacao',
-      motivo: 'acima_do_limite_do_diretor',
       aprovadores: ['coordenador_compras', 'diretor'],
-      escalonamento: null,
-      cotacoesMinimas: 3,
-      cotacoesFaltantes: 0,
     });
   });
 
-  it.each([
-    [undefined, 3],
-    [0, 3],
-    [1, 2],
-    [2, 1],
-    [3, 0],
-    [7, 0],
-  ])('acima de R$ 50.000 com %s cotacao(oes) anexada(s) faltam %i', (anexadas, faltam) => {
-    const d = decidirAlcadaSolicitacao(base(120000, { cotacoesAnexadas: anexadas }));
-    expect(d).toMatchObject({ modo: 'aprovacao', cotacoesFaltantes: faltam });
+  it('R$ 50.000,01 passa a ser so da Diretora Financeira, sem escalonamento', () => {
+    expect(decidirAlcadaSolicitacao(base(50000.01))).toEqual({
+      modo: 'aprovacao',
+      motivo: 'faixa_diretora_financeira',
+      aprovadores: ['diretora_financeira'],
+      escalonamento: null,
+    });
+  });
+
+  it('valor muito alto tambem e so da Diretora Financeira, sem exigir cotacoes aqui', () => {
+    expect(decidirAlcadaSolicitacao(base(120000))).toEqual({
+      modo: 'aprovacao',
+      motivo: 'faixa_diretora_financeira',
+      aprovadores: ['diretora_financeira'],
+      escalonamento: null,
+    });
   });
 
   it.each([0, -1, Number.NaN, Number.POSITIVE_INFINITY])('valor %s e invalido e nao decide', (valor) => {
@@ -220,62 +198,16 @@ describe('alcada da solicitacao - fornecedor nao homologado (DD-43)', () => {
   });
 });
 
-describe('alcada da solicitacao - para quem sobe e quando', () => {
-  const abertaEm = new Date('2026-12-08T10:00:00.000Z');
-  const horas = (h: number) => new Date(abertaEm.getTime() + h * 3_600_000);
-  const coordenador = decidirAlcadaSolicitacao(base(5000));
-  const diretor = decidirAlcadaSolicitacao(base(30000));
-
-  it('faixa do Coordenador: 3 h 59 min ainda nao sobe; 4 h exatas sobe ao diretor', () => {
-    const antes = calcularEscalonamentoAlcada(coordenador, abertaEm, new Date(horas(4).getTime() - 60_000));
-    expect(antes).toEqual({ escalar: false, paraPapel: 'diretor', venceEm: horas(4) });
-    expect(calcularEscalonamentoAlcada(coordenador, abertaEm, horas(4))).toEqual({
-      escalar: true,
-      paraPapel: 'diretor',
-      venceEm: horas(4),
-    });
-  });
-
-  it('faixa Coordenador + diretor nao escala por prazo (diretor e o teto)', () => {
-    expect(calcularEscalonamentoAlcada(diretor, abertaEm, horas(100))).toEqual({
-      escalar: false,
-      paraPapel: null,
-      venceEm: null,
-    });
-  });
-
-  it('fluxo ja respondido nunca sobe, mesmo vencido o prazo', () => {
-    expect(calcularEscalonamentoAlcada(coordenador, abertaEm, horas(30), true).escalar).toBe(false);
-  });
-
-  it('auto-aprovada, acima de R$ 50.000, valor invalido e DD-43 nao sobem por prazo', () => {
-    const semPrazo = [
-      decidirAlcadaSolicitacao(base(1000)),
-      decidirAlcadaSolicitacao(base(90000, { cotacoesAnexadas: 3 })),
-      decidirAlcadaSolicitacao(base(-5)),
-      decidirAlcadaSolicitacao(base(5000, { fornecedorHomologado: false })),
-    ];
-    for (const d of semPrazo) {
-      expect(calcularEscalonamentoAlcada(d, abertaEm, horas(100))).toEqual({
-        escalar: false,
-        paraPapel: null,
-        venceEm: null,
-      });
-    }
-  });
-});
-
 describe('alcada da solicitacao - valores moram num lugar so', () => {
   it('os parametros da DD-135 batem com a decisao do dono', () => {
     expect(ALCADA_SOLICITACAO_DD135).toEqual({
       limiteAutoAprovacao: 2500,
-      limiteAssistente: 5000,
       limiteCoordenador: 10000,
       limiteDiretor: 50000,
       limiteEventoAutoAprovacao: 10000,
       variacaoMaximaPedidoRepetidoPercentual: 5,
       horasAteSubirAoDiretor: 4,
-      cotacoesMinimasAcimaDoLimiteDiretor: 3,
+      horasAteSubirAosSocios: 12,
     });
   });
 });
@@ -305,13 +237,16 @@ describe('rotuloInformativoAlcada', () => {
     expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: Coordenador de Compras + Diretor');
   });
 
-  it('acima do limite do diretor, sem nenhuma cotacao anexada: acusa as 3 faltando', () => {
-    const decisao = decidirAlcadaSolicitacao(base(ALCADA_SOLICITACAO_DD135.limiteDiretor + 1, { cotacoesAnexadas: 0 }));
-    expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: Coordenador de Compras + Diretor · faltam 3 cotação(ões)');
+  it('acima do limite do diretor: so a Diretora Financeira decide', () => {
+    const decisao = decidirAlcadaSolicitacao(base(ALCADA_SOLICITACAO_DD135.limiteDiretor + 1));
+    expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: Diretora Financeira');
   });
 
-  it('acima do limite do diretor, com as 3 cotacoes anexadas: nao acusa falta', () => {
-    const decisao = decidirAlcadaSolicitacao(base(ALCADA_SOLICITACAO_DD135.limiteDiretor + 1, { cotacoesAnexadas: 3 }));
-    expect(rotuloInformativoAlcada(decisao)).toBe('Alçada DD-135: Coordenador de Compras + Diretor');
+  it('o assistente nao aparece em nenhuma faixa', () => {
+    const papeis = [2500.01, 10000.01, 50000.01].flatMap((valor) => {
+      const d = decidirAlcadaSolicitacao(base(valor));
+      return d.modo === 'aprovacao' ? d.aprovadores : [];
+    });
+    expect(papeis).not.toContain('assistente');
   });
 });

@@ -145,35 +145,6 @@ export const PendingApprovalsList = () => {
     }
   };
 
-  // Cotacoes realmente anexadas por solicitacao: o rotulo DD-135 antes assumia
-  // 0 e acusava "faltam 3 cotacoes" mesmo com cotacoes ja no lugar.
-  const [cotacoesPorSolicitacao, setCotacoesPorSolicitacao] = useState<Map<string, number>>(new Map());
-
-  useEffect(() => {
-    const ids = Array.from(new Set(
-      allWorkflows.map(w => w.solicitacao_id).filter((id): id is string => Boolean(id))
-    ));
-    if (ids.length === 0) return;
-    let cancelado = false;
-    (async () => {
-      const { data, error } = await supabase
-        .from('cotacoes')
-        .select('solicitacao_id')
-        .in('solicitacao_id', ids);
-      if (cancelado) return;
-      if (error) {
-        logger.error('Falha ao contar cotacoes das solicitacoes pendentes', { error: error.message });
-        return;
-      }
-      const contagem = new Map<string, number>();
-      for (const linha of data ?? []) {
-        if (linha.solicitacao_id) contagem.set(linha.solicitacao_id, (contagem.get(linha.solicitacao_id) ?? 0) + 1);
-      }
-      setCotacoesPorSolicitacao(contagem);
-    })();
-    return () => { cancelado = true; };
-  }, [allWorkflows]);
-
   // Map pendingSteps to the format expected by the UI
   const approvals: PendingApprovalItem[] = useMemo(() => {
     return pendingSteps.map((step: ApprovalStep) => {
@@ -201,18 +172,14 @@ export const PendingApprovalsList = () => {
         total_etapas: workflow?.total_etapas || 1,
         urgente: solicitacao?.prioridade === 'urgente',
         prioridade: normalizarPrioridade(solicitacao?.prioridade),
-        alcadaDD135Label: calcularRotuloAlcadaDD135(workflow?.valor || 0, {
-          cotacoesAnexadas: workflow?.solicitacao_id
-            ? (cotacoesPorSolicitacao.get(workflow.solicitacao_id) ?? 0)
-            : 0,
-        }),
+        alcadaDD135Label: calcularRotuloAlcadaDD135(workflow?.valor || 0),
         escalado: !!step.delegacao_id,
         proprio: ehPedidoProprio(solicitacao?.solicitante_id, user?.id),
         categoria: categoria?.nome || "Geral",
         aprovadores_anteriores: history.map(h => h.usuario_nome || 'Aprovador')
       };
     });
-  }, [pendingSteps, allWorkflows, allHistory, cotacoesPorSolicitacao, user?.id]);
+  }, [pendingSteps, allWorkflows, allHistory, user?.id]);
   useEffect(() => {
     fetchAllHistory();
   }, [fetchAllHistory]);

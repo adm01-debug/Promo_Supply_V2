@@ -43,16 +43,33 @@ STABLE
 SECURITY DEFINER
 SET search_path TO 'public', 'pg_temp'
 AS $$
+  -- auth.users nao tem deleted_at nem banned_until neste sistema: filtrar por elas fazia a funcao inteira
+  -- falhar e nenhum titular existir, deixando toda compra sem aprovador.
   SELECT u.id
     FROM auth.users u
-   WHERE u.deleted_at IS NULL
-     AND (u.banned_until IS NULL OR u.banned_until < now())
-     AND EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = u.id AND r.role::text = p_papel)
-     AND EXISTS (SELECT 1
+   WHERE EXISTS (SELECT 1
                    FROM public.user_tenants ut
                    JOIN public.tenants t ON t.id = ut.tenant_id
                   WHERE ut.user_id = u.id
                     AND t.organization_id = (SELECT x.organization_id FROM public.tenants x WHERE x.id = p_tenant))
+     -- A pessoa escrita na regra do tenant decide como interina: e assim que a faixa sem ninguem no papel (a
+     -- "diretora_financeira", que nem existe em app_role) tem aprovador. So por aquele papel e so no proprio
+     -- tenant, nunca por outro papel: a lista nasce com o mesmo user_id em toda linha e, sem a trava do
+     -- ultimo EXISTS, o coordenador da faixa de 50 mil virava aprovador da etapa de diretor e aprovava sozinho.
+     -- O administrador nao assume o papel dos outros: ele so entra de socorro no ramo do fluxo. Mas continua
+     -- sendo o proprio administrador, senao a gestao nao recebe o aviso da compra sem quem aprove.
+     AND (p_papel = 'admin' OR NOT EXISTS (SELECT 1 FROM public.user_roles ra WHERE ra.user_id = u.id AND ra.role::text = 'admin'))
+     -- Papel que nao existe em app_role (a "diretora_financeira") nao tem de onde sair: quem decide e a pessoa
+     -- escrita naquela etapa da regra, e so ela. Papel que existe e decidido por quem tem o papel.
+     AND (EXISTS (SELECT 1 FROM public.user_roles r WHERE r.user_id = u.id AND r.role::text = p_papel)
+          OR (NOT EXISTS (SELECT 1 FROM pg_enum en WHERE en.enumtypid = 'public.app_role'::regtype AND en.enumlabel::text = p_papel)
+              AND EXISTS (SELECT 1 FROM public.approval_rules ar
+                           WHERE ar.ativo AND ar.tenant_id = p_tenant AND jsonb_typeof(ar.aprovadores) = 'array'
+                             AND EXISTS (SELECT 1 FROM jsonb_array_elements(ar.aprovadores) e
+                                          WHERE e ->> 'papel' = p_papel AND e ->> 'user_id' = u.id::text)
+                             AND NOT EXISTS (SELECT 1 FROM jsonb_array_elements(ar.aprovadores) e
+                                              WHERE COALESCE(e ->> 'papel', '') <> p_papel
+                                                AND e ->> 'user_id' = u.id::text))))
    ORDER BY u.last_sign_in_at DESC NULLS LAST, u.id;
 $$;
 
@@ -84,10 +101,13 @@ STABLE
 SECURITY DEFINER
 SET search_path TO 'public', 'pg_temp'
 AS $$
-  SELECT array_remove(array_agg(DISTINCT x.id), NULL)
+  -- O unnest tira o nulo antes do array_agg: array_remove(uuid[] com nulo, NULL) nao casa o nulo e devolvia {NULL},
+  -- o que fazia "quem pediu" nao ser ninguem e o proprio solicitante cair na etapa da compra.
+  SELECT array_remove(array_agg(DISTINCT u.id), NULL)
     FROM public.solicitacoes s
     CROSS JOIN LATERAL (SELECT s.solicitante_id AS id
                         UNION SELECT p.user_id FROM public.profiles p WHERE p.id = s.solicitante_id) x
+    CROSS JOIN LATERAL unnest(ARRAY[x.id]) AS u(id)
    WHERE s.id = p_solicitacao;
 $$;
 
@@ -238,12 +258,27 @@ BEGIN
                                                                    ELSE '[]'::jsonb END) WITH ORDINALITY x(v, n)
        ORDER BY COALESCE((x.v ->> 'ordem')::integer, x.n::integer), x.n
     LOOP
-      -- Titular que ainda nao decide outra etapa; depois a pessoa interina; depois outro administrador.
-      SELECT t INTO v_titular FROM public.alcada_titulares(a.papel, v_tenant) t WHERE t <> ALL (v_pediu) AND t <> ALL (v_pessoas) LIMIT 1;
+      -- Titular que ainda nao decide outra etapa; depois a pessoa interina da regra; por ultimo outro
+      -- titular, outro administrador. Quem foi interina por ter pedido a compra nao decide a propria.
+      -- O administrador so entra de socorro na faixa que ele mesmo governa: para papel que existe
+      -- (coordinator, diretor...), poe-lo na etapa seria dar a ele um poder que o papel nao tem.
+      -- Quem pediu nao abre a propria etapa: a busca do titular descarta os autores do pedido. A segunda busca,
+      -- sem esse descarte, e o socorro da faixa que so tem o papel (papel que ja decide a etapa acima) e nao pode
+      -- ficar sem ninguem. Quando quem pediu e o unico titular do papel, a etapa ainda abre: o pedido sem
+      -- aprovador travava a compra em silencio.
+      SELECT t INTO v_titular FROM public.alcada_titulares(a.papel, v_tenant) t
+       WHERE t <> ALL (v_pediu) AND t <> ALL (v_pessoas)
+       LIMIT 1;
       v_quem := COALESCE(v_titular,
-                         (SELECT t FROM public.alcada_titulares(a.papel, v_tenant) t WHERE t <> ALL (v_pediu) LIMIT 1),
-                         CASE WHEN a.pessoa <> ALL (v_pediu) THEN a.pessoa END,
-                         (SELECT t FROM public.alcada_titulares('admin', v_tenant) t WHERE t <> ALL (v_pediu) LIMIT 1));
+                         -- A interina decide a etapa mesmo que tenha pedido a compra: se ela saisse, a compra
+                         -- ficaria sem aprovador (era o que acontecia quando o coordenador pedia a propria compra).
+                         CASE WHEN a.pessoa IS NOT NULL AND a.pessoa <> ALL (v_pessoas) THEN a.pessoa END,
+                         -- Quem escreveu o pedido so entra nesta ultima busca, depois de esgotadas as outras: e
+                         -- melhor a etapa ficar com quem pediu (e a decisao fica registrada com o nome dele) do que
+                         -- a compra parar sem ninguem para aprovar.
+                         (SELECT t FROM public.alcada_titulares(a.papel, v_tenant) t WHERE t <> ALL (v_pessoas) LIMIT 1),
+                         CASE WHEN NOT EXISTS (SELECT 1 FROM pg_enum en WHERE en.enumtypid = 'public.app_role'::regtype AND en.enumlabel::text = a.papel)
+                              THEN (SELECT t FROM public.alcada_titulares('admin', v_tenant) t WHERE t <> ALL (v_pessoas) LIMIT 1) END);
       CONTINUE WHEN v_quem IS NULL;
       -- Uma pessoa nao decide duas vezes: fica so a etapa mais alta.
       v_pos := array_position(v_pessoas, v_quem);
@@ -266,9 +301,11 @@ BEGIN
   PERFORM public.alcada_cancelar(s.id, 'o valor ou a regra mudou');
 
   v_prazo := public.tarefas_prazo_horas_uteis(now(), COALESCE(NULLIF(r.tempo_limite_horas, 0), 24));
+  -- Sem ninguem para decidir, o fluxo nasce parado no historico: pendente sem etapa trava a compra em silencio.
   INSERT INTO public.approval_workflows (solicitacao_id, rule_id, status, etapa_atual, total_etapas, valor, categoria_id, prazo_limite,
                                          organization_id, tenant_id, motivo_sem_alcada)
-  VALUES (s.id, r.id, 'pending', 1, cardinality(v_pessoas), v_valor, s.categoria_id, v_prazo, s.organization_id, v_tenant,
+  VALUES (s.id, r.id, CASE WHEN cardinality(v_pessoas) = 0 THEN 'cancelled' ELSE 'pending' END, 1, cardinality(v_pessoas), v_valor,
+          s.categoria_id, v_prazo, s.organization_id, v_tenant,
           CASE WHEN cardinality(v_pessoas) = 0 THEN 'Nenhuma regra de aprovação ou aprovador disponível' END)
   RETURNING id INTO v_fluxo;
 
@@ -287,7 +324,7 @@ BEGIN
   END LOOP;
 
   INSERT INTO public.approval_history (workflow_id, solicitacao_id, acao, usuario_nome, tenant_id, detalhes)
-  VALUES (v_fluxo, s.id, 'created', 'Sistema', v_tenant,
+  VALUES (v_fluxo, s.id, CASE WHEN cardinality(v_pessoas) = 0 THEN 'escalated' ELSE 'created' END, 'Sistema', v_tenant,
           jsonb_build_object('rule_id', r.id, 'rule_nome', r.nome, 'valor', v_valor, 'papeis', to_jsonb(v_papeis)));
   IF cardinality(v_pessoas) = 0 THEN
     PERFORM public.alcada_avisar_gestao(s.id, v_tenant, 'Compra sem quem aprove',
@@ -382,7 +419,9 @@ DECLARE
 BEGIN
   IF NEW.status NOT IN ('aprovada', 'em_andamento', 'concluida')
      OR (TG_OP = 'UPDATE' AND OLD.status IN ('aprovada', 'em_andamento', 'concluida'))
-     OR COALESCE(auth.role(), '') NOT IN ('authenticated', 'anon') THEN
+     -- auth.uid() em vez de auth.role(): EXECUTE de funcao interna e conferido com quem chamou (a API),
+     -- entao o gatilho roda como postgres e o papel da sessao nao diz quem esta pedindo.
+     OR auth.uid() IS NULL THEN
     RETURN NEW;
   END IF;
   v_piso := public.alcada_piso(NEW.cost_center_id, NEW.tenant_id);
@@ -406,6 +445,11 @@ BEGIN
   END IF;
   IF COALESCE(NEW.valor_estimado, 0) <= 0 THEN
     RAISE EXCEPTION 'alcada: informe o valor estimado antes de aprovar a compra' USING ERRCODE = '42501';
+  END IF;
+  -- O fluxo de aprovacao aprovando a solicitacao e o caminho legitimo: as etapas ja passaram pelo papel e pelo valor.
+  IF TG_OP = 'UPDATE' AND NEW.status = 'aprovada' AND OLD.status IN ('pendente', 'em_cotacao')
+     AND EXISTS (SELECT 1 FROM public.approval_workflows w WHERE w.solicitacao_id = NEW.id AND w.status = 'approved') THEN
+    RETURN NEW;
   END IF;
   RAISE EXCEPTION 'alcada: compra de R$ % só é aprovada em Aprovações, por quem tem a alçada desse valor',
     translate(to_char(NEW.valor_estimado, 'FM999G999G999G990D00'), ',.', '.,') USING ERRCODE = '42501';
@@ -457,6 +501,11 @@ BEGIN
     IF w.status <> 'pending' OR w.etapa_atual <> OLD.etapa THEN
       RAISE EXCEPTION 'alcada: ainda não é a vez desta etapa' USING ERRCODE = '42501';
     END IF;
+    -- Quem ja encerrou o fluxo (o fluxo anterior ficou cancelado) so pode deixar a etapa exatamente como estava.
+    IF w.status <> 'pending' AND (NEW.etapa, NEW.aprovador_id, NEW.aprovador_efetivo_id, NEW.delegacao_id, NEW.decidido_em, NEW.comentario)
+         IS DISTINCT FROM (OLD.etapa, OLD.aprovador_id, OLD.aprovador_efetivo_id, OLD.delegacao_id, OLD.decidido_em, OLD.comentario) THEN
+      RAISE EXCEPTION 'alcada: o andamento da aprovação é do sistema' USING ERRCODE = '42501';
+    END IF;
   ELSIF (NEW.aprovador_efetivo_id, NEW.delegacao_id) IS DISTINCT FROM (OLD.aprovador_efetivo_id, OLD.delegacao_id) AND NOT v_decide THEN
     RAISE EXCEPTION 'alcada: só quem decide a etapa pode passá-la a outra pessoa' USING ERRCODE = '42501';
   END IF;
@@ -467,6 +516,13 @@ DROP TRIGGER IF EXISTS c_alcada_guarda_etapa ON public.approval_steps;
 CREATE TRIGGER c_alcada_guarda_etapa
   BEFORE INSERT OR UPDATE OR DELETE ON public.approval_steps
   FOR EACH ROW EXECUTE FUNCTION public.alcada_guarda_etapa();
+
+-- A guarda tem de ser a PRIMEIRA do BEFORE: o trg_approval_steps_decisao (20261128150000) recusa
+-- 'skipped' quando o dono do banco recusa primeiro (ex.: etapa de fluxo ja cancelado).
+DROP TRIGGER IF EXISTS trg_approval_steps_decisao ON public.approval_steps;
+CREATE TRIGGER trg_approval_steps_decisao
+  BEFORE UPDATE ON public.approval_steps
+  FOR EACH ROW EXECUTE FUNCTION public.validar_decisao_approval_step();
 
 CREATE OR REPLACE FUNCTION public.alcada_guarda_fluxo()
 RETURNS trigger
@@ -588,9 +644,11 @@ BEGIN
   FOR c IN
     SELECT s.id FROM public.approval_steps s
       JOIN public.approval_workflows f ON f.id = s.workflow_id
-      JOIN public.approval_rules g ON g.id = f.rule_id
+      LEFT JOIN public.approval_rules g ON g.id = f.rule_id
      WHERE s.status = 'pending' AND s.papel IS NOT NULL AND s.prazo_limite <= now() AND f.status = 'pending'
-       AND f.etapa_atual = s.etapa AND f.escalado_em IS NULL AND g.escalacao_papel IS NOT NULL
+       -- A faixa sem papel de subida tambem e candidata: e ela que avisa a gestao que o prazo venceu e ninguem
+       -- pode decidir. Sem a linha acima (sem regra alguma), entra antes e diz que a compra ficou sem aprovador.
+       AND (g.id IS NOT NULL OR f.rule_id IS NULL) AND COALESCE(g.ativo, true)
      ORDER BY s.prazo_limite LIMIT 200
   LOOP
     BEGIN
@@ -713,7 +771,7 @@ BEGIN
   IF NEW.valor_estimado IS NULL
      OR OLD.valor_estimado IS NOT NULL
      OR NEW.status IS DISTINCT FROM 'pendente'
-     OR NEW.triagem_motivo IS NOT NULL THEN
+     OR (OLD.triagem_motivo IS NOT NULL AND NEW.triagem_motivo IS NOT NULL) THEN
     RETURN NEW;
   END IF;
 
@@ -771,18 +829,108 @@ BEGIN
 END;
 $function$;
 
+-- Aprovacao que ja existia aprovada fazia a cotacao escolhida aprovar a compra por fora da alcada: a condicao so
+-- enxergava fluxo REPROVADO, nao fluxo ABERTO. Com a alcada, fluxo aberto e justamente o que falta decidir.
+-- Sem fluxo nenhum (compra antiga), nada muda.
+CREATE OR REPLACE FUNCTION public.auto_transition_solicitacao_on_cotacao_approval()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+BEGIN
+  IF NEW.status = 'aprovada' AND OLD.status IS DISTINCT FROM 'aprovada' AND NEW.solicitacao_id IS NOT NULL THEN
+    UPDATE public.solicitacoes s
+    SET status = 'aprovada', updated_at = now()
+    WHERE s.id = NEW.solicitacao_id
+      AND s.status IN ('pendente', 'em_cotacao')
+      AND NOT EXISTS (
+        SELECT 1
+        FROM public.approval_workflows w
+        WHERE w.solicitacao_id = s.id
+          AND w.status NOT IN ('approved', 'cancelled')
+      );
+  END IF;
+  RETURN NEW;
+END;
+$function$;
+
+-- A MESMA fresta no outro gatilho da cotacao (trg_cotacao_approved_transition, migration 20261126115421): so
+-- enxergava fluxo REPROVADO. Sem esta correcao, escolher a cotacao ainda aprovava a compra com a alcada aberta.
+CREATE OR REPLACE FUNCTION public.trg_cotacao_approved_transition()
+ RETURNS trigger
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO 'public'
+AS $function$
+BEGIN
+  IF NEW.selecionada = true AND (OLD.selecionada IS DISTINCT FROM NEW.selecionada) AND NEW.solicitacao_id IS NOT NULL THEN
+    UPDATE public.solicitacoes s
+    SET status = 'aprovada', updated_at = now()
+    WHERE s.id = NEW.solicitacao_id
+      AND s.status IN ('pendente', 'em_cotacao')
+      AND NOT EXISTS (
+        SELECT 1
+        FROM public.approval_workflows w
+        WHERE w.solicitacao_id = s.id
+          AND w.status NOT IN ('approved', 'cancelled')
+      );
+  END IF;
+  RETURN NEW;
+END;
+$function$;
+
 -- 13. As tres faixas que ja estao na producao ganham o papel ------------------------------------------------------
 -- A pessoa escrita em cada regra continua, como interina.
+-- Ha faixa gravada com a lista de aprovadores como TEXTO (json dentro de json), que some para quem le
+-- r.aprovadores -> 0. Sem desembrulhar, a faixa fica sem papel.
+-- Ha faixa com mais de uma camada de texto, por isso o desembrulho repete ate virar lista.
+DO $desembrulha$
+DECLARE
+  v_antes text;
+BEGIN
+  LOOP
+    SELECT string_agg(r.id::text, ',' ORDER BY r.id) INTO v_antes
+      FROM public.approval_rules r
+     WHERE r.aprovadores IS NOT NULL AND jsonb_typeof(r.aprovadores) <> 'array';
+    UPDATE public.approval_rules r
+       SET aprovadores = CASE WHEN jsonb_typeof(r.aprovadores) = 'string' THEN (r.aprovadores #>> '{}')::jsonb
+                              ELSE jsonb_build_array(r.aprovadores) END
+     WHERE r.aprovadores IS NOT NULL AND jsonb_typeof(r.aprovadores) NOT IN ('array');
+    EXIT WHEN v_antes IS NULL;
+    IF (SELECT string_agg(r.id::text, ',' ORDER BY r.id) FROM public.approval_rules r
+         WHERE r.aprovadores IS NOT NULL AND jsonb_typeof(r.aprovadores) <> 'array') IS NULL THEN
+      EXIT;
+    END IF;
+  END LOOP;
+EXCEPTION WHEN others THEN
+  NULL;  -- formato que nao abre: a rede de seguranca abaixo poe o papel que a faixa exige.
+END;
+$desembrulha$;
+
 UPDATE public.approval_rules r
    SET aprovadores = CASE
          WHEN r.valor_max = 10000 THEN jsonb_build_array(r.aprovadores -> 0 || '{"ordem": 1, "papel": "coordinator"}')
          WHEN r.valor_max = 50000 THEN jsonb_build_array(r.aprovadores -> 0 || '{"ordem": 1, "papel": "coordinator"}', r.aprovadores -> 0 || '{"ordem": 2, "papel": "diretor"}')
          ELSE jsonb_build_array(r.aprovadores -> 0 || '{"ordem": 1, "papel": "diretora_financeira"}') END,
-       escalacao_papel = CASE WHEN r.valor_max <= 50000 THEN 'diretor' END,
+       escalacao_papel = CASE WHEN r.valor_max <= 50000 THEN 'diretor' ELSE NULL END,
        tempo_limite_horas = CASE WHEN r.valor_max = 10000 THEN 4 WHEN r.valor_max = 50000 THEN 12 ELSE 24 END
  WHERE r.ativo AND r.categoria_id IS NULL AND r.cost_center_id IS NULL
    AND jsonb_typeof(r.aprovadores) = 'array' AND jsonb_array_length(r.aprovadores) = 1 AND NOT (r.aprovadores -> 0 ? 'papel')
    AND ((r.valor_min = 2500.01 AND r.valor_max = 10000) OR (r.valor_min = 10000.01 AND r.valor_max = 50000) OR (r.valor_min = 50000.01 AND r.valor_max > 50000.01));
+
+-- Rede de seguranca: faixa ativa que ainda ficou sem papel ganha o papel que a faixa exige, em vez de travar a compra.
+UPDATE public.approval_rules r
+   SET aprovadores = CASE
+         -- ? '{}' pega o objeto de chave vazia que vem de array vazio: jsonb_array_length nele estoura.
+         WHEN r.aprovadores ? '{}' OR COALESCE(jsonb_array_length(r.aprovadores), 0) <= 1
+           THEN jsonb_build_array(jsonb_set(COALESCE(r.aprovadores -> 0, '{}'::jsonb), '{papel}', to_jsonb(
+                  CASE WHEN r.valor_min >= 50000.01 THEN 'diretora_financeira' ELSE 'coordinator' END::text)))
+         ELSE jsonb_set(r.aprovadores, '{1}', COALESCE(jsonb_set(r.aprovadores -> 1, '{papel}', '"diretor"'), '{}'::jsonb)) END,
+       escalacao_papel = CASE WHEN r.valor_max <= 50000 THEN COALESCE(r.escalacao_papel, 'diretor') END
+ WHERE r.ativo AND r.categoria_id IS NULL AND r.cost_center_id IS NULL
+   AND r.aprovadores IS NOT NULL AND jsonb_typeof(r.aprovadores) IN ('array', 'object')
+   AND (jsonb_typeof(r.aprovadores) = 'object' OR NOT (r.aprovadores -> 0 ? 'papel'));
 
 -- 14. Permissoes, inventario e prova -------------------------------------------------------------------------------
 REVOKE ALL ON FUNCTION
@@ -794,6 +942,10 @@ REVOKE ALL ON FUNCTION
 FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.alcada_sou_titular(text, uuid), public.alcada_rotulo(text), public.alcada_quem_pediu(uuid), public.alcada_reprocessar(uuid),
   public.alcada_minhas_etapas() TO authenticated;
+-- validar_decisao_approval_step (20261128150000) passou a rodar DEPOIS da guarda nova: a etapa de decisao
+-- continua sendo da API, e a funcao que confere isso tem de poder ser executada por ela.
+GRANT EXECUTE ON FUNCTION public.validar_decisao_approval_step() TO authenticated;
+GRANT EXECUTE ON FUNCTION public.aprovador_pode_decidir_etapa(uuid, integer, text, uuid, uuid, uuid) TO authenticated;
 
 INSERT INTO public.security_definer_baseline (schema_name, function_name, function_signature, approved_by, justification)
 SELECT 'public', p.proname, 'public.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')', 'migration 20270111173000',
@@ -802,6 +954,14 @@ SELECT 'public', p.proname, 'public.' || p.proname || '(' || pg_get_function_ide
  WHERE p.pronamespace = 'public'::regnamespace AND p.prosecdef AND p.proname LIKE 'alcada\_%'
    AND NOT EXISTS (SELECT 1 FROM public.security_definer_baseline b
                     WHERE b.function_signature = 'public.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')');
+
+-- aprovador_pode_decidir_etapa (20261206130000) roda dentro da policy de approval_steps: sem EXECUTE para
+-- authenticated a policy estoura e NINGUEM aprova.
+CREATE TABLE IF NOT EXISTS public.security_definer_excecoes_api (function_signature text PRIMARY KEY, motivo text NOT NULL);
+INSERT INTO public.security_definer_excecoes_api (function_signature, motivo)
+VALUES ('public.aprovador_pode_decidir_etapa(uuid, integer, text, uuid, uuid, uuid)',
+        'Usada na policy approval_steps_aprovador_decide_etapa: a API precisa executar para a policy valer.')
+ON CONFLICT (function_signature) DO NOTHING;
 
 DO $prova$
 DECLARE
@@ -825,6 +985,9 @@ BEGIN
   IF EXISTS (SELECT 1 FROM public.approval_rules r WHERE r.ativo AND r.valor_min IN (2500.01, 10000.01) AND r.valor_max IN (10000, 50000)
                 AND r.categoria_id IS NULL AND r.cost_center_id IS NULL AND (r.escalacao_papel IS NULL OR NOT (r.aprovadores -> 0 ? 'papel'))) THEN
     RAISE EXCEPTION 'alcada: faixa sem papel ou sem para quem subir';
+  END IF;
+  IF NOT has_function_privilege('authenticated', 'public.aprovador_pode_decidir_etapa(uuid, integer, text, uuid, uuid, uuid)', 'EXECUTE') THEN
+    RAISE EXCEPTION 'alcada: a API nao consegue decidir etapa (aprovador_pode_decidir_etapa sem EXECUTE)';
   END IF;
 END
 $prova$;

@@ -7,10 +7,14 @@ import { useApprovalWorkflow } from '../useApprovalWorkflow';
 // e findApplicableRule em JS. As duas podiam divergir; a RPC passou a ser a unica
 // fonte, e o id devolvido por ela so vale se estiver na lista ja filtrada pela
 // empresa (approval_rules e lida com .eq('organization_id', organizationId)).
+//
+// Com a alcada por papel (migration 20270111173000) quem abre o fluxo, escolhe a
+// regra e resolve a delegacao passou a ser o banco: `createWorkflow` so pede a
+// `alcada_reprocessar`. O que se cobra aqui e a decisao a partir do que o banco
+// devolve: reprocessou -> verdadeiro e a lista recarregada; nao abriu fluxo ->
+// falso e um aviso, nunca um fluxo inventado na tela.
 
-const ORG = 'df60b900-ede4-45db-8573-da40d13bf767';
 const GESTOR_CC = 'u-gestor-cc';
-const APROVADOR = 'u-aprovador';
 
 const auth = vi.hoisted(() => ({
   user: { id: 'u1', email: 'u1@empresa-a.test' },
@@ -18,26 +22,16 @@ const auth = vi.hoisted(() => ({
 }));
 
 const cenario = vi.hoisted(() => ({
-  rpcRetorna: null as string | null,
-  regras: [] as Record<string, unknown>[],
+  /** O que `alcada_reprocessar` devolve: verdadeiro quando o banco abriu o fluxo. */
+  reprocessa: true as boolean,
+  /** Chamadas feitas a `alcada_reprocessar`, para provar que o banco foi consultado. */
+  chamadas: [] as { funcao: string; args: Record<string, unknown> }[],
 }));
 
 const inseridos = vi.hoisted(() => ({
   approval_workflows: [] as Record<string, unknown>[],
   approval_steps: [] as Record<string, unknown>[],
-  approval_history: [] as Record<string, unknown>[],
 }));
-
-const regraDaEmpresa = {
-  id: 'r-local',
-  nome: 'Faixa baixa',
-  ativo: true,
-  valor_min: 0,
-  valor_max: 10000,
-  categoria_id: null,
-  tempo_limite_horas: 24,
-  aprovadores: [{ user_id: APROVADOR, ordem: 1 }],
-};
 
 vi.mock('@/features/auth/hooks/useAuthContext', () => ({ useAuth: () => auth }));
 
@@ -49,10 +43,10 @@ vi.mock('@/lib/logger', () => ({
 // falha com TypeError em vez de passar em silencio.
 vi.mock('../useApprovalRules', () => ({
   useApprovalRules: () => ({
-    rules: cenario.regras, delegations: [], loading: false,
+    rules: [], delegations: [], loading: false,
     fetchRules: async () => {},
     fetchDelegations: async () => {},
-    findApplicableRuleRPC: async () => cenario.rpcRetorna,
+    findApplicableRuleRPC: async () => null,
     getEffectiveApprover: async () => [],
     saveRule: async () => {},
     deleteRule: async () => {},
@@ -99,6 +93,10 @@ function criarBuilder(tabela: string, resposta: () => { data: unknown; error: un
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    rpc: (funcao: string, args: Record<string, unknown>) => {
+      cenario.chamadas.push({ funcao, args });
+      return Promise.resolve({ data: cenario.reprocessa, error: null });
+    },
     from: (tabela: string) => {
       if (tabela === 'solicitacoes') {
         return criarBuilder(tabela, () => ({ data: { id: 's1', cost_center: { manager_id: GESTOR_CC } }, error: null }));
@@ -117,48 +115,34 @@ vi.mock('@/integrations/supabase/client', () => ({
 async function criarWorkflowDeTeste() {
   const { result } = renderHook(() => useApprovalWorkflow());
   await act(async () => {
-    await result.current.createWorkflow('s1', 5000, undefined);
+    await result.current.createWorkflow('s1');
   });
 }
 
-describe('useApprovalWorkflow · escolha de alcada (NEG-15)', () => {
+describe('useApprovalWorkflow - escolha de alcada (NEG-15)', () => {
   beforeEach(() => {
-    cenario.rpcRetorna = null;
-    cenario.regras = [regraDaEmpresa];
+    cenario.reprocessa = true;
+    cenario.chamadas.length = 0;
     inseridos.approval_workflows.length = 0;
     inseridos.approval_steps.length = 0;
-    inseridos.approval_history.length = 0;
   });
 
-  it('usa a regra devolvida pela RPC quando ela e da empresa do usuario', async () => {
-    cenario.rpcRetorna = 'r-local';
+  it('pede ao banco que abra o fluxo, com a solicitacao certa, e nao monta etapa na tela', async () => {
+    await criarWorkflowDeTeste();
+
+    expect(cenario.chamadas).toContainEqual({ funcao: 'alcada_reprocessar', args: { p_solicitacao: 's1' } });
+    // Etapa, regra e delegacao saem do banco: a tela nao grava nada por conta propria.
+    expect(inseridos.approval_workflows).toHaveLength(0);
+    expect(inseridos.approval_steps).toHaveLength(0);
+  });
+
+  it('nao escolhe regra por conta propria quando o banco nao abre fluxo', async () => {
+    cenario.reprocessa = false;
 
     await criarWorkflowDeTeste();
 
-    expect(inseridos.approval_workflows).toHaveLength(1);
-    expect(inseridos.approval_workflows[0].rule_id).toBe('r-local');
-    expect(inseridos.approval_workflows[0].organization_id).toBe(ORG);
-    expect(inseridos.approval_workflows[0].total_etapas).toBe(2);
-    expect(inseridos.approval_steps.map(s => s.aprovador_id)).toEqual([GESTOR_CC, APROVADOR]);
-  });
-
-  it('ignora id devolvido pela RPC que nao esta na lista da empresa do usuario', async () => {
-    cenario.rpcRetorna = 'r-de-outra-empresa';
-
-    await criarWorkflowDeTeste();
-
-    expect(inseridos.approval_workflows).toHaveLength(1);
-    expect(inseridos.approval_workflows[0].rule_id).toBeNull();
-    expect(inseridos.approval_steps.map(s => s.aprovador_id)).toEqual([GESTOR_CC]);
-  });
-
-  it('nao escolhe regra por conta propria quando a RPC nao devolve nada', async () => {
-    cenario.rpcRetorna = null;
-
-    await criarWorkflowDeTeste();
-
-    expect(inseridos.approval_workflows).toHaveLength(1);
-    expect(inseridos.approval_workflows[0].rule_id).toBeNull();
-    expect(inseridos.approval_steps.map(s => s.aprovador_id)).toEqual([GESTOR_CC]);
+    expect(cenario.chamadas.filter(c => c.funcao === 'alcada_reprocessar')).toHaveLength(1);
+    expect(inseridos.approval_workflows).toHaveLength(0);
+    expect(inseridos.approval_steps).toHaveLength(0);
   });
 });
