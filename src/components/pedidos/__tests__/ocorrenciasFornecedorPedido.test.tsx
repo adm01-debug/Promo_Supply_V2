@@ -112,11 +112,17 @@ describe('RN-34 · o que o Estoki apontou na ocorrencia', () => {
     h.linhas = [linha({ detalhes: { lote: 'L-77' } })];
     montar();
     fireEvent.change(await screen.findByTestId('ocorrencia-resolucao'), { target: { value: 'reposição enviada' } });
+    fireEvent.click(await screen.findByRole('button', { name: 'Fornecedor vai repor' }));
+    await waitFor(() => expect(screen.getByTestId('ocorrencia-encerrar')).toBeEnabled());
     fireEvent.click(screen.getByTestId('ocorrencia-encerrar'));
-    await waitFor(() => expect(h.rpc).toHaveBeenCalledTimes(1));
-    expect(h.rpc).toHaveBeenCalledWith('fechar_ocorrencia_fornecedor', {
+    // Encerrar invalida a situacao-da-compra, entao a tela rele a situacao (RPC `situacao_da_compra`)
+    // depois do RPC de encerrar; filtra a chamada que importa.
+    const encerrarRpc = () => h.rpc.mock.calls.find((c: unknown[]) => c[0] === 'fechar_ocorrencia_fornecedor');
+    await waitFor(() => expect(encerrarRpc()).toBeTruthy());
+    expect(encerrarRpc()?.[1]).toMatchObject({
       p_ocorrencia_id: 'oc1',
       p_resolucao: 'reposição enviada',
+      p_desfecho: 'reposicao',
     });
   });
 });
