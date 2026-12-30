@@ -2939,6 +2939,11 @@
       "sha256": "b4c13c1663658681c6308b6a123db6b49875a159613e14c4c4d943c759276507"
     },
     {
+      "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",
+      "aplicada_em": null,
+      "sha256": "99914bd66f34a0d3a71aac7d73545d11461e76c8a4717b27c2c41418e460f908"
+    },
+    {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "aplicada_em": null,
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
