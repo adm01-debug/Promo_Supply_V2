@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `ce90a10f85` · branch `main` · 2026-12-30 21:10 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `b92919a419` · branch `main` · 2026-12-30 22:04 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1961,8 +1961,8 @@ _nenhum item encontrado_
 | `secret-dias` | type=number, min=DIAS_ROTACAO_MINIMO, max=DIAS_ROTACAO_MAXIMO | `src/components/security/SecretRotationPanel.tsx` |
 | `secret-ultima` | type=date | `src/components/security/SecretRotationPanel.tsx` |
 | `inputId` | disabled, disabled | `src/components/ui/floating-input.tsx` |
-| `warning` | type=number, min=1, max=30 | `src/features/layout/components/SLASettingsPanel.tsx` |
-| `critical` | type=number, min=1, max=30 | `src/features/layout/components/SLASettingsPanel.tsx` |
+| `warning` | type=number, disabled=!editaLimites, min=1, max=30 | `src/features/layout/components/SLASettingsPanel.tsx` |
+| `critical` | type=number, disabled=!editaLimites, min=1, max=30 | `src/features/layout/components/SLASettingsPanel.tsx` |
 | `interval` | type=number, min=1, max=60 | `src/features/layout/components/SLASettingsPanel.tsx` |
 | `cambio-teste-data` | type=date | `src/pages/admin/CambioCotacoes.tsx` |
 | `cambio-data` | type=date | `src/pages/admin/CambioCotacoes.tsx` |
@@ -3042,6 +3042,8 @@ _nenhum item encontrado_
 | `DIA_MS` | `86_400_000` | `supabase/functions/check-expiry-alerts/diaSaoPaulo.ts` |
 | `INTEGRATION_FAILURE_THRESHOLD` | `3` | `supabase/functions/check-sla-alerts/index.ts` |
 | `INTEGRATION_LOOKBACK_MS` | `6 * 60 * 60 * 1000` | `supabase/functions/check-sla-alerts/index.ts` |
+| `COM` | `"33333333-3333-4333-8333-333333333333"` | `supabase/functions/check-sla-alerts/limitesSla_test.ts` |
+| `SEM` | `"44444444-4444-4444-8444-444444444444"` | `supabase/functions/check-sla-alerts/limitesSla_test.ts` |
 | `JANELA_COBRANCA_HORAS` | `48` | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
 | `GRUPO_COMPRAS` | `"COMPRAS"` | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
 | `DIA_MS` | `86_400_000` | `supabase/functions/check-sla-alerts/prazoFornecedor.ts` |
@@ -3084,9 +3086,7 @@ _nenhum item encontrado_
 | `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
 | `EVENTO` | `'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
 | `TENANT` | `'11111111-2222-4333-8444-555555555555'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
-| `CONTA` | `'c1d2e3f4-0000-4000-8000-000000000001'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
-| `TRANSFERENCIA` | `'9a8b7c6d-0000-4000-8000-000000000002'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
-| … +66 linhas — lista completa em `context.json` | | |
+| … +68 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3784,8 +3784,12 @@ _nenhum item encontrado_
 | Atalho em uso | `src/features/layout/components/ClearFiltersShortcutEditor.tsx` |
 | Combinação inválida | `src/features/layout/components/ClearFiltersShortcutEditor.tsx` |
 | Link desta notificação bloqueado por segurança. | `src/features/layout/components/RealNotificationCenter.tsx` |
+|  className= | `src/features/layout/components/SLASettingsPanel.tsx` |
+| Não foi possível restaurar os limites de alerta da empresa | `src/features/layout/components/SLASettingsPanel.tsx` |
+| Não foi possível salvar os limites de alerta da empresa | `src/features/layout/components/SLASettingsPanel.tsx` |
 | O intervalo de verificação deve ser pelo menos 1 minuto | `src/features/layout/components/SLASettingsPanel.tsx` |
 | O threshold de SLA do fornecedor deve estar entre 50% e 100% | `src/features/layout/components/SLASettingsPanel.tsx` |
+| O threshold de atenção deve ser de no máximo 30 dias | `src/features/layout/components/SLASettingsPanel.tsx` |
 | O threshold de atenção deve ser maior que o crítico | `src/features/layout/components/SLASettingsPanel.tsx` |
 | Os thresholds devem ser pelo menos 1 dia | `src/features/layout/components/SLASettingsPanel.tsx` |
 | ${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão. | `src/features/pedidos/hooks/usePedidos.ts` |
@@ -3806,11 +3810,7 @@ _nenhum item encontrado_
 | Transicao invalida para ${newStatus}: nenhum dos pedidos selecionados pode mudar para este status. | `src/features/pedidos/hooks/usePedidos.ts` |
 | Transição inválida: ${pedido.status} → ${newStatus} | `src/features/pedidos/hooks/usePedidos.ts` |
 | Você precisa estar logado em uma organização | `src/features/pedidos/hooks/usePedidos.ts` |
-| ${excluidos} de ${ids.length} solicitação(ões) excluída(s). ${MOTIVO_DEPENDENTES_SOLICITACAO} | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| ${ids.length - data.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join( | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| Decisão registrada, mas a trilha de auditoria não foi gravada. | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| Erro ao atualizar:  | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| … +630 linhas — lista completa em `context.json` | |
+| … +634 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3833,6 +3833,7 @@ _nenhum item encontrado_
 | `granted` | `src/hooks/useApprovalNotifications.ts` |
 | `coordinator` | `src/hooks/useCategoryStrategies.ts` |
 | `granted` | `src/hooks/useRealPushNotifications.ts` |
+| `coordinator` | `src/hooks/useSlaConfig.ts` |
 | `coordinator` | `src/hooks/useSourcingPipeline.ts` |
 | `coordinator` | `src/pages/catalogo-xbz/CatalogoXbz.tsx` |
 | `coordinator` | `src/pages/cotacao/Cotacao.tsx` |
@@ -3879,7 +3880,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `finance` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 
-## K. Testes como especificação (7085 testes em 646 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7090 testes em 647 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4183,7 +4184,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx` | 7 | EnhancedBulkActionsBar - nome acess\u00edvel das a\u00e7\u00f5es · nomeia o gatilho s\u00f3-\u00edcone do menu de a\u00e7\u00f5es da sele\u00e7\u00e3o · nomeia o gatilho s\u00f3-\u00edcone que expande e recolhe a pr\u00e9via · n\u00e3o deixa nenhum bot\u00e3o da barra sem nome acess\u00edvel … |
 | `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 7 | FornecedorModal — categorias atendidas · falha ao salvar expõe mensagem viva e mantém o modal aberto · o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar · sem a prop  … |
 | `src/components/compras/__tests__/produtoPersonalizacoes.test.tsx` | 7 | técnicas de gravação do produto (espelho do PIM) · lê produto_personalizacoes com recomendada primeiro · mostra preço, limites, posições e a origem do dado · sem técnica sincronizada mostra o estado vazio, nunca preço inventado … |
-| … +346 linhas — lista completa em `context.json` | | |
+| … +347 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4531,4 +4532,4 @@ _nenhum item encontrado_
 | regra existe no banco e nao tem a quem atribuir. | `src/pages/admin/usuariosAdmin.ts` |
 | * Traduz "usuario deve ficar com o papel X" em operacoes minimas sobre as linhas | `src/pages/admin/usuariosAdmin.ts` |
 | * As leituras trazem apenas as N linhas mais recentes (ver LIMITE_HISTORICO_APROVACOES | `src/pages/aprovacoes/aprovacoesData.ts` |
-| … +374 linhas — lista completa em `context.json` | |
+| … +375 linhas — lista completa em `context.json` | |

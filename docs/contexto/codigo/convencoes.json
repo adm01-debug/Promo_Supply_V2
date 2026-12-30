@@ -13,7 +13,7 @@
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (83)",
+   "src/hooks (84)",
    "src/features (17)",
    "src/components (9)"
   ],
@@ -23,9 +23,9 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (556)",
+   "co-localizado (__tests__) (557)",
    "co-localizado (*.test) (88)",
-   "outro (83)"
+   "outro (84)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(sla): limites de prazo configurados por empresa (#1575)",
    "docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)",
    "security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)",
    "chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)",
-   "chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)",
-   "test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)"
+   "chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)"
   ]
  },
  "pr_template": null,

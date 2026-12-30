@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 789,
+ "total": 791,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 719
+  "unit": 721
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 556
+   "arquivos": 557
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 83
+   "arquivos": 84
   },
   {
    "padrao": "tests-e2e/",
@@ -1986,6 +1986,16 @@
    "testa": [
     "src/features/layout/components/CommandPalette.tsx",
     "src/hooks/useKeyboardShortcuts.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/features/layout/components/__tests__/SLASettingsPanel.limites.test.tsx",
+   "tipo": "unit",
+   "linhas": 120,
+   "testa": [
+    "src/features/layout/components/SLASettingsPanel.tsx",
+    "src/stores/slaSettingsStore.ts"
    ],
    "casos": 4
   },
@@ -6166,13 +6176,23 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/check-sla-alerts/limitesSla_test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "supabase/functions/check-sla-alerts/limitesSla.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts",
    "tipo": "unit",
-   "linhas": 298,
+   "linhas": 317,
    "testa": [
+    "supabase/functions/check-sla-alerts/limitesSla.ts",
     "supabase/functions/check-sla-alerts/prazoFornecedor.ts"
    ],
-   "casos": 16
+   "casos": 17
   },
   {
    "arquivo": "supabase/functions/cotacao-followup-request/followUpRules_test.ts",
@@ -6977,6 +6997,7 @@
   "src/features/layout/components/AppSidebar.tsx": 3,
   "src/features/layout/components/CommandPalette.tsx": 1,
   "src/features/layout/components/HeaderActions.tsx": 1,
+  "src/features/layout/components/SLASettingsPanel.tsx": 1,
   "src/features/layout/components/chat/ChatArea.tsx": 4,
   "src/features/layout/components/search/searchConfig.ts": 1,
   "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx": 1,
@@ -7241,7 +7262,7 @@
   "src/stores/buyerAlertsStore.ts": 1,
   "src/stores/dashboardLayoutStore.ts": 1,
   "src/stores/kpiTargetsStore.ts": 1,
-  "src/stores/slaSettingsStore.ts": 1,
+  "src/stores/slaSettingsStore.ts": 2,
   "src/stores/undoStore.ts": 1,
   "src/types/contract.ts": 6,
   "src/types/legacyTypes.ts": 8,
@@ -7293,6 +7314,7 @@
   "supabase/functions/check-expiry-alerts/destinatarios.ts": 1,
   "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts": 1,
   "supabase/functions/check-sla-alerts/failures.ts": 1,
+  "supabase/functions/check-sla-alerts/limitesSla.ts": 2,
   "supabase/functions/check-sla-alerts/prazoFornecedor.ts": 1,
   "supabase/functions/cotacao-followup-request/followUpRules.ts": 1,
   "supabase/functions/dependency-health/audit.ts": 1,
@@ -7388,6 +7410,7 @@
    "src/hooks/useSavedFilters.ts",
    "src/hooks/useScrollRestoration.ts",
    "src/hooks/useSessionIdleTimeout.ts",
+   "src/hooks/useSlaConfig.ts",
    "src/hooks/useSupplierQualification.ts",
    "src/hooks/useSupplierSlaConfig.ts",
    "src/hooks/useTourPreferences.ts",

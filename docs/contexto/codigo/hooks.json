@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 118,
+ "total": 119,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -290,7 +290,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 121,
+   "usado_por": 122,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -2606,6 +2606,30 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useSlaConfig.ts",
+   "hooks_exportados": [
+    "useSlaConfig"
+   ],
+   "linhas": 75,
+   "dominio": "hooks",
+   "tabelas": [
+    "sla_config"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/layout/components/SLASettingsPanel.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useSolicitarPagamento.ts",
    "hooks_exportados": [
     "useSolicitarPagamento"
@@ -3128,7 +3152,7 @@
     "src/features/layout/components/SLASettingsPanel.tsx",
     "src/features/layout/components/sla-settings/SupplierThresholdConfig.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 2
   },
   {
    "arquivo": "src/stores/undoStore.ts",

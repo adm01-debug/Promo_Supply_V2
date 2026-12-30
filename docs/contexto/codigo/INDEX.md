@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ce90a10f85054715f6dfe0cbc9b1154fe40fa2fa` (2026-12-30T17:40:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b92919a41930cdf0ccdd25ccab9da8e5e0e57614` (2026-12-30T18:50:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1532), SQL (823), Markdown (163), JavaScript (89), Shell (32), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1536), SQL (825), Markdown (163), JavaScript (89), Shell (32), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2723 |
-| arquivos_codigo | 1624 |
-| linhas_codigo | 300133 |
+| arquivos_total | 2729 |
+| arquivos_codigo | 1628 |
+| linhas_codigo | 300536 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 52 |
 | modulos | 94 |
 | componentes | 382 |
-| hooks | 118 |
+| hooks | 119 |
 | edge_functions | 50 |
-| tabelas | 188 |
-| migrations | 590 |
+| tabelas | 189 |
+| migrations | 591 |
 | cron_jobs | 98 |
-| testes | 789 |
+| testes | 791 |
 | workflows | 21 |
 | scripts | 62 |
 | docs_md | 163 |
@@ -56,9 +56,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
 - componentes: src/components (230), src/pages (116), src/features (33)
-- hooks: src/hooks (83), src/features (17), src/components (9)
+- hooks: src/hooks (84), src/features (17), src/components (9)
 - servicos_logica: src/lib (58), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (556), co-localizado (*.test) (88), outro (83)
+- testes: co-localizado (__tests__) (557), co-localizado (*.test) (88), outro (84)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -71,7 +71,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 2 | 6 |
-| components/compras | 0 | 1 | 123 | 112 | 11 | 72 |
+| components/compras | 0 | 1 | 123 | 113 | 11 | 73 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
 | components/pagamentos | 0 | 0 | 10 | 13 | 2 | 9 |
 | components/pedidos | 0 | 0 | 8 | 16 | 2 | 12 |
@@ -79,10 +79,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/ui | 0 | 0 | 57 | 9 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 7 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 2 | 4 |
-| features/layout | 0 | 0 | 33 | 108 | 11 | 67 |
+| features/layout | 0 | 0 | 33 | 109 | 11 | 68 |
 | features/pedidos | 0 | 0 | 5 | 7 | 2 | 9 |
 | features/solicitacoes | 0 | 0 | 9 | 14 | 2 | 13 |
-| hooks | 0 | 0 | 88 | 97 | 8 | 77 |
+| hooks | 0 | 0 | 89 | 97 | 8 | 78 |
 | lib | 0 | 0 | 58 | 86 | 10 | 63 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 13 | 14 | 39 | 20 | 14 | 42 |
@@ -108,7 +108,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/seguranca | 0 | 1 | 1 | 13 | 5 | 25 |
 | pages/solicitacoes | 1 | 1 | 2 | 33 | 4 | 19 |
 | pages/sourcing | 0 | 0 | 8 | 15 | 2 | 19 |
-| routes | 28 | 33 | 2 | 150 | 32 | 131 |
+| routes | 28 | 33 | 2 | 151 | 32 | 132 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
@@ -194,7 +194,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `check-approval-escalations` — tabelas: approval_history, approval_steps, approval_workflows, solicitacoes; chamada por 0 arquivo(s) do front, por SQL/cron
 - `check-cotacao-followup` — tabelas: cotacoes, notifications, profiles; chamada por 0 arquivo(s) do front, por SQL/cron
 - `check-expiry-alerts` — tabelas: contracts, cotacoes, pagamentos, profiles, user_roles; chamada por 0 arquivo(s) do front, por SQL/cron
-- `check-sla-alerts` — tabelas: pagamentos, pedidos, solicitacoes, user_roles; chamada por 1 arquivo(s) do front, por SQL/cron
+- `check-sla-alerts` — tabelas: pagamentos, pedidos, sla_config, solicitacoes, user_roles; chamada por 1 arquivo(s) do front, por SQL/cron
 - `cotacao-followup-request` — tabelas: cotacoes, notifications; chamada por 1 arquivo(s) do front
 - `dependency-health` (verify_jwt=false) — tabelas: audit_logs, dependency_health, dependency_health_history; chamada por 1 arquivo(s) do front
 - `erp-credential-encrypt` — tabelas: user_tenants; chamada por 1 arquivo(s) do front
@@ -343,7 +343,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, GITHUB_DISPATCH_TOKEN, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_TAREFAS_WEBHOOK_SECRETS, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL, VITE_SENTRY_DSN
 
 ## Permissões / papéis
-- papéis no código: admin (17), user (9), system (7), buyer (4), principal (2), assistant (1), button (1), gravacao (1), sem_papel (1), todos (1)
+- papéis no código: admin (18), user (9), system (7), buyer (4), principal (2), assistant (1), button (1), gravacao (1), sem_papel (1), todos (1)
 - enums de papel: app_role: admin|coordinator|buyer|finance|viewer|supplier|diretor|assistente
 - guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 58 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha, /privacidade, /termos
 - feature flags: ENABLE_ANALYTICS, ENABLE_DEBUG
@@ -370,15 +370,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/migrations/ledger.json (39)
+- supabase/migrations/ledger.json (40)
 - docs/pendencias/_indice.md (23)
-- src/integrations/supabase/types.ts (19)
+- src/integrations/supabase/types.ts (18)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
+- docs/mapa/MATRIZ_EDGE_TABELA.md (11)
 - package-lock.json (11)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (11)
 - bun.lock (10)
 - docs/ci/README.md (10)
-- docs/mapa/MATRIZ_EDGE_TABELA.md (10)
 - package.json (10)
 - src/components/compras/SolicitacaoCard.tsx (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
@@ -462,6 +462,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `b92919a` feat(sla): limites de prazo configurados por empresa (#1575)
 - 2026-12-30 `ce90a10` docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)
 - 2026-12-30 `64ce6c8` security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)
 - 2026-12-30 `176c430` chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)
@@ -476,7 +477,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-29 `287984f` fix(spot): o log volta a contar pedidos e o ciclo deixa de morrer no erro 22 (#1554)
 - 2026-12-29 `58b3afb` chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)
 - 2026-12-29 `27d562d` fix(auth): declara no config que o cadastro de passkey exige login (#1551)
-- 2026-12-29 `13dc49d` fix(compras): ações em massa, kanban e aprovações (pedidos cancelam com motivo) (#1519)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

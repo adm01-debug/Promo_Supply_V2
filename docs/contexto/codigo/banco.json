@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 590,
+ "migrations": 591,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -1260,6 +1260,20 @@
    "evento": "update",
    "tabela": "signature_requests",
    "funcao": "signature_requests_touch"
+  },
+  {
+   "nome": "a_fill_tenant_id",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "sla_config",
+   "funcao": "fill_tenant_id_from_profile"
+  },
+  {
+   "nome": "update_sla_config_updated_at",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "sla_config",
+   "funcao": "update_updated_at_column"
   },
   {
    "nome": "a0_guard_solicitacao_escrita",
@@ -19278,6 +19292,87 @@
    "usada_em_edges": [],
    "triggers": [
     "trg_signature_requests_touch"
+   ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "sla_config": {
+   "colunas": {
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "critical_days": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "1",
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": "tenants"
+    },
+    "updated_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "warning_days": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": "2",
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "sla_config_altera_gestao",
+     "comando": "update",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sla_config_insere_gestao",
+     "comando": "insert",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "sla_config_select_grupo",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "tenant_isolation_sla_config",
+     "comando": "all",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    }
+   ],
+   "indices": [],
+   "fks": [
+    "tenant_id->tenants"
+   ],
+   "criada_em": "20270112110000_sla_config_por_empresa.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [
+    "check-sla-alerts"
+   ],
+   "triggers": [
+    "a_fill_tenant_id",
+    "update_sla_config_updated_at"
    ],
    "sem_rls": false,
    "nao_usada": false

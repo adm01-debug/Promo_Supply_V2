@@ -4343,11 +4343,12 @@
     "SLASettingsPanel"
    ],
    "export_default": null,
-   "linhas": 339,
+   "linhas": 414,
    "dominio": "features/layout",
    "hooks_locais": [
     "useAuth",
     "useSLASettings",
+    "useSlaConfig",
     "useSupplierSlaConfig"
    ],
    "tabelas": [],

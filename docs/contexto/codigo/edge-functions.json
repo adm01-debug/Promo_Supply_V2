@@ -462,8 +462,8 @@
   {
    "nome": "check-sla-alerts",
    "entrada": "supabase/functions/check-sla-alerts/index.ts",
-   "arquivos": 3,
-   "linhas": 778,
+   "arquivos": 4,
+   "linhas": 849,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -471,6 +471,7 @@
    "tabelas": [
     "pagamentos",
     "pedidos",
+    "sla_config",
     "solicitacoes",
     "user_roles"
    ],
@@ -496,7 +497,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "cotacao-followup-request",
