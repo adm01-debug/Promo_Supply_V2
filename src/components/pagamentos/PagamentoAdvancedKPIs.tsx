@@ -6,7 +6,7 @@ import {
   Clock, AlertTriangle, CheckCircle2, DollarSign, TrendingUp, TrendingDown,
   Calendar, BarChart3, Percent, Timer
 } from "lucide-react";
-import { differenceInDays } from "date-fns/differenceInDays";
+import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
 import { subMonths } from "date-fns/subMonths";
 import { startOfMonth } from "date-fns/startOfMonth";
 import { endOfMonth } from "date-fns/endOfMonth";
@@ -33,10 +33,10 @@ export const PagamentoAdvancedKPIs = ({ pagamentos }: PagamentoAdvancedKPIsProps
 
     const pendentes = pagamentos.filter(p => !['pago', 'cancelado'].includes(p.status));
     const pagos = pagamentos.filter(p => p.status === 'pago');
-    const vencidos = pendentes.filter(p => differenceInDays(hoje, paraDia(p.data_vencimento)) > 0);
-    const venceHoje = pendentes.filter(p => differenceInDays(hoje, paraDia(p.data_vencimento)) === 0);
+    const vencidos = pendentes.filter(p => differenceInCalendarDays(hoje, paraDia(p.data_vencimento)) > 0);
+    const venceHoje = pendentes.filter(p => differenceInCalendarDays(hoje, paraDia(p.data_vencimento)) === 0);
     const vence7d = pendentes.filter(p => {
-      const dias = differenceInDays(paraDia(p.data_vencimento), hoje);
+      const dias = differenceInCalendarDays(paraDia(p.data_vencimento), hoje);
       return dias > 0 && dias <= 7;
     });
 
@@ -45,7 +45,7 @@ export const PagamentoAdvancedKPIs = ({ pagamentos }: PagamentoAdvancedKPIsProps
       ? Math.round(pagosComDatas.reduce((sum, p) => {
           const venc = paraDia(p.data_vencimento);
           const pgto = paraDia(p.data_pagamento);
-          return sum + differenceInDays(pgto, venc);
+          return sum + differenceInCalendarDays(pgto, venc);
         }, 0) / pagosComDatas.length)
       : 0;
 
@@ -56,28 +56,28 @@ export const PagamentoAdvancedKPIs = ({ pagamentos }: PagamentoAdvancedKPIsProps
     const valorVencido = vencidos.reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
 
     const forecast30 = pendentes.filter(p => {
-      const d = differenceInDays(paraDia(p.data_vencimento), hoje);
+      const d = differenceInCalendarDays(paraDia(p.data_vencimento), hoje);
       return d >= 0 && d <= 30;
     }).reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
 
     const forecast60 = pendentes.filter(p => {
-      const d = differenceInDays(paraDia(p.data_vencimento), hoje);
+      const d = differenceInCalendarDays(paraDia(p.data_vencimento), hoje);
       return d > 30 && d <= 60;
     }).reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
 
     const forecast90 = pendentes.filter(p => {
-      const d = differenceInDays(paraDia(p.data_vencimento), hoje);
+      const d = differenceInCalendarDays(paraDia(p.data_vencimento), hoje);
       return d > 60 && d <= 90;
     }).reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0);
 
     const aging = {
-      d0_7: vencidos.filter(p => Math.abs(differenceInDays(paraDia(p.data_vencimento), hoje)) <= 7)
+      d0_7: vencidos.filter(p => Math.abs(differenceInCalendarDays(paraDia(p.data_vencimento), hoje)) <= 7)
         .reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0),
-      d8_15: vencidos.filter(p => { const d = Math.abs(differenceInDays(paraDia(p.data_vencimento), hoje)); return d > 7 && d <= 15; })
+      d8_15: vencidos.filter(p => { const d = Math.abs(differenceInCalendarDays(paraDia(p.data_vencimento), hoje)); return d > 7 && d <= 15; })
         .reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0),
-      d16_30: vencidos.filter(p => { const d = Math.abs(differenceInDays(paraDia(p.data_vencimento), hoje)); return d > 15 && d <= 30; })
+      d16_30: vencidos.filter(p => { const d = Math.abs(differenceInCalendarDays(paraDia(p.data_vencimento), hoje)); return d > 15 && d <= 30; })
         .reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0),
-      d30plus: vencidos.filter(p => Math.abs(differenceInDays(paraDia(p.data_vencimento), hoje)) > 30)
+      d30plus: vencidos.filter(p => Math.abs(differenceInCalendarDays(paraDia(p.data_vencimento), hoje)) > 30)
         .reduce((s, p) => s + (p.valor - (p.valor_pago || 0)), 0),
     };
 

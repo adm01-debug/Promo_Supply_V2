@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ContractModal } from '../ContractModal';
+import type { Contract } from '@/types/contract';
 
 /**
  * Etapa 239 - o modal de contrato era o ultimo do fluxo central com `<Label>`
@@ -70,11 +71,11 @@ vi.mock('@/components/ui/select', () => {
   return { Select, SelectTrigger, SelectValue, SelectContent, SelectItem };
 });
 
-function montar() {
+function montar(contract?: Partial<Contract>) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
     <QueryClientProvider client={client}>
-      <ContractModal open onOpenChange={() => {}} onSuccess={() => {}} />
+      <ContractModal open onOpenChange={() => {}} onSuccess={() => {}} contract={contract as Contract | undefined} />
     </QueryClientProvider>,
   );
 }
@@ -101,6 +102,13 @@ describe('ContractModal - nome acessivel dos campos (etapa 239)', () => {
     const fim = screen.getByLabelText(/Data Fim/i);
     expect(fim.tagName).toBe('BUTTON');
     expect(fim).toHaveAttribute('id', 'end_date');
+  });
+
+  it('abrir um contrato mostra as datas gravadas, e nao o dia anterior', () => {
+    // O formulario grava o que mostra: com a data lida em UTC, cada edicao encurtava o contrato em um dia.
+    montar({ id: 'c1', contract_number: 'CT-1', title: 'Contrato', start_date: '2026-01-01', end_date: '2026-12-31', total_value: 1 });
+    expect(screen.getByLabelText(/Data In\u00edcio/i)).toHaveTextContent('01/01/2026');
+    expect(screen.getByLabelText(/Data Fim/i)).toHaveTextContent('31/12/2026');
   });
 
   it('todo label[for] do modal aponta para um elemento existente', () => {
