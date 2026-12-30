@@ -40,7 +40,8 @@ const chamarRpc = (fn: string, args: Record<string, unknown>) =>
   }).rpc(fn, args);
 
 /** Por que o saldo do fabricado segue retido depois de encerrar (`saldo_retido_por` do banco). */
-const MOTIVO_DO_SALDO_RETIDO: Record<string, string> = {
+export const MOTIVO_DO_SALDO_RETIDO: Record<string, string> = {
+  ocorrencia_aberta: 'há ocorrência aberta com o fornecedor',
   peca_reprovada: 'há peça reprovada na triagem. Ele sai quando a reposição for aprovada',
   quantidade_menor: 'a quantidade aprovada não cobre a ordem',
   conferir_quantidade: 'a ordem tem mais de um item e falta conferir a quantidade de cada um',
@@ -90,6 +91,7 @@ export function usePedidoOcorrencias(pedidoId: string | undefined) {
         toast.info(`Ocorrência encerrada. Se houver saldo do fabricado, ele segue retido: ${MOTIVO_DO_SALDO_RETIDO[data.saldo_retido_por]}.`);
       else toast.success('Ocorrência encerrada.');
       await queryClient.invalidateQueries({ queryKey: chaveDaConsulta(pedidoId) });
+      await queryClient.invalidateQueries({ queryKey: ['situacao-da-compra', pedidoId] });
     } catch (err: unknown) {
       const msg = err instanceof Error ? err.message : 'Erro desconhecido';
       logger.error('Falha ao encerrar ocorrência do fornecedor', { ocorrenciaId, error: msg });
