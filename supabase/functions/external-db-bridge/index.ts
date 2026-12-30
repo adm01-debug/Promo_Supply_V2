@@ -8,6 +8,7 @@ import { ExternalDbBridgeContract } from "../_shared/contracts.ts";
 
 const CONTRATO = { name: "external-db-bridge", version: "v1" };
 import { buildResponseHeaders } from "../_shared/http.ts";
+import { ehSessaoInterna, recusarSessaoExterna } from "../_shared/sessao_interna.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { checkRateLimit, rateLimitedResponse } from "../_shared/rate_limit.ts";
@@ -135,6 +136,7 @@ Deno.serve(async (req) => {
         headers: buildResponseHeaders(cors),
       });
     }
+    if (!ehSessaoInterna(user)) return recusarSessaoExterna(cors);
 
     // `assertBridgeRequest` segue conferindo a allowlist logo abaixo; o contrato
     // cobra so a FORMA do corpo, que ninguem conferia. O tipo segue `any` de

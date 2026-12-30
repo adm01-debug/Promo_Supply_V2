@@ -3,29 +3,13 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
-const cenario = vi.hoisted(() => {
-  const signInWithOtp = vi.fn(() => Promise.resolve({ error: null }));
-  return {
-    signInWithOtp,
-    // O React bloqueia o clique de um <button disabled> mesmo se o DOM for
-    // reabilitado na mao, entao o shim de Button abaixo permite exercitar o
-    // caminho do handler sem depender do gate de UI.
-    liberarConvite: false,
-    fornecedorLista: [
-      {
-        id: "f1",
-        razao_social: "ACME",
-        cnpj: "123",
-        status: "ativo",
-        avaliacao: 4.5,
-        segmento: "Geral",
-      },
-    ],
-  };
-});
-
-vi.mock("@/features/layout/components/MainLayout", () => ({
-  MainLayout: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+const cenario = vi.hoisted(() => ({
+  signInWithOtp: vi.fn(),
+  convites: { data: [] as unknown[] | undefined, isLoading: false, isError: false, refetch: vi.fn() },
+  acessos: { data: [] as unknown[] | undefined, isLoading: false, isError: false, refetch: vi.fn() },
+  fornecedorLista: [
+    { id: "f1", razao_social: "ACME", cnpj: "123", status: "ativo", avaliacao: 4.5, segmento: "Geral" },
+  ],
 }));
 
 vi.mock("@/features/auth", () => ({
@@ -40,7 +24,12 @@ vi.mock("@tanstack/react-query", async (importOriginal) => {
   const real = await importOriginal<Record<string, unknown>>();
   return {
     ...real,
-    useQuery: () => ({ data: cenario.fornecedorLista, isLoading: false }),
+    useQuery: ({ queryKey }: { queryKey: string[] }) =>
+      queryKey[0] === "portal-fornecedor-convites"
+        ? cenario.convites
+        : queryKey[0] === "portal-acessos"
+          ? cenario.acessos
+          : { data: cenario.fornecedorLista, isLoading: false },
   };
 });
 
@@ -59,18 +48,7 @@ vi.mock("../portalFornecedorData", () => ({
 
 import PortalFornecedor from "../PortalFornecedor";
 
-vi.mock("@/components/ui/button", async (importOriginal) => {
-  const real = await importOriginal<Record<string, unknown>>();
-  return {
-    ...real,
-    Button: ({ disabled, ...rest }: { disabled?: boolean }) => (
-      <button {...(rest as Record<string, unknown>)} disabled={cenario.liberarConvite ? false : disabled} />
-    ),
-  };
-});
-
-function abrirSourcing(liberarConvite = false) {
-  cenario.liberarConvite = liberarConvite;
+function abrirSourcing() {
   render(
     <MemoryRouter>
       <PortalFornecedor />
@@ -84,41 +62,72 @@ function abrirSourcing(liberarConvite = false) {
 
 afterEach(() => {
   cleanup();
-  cenario.signInWithOtp.mockClear();
-  cenario.liberarConvite = false;
+  cenario.convites = { data: [], isLoading: false, isError: false, refetch: vi.fn() };
+  cenario.acessos = { data: [], isLoading: false, isError: false, refetch: vi.fn() };
 });
 
-describe("PortalFornecedor: convite de fornecedor (etapa 039 / SEC-06)", () => {
-  it("mantem o convite desabilitado e explica o motivo", () => {
+describe("PortalFornecedor: aba Sourcing", () => {
+  it("lista os convites com link para o processo, onde o acesso é gerado", () => {
+    cenario.convites.data = [
+      {
+        id: "c1",
+        status: "viewed",
+        invited_at: "2027-01-05T10:00:00Z",
+        email_contato: "compras@acme.test",
+        evento: { id: "ev1", numero: "SRC-000001", title: "Canetas" },
+      },
+    ];
     abrirSourcing();
-    const botao = screen.getByRole("button", { name: /magic link/i });
-    expect(botao).toBeDisabled();
-    expect(botao.getAttribute("title")).toMatch(/desabilitado/i);
+    expect(screen.getByText(/SRC-000001 · Canetas/)).toBeTruthy();
+    expect(screen.getByText("Visualizado")).toBeTruthy();
+    expect(screen.getByRole("link", { name: /abrir processo/i }).getAttribute("href")).toBe("/sourcing/ev1");
   });
 
-  it("nao chama signInWithOtp, entao nao cria usuario no GoTrue", () => {
+  it("não tem mais o magic link, que criaria usuário interno no GoTrue (SEC-06)", () => {
     abrirSourcing();
-    const botao = screen.getByRole("button", { name: /magic link/i });
-    fireEvent.click(botao);
-    fireEvent.mouseDown(botao);
+    expect(screen.queryByRole("button", { name: /magic link/i })).toBeNull();
     expect(cenario.signInWithOtp).not.toHaveBeenCalled();
   });
 
-  it("quando o convite for liberado, mantem shouldCreateUser: false e nao cria usuario novo", () => {
-    abrirSourcing(true);
-    const botao = screen.getByRole("button", { name: /magic link/i });
-    fireEvent.click(botao);
-    expect(cenario.signInWithOtp).toHaveBeenCalledWith(
-      expect.objectContaining({
-        email: "compras@acme.test",
-        options: expect.objectContaining({ shouldCreateUser: false }),
-      }),
-    );
+  it("mostra estado vazio e erro com nova tentativa", () => {
+    abrirSourcing();
+    expect(screen.getByText(/não foi convidado para nenhum processo/i)).toBeTruthy();
+    cleanup();
+
+    const refetch = vi.fn();
+    cenario.convites = { data: undefined, isLoading: false, isError: true, refetch };
+    abrirSourcing();
+    fireEvent.click(screen.getByRole("button", { name: /tentar de novo/i }));
+    expect(refetch).toHaveBeenCalled();
   });
 
-  it("nao regride o painel: apos selecionar o fornecedor as abas continuam disponiveis", () => {
+  it("lista os acessos do fornecedor ao portal com a situação de cada e-mail", () => {
+    cenario.acessos.data = [
+      { id: "v1", fornecedor_id: "f1", email: "compras@acme.test", user_id: "u9", ativo: true, convite_expira_em: null, aceito_em: "2027-01-05T10:00:00Z" },
+      { id: "v2", fornecedor_id: "f1", email: "antigo@acme.test", user_id: null, ativo: false, convite_expira_em: null, aceito_em: null },
+    ];
     abrirSourcing();
-        for (const nome of [/pedidos/i, /cota/i, /contratos/i, /sourcing/i]) {
+    expect(screen.getByText("Acesso ativo")).toBeTruthy();
+    expect(screen.getByText("Acesso revogado")).toBeTruthy();
+    expect(screen.getByText("antigo@acme.test")).toBeTruthy();
+  });
+
+  it("acessos: estado vazio e erro com nova tentativa", () => {
+    abrirSourcing();
+    expect(screen.getByText(/Nenhum e-mail deste fornecedor tem acesso/)).toBeTruthy();
+    cleanup();
+
+    const refetch = vi.fn();
+    cenario.acessos = { data: undefined, isLoading: false, isError: true, refetch };
+    abrirSourcing();
+    expect(screen.getByText("Não foi possível carregar os acessos ao portal.")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /tentar de novo/i }));
+    expect(refetch).toHaveBeenCalled();
+  });
+
+  it("mantém as quatro abas do painel", () => {
+    abrirSourcing();
+    for (const nome of [/pedidos/i, /cota/i, /contratos/i, /sourcing/i]) {
       expect(screen.getByRole("tab", { name: nome })).toBeTruthy();
     }
     expect(screen.getAllByRole("tab")).toHaveLength(4);
