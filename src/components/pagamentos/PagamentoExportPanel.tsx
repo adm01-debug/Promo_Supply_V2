@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Download, FileText, Table2 } from "lucide-react";
 import { format } from "date-fns/format";
-import { escapeCSV } from "@/lib/exportData";
 import { toast } from "@/hooks/use-toast";
 import type { Pagamento } from "@/hooks/usePagamentos";
 
@@ -28,7 +27,7 @@ export const PagamentoExportPanel = ({ pagamentos }: Props) => {
     ]);
 
     const bom = '\uFEFF';
-    const csv = bom + [headers.map(h => escapeCSV(h, ';')), ...rows.map(r => r.map(c => escapeCSV(c, ';')))].map(r => r.join(';')).join('\n');
+    const csv = bom + [headers.join(';'), ...rows.map(r => r.join(';'))].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');

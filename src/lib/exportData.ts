@@ -38,13 +38,13 @@ const formatDateTime = (value: unknown): string => {
 };
 
 // Escape CSV value and prevent formula injection (OWASP CSV injection)
-export const escapeCSV = (val: string, separator: ',' | ';' = ','): string => {
+const escapeCSV = (val: string): string => {
   let safe = val;
   // Prefix cells that start with formula-trigger chars to neutralize injection
   if (safe.length > 0 && (safe[0] === '=' || safe[0] === '+' || safe[0] === '-' || safe[0] === '@' || safe[0] === '\t' || safe[0] === '\r')) {
     safe = `\t${safe}`;
   }
-  if (safe.includes(separator) || safe.includes(';') || safe.includes(',') || safe.includes('"') || safe.includes('\n') || safe.includes('\r') || safe.includes('\t')) {
+  if (safe.includes(';') || safe.includes(',') || safe.includes('"') || safe.includes('\n') || safe.includes('\r') || safe.includes('\t')) {
     return `"${safe.replace(/"/g, '""')}"`;
   }
   return safe;
@@ -56,7 +56,7 @@ export function exportToCSV<T extends Record<string, unknown>>(
   filename: string
 ): void {
   const BOM = '\uFEFF'; // UTF-8 BOM for Excel compatibility
-  const header = columns.map(c => escapeCSV(c.label, ';')).join(';');
+  const header = columns.map(c => escapeCSV(c.label)).join(';');
   const rows = data.map(row =>
     columns.map(col => {
       const raw = row[col.key];
@@ -66,7 +66,7 @@ export function exportToCSV<T extends Record<string, unknown>>(
         : typeof raw === 'number'
           ? raw.toLocaleString('pt-BR', { maximumFractionDigits: 2 })
           : (raw == null ? '' : String(raw));
-      return escapeCSV(formatted, ';');
+      return escapeCSV(formatted);
     }).join(';')
   );
 

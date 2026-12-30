@@ -410,34 +410,3 @@ export function chunk<T>(items: readonly T[], size: number): T[][] {
   if (current.length > 0) out.push(current);
   return out;
 }
-
-/**
- * Decide se a chamada ao SPOT deve ser repetida.
- *
- * `spot` presente manda: so repete o que a tabela marca como `retryable` (w2).
- * O erro 22/13/12 nao repete *cru* porque a troca de token acontece fora do
- * retry; depois de reautenticar, quem relanca o erro precisa marcá-lo como
- * `retryable: true`, senao a mensagem "Sessao SPOT invalida - reautenticando"
- * nao casa com o teste abaixo e o ciclo inteiro morre na primeira consulta.
- */
-export function shouldRetrySpot(error: unknown): boolean {
-  const spot = (error as { spot?: ReturnType<typeof describeSpotError> }).spot;
-  if (spot) return spot.retryable;
-  return /timeout|network|fetch failed|5\d\d/i.test((error as Error)?.message ?? "");
-}
-
-/**
- * Prepara o erro para o retry DEPOIS de ja ter trocado o token.
- *
- * Sem marcar `retryable: true`, `shouldRetrySpot` cai no teste de mensagem e a
- * frase do erro 22 nao casa: a chamada morre ali em vez de repetir com o token
- * novo, e o ciclo inteiro e abandonado.
- */
-export function erroAposReautenticacao(error: unknown, spot: SpotErrorInfo): unknown {
-  const info: SpotErrorInfo = { ...spot, retryable: true };
-  if (error instanceof Error) {
-    (error as Error & { spot?: SpotErrorInfo }).spot = info;
-    return error;
-  }
-  return Object.assign(new Error(spot.message), { spot: info });
-}

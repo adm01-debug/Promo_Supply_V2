@@ -4,14 +4,16 @@ import {
   Check, Clock, FileText, ChevronDown, ChevronUp,
   CalendarDays, User, Building2, ExternalLink
 } from "lucide-react";
-import { cn, diasAteData, formatCurrency } from "@/lib/utils";
+import { cn, formatCurrency } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { format } from "date-fns/format";
 import { parseISO } from "date-fns/parseISO";
-import { isPastDay } from "@/lib/dateUtils";
+import { differenceInDays } from "date-fns/differenceInDays";
+import { differenceInHours } from "date-fns/differenceInHours";
+import { isPast } from "date-fns/isPast";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { AlertTriangle, Timer, CheckCircle2 } from "lucide-react";
 import { 
@@ -43,9 +45,11 @@ export const EnhancedPedidoTimeline = ({
   const prazoInfo = prazoFinal ? calcularPrazo(prazoFinal) : null;
 
   function calcularPrazo(prazo: string) {
-    // Prazo é um dia, sem hora: só atrasa quando o dia termina.
-    const diasRestantes = diasAteData(prazo);
-    const atrasado = isPastDay(prazo);
+    const prazoDate = parseISO(prazo);
+    const hoje = new Date();
+    const diasRestantes = differenceInDays(prazoDate, hoje);
+    const horasRestantes = differenceInHours(prazoDate, hoje);
+    const atrasado = isPast(prazoDate);
 
     if (atrasado) {
       return {
@@ -58,7 +62,7 @@ export const EnhancedPedidoTimeline = ({
 
     if (diasRestantes === 0) {
       return {
-        label: "Vence hoje",
+        label: `Vence hoje (${horasRestantes}h)`,
         color: "text-warning",
         bgColor: "bg-warning/10",
         icon: Timer,

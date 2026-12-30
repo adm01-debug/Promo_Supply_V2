@@ -2,7 +2,7 @@ import { useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Bell, AlertTriangle, DollarSign, Calendar, CheckCircle2 } from "lucide-react";
-import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
+import { differenceInDays } from "date-fns/differenceInDays";
 import { format } from "date-fns/format";
 import type { Pagamento } from "@/hooks/usePagamentos";
 import { formatCurrency } from "@/lib/utils";
@@ -70,7 +70,7 @@ export const PagamentoNotificationsWidget = ({ pagamentos }: Props) => {
 
     // Vencem em 3 dias
     const vence3d = pendentes.filter(p => {
-      const d = differenceInCalendarDays(paraDia(p.data_vencimento), hoje);
+      const d = differenceInDays(paraDia(p.data_vencimento), hoje);
       return d > 1 && d <= 3;
     });
     if (vence3d.length > 0) {

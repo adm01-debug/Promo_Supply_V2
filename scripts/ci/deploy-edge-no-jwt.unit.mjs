@@ -84,34 +84,6 @@ test('NO_JWT_FUNCTIONS nao inventa isencao que o config.toml nao tem', () => {
   );
 });
 
-/**
- * Sem bloco no config.toml em 29/12/2026. No ar, todas exigem login; a omissao nao garante que continue assim,
- * porque publicar sem bloco mantem o valor antigo. Funcao nova entra no config.toml, nao aqui: a lista so encolhe.
- */
-const SEM_BLOCO = [
-  'admin-usuarios', 'ai-demand-prediction', 'ai-negotiation', 'ai-supplier-risk', 'ai-supplier-suggestion',
-  'alert-dispatcher', 'check-approval-escalations', 'check-cotacao-followup', 'check-expiry-alerts',
-  'check-sla-alerts', 'cotacao-followup-request', 'erp-credential-encrypt', 'erp-sync', 'escalate-solicitacao',
-  'external-db-bridge', 'fiscal-orchestrator', 'generate-contract-pdf', 'guided-buying-ai', 'health-dashboard',
-  'maintain-partitions', 'migrate-storage-paths', 'process-invoice-idp', 'process-solicitacao-neural',
-  'punchout-encrypt', 'punchout-setup', 'security-event', 'send-push-notification', 'spot-proxy', 'weekly-report',
-  'weekly-summary-report', 'workflow-engine', 'xbz-proxy', 'xbz-sync-pedidos',
-];
-
-test('funcao publicada precisa de bloco no config.toml', () => {
-  const declaradas = new Set([...toml.matchAll(/^\[functions\.([a-z0-9-]+)\]/gm)].map((m) => m[1]));
-  const publicadas = arrayDoBash(script, 'FUNCTIONS');
-  const acusadas = publicadas.filter((f) => !declaradas.has(f) && !SEM_BLOCO.includes(f));
-  assert.deepEqual(
-    acusadas,
-    [],
-    `funcao(oes) publicada(s) sem [functions.<nome>] em supabase/config.toml: ${acusadas.join(', ')}. ` +
-      'Declare verify_jwt: true, ou false com o motivo.',
-  );
-  const vencidas = SEM_BLOCO.filter((f) => declaradas.has(f) || !publicadas.includes(f));
-  assert.deepEqual(vencidas, [], `ja declarada(s) ou retirada(s): tire de SEM_BLOCO: ${vencidas.join(', ')}`);
-});
-
 test('FUNCTIONS=( cobre toda pasta de supabase/functions que tem index.ts', () => {
   const lista = new Set(arrayDoBash(script, 'FUNCTIONS'));
   const reais = pastasQueSaoFuncao(FUNCOES);

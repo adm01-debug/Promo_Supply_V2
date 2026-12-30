@@ -38,11 +38,12 @@ import {
   Trash2,
 } from "lucide-react";
 import { format } from "date-fns/format";
+import { differenceInDays } from "date-fns/differenceInDays";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
 import { useAuth } from "@/features/auth";
-import { diasAteData, formatCurrency, formatDate } from "@/lib/utils";
+import { formatCurrency, formatDate } from "@/lib/utils";
 import { logger } from "@/lib/logger";
 import { getStorageTenantId, privateStoragePath, resolveStoredFileUrl, storagePathFromStoredValue } from "@/lib/storageFiles";
 import { formatBytes } from "@/lib/imageCompression";
@@ -269,7 +270,7 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   const status = statusConfig[contract.status] || statusConfig["draft"];
   const type = typeConfig[contract.contract_type] || typeConfig["service"];
   const StatusIcon = status.icon;
-  const daysRemaining = diasAteData(contract.end_date);
+  const daysRemaining = differenceInDays(new Date(contract.end_date), new Date());
   const multasVigentes = penalties.filter((p) => p.status !== 'waived');
   const totalPenalties = multasVigentes.reduce((sum, p) => sum + Number(p.penalty_value), 0);
 
@@ -363,7 +364,7 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                       {formatDate(contract.start_date)} - {formatDate(contract.end_date)}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {daysRemaining >= 0 ? `${daysRemaining} dias restantes` : `Expirado há ${Math.abs(daysRemaining)} dias`}
+                      {daysRemaining > 0 ? `${daysRemaining} dias restantes` : `Expirado há ${Math.abs(daysRemaining)} dias`}
                     </p>
                   </CardContent>
                 </Card>

@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { parseISO } from "date-fns/parseISO";
-import { isPastDay } from "@/lib/dateUtils";
-import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
+import { isPast } from "date-fns/isPast";
+import { differenceInDays } from "date-fns/differenceInDays";
 import { isSameMonth } from "date-fns/isSameMonth";
 import { isSameDay } from "date-fns/isSameDay";
 import {
@@ -125,7 +125,7 @@ export function useDeliveryEvents() {
         status = 'delivered';
       } else if (pedido.status === 'em_transito') {
         status = 'in_transit';
-      } else if (isPastDay(date) && pedido.status !== 'entregue' && pedido.status !== 'recebido') {
+      } else if (isPast(date) && pedido.status !== 'entregue' && pedido.status !== 'recebido') {
         status = 'delayed';
       }
 
@@ -180,7 +180,7 @@ export function useUpcomingDeliveries(deliveryEvents: DeliveryEvent[]) {
     const today = new Date();
     return deliveryEvents
       .filter(e => {
-        const daysUntil = differenceInCalendarDays(e.date, today);
+        const daysUntil = differenceInDays(e.date, today);
         return daysUntil >= 0 && daysUntil <= 7 && e.status !== 'delivered';
       })
       .sort((a, b) => a.date.getTime() - b.date.getTime())
