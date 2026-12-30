@@ -2968,6 +2968,10 @@
       "arquivo": "20270112110000_sla_config_por_empresa.sql",
       "aplicada_em": null,
       "sha256": "23361672b39037ede1aab4cd90c0d851016ef5e1e96c3597a5b445307783dd2f"
+    },
+    {
+      "arquivo": "20270112120000_compra_encerrada_e_quantidade.sql",
+      "sha256": "9bbff52d32ec85989942be414a89335d403efda37b195c68452f2dafe3ca92ba"
     }
   ]
 }
