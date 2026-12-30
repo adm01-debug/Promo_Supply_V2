@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "45d95e3546ef3f4194702e6f816528f421b32035",
+  "sha": "176c430f9a51184ba2d857826694d6107b002c7b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-30 14:48 UTC",
+  "generated_at": "2026-12-30 19:10 UTC",
   "files_total": 2719,
   "code_files": 2444,
   "code_lines": 410795,
@@ -208443,10 +208443,19 @@
   }
  },
  "git": {
-  "sha": "45d95e3546ef3f4194702e6f816528f421b32035",
+  "sha": "176c430f9a51184ba2d857826694d6107b002c7b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "176c430",
+    "date": "2026-12-30",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "45d95e3",
     "date": "2026-12-30",
@@ -208862,36 +208871,6 @@
     "files": [
      ".github/workflows/main.yml"
     ]
-   },
-   {
-    "sha": "4ee4942",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(datas): data sem hora passa a contar no dia de Sao Paulo, nao em UTC (#1509)",
-    "files": [
-     "src/components/compras/DemandPredictionPanel.tsx",
-     "src/components/compras/PurchaseClimateWidget.tsx",
-     "src/components/compras/scorecard/supplierScorecardData.ts",
-     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx",
-     "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
-     "src/components/pagamentos/PagamentoFinancialDashboard.tsx",
-     "src/components/pagamentos/PagamentoNotificationsWidget.tsx",
-     "src/components/pagamentos/__tests__/PagamentoAdvancedKPIs.fuso.test.tsx",
-     "src/components/pagamentos/__tests__/PagamentoFinancialDashboard.fuso.test.tsx",
-     "src/components/pagamentos/__tests__/PagamentoNotificationsWidget.fuso.test.tsx",
-     "src/components/pedidos/PedidoMobileCard.tsx",
-     "src/hooks/executiveDashboardDerive.ts",
-     "src/hooks/useBuyerPerformanceData.ts",
-     "src/hooks/useExecutiveDashboardData.ts",
-     "src/pages/pedidos/pedidosHelpers.ts",
-     "src/pages/portal-fornecedor/PortalFornecedor.tsx",
-     "supabase/functions/check-expiry-alerts/diaSaoPaulo.ts",
-     "supabase/functions/check-expiry-alerts/diaSaoPaulo_test.ts",
-     "supabase/functions/check-expiry-alerts/index.ts",
-     "supabase/functions/check-sla-alerts/index.ts",
-     "supabase/functions/check-sla-alerts/prazoFornecedor.ts",
-     "supabase/functions/check-sla-alerts/prazoFornecedor_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -208928,23 +208907,15 @@
     3
    ],
    [
+    "package-lock.json",
+    2
+   ],
+   [
     "src/integrations/supabase/types.ts",
     2
    ],
    [
     "src/components/compras/SolicitacaoKanban.tsx",
-    2
-   ],
-   [
-    "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
-    2
-   ],
-   [
-    "src/components/pagamentos/PagamentoNotificationsWidget.tsx",
-    2
-   ],
-   [
-    "src/pages/portal-fornecedor/PortalFornecedor.tsx",
     2
    ],
    [
@@ -208973,6 +208944,14 @@
    ],
    [
     "src/features/pedidos/hooks/usePedidos.ts",
+    2
+   ],
+   [
+    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    2
+   ],
+   [
+    "src/pages/catalogo-xbz/CatalogoXbz.tsx",
     2
    ]
   ]
