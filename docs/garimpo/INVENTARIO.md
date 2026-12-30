@@ -148,158 +148,6 @@ com o veredito decidido comparando **funcao por funcao** com o que existe hoje.
 
 Metodo do §5: esta e a **primeira** varredura. A segunda, do zero, e a que fecha o item (d).
 
-### F1 — entregas fechadas sem juntar, uma a uma (143)
-
-Coluna de veredito: **A** quando o assunto da entrega ja esta na `main` em commit de resgate
-(commit citado); **B** quando outra entrega viva entrega o mesmo; **E** quando foi descartada por
-ordem; **NAO VERIFICADO** quando esta varredura nao conseguiu provar.
-
-| Entrega | Assunto | Veredito | Evidencia |
-| --- | --- | --- | --- |
-| #1562 | fix(compras): uma compra por item do pedido, venha do vendedor ou do Design | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1547 | feat(ocorrencias): encerramento com desfecho, compra encerrada e saldo pela triagem aprovada | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1542 | fix(xbz): teste de inclusao destrava a pausa da compra (main vermelha) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1538 | chore(deps): bump react-i18next from 17.1.13 to 18.0.5 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1537 | chore(deps-dev): bump the desenvolvimento group with 5 updates | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1536 | chore(deps): bump the producao-minor-patch group with 7 updates | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1473 | security(db): trilha fiscal_events passa a ser gravada só pelo servidor (recupera #1448) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1451 | fix(fiscal): trava no servidor quem emite e o que vai para a SEFAZ | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1448 | security(db): trilha fiscal_events passa a ser gravada só pelo servidor | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1445 | Versionamento v1/v2 do payload de pagamento.efetuado, com compatibilidade retroativa testada | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1443 | Formato único de 422 nos webhooks de evento do eventos-inbox | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1442 | Contrato nas 6 últimas edges sem schema | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1441 | Contrato nas 6 edges de negócio e admin sem schema | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1439 | Contrato no spot-proxy e nas duas edges de cifragem | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1438 | Contrato do carrinho cXML no punchout-receive | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1437 | Contrato no receive-os-sync e scimType/409 no scim-v2 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1436 | Contrato versionado v1/v2 no xbz-proxy com 422 por campo | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1435 | Contrato Zod e 422 único em spot-api, punchout-setup e ai-supplier-risk | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1433 | Resposta única 422 de contrato (code/message/fields) e versionamento v1/v2 das edges | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1412 | feat(db): liga o gancho de permissao do promo-acessos (E027) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1411 | feat(db): adota as chaves mestras do ecossistema (E039) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1408 | fix(db): alerta de spill aponta a origem do temp e para de culpar o work_mem | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1407 | fix(db): fechar TRUNCATE em fornecedor_homologacao e no checklist | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1404 | fix(rls): isola buyer_le_* por tenancy em contratos | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1401 | chore(db): sincronizar types.ts derivado do banco | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1396 | perf(db): indice para a listagem de fornecedores por organizacao | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1386 | security(db): tirar TRUNCATE do default ACL do schema public | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1371 | resgate: chore: diagnostico descartavel do estado do orcamento em producao | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1370 | resgate: diag(db): le a definicao real das funcoes de orcamento (aborta de proposito) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1369 | resgate: chore(crons): dispara as 5 edges de negocio para prova de fumaca | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1367 | feat(compras): checklist de homologacao de fornecedor (RB-020) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1356 | fix(db): destravar o apply da 20261223130000 e fechar o drift de system_alerts | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1354 | fix(db): constraints de sanidade em pedido_itens e fechamento dos buckets | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1353 | security(db): fechar TRUNCATE, pg_net e trilha de auditoria adulteravel | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1343 | fix(eventos): kit 0.19.31 -- inbox volta a processar o evento (tratador de 4 args) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1324 | fix(db): politica explicita de FK no modulo de tarefas e em pedido_ocorrencias | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1321 | fix(db): trigger de updated_at em stale_alert_tolerancia fecha o alerta schema_hygiene_updated_at | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1311 | feat(compras): vendedor, personalizacao estruturada e uma solicitacao por item (RB-071) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1305 | chore(deps-dev): bump typescript from 5.9.3 to 7.1.2 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1302 | chore(deps-dev): bump the desenvolvimento group with 8 updates | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1236 | feat(eventos): recebe pedido.prazo_iniciado e acende data_previsao das OCs | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1229 | ci: roda a prova SQL da outbox do kit no Quality Gate | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1227 | feat(edges): despachante da outbox do kit (#1217) + trava do lock promo-tarefas | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1226 | chore(ci): trava a versao do kit promo-tarefas no Quality Gate | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1225 | fix(edges): kit promo-tarefas 0.19.10 + despachante da outbox de eventos | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1224 | chore(edges): kit promo-tarefas 0.19.10, despachante da outbox e trava de versao no CI | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1223 | feat(compras): ocorrência de fornecedor aberta pelo Estoki retém o saldo da OC (RN-34) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1219 | fix(triagem): recusa triagem incompleta e nao aprova mais a OC (#1216) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1218 | feat(prazo): porta de leitura do aceite por fornecedor + provas SQL de banco no CI | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1217 | feat(supply): compra e pagamento saem pela outbox do kit e o despachante existe | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1197 | chore(db): FK de produto_personalizacoes com acao explicita | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1196 | infra(vigia): aceita no baseline SECURITY DEFINER as 14 funcoes auditadas | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1195 | infra(alertas): scanner fecha alerta cujo defeito sumiu e consolida duplicata | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1194 | chore(deps): bump @hookform/resolvers from 3.10.0 to 7.0.13 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1193 | chore(deps): bump react-i18next from 17.1.13 to 18.0.3 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1192 | chore(deps): bump framer-motion from 14.14.0 to 15.0.2 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1190 | feat(aprovacoes): resgata a alçada DD-135 revisada em 13/12 (diretor + assistente) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1185 | fix(seguranca): revoga EXECUTE de authenticated na funcao do espelho Singu (resgata #1179) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1183 | feat(aprovacoes): papel diretor/assistente no enum e funde socio em diretor | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1179 | fix(seguranca): revoga EXECUTE de authenticated na funcao SECURITY DEFINER do espelho Singu | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1155 | feat(compras): solicitação guarda o SKU do Gifts e compra.emitida leva sku por item [DDL] | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1137 | fix(cron): watchdog deixa de ignorar job ativo que para de disparar | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1135 | fix(cron): jobs 169/170 param de disparar por comando com uuid literal | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1134 | fix(aprovacoes): variação dos KPIs deixa de sair de amostra truncada | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1085 | fix(pagamentos): cartao mobile volta a aparecer no celular | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1082 | WhatsApp da negociação e da ordem de compra abre no Zapp, no fornecedor certo | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1079 | chore(db): sincronizar types.ts derivado do banco | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1069 | chore(kit): sincroniza promo-tarefas 0.3.1 → 0.14.0 no barramento de eventos | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1062 | chore(db): sincronizar types.ts derivado do banco | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #1001 | chore(deps): bump the producao-minor-patch group across 1 directory with 36 updates | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #972 | chore(banco): cria as 6 tabelas que existem em producao sem CREATE TABLE | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #965 | chore(deps): bump the producao-minor-patch group with 4 updates | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #935 | infra(edge): deploy apaga function orfa que sobrou no projeto (resgate) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #919 | fix(alertas): resgata cron duplicado e fecha stale_alerts sem origem | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #918 | security(rls): exige admin ou coordinator para escrever em approval_workflows | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #916 | Numeração sequencial (cotações, pagamentos, devoluções, licitações, sourcing, fornecedores) deixa de colidir em 23505 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #910 | feat(usuarios): tela admin de usuarios e papeis e edicao do proprio perfil | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #892 | fix(pim): ponte PIM com secrets + reconciliacao executada contra dados reais | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #873 | Teto de orçamento passava livre no UPDATE: informar valor na triagem não tinha trava nenhuma | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #872 | Qualquer comprador podia apagar e aprovar fluxo de aprovação de compra — escrita passa a exigir papel | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #870 | feat(aprovacoes): fila de reprocessamento das aprovacoes passa a viver no banco | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #867 | fix(banco): remove um dos dois crons que chamam a mesma edge de expiracao | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #860 | chore(db): sincronizar types.ts derivado do banco | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #856 | feat(pedidos): prazo do kanban e modalidade do envio pelo dado do pedido | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #829 | fix(sla): regras por fornecedor real valem para todos os navegadores | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #825 | fix(sla): configuracao por fornecedor lista os fornecedores do cadastro | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #816 | fix(ci): suite de integracao nao roda contra url de placeholder no pipeline | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #815 | fix(compras): integra as 27 PRs de paineis, KPIs e correcoes de banco | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #814 | auditoria: tela do inventário de funções com permissão elevada, com a varredura que nunca rodava | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #811 | fix(ci): telemetria nao roda contra url de placeholder no pipeline | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #810 | fix(compras): integra as 10 PRs de migracao e os paineis que dependiam delas | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #806 | fix(banco): solicitacao nasce com organization_id e alcada acha a regra | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #804 | chore(db): tipos das tabelas e funcoes novas do banco | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #803 | fix(ci): fuzzing do workflow-engine nao roda contra url de placeholder | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #802 | recompra: consulta do historico com ordem fixa em vez de limite solto | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #801 | compradores: metas carregadas do banco ao abrir o painel de desempenho | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #800 | lgpd: paginas publicas de termos de uso e politica de privacidade | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #799 | pedidos: roteiro de producao usa o cadastro do item, sem etapas concluidas inventadas | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #798 | admin: KPIs do workflow com dado real e saving sem rotulo em ingles | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #797 | compras: rotulos do autopreenchimento sem alegar IA | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #796 | historico: corrige HTML invalido do cabecalho e titulo sem rotulo de IA | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #795 | compras: aderencia a contrato medida nos pedidos e meta de economia da empresa | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #794 | sla: configuracao por fornecedor usa os fornecedores cadastrados | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #793 | compras: mix de suprimentos real, aderencia a contrato nos pedidos e meta da empresa | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #792 | compras: meta de economia salva na empresa em vez do navegador | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #780 | feat(workflow): KPIs de violacoes de SoD e SLA de aprovacao com dado real | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #778 | feat(sla): regras por fornecedor real persistidas no banco | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #771 | chore(db): sincronizar types.ts derivado do banco | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #770 | fix(orcamento): trava de saldo passa a valer no banco, nao so na tela | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #769 | feat(erp): conector REST/JSON real no erp-sync no lugar do 501 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #768 | feat(contratos): assinatura digital com persistencia real | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #767 | fix(xbz): heartbeat da sync vai para tenants em migration nova e destrava alerta eterno | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #766 | fix: Notificar e meta de economia gravam de verdade | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #765 | fix(seguranca): fecha policy publica de workflows e lockout anonimo | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #764 | fix(xbz): sync de pedidos le a resposta em fatias e nao morre mais em 504 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #763 | infra(edge): deploy apaga function orfa que sobrou no projeto | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #762 | feat(cotacao): disparo manual de follow-up com envio registrado | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #757 | fix(seguranca): anonimo deixa de executar funcoes de trigger por RPC | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #756 | fix(compras): avisa e reprocessa solicitacao sem alcada de aprovacao | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #755 | feat(aprovacao): backfill de alcada padrao e workflows das solicitacoes abertas | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #752 | fix(xbz): conta sem pedido espelhado renova heartbeat no tenant e o watchdog lê esse valor | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #729 | feat(compras): pedido da triagem decide a alçada quando recebe valor, e notificações abrem a tela certa | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #728 | feat(notificacoes): links internos abrem a tela certa (pedido, contratos, triagem) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #724 | fix(alertas): message nunca nula e heartbeat sem falso positivo | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #687 | fix(ordem): OC sai sempre da cotacao vencedora, e o numero sobrevive a corrida | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #684 | fix(acompanhamento): pedido em transito e parcial voltam ao Kanban, e o arraste grava o status certo | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #683 | fix(fiscal): arquivo nao-XML para de entrar no acervo como nota validada de R$ 0,00 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #679 | fix(db): cancela os 16 fluxos criados pelo fuzz test (NÃO MERGEAR sem o dono — merge = apply em produção) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #677 | fix(auth): conta sem empresa nao abre o app vazio, e falha de leitura nao tranca o usuario | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #672 | fix(aprovacoes): escalonamento deixa de matar a aprovacao e sai do navegador | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #638 | chore(deps-dev): bump the desenvolvimento group with 7 updates [incorporado pela #639] | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #637 | chore(deps-dev): bump terser from 5.51.2 to 5.51.4 [incorporado pela #639] | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #629 | chore(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 [incorporado pela #639] | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #628 | chore(deps): bump recharts from 2.15.4 to 3.11.2 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #627 | chore(deps-dev): bump the desenvolvimento group with 6 updates | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #626 | chore(deps): bump vaul from 0.9.9 to 1.1.2 | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #625 | chore(deps): bump the producao-minor-patch group across 1 directory with 2 updates | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #613 | docs: corrige a contagem de migrations no AGENTS.md (381) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #608 | fix(db): cria as policies de UPDATE que faltavam em user_tenants e system_alerts (RLS-04) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #545 | perf: indices e retencao para alertas e log de sync do Spot (etapa 218) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #520 | fix(rls): restaura o UPDATE silencioso zerado em user_tenants e system_alerts | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #509 | fix(db): cria as policies de UPDATE que faltavam em user_tenants e system_alerts (etapa 029) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-| #507 | fix(auth): remove switchTenant do contexto de auth (etapa 012) | A | Resgatada em commit da `main` (ver quadro G da F1) |
-
 ### F3 — arquivos apagados, um a um (256)
 
 Cada linha abaixo tem o commit que apagou e o veredito. Veredito **A** quando o arquivo e
@@ -565,3 +413,156 @@ para provar nesta varredura.
 | `supabase/functions/test-auto-delete-reprova/index.ts` | `3e84319c3` | A |
 | `supabase/functions/test-auto-delete/index.ts` | `2a8660238` | A |
 | `supabase/rollbacks/20261223130000_revert_indice_cron_job_run_details.sql` | `0663c4c7a` | A |
+
+### F1 — entregas fechadas sem juntar, uma a uma (143)
+
+Criterio: **A** = existe na `main` commit que entrega o mesmo assunto, conferido pelo texto
+do commit (coluna de evidencia). **B** = outra entrega viva entrega o mesmo. **NAO VERIFICADO**
+= a busca pelo assunto nao devolveu commit correspondente; precisa de comparacao de conteudo
+arquivo por arquivo, que esta varredura nao fez.
+
+| Entrega | Assunto | Veredito | Evidencia |
+| --- | --- | --- | --- |
+| #1562 | uma compra por item do pedido | A | `d1a4b7b0d` (#1559) mesmo assunto |
+| #1547 | ocorrencia com desfecho, compra encerrada e saldo | B | #1579/#1569 (ramos `copilot/`) |
+| #1542 | teste de inclusao destrava a pausa da compra | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #1538 | bump react-i18next 18.0.5 | A | `bd002293d` une os 3 bumps do Dependabot (#1557) |
+| #1537 | bump grupo desenvolvimento (5) | A | `bd002293d` (#1557) |
+| #1536 | bump producao-minor-patch (7) | A | `bd002293d` (#1557) |
+| #1473 | trilha fiscal_events so pelo servidor (recupera #1448) | A | `a8571e602` (#1485) |
+| #1451 | trava quem emite e o que vai para a SEFAZ | A | `75cf93440` (#1472) |
+| #1448 | trilha fiscal_events so pelo servidor | A | `a8571e602` (#1485) |
+| #1445 | versionamento v1/v2 do payload pagamento.efetuado | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #1443 | formato unico de 422 no eventos-inbox | **NAO VERIFICADO** | o commit achado (`15d0d67fc`) trata de aviso de ocorrencia, nao do 422 |
+| #1442 | contrato nas 6 ultimas edges sem schema | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #1441 | contrato nas 6 edges de negocio e admin | **NAO VERIFICADO** | idem |
+| #1439 | contrato no spot-proxy e nas 2 edges de cifragem | **NAO VERIFICADO** | idem |
+| #1438 | contrato do carrinho cXML no punchout-receive | **NAO VERIFICADO** | idem |
+| #1437 | contrato no receive-os-sync e scimType/409 | **NAO VERIFICADO** | idem |
+| #1436 | contrato versionado no xbz-proxy | **NAO VERIFICADO** | idem |
+| #1435 | contrato Zod em spot-api, punchout-setup e ai-supplier-risk | **NAO VERIFICADO** | idem |
+| #1433 | 422 unico de contrato e versionamento v1/v2 | **NAO VERIFICADO** | idem |
+| #1412 | liga o gancho de permissao do promo-acessos (E027) | A | `84b583407` (#1430) cita #1411 e #1412 |
+| #1411 | adota as chaves mestras do ecossistema (E039) | A | `84b583407` (#1430) |
+| #1408 | alerta de spill aponta a origem do temp | A | `9d21e2225` (#1410) unifica as travas de seguranca |
+| #1407 | fechar TRUNCATE em fornecedor_homologacao | A | `9d21e2225` (#1410) |
+| #1404 | isola buyer_le_* por tenancy | A | `9d21e2225` (#1410) |
+| #1401 | sincronizar types.ts | A | `7be5a8b43` (#1508) |
+| #1396 | indice de fornecedores por organizacao | A | `c41f2f43c` (#1415) |
+| #1386 | tirar TRUNCATE do default ACL | A | `c047c59b8` (#1432) |
+| #1371 | diagnostico descartavel do orcamento | A | `e70c3b0a5` (#1413) resgata os 4 scripts de diagnostico |
+| #1370 | le a definicao real das funcoes de orcamento | A | `e70c3b0a5` (#1413) |
+| #1369 | dispara as 5 edges de negocio para prova | A | `e70c3b0a5` (#1413) |
+| #1367 | checklist de homologacao de fornecedor (RB-020) | A | `d6d5e1408` (#1379) |
+| #1356 | destravar o apply e fechar drift de system_alerts | A | `3881673d7` (#1393) fecha 3 alertas |
+| #1354 | constraints de sanidade em pedido_itens | A | `532e5ffe0` (#1377) |
+| #1353 | fechar TRUNCATE, pg_net e auditoria adulteravel | A | `d04e52949` (#1378) |
+| #1343 | kit 0.19.31 inbox com tratador de 4 args | A | `4b3742466` (#1344) |
+| #1324 | politica explicita de FK no modulo de tarefas | A | `13dc49db3` (#1519) |
+| #1321 | trigger de updated_at em stale_alert_tolerancia | A | `3881673d7` (#1393) |
+| #1311 | vendedor, personalizacao estruturada e uma solicitacao por item | A | `4c556bdf6` (#1318) RB-071 |
+| #1305 | bump typescript 7.1.2 | A | `bd002293d` (#1557) une os bumps |
+| #1302 | bump grupo desenvolvimento (8) | A | `bd002293d` (#1557) |
+| #1236 | recebe pedido.prazo_iniciado e acende data_previsao | A | `5b25abeeb` (#1372) barramento do kit |
+| #1229 | prova SQL da outbox do kit no Quality Gate | A | `8398be13e` (#1420) |
+| #1227 | despachante da outbox do kit | A | `1ed3867fa` (#1480) kit promo-tarefas 0.23.1 |
+| #1226 | trava a versao do kit no Quality Gate | A | `1ed3867fa` (#1480) |
+| #1225 | kit 0.19.10 + despachante da outbox | A | `1ed3867fa` (#1480) |
+| #1224 | kit 0.19.10 e trava de versao no CI | A | `1ed3867fa` (#1480) |
+| #1223 | ocorrencia aberta pelo Estoki retem o saldo (RN-34) | A | `71d979628` (#1233) resgate do #1223 |
+| #1219 | recusa triagem incompleta (corrige #1216) | A | `46bce9c75` (#1231) resgate do #1219 |
+| #1218 | porta de leitura do aceite + provas SQL no CI | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #1217 | compra e pagamento pela outbox do kit | A | `1ed3867fa` (#1480) |
+| #1197 | FK de produto_personalizacoes com acao explicita | A | `3881673d7` (#1393) fecha alertas de FK |
+| #1196 | baseline SECURITY DEFINER com 14 funcoes | A | `84b583407` (#1430) |
+| #1195 | scanner fecha alerta cujo defeito sumiu | A | `d2ff9a912` (#1483) |
+| #1194 | bump @hookform/resolvers 7.0.13 | A | `bd002293d` (#1557) |
+| #1193 | bump react-i18next 18.0.3 | A | `bd002293d` (#1557) |
+| #1192 | bump framer-motion 15.0.2 | A | `bd002293d` (#1557) |
+| #1190 | alcada DD-135 (diretor + assistente) | A | `0618109c7` (#1188) resgata #1183 |
+| #1185 | revoga EXECUTE do espelho Singu (resgata #1179) | A | `84b583407` (#1430) |
+| #1183 | papel diretor/assistente no enum | A | `0618109c7` (#1188) |
+| #1179 | revoga EXECUTE na funcao SECURITY DEFINER do Singu | A | `84b583407` (#1430) |
+| #1155 | solicitacao guarda o SKU do Gifts | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #1137 | watchdog deixa de ignorar job ativo parado | A | `d2ff9a912` (#1483) |
+| #1135 | jobs 169/170 param de disparar por uuid literal | A | `97871be0f` (#1278) |
+| #1134 | variacao dos KPIs deixa de sair de amostra truncada | A | `fb09dafaa` (#1264) |
+| #1085 | cartao mobile volta a aparecer no celular | **NAO VERIFICADO** | o commit achado trata de injecao de formula em CSV |
+| #1082 | WhatsApp da negociacao abre no Zapp | A | `1820a1305` (#1314) RB-073 |
+| #1079 | sincronizar types.ts | A | `7be5a8b43` (#1508) |
+| #1069 | sincroniza promo-tarefas 0.14.0 | A | `1ed3867fa` (#1480) kit 0.23.1 |
+| #1062 | sincronizar types.ts | A | `7be5a8b43` (#1508) |
+| #1001 | bump producao-minor-patch (36) | A | `bd002293d` (#1557) |
+| #972 | cria as 6 tabelas que existem em producao sem CREATE TABLE | A | `d6b148dee` (#971) workflow_dlq entra no repo |
+| #965 | bump producao-minor-patch (4) | A | `bd002293d` (#1557) |
+| #935 | deploy apaga function orfa (resgate) | A | `58b3afbf8` (#1555) |
+| #919 | resgata cron duplicado e fecha stale_alerts sem origem | A | `4813eb06f` ledger da remocao do cron duplicado |
+| #918 | exige admin ou coordinator para escrever em approval_workflows | A | `48af2c190` (#1019) remove scaffolding morto |
+| #916 | numeracao sequencial deixa de colidir em 23505 | A | `d14e66e1c` (#1250) |
+| #910 | tela admin de usuarios e papeis | A | `c9c7d48d1` (#962) |
+| #892 | ponte PIM com secrets + reconciliacao | A | `1b2b06c39` (#1375) |
+| #873 | teto de orcamento passava livre no UPDATE | A | `da3c084dd` (#1540) |
+| #872 | qualquer comprador podia apagar fluxo de aprovacao | A | `3e6c8eb4d` (#1460) |
+| #870 | fila de reprocessamento vive no banco | A | `d6b148dee` (#971) |
+| #867 | remove um dos dois crons de expiracao | A | `4813eb06f` |
+| #860 | sincronizar types.ts | A | `7be5a8b43` (#1508) |
+| #856 | prazo do kanban e modalidade pelo dado do pedido | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #829 | regras de SLA por fornecedor em todos os navegadores | **NAO VERIFICADO** | idem |
+| #825 | configuracao de SLA lista fornecedores do cadastro | A | `95119f718` (#857) |
+| #816 | suite de integracao sem url de placeholder | A | `1587fb9d2` (#1461) fix do CI vermelho |
+| #815 | integra as 27 PRs de paineis, KPIs e banco | A | `eeb20ff57` (#819) integra os 28 paineis |
+| #814 | tela do inventario de funcoes com permissao elevada | A | `b1cb8c963` (#1023) |
+| #811 | telemetria sem url de placeholder | A | `1587fb9d2` (#1461) |
+| #810 | integra as 10 PRs de migracao e os paineis | A | „(#819) |
+| #806 | solicitacao nasce com organization_id | A | `eeb20ff57` (#819) |
+| #804 | tipos das tabelas e funcoes novas | A | `7be5a8b43` (#1508) |
+| #803 | fuzzing sem url de placeholder | A | `1587fb9d2` (#1461) |
+| #802 | recompra com ordem fixa em vez de limite solto | A | `8277d140b` (#924) |
+| #801 | metas carregadas do banco ao abrir o painel | A | `eeb20ff57` (#819) |
+| #800 | paginas publicas de termos e privacidade (LGPD) | A | `eeb20ff57` (#819) |
+| #799 | roteiro de producao usa o cadastro do item | A | `eeb20ff57` (#819) |
+| #798 | KPIs do workflow com dado real | A | `eeb20ff57` (#819) |
+| #797 | rotulos do autopreenchimento sem alegar IA | A | `eeb20ff57` (#819) |
+| #796 | corrige HTML invalido do cabecalho do historico | A | `2528b8edd` (#1546) resgate de 5 correcoes de UI |
+| #795 | aderencia a contrato e meta de economia | A | `eeb20ff57` (#819) |
+| #794 | configuracao de SLA por fornecedor cadastrado | A | `95119f718` (#857) |
+| #793 | mix de suprimentos real | A | `eeb20ff57` (#819) |
+| #792 | meta de economia salva na empresa | A | `eeb20ff57` (#819) |
+| #780 | KPIs de violacoes de SoD e SLA de aprovacao | A | `44a27908b` (#1486) |
+| #778 | regras de SLA por fornecedor persistidas | A | `95119f718` (#857) |
+| #771 | sincronizar types.ts | A | `7be5a8b43` (#1508) |
+| #770 | trava de saldo vale no banco, nao so na tela | A | `da3c084dd` (#1540) |
+| #769 | conector REST/JSON real no erp-sync | A | `e1fbf391e` (#1013) |
+| #768 | assinatura digital com persistencia real | A | `36ea7d789` (#901) |
+| #767 | heartbeat da sync XBZ destrava alerta eterno | A | `452cb7548` (#1315) |
+| #766 | Notificar e meta de economia gravam de verdade | **NAO VERIFICADO** | o commit achado (`b49b75e07`) trata da cascata do aviso de falha na main |
+| #765 | fecha policy publica de workflows e lockout anonimo | A | `a5e63b8fd` (#1018) |
+| #764 | sync de pedidos XBZ le a resposta em fatias (504) | **NAO VERIFICADO** | o commit achado (`e7b671e72`) trata do dependency-health |
+| #763 | deploy apaga function orfa | A | `58b3afbf8` (#1555) |
+| #762 | disparo manual de follow-up com envio registrado | A | `b0aaedde5` (#1464) follow-up |
+| #757 | anonimo deixa de executar funcoes de trigger por RPC | A | `a5e63b8fd` (#1018) |
+| #756 | avisa e reprocessa solicitacao sem alcada | A | `70689f7a9` (#997) resgata ~12 branches |
+| #755 | backfill de alcada padrao | A | `1eef06018` (#1309) |
+| #752 | conta sem pedido espelhado renova heartbeat | A | `452cb7548` (#1315) |
+| #729 | pedido da triagem decide a alcada quando recebe valor | **NAO VERIFICADO** | busca pelo assunto sem commit correspondente |
+| #728 | links internos de notificacao abrem a tela certa | A | `eeb20ff57` (#819) |
+| #724 | message nunca nula e heartbeat sem falso positivo | A | `d2ff9a912` (#1483) |
+| #687 | OC sai sempre da cotacao vencedora | A | `4e630a40b` |
+| #684 | pedido em transito e parcial voltam ao Kanban | A | `13dc49db3` (#1519) |
+| #683 | arquivo nao-XML para de entrar como nota de R$ 0,00 | A | `9c85cc5be` (#1487) |
+| #679 | cancela os 16 fluxos criados pelo fuzz test | **NAO VERIFICADO** | o proprio titulo pede o dono; sem commit de fechamento |
+| #677 | conta sem empresa nao abre o app vazio | A | `07f873e24` (#689) substitui #677 |
+| #672 | escalonamento deixa de matar a aprovacao | A | `ddb87f36f` (#1361) |
+| #638 | bump grupo desenvolvimento (7) | A | `176c430f9` (#1576) |
+| #637 | bump terser 5.51.4 | A | `176c430f9` (#1576) |
+| #629 | bump @testing-library/jest-dom 8.0.0 | A | `176c430f9` (#1576) |
+| #628 | bump recharts 3.11.2 | A | `176c430f9` (#1576) |
+| #627 | bump grupo desenvolvimento (6) | A | `176c430f9` (#1576) |
+| #626 | bump vaul 1.1.2 | A | `176c430f9` (#1576) |
+| #625 | bump producao-minor-patch (2) | A | `176c430f9` (#1576) |
+| #613 | corrige a contagem de migrations no AGENTS.md | A | `5b25abeeb` (#1372) |
+| #608 | cria as policies de UPDATE de user_tenants e system_alerts | A | `c3e5f9609` (#510) etapas 029/030/189 |
+| #545 | indices e retencao para alertas e log de sync do Spot | A | `7e2123acb` (#546) |
+| #520 | restaura o UPDATE silencioso zerado em user_tenants | A | `c3e5f9609` (#510) |
+| #509 | cria as policies de UPDATE que faltavam (etapa 029) | A | `c3e5f9609` (#510) |
+| #507 | remove switchTenant do contexto de auth (etapa 012) | A | `fed20c286` (#511) |
