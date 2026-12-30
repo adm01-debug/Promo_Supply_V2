@@ -482,6 +482,7 @@ export type Database = {
           created_by: string | null
           descricao: string | null
           escalacao_automatica: boolean
+          escalacao_papel: string | null
           escalacao_para: string | null
           id: string
           niveis_aprovacao: number
@@ -505,6 +506,7 @@ export type Database = {
           created_by?: string | null
           descricao?: string | null
           escalacao_automatica?: boolean
+          escalacao_papel?: string | null
           escalacao_para?: string | null
           id?: string
           niveis_aprovacao?: number
@@ -527,6 +529,7 @@ export type Database = {
           created_by?: string | null
           descricao?: string | null
           escalacao_automatica?: boolean
+          escalacao_papel?: string | null
           escalacao_para?: string | null
           id?: string
           niveis_aprovacao?: number
@@ -584,6 +587,7 @@ export type Database = {
           lembrete_enviado: boolean
           notificado_em: string | null
           organization_id: string | null
+          papel: string | null
           prazo_limite: string | null
           status: string
           tenant_id: string
@@ -602,6 +606,7 @@ export type Database = {
           lembrete_enviado?: boolean
           notificado_em?: string | null
           organization_id?: string | null
+          papel?: string | null
           prazo_limite?: string | null
           status?: string
           tenant_id: string
@@ -619,6 +624,7 @@ export type Database = {
           lembrete_enviado?: boolean
           notificado_em?: string | null
           organization_id?: string | null
+          papel?: string | null
           prazo_limite?: string | null
           status?: string
           tenant_id?: string
@@ -11101,6 +11107,43 @@ export type Database = {
           scan_name: string
           sla_minutes: number
         }[]
+      }
+      alcada_minhas_etapas: {
+        Args: never
+        Returns: {
+          aprovador_efetivo_id: string | null
+          aprovador_id: string
+          comentario: string | null
+          created_at: string
+          decidido_em: string | null
+          delegacao_id: string | null
+          etapa: number
+          id: string
+          lembrete_enviado: boolean
+          notificado_em: string | null
+          organization_id: string | null
+          papel: string | null
+          prazo_limite: string | null
+          status: string
+          tenant_id: string
+          workflow_id: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "approval_steps"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      alcada_quem_pediu: { Args: { p_solicitacao: string }; Returns: string[] }
+      alcada_reprocessar: {
+        Args: { p_solicitacao?: string }
+        Returns: number
+      }
+      alcada_rotulo: { Args: { p_papel: string }; Returns: string }
+      alcada_sou_titular: {
+        Args: { p_papel: string; p_tenant: string }
+        Returns: boolean
       }
       alert_subscribers_for: {
         Args: { _alert_type: string; _severity: string }

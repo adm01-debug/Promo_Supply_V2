@@ -31,6 +31,8 @@ export function useFluxosAprovacao(solicitacaoIds: string[] | null) {
         .from('approval_workflows')
         .select('id, solicitacao_id, etapa_atual, total_etapas, status')
         .in('solicitacao_id', ids)
+        // O quadro mostra o primeiro de cada solicitação: o mais novo, não o que foi trocado.
+        .order('created_at', { ascending: false })
         .limit(500);
       if (erroWorkflows) throw erroWorkflows;
 
@@ -39,7 +41,7 @@ export function useFluxosAprovacao(solicitacaoIds: string[] | null) {
       if (workflowIds.length > 0) {
         const { data: linhas, error: erroEtapas } = await supabase
           .from('approval_steps')
-          .select('workflow_id, etapa, aprovador_id, aprovador_efetivo_id, status, comentario, decidido_em')
+          .select('workflow_id, etapa, papel, aprovador_id, aprovador_efetivo_id, status, comentario, decidido_em')
           .in('workflow_id', workflowIds)
           .limit(1000);
         if (erroEtapas) throw erroEtapas;
