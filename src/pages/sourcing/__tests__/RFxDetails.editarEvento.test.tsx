@@ -84,11 +84,15 @@ vi.mock('@/hooks/useSourcingWorkflow', async (importOriginal) => {
       adjudicar: parada,
       registrarProposta: parada,
       removerConvite: parada,
+      reabrirConvite: parada,
       convidarFornecedor: parada,
     }),
     useFornecedoresParaConvite: () => ({ data: [] }),
   };
 });
+
+// O acesso ao portal tem teste proprio (AcessoPortalCard.test.tsx) e precisa de AuthProvider.
+vi.mock('../AcessoPortalCard', () => ({ AcessoPortalCard: () => null }));
 
 import RFxDetails from '../RFxDetails';
 

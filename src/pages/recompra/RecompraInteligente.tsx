@@ -7,7 +7,7 @@ import { RefreshCw, ShoppingCart, TrendingUp, Calendar, Sparkles, Loader2, Check
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
-import { diasAteData, formatCurrency, formatDate } from '@/lib/utils';
+import { formatCurrency, formatDate } from '@/lib/utils';
 import { useAuth } from "@/features/auth";
 import { useCatalogoPim } from "@/hooks/useCatalogoPim";
 
@@ -243,7 +243,7 @@ const RecompraInteligente = () => {
                 <p className="text-2xl font-bold">
                   {suggestions?.filter(s => {
                     const d = s.proxima_compra_estimada;
-                    return d && diasAteData(d) <= 0;
+                    return d && new Date(d) <= new Date();
                   }).length || 0}
                 </p>
                 <p className="text-xs text-muted-foreground">Vencidas (Urgente)</p>
@@ -288,7 +288,7 @@ const RecompraInteligente = () => {
                     produto_nome?: string;
                     fornecedor?: { razao_social?: string | null } | null;
                   };
-                  const isOverdue = s.proxima_compra_estimada && diasAteData(s.proxima_compra_estimada) <= 0;
+                  const isOverdue = s.proxima_compra_estimada && new Date(s.proxima_compra_estimada) <= new Date();
                   return (
                     <TableRow key={s.id} className={isOverdue ? "bg-destructive/5" : ""}>
                       <TableCell className="font-medium">{row.produto_nome || "Produto"}</TableCell>

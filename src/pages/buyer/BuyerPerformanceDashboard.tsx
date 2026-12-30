@@ -42,7 +42,7 @@ import {
   COLORS, PERIOD_MAP, getMetricStatus, MetricStatusIcon,
   DashboardSkeleton, EmptyState, exportBuyerCSV,
 } from "./buyerDashboardHelpers";
-import { formatCurrency, formatCurrencyCompact, formatDate } from "@/lib/utils";
+import { formatCurrency, formatCurrencyCompact } from "@/lib/utils";
 
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: Array<{ color?: string; name?: string; value?: number }>; label?: string }) => {
   if (active && payload && payload.length) {
@@ -460,7 +460,7 @@ const BuyerPerformanceDashboard = () => {
                         <tr key={`${neg.produto}-${neg.data}-${index}`} className="border-b border-border/50 last:border-0 hover:bg-muted/30 transition-colors">
                           <td className="py-3 px-4 text-sm font-medium text-foreground truncate max-w-[200px]">{neg.produto}</td>
                           <td className="py-3 px-4 text-sm text-muted-foreground">
-                            {formatDate(neg.data)}
+                            {new Date(neg.data).toLocaleDateString('pt-BR')}
                           </td>
                           <td className="py-3 px-4 text-right">
                             <Badge variant="outline" className="text-info border-info/20">

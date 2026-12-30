@@ -1,4 +1,4 @@
-import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
+import { differenceInDays } from "date-fns/differenceInDays";
 import { differenceInHours } from "date-fns/differenceInHours";
 import { isToday } from "date-fns/isToday";
 import { isTomorrow } from "date-fns/isTomorrow";
@@ -83,7 +83,7 @@ export const calcularSLA = (prazoEntrega: string | null | undefined, statusPedid
   // vira meia-noite do dia anterior -- o pedido entrava como atrasado.
   const prazo = parseLocalDate(prazoEntrega) ?? parseISO(prazoEntrega);
   const hoje = new Date();
-  const diasRestantes = differenceInCalendarDays(prazo, hoje);
+  const diasRestantes = differenceInDays(prazo, hoje);
   const horasRestantes = differenceInHours(prazo, hoje);
 
   // Prazo e data, nao instante: so atrasa depois que o dia do prazo termina

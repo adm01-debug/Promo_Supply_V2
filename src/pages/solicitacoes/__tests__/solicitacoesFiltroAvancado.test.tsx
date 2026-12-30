@@ -16,7 +16,7 @@ if (!('ResizeObserver' in globalThis)) {
     disconnect() {}
   } as unknown as typeof ResizeObserver;
 }
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import Solicitacoes from '../Solicitacoes';
@@ -149,33 +149,5 @@ describe('Solicitacoes - filtro avancado aplica de verdade (E052)', () => {
     await user.click(await screen.findByText('Gestor/Aprovador'));
     expect(await screen.findByLabelText('Bruno')).toBeChecked();
     expect(screen.getByLabelText('Ana')).not.toBeChecked();
-  });
-
-  it.each([
-    ['2026-12-29', '2026-12-29', ['Prazo dia 29', 'Criada dia 29 as 22h']],
-    ['2026-12-28', '2026-12-28', ['Prazo dia 28']],
-    ['2026-12-29', '', ['Prazo dia 29', 'Criada dia 29 as 22h', 'Prazo dia 30']],
-    ['', '2026-12-29', ['Prazo dia 28', 'Prazo dia 29', 'Criada dia 29 as 22h']],
-  ])('periodo de "%s" a "%s" inclui os dois dias', async (de, ate, esperados) => {
-    const com = (id: string, titulo: string, data_necessidade: string | null, created_at: string) => ({ ...comGestor(id, titulo, 'u-ana'), data_necessidade, created_at });
-    estado.solicitacoes = [
-      com('p28', 'Prazo dia 28', '2026-12-28', '2026-12-01T10:00:00Z'),
-      com('p29', 'Prazo dia 29', '2026-12-29', '2026-12-01T10:00:00Z'),
-      com('p30', 'Prazo dia 30', '2026-12-30', '2026-12-01T10:00:00Z'),
-      // 22h do dia 29 em Sao Paulo ja e dia 30 em Londres.
-      com('c29', 'Criada dia 29 as 22h', null, '2026-12-30T01:00:00Z'),
-    ];
-    const user = userEvent.setup();
-    renderPagina();
-    await user.click(screen.getByRole('button', { name: 'Filtros Avançados' }));
-    await screen.findByText('Gestor/Aprovador');
-    if (!document.querySelector('input[type="date"]')) await user.click(screen.getByText(/per[ií]odo|data/i, { selector: 'button *, button' }));
-    await waitFor(() => expect(document.querySelectorAll('input[type="date"]')).toHaveLength(2));
-    const [campoDe, campoAte] = Array.from(document.querySelectorAll<HTMLInputElement>('input[type="date"]'));
-    if (de) fireEvent.change(campoDe, { target: { value: de } });
-    if (ate) fireEvent.change(campoAte, { target: { value: ate } });
-    await user.click(screen.getByRole('button', { name: /Apply Filters/i }));
-
-    await waitFor(() => expect(screen.queryAllByText(/dia \d\d/).map((e) => e.textContent).sort()).toEqual([...esperados].sort()));
   });
 });

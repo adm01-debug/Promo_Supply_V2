@@ -1,44 +1,14 @@
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import {
   buildSolicitacaoDraft,
-  type CompraDoItem,
-  decidirCompra,
-  itemDoPedido,
+  chaveIdempotencia,
   type OsPayload,
-  type PapelCompra,
   toInsertRow,
-  validateOsPayload,
 } from "./mapping.ts";
 
-export interface SolicitacaoDaEntrega {
-  id: string;
-  numero: string;
-  /** Ja havia solicitacao para este item: nada foi criado. */
-  ja_existia: boolean;
-  /** Quem compra precisa saber que a O.S. nao abriu solicitacao nova. */
-  avisar: boolean;
-}
-
-const COLUNAS_DA_COMPRA = "id, numero, papel_compra, grupo_producao, origem_sistema, external_ref, personalizacao";
-
 /**
- * As solicitacoes que o item do pedido ja tem. `external_ref` igual ao item e o formato
- * anterior a 13/12/2026, quando `champions_item_id` ainda nao era gravado.
- */
-async function comprasDoItem(admin: SupabaseClient, itemId: string): Promise<CompraDoItem[]> {
-  const { data, error } = await admin
-    .from("solicitacoes")
-    .select(COLUNAS_DA_COMPRA)
-    .or(`champions_item_id.eq.${itemId},external_ref.eq.${itemId}`)
-    .order("created_at", { ascending: true });
-  // Sem esta leitura nao da para saber se ja foi comprado: para aqui, e a origem tenta de novo.
-  if (error) throw new Error(`compras do item: ${error.message}`);
-  return (data ?? []) as CompraDoItem[];
-}
-
-/**
- * Cria a solicitacao, ou devolve a que o item ja tem. Devolve o id e o numero, ou lanca
- * para o chamador decidir o status da resposta.
+ * Cria a solicitacao. Devolve o id e o numero, ou lanca para o chamador
+ * decidir o status da resposta.
  */
 export async function createSolicitacao(
   admin: SupabaseClient,
@@ -46,8 +16,7 @@ export async function createSolicitacao(
   tenantId: string,
   solicitanteId: string | null = null,
   solicitanteNome: string | null = null,
-): Promise<SolicitacaoDaEntrega> {
-  validateOsPayload(payload);
+): Promise<{ id: string; numero: string }> {
   // O numero NAO e' gerado aqui: quem preenche e' o trigger BEFORE INSERT
   // trg_assign_numero_solicitacao, dentro da transacao do INSERT. Antes, o
   // generate_sequential_number por RPC soltava o advisory lock no fim da
@@ -76,32 +45,22 @@ export async function createSolicitacao(
   const ESPERAS_CACHE_MS = [200, 400, 800];
   let esperasCache = 0;
 
-  // Vendedor e Design pedem o mesmo item: decide antes de gravar, e de novo se o outro
-  // gravar no meio do caminho (o indice unico recusa, e a volta cai aqui).
-  const itemId = itemDoPedido(payload);
-  let papel: PapelCompra = "principal";
-  const decidir = async (): Promise<SolicitacaoDaEntrega | null> => {
-    if (!itemId) return null;
-    const decisao = decidirCompra(payload, await comprasDoItem(admin, itemId));
-    if (decisao.acao === "devolver") {
-      const { id, numero } = decisao.compra;
-      return { id, numero, ja_existia: true, avisar: decisao.avisar };
+  // RB-071 trocou a chave do contrato antigo do Champions de `os:<pedido>`
+  // para `os:<pedido>:<item>`. O reenvio do mesmo item depois do deploy nao
+  // colide mais com a solicitacao gravada com a chave antiga; se o item ja tem
+  // solicitacao, devolvemos a dela em vez de abrir uma duplicata.
+  const chave = chaveIdempotencia(payload);
+  if (chave.includes(":") && payload.champions_item_id) {
+    const itemId = String(payload.champions_item_id).trim();
+    const { data: porItem } = await admin
+      .from("solicitacoes")
+      .select("id, numero")
+      .eq("champions_item_id", itemId)
+      .maybeSingle();
+    if (porItem) {
+      return { id: porItem.id as string, numero: porItem.numero as string };
     }
-    if (decisao.acao === "ceder_principal") {
-      const { error } = await admin
-        .from("solicitacoes")
-        .update({ papel_compra: "gravacao" })
-        .eq("id", decisao.compra.id)
-        .eq("papel_compra", "principal");
-      if (error) throw new Error(`papel da compra: ${error.message}`);
-      papel = "principal";
-      return null;
-    }
-    papel = decisao.papel;
-    return null;
-  };
-  const jaExiste = await decidir();
-  if (jaExiste) return jaExiste;
+  }
 
   for (let tentativa = 1; ; tentativa += 1) {
     const draft = buildSolicitacaoDraft(payload, {
@@ -109,7 +68,6 @@ export async function createSolicitacao(
       tenantId,
       solicitanteId,
       solicitanteNome,
-      papel,
     });
     const linha = toInsertRow(draft);
     if (semGrupoProducao) {
@@ -129,14 +87,7 @@ export async function createSolicitacao(
       .single();
 
     if (!error) {
-      return { id: data.id as string, numero: data.numero as string, ja_existia: false, avisar: false };
-    }
-
-    // A outra origem gravou este item entre a leitura e o insert.
-    if (error.code === "23505" && /uq_solicitacoes_item_papel/.test(error.message)) {
-      const agora = await decidir();
-      if (agora) return agora;
-      if (tentativa < MAX_TENTATIVAS_NUMERO) continue;
+      return { id: data.id as string, numero: data.numero as string };
     }
 
     // 23502 = numero NOT NULL violado -> o trigger do banco nao existe ainda.
@@ -208,7 +159,7 @@ export async function createSolicitacao(
         .eq("external_ref", draft.external_ref)
         .maybeSingle();
       if (existing) {
-        return { id: existing.id as string, numero: existing.numero as string, ja_existia: true, avisar: false };
+        return { id: existing.id as string, numero: existing.numero as string };
       }
             // Colisao que nao e reenvio. Com o numero gerado dentro do INSERT
             // (trigger trg_assign_numero_solicitacao) o banco serializa e isso nao

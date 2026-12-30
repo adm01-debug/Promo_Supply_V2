@@ -34,7 +34,8 @@ import { useEmpresaFilter } from "@/features/empresas/hooks/useEmpresaFilter";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { toast } from "@/lib/feedbackToast";
 import { format } from "date-fns/format";
-import { cn, diasAteData, formatCurrency, formatDate } from "@/lib/utils";
+import { differenceInDays } from "date-fns/differenceInDays";
+import { cn, formatCurrency, formatDate } from "@/lib/utils";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
@@ -118,7 +119,7 @@ const Pagamentos = () => {
     // Um pagamento cancelado nao esta vencido: mostrar "Xd VENCIDO" na mesma linha
     // do badge CANCELADO afirmava duas coisas diferentes sobre o mesmo registro.
     if (status === 'cancelado') return { label: "CANCELADO", color: "text-muted-foreground", bg: "bg-muted", icon: XCircle };
-    const dias = diasAteData(venc);
+    const dias = differenceInDays(new Date(venc), new Date());
     if (dias < 0) return { label: `${Math.abs(dias)}d VENCIDO`, color: "text-destructive", bg: "bg-destructive/10", icon: AlertTriangle };
     if (dias === 0) return { label: "HOJE", color: "text-destructive", bg: "bg-destructive/10", icon: AlertTriangle };
     if (dias <= 3) return { label: `${dias}d RESTANTE${dias > 1 ? 's' : ''}`, color: "text-warning", bg: "bg-warning/10", icon: Clock };
