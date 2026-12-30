@@ -2944,6 +2944,10 @@
       "sha256": "99914bd66f34a0d3a71aac7d73545d11461e76c8a4717b27c2c41418e460f908"
     },
     {
+      "arquivo": "20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
+      "sha256": "b3cae2d4a7a08fe35be470adacb6722a8527adc415ee54f892df205bea62088f"
+    },
+    {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "aplicada_em": null,
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
