@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "60ec5b640f8d5d0837972a6e8be68cccc3a31890",
+  "commit": "109ddc9f42aa082d5c8c116b886d1b8d5933917b",
   "branch": "main",
-  "data_commit": "2026-12-30T19:51:02-03:00",
+  "data_commit": "2026-12-30T20:12:50-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "109ddc9",
+    "data": "2026-12-30",
+    "assunto": "fix(eventos): Finance assina so ocorrencia.resolvida (tira compra.encerrada) (#1583)"
+   },
    {
     "sha": "60ec5b6",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "d29c5e7",
     "data": "2026-12-27",
     "assunto": "fix(xbz): compra pela tela fica pausada até corrigir o código da cor (#1529)"
-   },
-   {
-    "sha": "0f404df",
-    "data": "2026-12-27",
-    "assunto": "fix(aprovacoes): desfazer em massa só quando dá para voltar, exclusão avisa uma vez (#1517)"
    }
   ],
-  "arquivos_mudados_7d": 550,
+  "arquivos_mudados_7d": 544,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "pasta": "src/pages/cotacao",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2729,
+  "arquivos_total": 2731,
   "arquivos_codigo": 1628,
   "linhas_codigo": 300593,
   "rotas": 65,
@@ -326,7 +326,7 @@
   "hooks": 119,
   "edge_functions": 50,
   "tabelas": 189,
-  "migrations": 591,
+  "migrations": 592,
   "cron_jobs": 98,
   "testes": 791,
   "workflows": 21,

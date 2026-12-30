@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "60ec5b640f8d5d0837972a6e8be68cccc3a31890",
+  "sha": "109ddc9f42aa082d5c8c116b886d1b8d5933917b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-30 22:55 UTC",
-  "files_total": 2731,
-  "code_files": 2454,
-  "code_lines": 411549,
+  "generated_at": "2026-12-30 23:13 UTC",
+  "files_total": 2733,
+  "code_files": 2456,
+  "code_lines": 411587,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "b35ec74f33542cc2",
+ "facts_hash": "b4b732e8866b8203",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -327,7 +327,7 @@
   "package_manager": "bun",
   "languages": {
    ".ts": 840,
-   ".sql": 825,
+   ".sql": 827,
    ".tsx": 695,
    ".mjs": 85,
    ".py": 5,
@@ -36841,6 +36841,7 @@
    "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
    "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
    "supabase/migrations/20270111160000_webauthn_challenges_somente_servidor.sql",
+   "supabase/migrations/20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
    "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
    "supabase/migrations/20270111172000_uma_compra_por_item.sql",
    "supabase/migrations/20270112110000_sla_config_por_empresa.sql",
@@ -36990,6 +36991,7 @@
    "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
    "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
    "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql",
+   "supabase/rollbacks/20270111165000_revert_destino_finance_ocorrencia_e_encerramento.sql",
    "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
    "supabase/rollbacks/20270111172000_revert_uma_compra_por_item.sql",
    "supabase/rollbacks/20270112110000_revert_sla_config_por_empresa.sql",
@@ -57695,8 +57697,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 591,
-   "lines": 85100,
+   "files": 592,
+   "lines": 85127,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57804,8 +57806,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 144,
-   "lines": 10822,
+   "files": 145,
+   "lines": 10833,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -207547,6 +207549,10 @@
    "path": "supabase/migrations/20270111160000_webauthn_challenges_somente_servidor.sql",
    "lines": 39
   },
+  "supabase/migrations/20270111165000_destino_finance_ocorrencia_e_encerramento.sql": {
+   "path": "supabase/migrations/20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
+   "lines": 27
+  },
   "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql": {
    "path": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
    "lines": 450,
@@ -208310,6 +208316,10 @@
    "path": "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql",
    "lines": 41
   },
+  "supabase/rollbacks/20270111165000_revert_destino_finance_ocorrencia_e_encerramento.sql": {
+   "path": "supabase/rollbacks/20270111165000_revert_destino_finance_ocorrencia_e_encerramento.sql",
+   "lines": 11
+  },
   "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql": {
    "path": "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
    "lines": 402,
@@ -208853,10 +208863,21 @@
   }
  },
  "git": {
-  "sha": "60ec5b640f8d5d0837972a6e8be68cccc3a31890",
+  "sha": "109ddc9f42aa082d5c8c116b886d1b8d5933917b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "109ddc9",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(eventos): Finance assina so ocorrencia.resolvida (tira compra.encerrada) (#1583)",
+    "files": [
+     "supabase/migrations/20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270111165000_revert_destino_finance_ocorrencia_e_encerramento.sql"
+    ]
+   },
    {
     "sha": "60ec5b6",
     "date": "2026-12-30",
@@ -209261,38 +209282,12 @@
      "src/components/ui/__tests__/card.cliqueNoConteudo.test.tsx",
      "src/components/ui/card.tsx"
     ]
-   },
-   {
-    "sha": "8a8b974",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(cotacao): aviso só diz enviado quando o e-mail saiu (#1516)",
-    "files": [
-     "src/components/compras/NeuralFollowUpMonitor.tsx",
-     "src/components/compras/__tests__/followUpReal.test.tsx",
-     "src/pages/cotacao/__tests__/followUpManual.test.ts",
-     "src/pages/cotacao/__tests__/followUpManualLigacao.test.ts",
-     "src/pages/cotacao/followUpManual.ts",
-     "src/pages/cotacao/transmissaoFornecedor.ts",
-     "src/pages/gerar-ordem/gerarOrdemHelpers.ts",
-     "src/pages/pedidos/PedidoDetailsDialog.tsx",
-     "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
-     "supabase/functions/_shared/remetente.ts",
-     "supabase/functions/alert-dispatcher/index.ts",
-     "supabase/functions/alert-dispatcher/remetente.test.ts",
-     "supabase/functions/check-cotacao-followup/cotacaoFollowUp.ts",
-     "supabase/functions/check-cotacao-followup/index.test.ts",
-     "supabase/functions/check-cotacao-followup/index.ts",
-     "supabase/functions/cotacao-followup-request/followUpRules.ts",
-     "supabase/functions/cotacao-followup-request/followUpRules_test.ts",
-     "supabase/functions/cotacao-followup-request/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    6
+    7
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
