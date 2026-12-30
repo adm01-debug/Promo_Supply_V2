@@ -218,6 +218,7 @@
 | public.signature_requests | contract_id | public.contracts | id | SET NULL | CASCADE |
 | public.signature_requests | requested_by | auth.users | id | SET NULL | CASCADE |
 | public.signature_requests | tenant_id | public.tenants | id | CASCADE | CASCADE |
+| public.sla_config | tenant_id | public.tenants | id | CASCADE | CASCADE |
 | public.solicitacoes | aprovador_id | auth.users | id | RESTRICT | CASCADE |
 | public.solicitacoes | categoria_id | public.categorias | id | RESTRICT | CASCADE |
 | public.solicitacoes | cost_center_id | public.cost_centers | id | RESTRICT | CASCADE |

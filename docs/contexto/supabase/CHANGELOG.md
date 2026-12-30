@@ -2,6 +2,19 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 22:18 UTC
+
+- **colunas** adicionado (5): `public.sla_config.created_at`, `public.sla_config.critical_days`, `public.sla_config.tenant_id`, `public.sla_config.updated_at`, `public.sla_config.warning_days`
+- **constraints** adicionado (3): `public.sla_config.sla_config_dias_check`, `public.sla_config.sla_config_pkey`, `public.sla_config.sla_config_tenant_id_fkey`
+- **edge functions** alterado (1): `check-sla-alerts`
+- **functions** alterado (4): `public.fill_tenant_id_from_profile()`, `public.has_role(_user_id uuid, _role app_role)`, `public.tenant_in_my_group(_tenant_id uuid)`, `public.update_updated_at_column()`
+- **grants** adicionado (2): `public.sla_config:authenticated`, `public.sla_config:service_role`
+- **indexes** adicionado (1): `public.sla_config_pkey`
+- **migrations** adicionado (1): `20270112110000_sla_config_por_empresa`
+- **policies (RLS)** adicionado (4): `public.sla_config.sla_config_altera_gestao`, `public.sla_config.sla_config_insere_gestao`, `public.sla_config.sla_config_select_grupo`, `public.sla_config.tenant_isolation_sla_config`
+- **tabelas** adicionado (1): `public.sla_config`
+- **triggers** adicionado (2): `public.sla_config.a_fill_tenant_id`, `public.sla_config.update_sla_config_updated_at`
+
 ## 2026-12-30 21:11 UTC
 
 - **grants** removido (1): `public.webauthn_challenges:authenticated`

@@ -277,6 +277,10 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.signature_requests | assinatura_cria_solicitacao | INSERT | PERMISSIVE | authenticated |  | `((( SELECT auth.uid() AS uid) IS NOT NULL) AND (requested_by = ( SELECT auth.uid() AS uid)) AND (status = 'pending'::text) AND (signed_at IS NULL))` |
 | public.signature_requests | assinatura_leitura_autenticada_requests | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) IS NOT NULL)` |  |
 | public.signature_requests | tenant_isolation_signature_requests | ALL | RESTRICTIVE | public | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
+| public.sla_config | sla_config_altera_gestao | UPDATE | PERMISSIVE | authenticated | `(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))` | `(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))` |
+| public.sla_config | sla_config_insere_gestao | INSERT | PERMISSIVE | authenticated |  | `(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))` |
+| public.sla_config | sla_config_select_grupo | SELECT | PERMISSIVE | authenticated | `tenant_in_my_group(tenant_id)` |  |
+| public.sla_config | tenant_isolation_sla_config | ALL | RESTRICTIVE | authenticated | `tenant_in_my_group(tenant_id)` | `tenant_in_my_group(tenant_id)` |
 | public.solicitacoes | Only admins can delete requests | DELETE | PERMISSIVE | public | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
 | public.solicitacoes | Tenant isolation for solicitacoes | SELECT | PERMISSIVE | public | `(organization_id IN ( SELECT user_organizations.organization_id    FROM user_organizations   WHERE (user_organizations.user_id = ( SELECT auth.uid() AS uid))))` |  |
 | public.solicitacoes | Users can create requests | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = solicitante_id)` |

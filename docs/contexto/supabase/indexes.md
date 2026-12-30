@@ -474,6 +474,7 @@ Uso e tamanho em `stats.md`.
 | public.signature_requests | idx_signature_requests_requested_by | btree | requested_by | não | sim |  |
 | public.signature_requests | idx_signature_requests_tenant_status | btree | tenant_id, status, created_at | não | sim |  |
 | public.signature_requests | signature_requests_pkey | btree | id | sim | sim |  |
+| public.sla_config | sla_config_pkey | btree | tenant_id | sim | sim |  |
 | public.solicitacoes | idx_solicitacoes_aprovador | btree | aprovador_id | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_categoria_id | btree | categoria_id | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_cost_center | btree | cost_center_id | não | sim |  |

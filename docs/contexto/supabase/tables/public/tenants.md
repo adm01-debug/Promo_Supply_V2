@@ -106,6 +106,7 @@
 | public.scim_provisioning_log | scim_provisioning_log_tenant_id_fkey | tenant_id | CASCADE |
 | public.signature_records | signature_records_tenant_id_fkey | tenant_id | CASCADE |
 | public.signature_requests | signature_requests_tenant_id_fkey | tenant_id | CASCADE |
+| public.sla_config | sla_config_tenant_id_fkey | tenant_id | CASCADE |
 | public.solicitacoes | solicitacoes_tenant_id_fkey | tenant_id | RESTRICT |
 | public.sourcing_awards | sourcing_awards_tenant_id_fkey | tenant_id | RESTRICT |
 | public.sourcing_event_criteria | sourcing_event_criteria_tenant_id_fkey | tenant_id | RESTRICT |

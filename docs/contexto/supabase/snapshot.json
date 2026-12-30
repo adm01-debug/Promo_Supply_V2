@@ -407,9 +407,9 @@
         "name": "check-sla-alerts",
         "slug": "check-sla-alerts",
         "status": "ACTIVE",
-        "updated_at": 1798399558841,
+        "updated_at": 1798667724256,
         "verify_jwt": true,
-        "version": 82
+        "version": 83
       },
       {
         "created_at": 1796537212513,
@@ -19666,6 +19666,71 @@
         "position": 14,
         "schema": "public",
         "table": "signature_requests",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "sla_config",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "2",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "warning_days",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "sla_config",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "critical_days",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "sla_config",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "sla_config",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "sla_config",
         "type": "timestamp with time zone"
       },
       {
@@ -38986,6 +39051,60 @@
       },
       {
         "columns": [
+          "critical_days",
+          "warning_days"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (critical_days >= 1 AND warning_days >= critical_days AND warning_days <= 30)",
+        "name": "sla_config_dias_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sla_config",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tenant_id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (tenant_id)",
+        "name": "sla_config_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "sla_config",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "tenant_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON UPDATE CASCADE ON DELETE CASCADE",
+        "name": "sla_config_tenant_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "CASCADE",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "tenants",
+        "schema": "public",
+        "table": "sla_config",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "deferrable": false,
@@ -49070,9 +49189,13 @@
             {
               "file": "supabase/migrations/20261212201000_tenant_sem_sessao_e_auditoria.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270112110000_sla_config_por_empresa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [
@@ -49125,6 +49248,7 @@
             "public.repurchase_suggestions.a_fill_tenant_id",
             "public.savings_tracker.a_fill_tenant_id",
             "public.scim_provisioning_log.a_fill_tenant_id",
+            "public.sla_config.a_fill_tenant_id",
             "public.solicitacoes.a_fill_tenant_id",
             "public.sourcing_awards.a_fill_tenant_id",
             "public.sourcing_event_criteria.a_fill_tenant_id",
@@ -51070,7 +51194,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 119,
+          "code_total_files": 120,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -58819,7 +58943,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 50,
+          "code_total_files": 51,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -59681,7 +59805,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 41,
+          "code_total_files": 42,
           "cron": [],
           "db": [
             "public.scan_schema_hygiene"
@@ -59729,6 +59853,7 @@
             "public.qualification_requirements.trg_qualification_requirements_set_updated_at",
             "public.repurchase_suggestions.update_repurchase_suggestions_updated_at",
             "public.savings_tracker.update_savings_tracker_updated_at",
+            "public.sla_config.update_sla_config_updated_at",
             "public.solicitacoes.trg_update_solicitacoes_updated_at",
             "public.sourcing_events.trg_sourcing_events_set_updated_at",
             "public.sourcing_projects.update_sourcing_projects_updated_at",
@@ -62489,6 +62614,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "signature_requests"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "INSERT, SELECT, UPDATE",
+          "schema": "public",
+          "table": "sla_config"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "sla_config"
         },
         {
           "grantee": "authenticated",
@@ -70130,6 +70267,20 @@
       },
       {
         "columns": [
+          "tenant_id"
+        ],
+        "definition": "CREATE UNIQUE INDEX sla_config_pkey ON public.sla_config USING btree (tenant_id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "sla_config_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "sla_config"
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "definition": "CREATE INDEX idx_solicitacoes_aprovador ON public.solicitacoes USING btree (aprovador_id)",
@@ -76934,6 +77085,12 @@
         "statements": 8,
         "statements_sha": "39bc0402d114e55e",
         "version": "20270111172000"
+      },
+      {
+        "name": "sla_config_por_empresa",
+        "statements": 18,
+        "statements_sha": "829802b913ebe9f9",
+        "version": "20270112110000"
       }
     ],
     "policies": [
@@ -80198,6 +80355,54 @@
         ],
         "schema": "public",
         "table": "signature_requests",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": "tenant_in_my_group(tenant_id)"
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "sla_config_altera_gestao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sla_config",
+        "using": "(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))",
+        "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "sla_config_insere_gestao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sla_config",
+        "using": null,
+        "with_check": "(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sla_config_select_grupo",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sla_config",
+        "using": "tenant_in_my_group(tenant_id)",
+        "with_check": null
+      },
+      {
+        "cmd": "ALL",
+        "name": "tenant_isolation_sla_config",
+        "permissive": "RESTRICTIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sla_config",
         "using": "tenant_in_my_group(tenant_id)",
         "with_check": "tenant_in_my_group(tenant_id)"
       },
@@ -84291,6 +84496,21 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "sla_config",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "solicitacoes",
         "owner": "postgres",
         "parent": null,
@@ -87121,6 +87341,28 @@
         "schema": "public",
         "status": "enabled",
         "table": "signature_requests",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER a_fill_tenant_id BEFORE INSERT ON sla_config FOR EACH ROW EXECUTE FUNCTION fill_tenant_id_from_profile()",
+        "events": "INSERT",
+        "function": "public.fill_tenant_id_from_profile",
+        "level": "ROW",
+        "name": "a_fill_tenant_id",
+        "schema": "public",
+        "status": "enabled",
+        "table": "sla_config",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER update_sla_config_updated_at BEFORE UPDATE ON sla_config FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
+        "events": "UPDATE",
+        "function": "public.update_updated_at_column",
+        "level": "ROW",
+        "name": "update_sla_config_updated_at",
+        "schema": "public",
+        "status": "enabled",
+        "table": "sla_config",
         "timing": "BEFORE"
       },
       {

@@ -594,3 +594,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270111160000 | [webauthn_challenges_somente_servidor](migrations/20270111160000_webauthn_challenges_somente_servidor.sql) | 5 |
 | 20270111170000 | [saldo_so_com_mercadoria_aprovada](migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql) | 15 |
 | 20270111172000 | [uma_compra_por_item](migrations/20270111172000_uma_compra_por_item.sql) | 8 |
+| 20270112110000 | [sla_config_por_empresa](migrations/20270112110000_sla_config_por_empresa.sql) | 18 |
