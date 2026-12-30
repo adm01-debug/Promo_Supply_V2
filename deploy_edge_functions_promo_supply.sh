@@ -112,6 +112,9 @@ FUNCTIONS=(
   "erp-credential-encrypt"
   "receive-os-sync"
   "eventos-inbox"
+  # Portal do fornecedor: o convite e' gerado/aceito/revogado por esta edge (sem JWT, o
+  # convite e' a credencial). Sem esta linha o `--only` a recusa e o deploy nunca a publica.
+  "portal-fornecedor-convite"
   # Esvazia `outbox_entregas` do kit, chamada pelo cron `eventos-despachante-1min`.
   # Sem esta linha o `--only` a recusa e o deploy manual nunca a republica.
   "eventos-despachante"

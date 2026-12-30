@@ -119,7 +119,7 @@ describe('RN-34 · o que o Estoki apontou na ocorrencia', () => {
     // depois do RPC de encerrar; filtra a chamada que importa.
     const encerrarRpc = () => h.rpc.mock.calls.find((c: unknown[]) => c[0] === 'fechar_ocorrencia_fornecedor');
     await waitFor(() => expect(encerrarRpc()).toBeTruthy());
-    expect(encerrarRpc()[1]).toMatchObject({
+    expect(encerrarRpc()?.[1]).toMatchObject({
       p_ocorrencia_id: 'oc1',
       p_resolucao: 'reposição enviada',
       p_desfecho: 'reposicao',
