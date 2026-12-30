@@ -25,7 +25,6 @@ import { EnhancedBulkActionsBar, defaultBulkActions } from "@/components/compras
 import { type BulkItem, type BulkAction } from "@/components/compras/BulkOperationsPreview";
 import { toast } from "@/lib/feedbackToast";
 import { saudeDoPrazo } from "@/pages/pedidos/pedidosHelpers";
-import { selecaoTemExclusaoBloqueada } from "@/features/pedidos/exclusaoPedido";
 import { format } from "date-fns/format";
 import { usePedidos, usePedidosKPIs, type Pedido } from "@/features/pedidos";
 import { useSearchParams, useNavigate } from "react-router-dom";
