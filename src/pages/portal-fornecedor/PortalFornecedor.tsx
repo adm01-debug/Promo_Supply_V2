@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { format } from "date-fns/format";
-import { parseLocalDate } from "@/lib/dateUtils";
+import { formatDateBR, parseLocalDate } from "@/lib/dateUtils";
 import {
   Building2, Package, FileText, TrendingUp, Clock,
   CheckCircle, AlertTriangle, DollarSign, Eye, Search,
@@ -404,7 +403,7 @@ export default function PortalFornecedor() {
                                 </Badge>
                               </TableCell>
                               <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
-                                {format(new Date(ct.start_date), 'dd/MM/yy')} — {format(new Date(ct.end_date), 'dd/MM/yy')}
+                                {formatDateBR(ct.start_date, 'dd/MM/yy')} — {formatDateBR(ct.end_date, 'dd/MM/yy')}
                               </TableCell>
                               <TableCell className="text-right font-medium">{formatCurrency(ct.total_value)}</TableCell>
                             </TableRow>

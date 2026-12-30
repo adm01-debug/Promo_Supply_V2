@@ -36,7 +36,7 @@ import { isSameDay } from "date-fns/isSameDay";
 import { isToday } from "date-fns/isToday";
 import { addMonths } from "date-fns/addMonths";
 import { subMonths } from "date-fns/subMonths";
-import { differenceInDays } from "date-fns/differenceInDays";
+import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
 import { ptBR } from "date-fns/locale/pt-BR";
 import {
   type DeliveryEvent,
@@ -193,7 +193,7 @@ export function DeliveryCalendar() {
                 ) : (
                   upcomingDeliveries.map(event => {
                     const StatusIcon = statusConfig[event.status].icon;
-                    const daysUntil = differenceInDays(event.date, new Date());
+                    const daysUntil = differenceInCalendarDays(event.date, new Date());
                     return (
                       <button
                         key={event.id}

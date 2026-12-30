@@ -38,6 +38,9 @@ function banco(falhasDoMotor: number) {
         eq: () => ({
           maybeSingle: () => Promise.resolve({ data: tabela === "solicitacoes" && estado.solicitacoes > 0 ? linha : null, error: null }),
         }),
+        or: () => ({
+          order: () => Promise.resolve({ data: estado.solicitacoes > 0 ? [linha] : [], error: null }),
+        }),
       }),
       upsert: (row: Record<string, unknown>) => {
         if (tabela === "evento_inbox_erros") estado.errosAbertos.push(String(row.erro));
@@ -64,15 +67,15 @@ Deno.test("tarefa que falha derruba a entrega, e o reenvio cria a tarefa sem dup
   const b = banco(1);
   await assertRejects(() => enviar(b), Error, "motor fora");
   assertEquals(b.estado.errosAbertos, ["motor fora"]);
-  assertEquals(await enviar(b), { id: "sol-1", numero: "SOL-1", tarefa: "criada" });
-  assertEquals(await enviar(b), { id: "sol-1", numero: "SOL-1", tarefa: "ja_existia" });
+  assertEquals(await enviar(b), { id: "sol-1", numero: "SOL-1", ja_existia: true, tarefa: "criada" });
+  assertEquals(await enviar(b), { id: "sol-1", numero: "SOL-1", ja_existia: true, tarefa: "ja_existia" });
   assertEquals([b.estado.solicitacoes, b.estado.eventos.size], [1, 1]);
   assertEquals(b.estado.errosAbertos, []);
 });
 
 Deno.test("sem fabricado para comprar: a solicitacao entra e o motor nem e chamado", async () => {
   const b = banco(0);
-  const r = await enviar(b, { source: "promo_design", os_id: PEDIDO, os_number: "OS-1", produto: "Caneca", quantidade: 1, execucao: "interna" });
+  const r = await enviar(b, { source: "promo_design", os_id: PEDIDO, os_number: "OS-1", produto: "Caneca", quantidade: 1, execucao: "interna", champions_pedido_id: PEDIDO, champions_item_id: ITEM });
   assertEquals([r.tarefa, b.estado.chamadasAoMotor, b.estado.solicitacoes], ["sem_fabricado", 0, 1]);
 });
 
