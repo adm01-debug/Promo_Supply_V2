@@ -5185,6 +5185,7 @@ export type Database = {
       pedidos: {
         Row: {
           aprovador_id: string | null
+          arquivado_em: string | null
           codigo_rastreamento: string | null
           coleta_autorizada_em: string | null
           coleta_autorizada_por: string | null
@@ -5222,6 +5223,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           aprovador_id?: string | null
+          arquivado_em?: string | null
           codigo_rastreamento?: string | null
           coleta_autorizada_em?: string | null
           coleta_autorizada_por?: string | null
@@ -5258,6 +5260,7 @@ export type Database = {
         }
         Update: {
           aprovador_id?: string | null
+          arquivado_em?: string | null
           codigo_rastreamento?: string | null
           coleta_autorizada_em?: string | null
           coleta_autorizada_por?: string | null
@@ -6936,6 +6939,7 @@ export type Database = {
         Row: {
           anexos: Json | null
           aprovador_id: string | null
+          arquivado_em: string | null
           categoria_id: string | null
           centro_custo: string | null
           champions_item_id: string | null
@@ -6984,6 +6988,7 @@ export type Database = {
         Insert: {
           anexos?: Json | null
           aprovador_id?: string | null
+          arquivado_em?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
           champions_item_id?: string | null
@@ -7031,6 +7036,7 @@ export type Database = {
         Update: {
           anexos?: Json | null
           aprovador_id?: string | null
+          arquivado_em?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
           champions_item_id?: string | null
