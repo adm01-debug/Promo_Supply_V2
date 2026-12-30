@@ -13,7 +13,7 @@ CREATE TABLE IF NOT EXISTS public.sla_config (
 ALTER TABLE public.sla_config ENABLE ROW LEVEL SECURITY;
 
 REVOKE ALL ON public.sla_config FROM PUBLIC, anon, authenticated;
-GRANT SELECT, INSERT, UPDATE, DELETE ON public.sla_config TO authenticated;
+GRANT SELECT, INSERT, UPDATE ON public.sla_config TO authenticated;
 GRANT ALL ON public.sla_config TO service_role;
 
 DROP TRIGGER IF EXISTS a_fill_tenant_id ON public.sla_config;
@@ -36,8 +36,17 @@ CREATE POLICY sla_config_select_grupo ON public.sla_config
   USING (public.tenant_in_my_group(tenant_id));
 
 DROP POLICY IF EXISTS sla_config_escrita_gestao ON public.sla_config;
-CREATE POLICY sla_config_escrita_gestao ON public.sla_config
-  FOR ALL TO authenticated
+-- Configuracao se troca, nao se apaga: sem FOR ALL e sem DELETE para quem esta logado.
+CREATE POLICY sla_config_insere_gestao ON public.sla_config
+  FOR INSERT TO authenticated
+  WITH CHECK (
+    public.tenant_in_my_group(tenant_id)
+    AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
+      OR public.has_role((SELECT auth.uid()), 'coordinator'::public.app_role))
+  );
+DROP POLICY IF EXISTS sla_config_altera_gestao ON public.sla_config;
+CREATE POLICY sla_config_altera_gestao ON public.sla_config
+  FOR UPDATE TO authenticated
   USING (
     public.tenant_in_my_group(tenant_id)
     AND (public.has_role((SELECT auth.uid()), 'admin'::public.app_role)
@@ -60,8 +69,12 @@ BEGIN
   IF has_table_privilege('authenticated', 'public.sla_config', 'TRUNCATE') THEN
     RAISE EXCEPTION 'sla_config com TRUNCATE para authenticated';
   END IF;
-  IF (SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'sla_config') <> 3 THEN
-    RAISE EXCEPTION 'sla_config sem as 3 politicas esperadas';
+  IF (SELECT count(*) FROM pg_policies WHERE schemaname = 'public' AND tablename = 'sla_config') <> 4 THEN
+    RAISE EXCEPTION 'sla_config sem as 4 politicas esperadas';
+  END IF;
+  -- Configuracao se troca, nao se apaga: quem esta logado nao pode DELETE.
+  IF has_table_privilege('authenticated', 'public.sla_config', 'DELETE') THEN
+    RAISE EXCEPTION 'sla_config permite apagar configuracao';
   END IF;
   IF (SELECT count(*) FROM pg_trigger WHERE tgrelid = 'public.sla_config'::regclass AND NOT tgisinternal) <> 2 THEN
     RAISE EXCEPTION 'sla_config sem os 2 gatilhos esperados';
