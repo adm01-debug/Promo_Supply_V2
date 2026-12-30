@@ -44,7 +44,7 @@ export const DadosSchema = z.object({
 }).passthrough();
 
 /** Recusas de negocio do banco: 422 (reenviar nao conserta). */
-export const RECUSAS = ['pedido_desconhecido', 'ocorrencia_sem_id', 'ocorrencia_sem_motivo', 'origem_invalida'];
+export const RECUSAS = ['pedido_desconhecido', 'ocorrencia_sem_id', 'ocorrencia_sem_motivo', 'origem_invalida', 'ocorrencia_de_outra_ordem'];
 
 export interface ResultadoOcorrencia {
   repetido: boolean;
