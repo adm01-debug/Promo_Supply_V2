@@ -6957,6 +6957,7 @@ export type Database = {
           observacoes: string | null
           organization_id: string | null
           origem_sistema: string | null
+          papel_compra: string
           personalizacao: Json | null
           pim_product_id: string | null
           pim_variant_id: string | null
@@ -7004,6 +7005,7 @@ export type Database = {
           observacoes?: string | null
           organization_id?: string | null
           origem_sistema?: string | null
+          papel_compra?: string
           personalizacao?: Json | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
@@ -7050,6 +7052,7 @@ export type Database = {
           observacoes?: string | null
           organization_id?: string | null
           origem_sistema?: string | null
+          papel_compra?: string
           personalizacao?: Json | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
