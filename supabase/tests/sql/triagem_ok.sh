@@ -18,6 +18,10 @@ ROLLBACK_OC="$RAIZ/supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_re
 # E354: encerrar a ocorrencia usa a mesma conta da triagem.
 MIG_SALDO="$RAIZ/supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
 ROLLBACK_SALDO="$RAIZ/supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
+MIG_ENCERRA="$RAIZ/supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql"
+ROLLBACK_ENCERRA="$RAIZ/supabase/rollbacks/20270111180000_revert_compra_encerrada_e_quantidade.sql"
+MIG_RESOLVIDA="$RAIZ/supabase/migrations/20270111190000_ocorrencia_resolvida.sql"
+ROLLBACK_RESOLVIDA="$RAIZ/supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql"
 MIG3="$RAIZ/supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql"
 ROLLBACK3="$RAIZ/supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
 
@@ -148,6 +152,36 @@ psql_ -c "create database triagem_nova template postgres"
 psql_ -d triagem_nova -c "truncate public.evento_inbox cascade"
 psql_ -d triagem_nova -f "$AQUI/triagem_ok.test.sql"
 psql_ -f "$AQUI/saldo_com_mercadoria_aprovada.test.sql"
+echo "--- compra encerrada com menos pecas (numa copia do banco), aplicada duas vezes"
+psql_ -c "create database encerra template postgres"
+psql_ -d encerra -f "$AQUI/compra_encerrada.stub.sql"
+aplicar_ -d encerra "$MIG_ENCERRA"
+aplicar_ -d encerra "$MIG_ENCERRA"
+psql_ -d encerra -f "$AQUI/compra_encerrada.test.sql"
+psql_ -d encerra -f "$AQUI/saldo_com_mercadoria_aprovada.test.sql"
+psql_ -d encerra -c "truncate public.evento_inbox cascade"
+psql_ -d encerra -f "$AQUI/triagem_ok.test.sql"
+psql_ -d encerra -f "$AQUI/ocorrencia_resolvida.stub.sql"
+aplicar_ -d encerra "$MIG_RESOLVIDA"
+aplicar_ -d encerra "$MIG_RESOLVIDA"
+psql_ -d encerra -f "$AQUI/ocorrencia_resolvida.test.sql"
+echo "--- o valor devido em qualquer ordem de chegada"
+psql_ -d encerra -f "$AQUI/ocorrencia_qualquer_ordem.test.sql"
+echo "--- aprovacao, descontos, aviso com zero e encerramento ao mesmo tempo (numa copia do banco)"
+psql_ -c "create database junto template encerra"
+psql_ -d junto -f "$AQUI/ocorrencia_ao_mesmo_tempo.sql"
+junto_() { psql_ -d junto -At -c "select prova.$1" >/dev/null 2>"$TMP/junto.$2"; }
+for n in 1 2 3 4 5 6 7 8; do
+  psql_ -d junto -c "select prova.comeca('J$n')" >/dev/null
+  junto_ "aprova('J$n')" 1 & junto_ "zera('J$n')" 2 & junto_ "desconta('J$n-T1', 50)" 3 & junto_ "desconta('J$n-T9', 30)" 4 & wait
+  junto_ "encerra('J$n')" 5 & junto_ "encerra('J$n')" 6 & wait
+  if grep -hv 'compra_ja_encerrada\|^CONTEXT\|^PL/pgSQL\|^SQL ' "$TMP"/junto.[1-6] | grep .; then echo "rodada $n: erro que nao devia"; exit 1; fi
+  psql_ -d junto -c "select prova.confere('J$n', 850)" >/dev/null
+done
+psql_ -d encerra -f "$AQUI/compra_encerrada.test.sql"
+aplicar_ -d encerra "$ROLLBACK_RESOLVIDA"
+aplicar_ -d encerra "$ROLLBACK_ENCERRA"
+psql_ -d encerra -f "$AQUI/saldo_com_mercadoria_aprovada.test.sql"
 echo "--- duas ocorrencias da mesma ordem encerradas ao mesmo tempo (numa copia do banco)"
 psql_ -c "create database dupla template postgres"
 psql_ -d dupla >/dev/null <<'SQL'
