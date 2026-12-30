@@ -1,13 +1,38 @@
 {
-  "carried": [],
+  "carried": [
+    "api.storage_config",
+    "api.network_restrictions",
+    "api.ssl_enforcement",
+    "api.backups"
+  ],
   "entrada": "README.md",
   "erros": [
     {
-      "error": "HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/config/storage",
+      "section": "api.storage_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/network-restrictions",
+      "section": "api.network_restrictions"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
+      "section": "api.ssl_enforcement"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
       "section": "api.custom_hostname"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/database/backups",
+      "section": "api.backups"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/health?services=auth,db,pooler,realtime,rest,storage",
+      "section": "api.health"
     }
   ],
-  "gerado_em": "2026-12-29T23:17:01Z",
+  "gerado_em": "2026-12-30T00:37:22Z",
   "gerador": "scripts/supabase_snapshot/snapshot.py",
   "produtor": "supabase-snapshot"
 }

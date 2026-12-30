@@ -60,6 +60,7 @@
 | 42 | `vendedor_nome` | `text` | sim |  |  | Nome do vendedor que fechou o pedido (RB-071; Promo Champions). |
 | 43 | `vendedor_email` | `text` | sim |  |  | E-mail do vendedor em minusculas (RB-071; Promo Champions). |
 | 44 | `personalizacao` | `jsonb` | sim |  |  | Personalizacao estruturada do item (RB-071): tecnica, cor, local, quantidade_personalizada, gravacoes[]. |
+| 45 | `papel_compra` | `text` | não | `'principal'::text` |  | O que se compra para o item do pedido: principal (o produto) ou gravacao (so a gravacao feita fora, com o produto liso comprado a parte). |
 
 
 ## Constraints
@@ -73,6 +74,7 @@
 | solicitacoes_grupo_producao_check | CHECK | `CHECK (grupo_producao IS NULL OR (grupo_producao = ANY (ARRAY['pronta_entrega_liso'::text, 'fabricado_liso'::text, 'fabricado_personalizado'::text, 'gravacao_externa'::text])))` |  |  | sim |
 | solicitacoes_organization_id_fkey | FOREIGN KEY | `FOREIGN KEY (organization_id) REFERENCES organizations(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | solicitacoes_origem_sistema_check | CHECK | `CHECK (origem_sistema IS NULL OR (origem_sistema = ANY (ARRAY['promo_design'::text, 'promo_champions'::text])))` |  |  | sim |
+| solicitacoes_papel_compra_check | CHECK | `CHECK (papel_compra = ANY (ARRAY['principal'::text, 'gravacao'::text]))` |  |  | sim |
 | solicitacoes_personalizacao_objeto | CHECK | `CHECK (personalizacao IS NULL OR jsonb_typeof(personalizacao) = 'object'::text)` |  |  | sim |
 | solicitacoes_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | solicitacoes_prioridade_check | CHECK | `CHECK (prioridade = ANY (ARRAY['baixa'::text, 'media'::text, 'alta'::text, 'urgente'::text]))` |  |  | sim |
@@ -115,6 +117,7 @@
 | idx_solicitacoes_tenant_priority | btree | tenant_id, prioridade | não | sim |  | `CREATE INDEX idx_solicitacoes_tenant_priority ON public.solicitacoes USING btree (tenant_id, prioridade)` |
 | idx_solicitacoes_vendedor_email | btree | vendedor_email | não | sim | `(vendedor_email IS NOT NULL)` | `CREATE INDEX idx_solicitacoes_vendedor_email ON public.solicitacoes USING btree (vendedor_email) WHERE (vendedor_email IS NOT NULL)` |
 | solicitacoes_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX solicitacoes_pkey ON public.solicitacoes USING btree (id)` |
+| uq_solicitacoes_item_papel | btree | champions_item_id, papel_compra | sim | sim | `(champions_item_id IS NOT NULL)` | `CREATE UNIQUE INDEX uq_solicitacoes_item_papel ON public.solicitacoes USING btree (champions_item_id, papel_compra) WHERE (champions_item_id IS NOT NULL)` |
 | uq_solicitacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  | `CREATE UNIQUE INDEX uq_solicitacoes_tenant_numero ON public.solicitacoes USING btree (tenant_id, numero)` |
 
 

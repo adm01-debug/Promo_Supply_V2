@@ -11,7 +11,7 @@ declare
   v_dia date;
   v_limite date;
 begin
-  if new.prazo is not null or new.regra_id is null then
+  if new.regra_id is null then
     return new;
   end if;
   select r.prazo_dias_uteis into v_dias
@@ -20,11 +20,18 @@ begin
   if v_dias is null then
     return new;
   end if;
-  v_agora := now() at time zone c_fuso;
-  -- So na prova (e076): relogio empurrado para depois das 18:00, para a prova
-  -- nao depender da hora em que o CI roda. Fora dela a configuracao nao existe.
-  if coalesce(current_setting('supplyprova.r17_adiado', true), '') = 'sim' then
-    v_agora := v_agora::date + time '18:30';
+  -- `supplyprova.agora` so existe na prova (e076), para ela nao depender da hora em que roda.
+  v_agora := coalesce(nullif(current_setting('supplyprova.agora', true), '')::timestamp,
+                      now() at time zone c_fuso);
+
+  if v_dias = 0 and v_agora::time > time '17:00' and public.tarefas_eh_dia_util(v_agora::date) then
+    v_dia := public.tarefas_proximo_dia_util(v_agora::date + 1, public.tarefas_feriados_do_espelho());
+    new.prazo := (v_dia + time '12:00') at time zone c_fuso;
+    return new;
+  end if;
+
+  if new.prazo is not null then
+    return new;
   end if;
   -- Fim do expediente do dia util corrente. Depois das 18:00 o expediente ja
   -- acabou: o relogio anda UM dia util (nunca dois).

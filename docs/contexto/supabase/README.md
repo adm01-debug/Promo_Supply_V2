@@ -20,17 +20,17 @@ Gerado automaticamente a cada hora pelo workflow `contexto` (job `banco`). **Nã
 | categoria | quantidade |
 |---|---|
 | tabelas | 181 |
-| colunas | 2269 |
+| colunas | 2270 |
 | views | 13 |
 | functions | 351 |
 | triggers | 259 |
 | policies (RLS) | 428 |
-| índices | 696 |
+| índices | 697 |
 | tipos/enums | 18 |
 | extensões | 9 |
 | cron jobs | 48 |
 | filas pgmq | 0 |
-| migrations | 587 |
+| migrations | 589 |
 | buckets | 5 |
 | edge functions | 50 |
 | webhooks | 0 |
@@ -91,6 +91,13 @@ Cada fonte é atualizada independentemente; referências anteriores não comprov
 
 ## ⚠️ Problemas na última coleta
 
+Seções reaproveitadas da coleta anterior: `api.storage_config`, `api.network_restrictions`, `api.ssl_enforcement`, `api.backups`.
+
 | seção | erro |
 |---|---|
-| api.custom_hostname | HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname |
+| api.storage_config | HTTP 502 em /projects/lmypcdfsrgfftzhxawao/config/storage |
+| api.network_restrictions | HTTP 502 em /projects/lmypcdfsrgfftzhxawao/network-restrictions |
+| api.ssl_enforcement | HTTP 502 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement |
+| api.custom_hostname | HTTP 502 em /projects/lmypcdfsrgfftzhxawao/custom-hostname |
+| api.backups | HTTP 502 em /projects/lmypcdfsrgfftzhxawao/database/backups |
+| api.health | HTTP 502 em /projects/lmypcdfsrgfftzhxawao/health?services=auth,db,pooler,realtime,rest,storage |

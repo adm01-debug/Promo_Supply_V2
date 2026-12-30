@@ -2,6 +2,15 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 00:37 UTC
+
+- **colunas** adicionado (1): `public.solicitacoes.papel_compra`
+- **constraints** adicionado (1): `public.solicitacoes.solicitacoes_papel_compra_check`
+- **edge functions** alterado (1): `receive-os-sync`
+- **functions** alterado (3): `public.supply_tarefa_prazo_dias_uteis()`, `public.tarefas_eh_dia_util(p_data date)`, `public.tarefas_feriados_do_espelho(p_uf text, p_cidade text)`
+- **indexes** adicionado (1): `public.uq_solicitacoes_item_papel`
+- **migrations** adicionado (2): `20270110130000_prazo_os_fechada_no_fim_do_dia`, `20270111172000_uma_compra_por_item`
+
 ## 2026-12-29 16:51 UTC
 
 - **edge functions** alterado (27): `dependency-health`, `eventos-despachante`, `eventos-inbox`, `migrate-storage-paths`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy`, `system-simulation`, `tarefas-api`, `tarefas-inbox`, `telemetry`, `webauthn-authenticate`, `webauthn-register`, `workflow-engine`, `xbz-proxy`

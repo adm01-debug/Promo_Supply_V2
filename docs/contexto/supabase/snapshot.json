@@ -653,15 +653,15 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798559850365,
+        "updated_at": 1798590901673,
         "verify_jwt": false,
-        "version": 150
+        "version": 153
       },
       {
         "created_at": 1785935914012,
@@ -1023,7 +1023,12 @@
     },
     "url": "https://lmypcdfsrgfftzhxawao.supabase.co"
   },
-  "carried": [],
+  "carried": [
+    "api.storage_config",
+    "api.network_restrictions",
+    "api.ssl_enforcement",
+    "api.backups"
+  ],
   "db": {
     "columns": [
       {
@@ -20241,6 +20246,19 @@
         "type": "jsonb"
       },
       {
+        "comment": "O que se compra para o item do pedido: principal (o produto) ou gravacao (so a gravacao feita fora, com o produto liso comprado a parte).",
+        "default": "'principal'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "papel_compra",
+        "nullable": false,
+        "position": 45,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -39102,6 +39120,23 @@
       },
       {
         "columns": [
+          "papel_compra"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (papel_compra = ANY (ARRAY['principal'::text, 'gravacao'::text]))",
+        "name": "solicitacoes_papel_compra_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "personalizacao"
         ],
         "deferrable": false,
@@ -55256,7 +55291,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "5255f1a15da4b1ea",
+        "definition_sha": "06009f43fd55ae87",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -56357,6 +56392,7 @@
           "code_total_files": 4,
           "cron": [],
           "db": [
+            "public.supply_tarefa_prazo_dias_uteis",
             "public.tarefas_horas_uteis_entre",
             "public.tarefas_prazo_horas_uteis",
             "public.tarefas_varrer_atrasos",
@@ -56446,6 +56482,7 @@
           "code_total_files": 2,
           "cron": [],
           "db": [
+            "public.supply_tarefa_prazo_dias_uteis",
             "public.tarefas_prazo_da_regra"
           ],
           "triggers": [],
@@ -70288,6 +70325,21 @@
       },
       {
         "columns": [
+          "champions_item_id",
+          "papel_compra"
+        ],
+        "definition": "CREATE UNIQUE INDEX uq_solicitacoes_item_papel ON public.solicitacoes USING btree (champions_item_id, papel_compra) WHERE (champions_item_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "uq_solicitacoes_item_papel",
+        "predicate": "(champions_item_id IS NOT NULL)",
+        "schema": "public",
+        "table": "solicitacoes"
+      },
+      {
+        "columns": [
           "tenant_id",
           "numero"
         ],
@@ -76849,10 +76901,22 @@
         "version": "20270110120000"
       },
       {
+        "name": "prazo_os_fechada_no_fim_do_dia",
+        "statements": 1,
+        "statements_sha": "9db1d2d7e32054f1",
+        "version": "20270110130000"
+      },
+      {
         "name": "saldo_so_com_mercadoria_aprovada",
         "statements": 15,
         "statements_sha": "806a45428c7d6756",
         "version": "20270111170000"
+      },
+      {
+        "name": "uma_compra_por_item",
+        "statements": 8,
+        "statements_sha": "39bc0402d114e55e",
+        "version": "20270111172000"
       }
     ],
     "policies": [
@@ -88631,8 +88695,28 @@
   },
   "errors": [
     {
-      "error": "HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/config/storage",
+      "section": "api.storage_config"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/network-restrictions",
+      "section": "api.network_restrictions"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
+      "section": "api.ssl_enforcement"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
       "section": "api.custom_hostname"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/database/backups",
+      "section": "api.backups"
+    },
+    {
+      "error": "HTTP 502 em /projects/lmypcdfsrgfftzhxawao/health?services=auth,db,pooler,realtime,rest,storage",
+      "section": "api.health"
     }
   ],
   "format_version": 2

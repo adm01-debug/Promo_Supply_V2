@@ -488,6 +488,7 @@ Uso e tamanho em `stats.md`.
 | public.solicitacoes | idx_solicitacoes_tenant_priority | btree | tenant_id, prioridade | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_vendedor_email | btree | vendedor_email | não | sim | `(vendedor_email IS NOT NULL)` |
 | public.solicitacoes | solicitacoes_pkey | btree | id | sim | sim |  |
+| public.solicitacoes | uq_solicitacoes_item_papel | btree | champions_item_id, papel_compra | sim | sim | `(champions_item_id IS NOT NULL)` |
 | public.solicitacoes | uq_solicitacoes_tenant_numero | btree | tenant_id, numero | sim | sim |  |
 | public.sourcing_awards | idx_sourcing_awards_approved_by | btree | approved_by | não | sim |  |
 | public.sourcing_awards | idx_sourcing_awards_event_id | btree | event_id | não | sim |  |
