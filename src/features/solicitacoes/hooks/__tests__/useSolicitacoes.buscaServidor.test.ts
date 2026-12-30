@@ -10,6 +10,7 @@ const criarBuilder = () => {
   builder.select = encadear;
   builder.order = encadear;
   builder.range = encadear;
+  builder.is = encadear;
   builder.gte = encadear;
   builder.lte = encadear;
   builder.eq = encadear;

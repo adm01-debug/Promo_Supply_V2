@@ -136,6 +136,8 @@ async function fetchPedidosData(userId: string | undefined, tenantId: string | n
     `, { count: 'exact' })
     .order('created_at', { ascending: false })
     .eq('organization_id', tenantId)
+    // Etapa E181: arquivado sai da lista padrao, mas continua no banco.
+    .is('arquivado_em', null)
     .range(from, to);
 
   if (filters?.status && filters.status !== 'todos') {
@@ -413,6 +415,41 @@ export function usePedidos(filters?: PedidoFilters) {
     }
   }, [pedidos, queryClient]);
 
+  /**
+   * Arquiva pedidos em vez de apaga-los (etapa E181).
+   *
+   * Excluir em massa pedido era perda silenciosa: pedido_itens e
+   * receiving_checklists caem em CASCADE, devolucoes ficam sem vinculo e o
+   * cancelado perde o motivo. Arquivar some da lista padrao sem apagar nada.
+   */
+  const bulkArquivar = useCallback(async (ids: string[]) => {
+    try {
+      const { data, error } = await supabase
+        .from('pedidos')
+        .update({ arquivado_em: new Date().toISOString() } as Database['public']['Tables']['pedidos']['Update'])
+        .in('id', ids)
+        .is('arquivado_em', null)
+        .select('id');
+      if (error) throw error;
+      const arquivados = data?.length ?? 0;
+      if (arquivados > 0) queryClient.invalidateQueries({ queryKey: ['pedidos'] });
+      if (arquivados === 0) {
+        logger.error('Nenhum pedido arquivado: 0 linhas afetadas (RLS)', { ids });
+        toast.error('Nenhum pedido foi arquivado: sem permissao para alterar estes pedidos.');
+        return false;
+      }
+      if (arquivados < ids.length) {
+        toast.warning(`${arquivados} de ${ids.length} pedido(s) arquivado(s). Os demais ja estavam arquivados ou fora do seu alcance.`);
+        return false;
+      }
+      toast.success(`${arquivados} pedido(s) arquivado(s)!`);
+      return true;
+    } catch (err: unknown) {
+      const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
+      toast.error('Erro ao arquivar: ' + msg);
+      return false;
+    }
+  }, [queryClient]);
   // Bulk delete
   const bulkDelete = useCallback(async (ids: string[]) => {
     let comChecklist: Set<string>;
@@ -512,6 +549,7 @@ export function usePedidos(filters?: PedidoFilters) {
     updatePedido,
     updateStatus,
     bulkUpdateStatus,
+    bulkArquivar,
     bulkDelete,
     deletePedido,
   };
