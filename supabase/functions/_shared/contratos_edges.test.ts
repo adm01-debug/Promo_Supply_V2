@@ -147,6 +147,10 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
     payload: { action: "start", email: "comprador@promobrindes.com" },
     obrigatorios: ["action", "email"],
   },
+  "portal-fornecedor-convite": {
+    payload: { acao: "criar", invitation_id: UUID },
+    obrigatorios: ["acao", "invitation_id"],
+  },
   "webauthn-register": {
     payload: { action: "start", email: "comprador@promobrindes.com" },
     obrigatorios: ["action", "email"],
