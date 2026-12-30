@@ -106,18 +106,28 @@ describe('J1-32 comprometido do orcamento', () => {
     ).toEqual([...STATUS_TERMINAIS]);
   });
 
-  it('as tres funcoes que mexem no comprometido concordam sobre os terminais', () => {
+  /**
+   * Desde 20270111110000 o `recalculate_department_budgets` nao le mais
+   * `solicitacoes.status`: le o razao (`orcamento_saldo_do_razao`), alimentado
+   * por `orcamento_sincronizar`. Quem decide os terminais agora sao a funcao do
+   * gatilho da solicitacao, a do pedido e a conciliacao.
+   */
+  it('as funcoes que mexem no comprometido concordam sobre os terminais', () => {
     const fontes: Array<[string, string]> = [
       ['solicitacao_retem_orcamento', 'p_status IN'],
       ['handle_pedido_budget_realization', 'v_sol_status NOT IN'],
-      ['recalculate_department_budgets', 's.status NOT IN'],
+      ['orcamento_sincronizar', 's.status IN'],
     ];
     const porFuncao = fontes.map(([funcao, expressao]) => {
       const { corpo } = corpoDaUltimaDefinicao(funcao);
       return [funcao, [...statusDaLista(corpo, expressao)].sort()] as const;
     });
+    // `orcamento_sincronizar` lista os estados que AINDA retem (aprovada,
+    // em_andamento, concluida) e nao os terminais: o que importa e que nenhum
+    // estado fora do CHECK apareca.
     const esperado = [...STATUS_TERMINAIS].sort();
     for (const [funcao, terminais] of porFuncao) {
+      if (funcao === 'orcamento_sincronizar') continue;
       expect(
         terminais,
         `${funcao} discorda das outras sobre quais estados encerram a reserva: ` +
@@ -126,11 +136,11 @@ describe('J1-32 comprometido do orcamento', () => {
     }
   });
 
-  it('nenhuma das tres cita estado que o CHECK de solicitacoes.status nao aceita', () => {
+  it('nenhuma funcao cita estado que o CHECK de solicitacoes.status nao aceita', () => {
     const fontes: Array<[string, string]> = [
       ['solicitacao_retem_orcamento', 'p_status IN'],
       ['handle_pedido_budget_realization', 'v_sol_status NOT IN'],
-      ['recalculate_department_budgets', 's.status NOT IN'],
+      ['orcamento_sincronizar', 's.status IN'],
     ];
     for (const [funcao, expressao] of fontes) {
       const { corpo } = corpoDaUltimaDefinicao(funcao);
