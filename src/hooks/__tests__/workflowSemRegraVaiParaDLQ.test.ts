@@ -25,7 +25,6 @@ const ler = (rel: string) => readFileSync(resolve(process.cwd(), rel), "utf-8");
 
 describe("QA-073/074 -- compra sem regra nao some sem rastro", () => {
   const hook = ler("src/hooks/useApprovalWorkflow.ts");
-  const solicitacoes = ler("src/features/solicitacoes/hooks/useSolicitacoes.ts");
   const migration = ler("supabase/migrations/20270111173000_alcada_de_compra_por_papel.sql");
 
   it("a tela pede ao banco que abra o fluxo em vez de montar a alcada", () => {

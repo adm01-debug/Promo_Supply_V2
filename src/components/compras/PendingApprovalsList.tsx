@@ -57,9 +57,6 @@ import { useApprovalNotifications } from "@/hooks/useApprovalNotifications";
 import { useApprovalWorkflow, type ApprovalStep, type ApprovalWorkflowWithRelations } from "@/hooks/useApprovalWorkflow";
 import { toast } from "@/lib/feedbackToast";
 import { useAuth } from "@/features/auth";
-import { resolverTenantId } from "@/lib/tenant";
-import { supabase } from "@/integrations/supabase/client";
-import { logger } from "@/lib/logger";
 import { useCallbackSemAlcada } from "@/hooks/useAlcadaSemRegra";
 import { AVISO_PEDIDO_PROPRIO, ehPedidoProprio } from "@/features/aprovacoes/pedidoProprio";
 import {
@@ -114,7 +111,7 @@ export const PendingApprovalsList = () => {
   const [sortBy, setSortBy] = useState<SortOption>('prazo');
   const [filterStatus, setFilterStatus] = useState<FilterStatus>('all');
   const [loading, setLoading] = useState(false);
-  const { user, organizationId, tenantId } = useAuth();
+  const { user, organizationId } = useAuth();
   const { reprocessarSemAprovador } = useCallbackSemAlcada();
   const [reprocessando, setReprocessando] = useState(false);
 
