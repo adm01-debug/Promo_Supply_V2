@@ -2946,7 +2946,7 @@
     {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "aplicada_em": null,
-      "sha256": "946f2dd519bd3a3d9bbba0717d2e623ae889186444e7ab12a5e48e0cfdf2ff05"
+      "sha256": "e0c17206346a46b32f03abb78298080439b57a3aefd7f631089e4a31b769ff78"
     },
     {
       "arquivo": "20270111172000_uma_compra_por_item.sql",
