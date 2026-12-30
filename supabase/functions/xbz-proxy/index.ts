@@ -25,6 +25,13 @@ import {
 } from "../_shared/xbz_auth.ts";
 import { encryptSecret } from "../_shared/xbz_crypto.ts";
 import { mascararPortador, montarPortador } from "../_shared/xbz_portador.ts";
+import {
+  algumPedidoGerado,
+  bloqueioGerarPedidos,
+  DEDUP_INCERTO_SEGUNDOS,
+  itemConfirmado,
+  listaDoCarrinho,
+} from "../_shared/xbz_carrinho.ts";
 import { ehErroDeContrato, erroCorpoNaoEJson, respostaDeContrato } from "../_shared/contrato_erro.ts";
 import { headersDeContrato, validarContratoVersionado } from "../_shared/contrato_versao.ts";
 import { XbzProxyContratoVersionado } from "../_shared/contracts.ts";
@@ -92,9 +99,6 @@ const ACTION_LIMITS: Record<string, { maxRequests: number; windowSeconds: number
   login: { maxRequests: 20, windowSeconds: 60 },
 };
 const DEFAULT_LIMIT = { maxRequests: 60, windowSeconds: 60 };
-
-/** Janela de deduplicação para geração de pedidos (double-submit / retry). */
-const GERAR_PEDIDOS_DEDUP_SECONDS = 30;
 
 interface Body {
   action?: string;
@@ -287,7 +291,9 @@ async function handleAction(
   if (cartReads[action]) {
     requireRole(caller, READ_ROLES);
     if (action.startsWith("carrinho")) requirePortalPermission(creds, "WebCarrinhoVisualizar");
-    return ok(await xbzCarrinhoGet(cartReads[action], portal), requestId, cors);
+    const result = await xbzCarrinhoGet(cartReads[action], portal);
+    if (action === "carrinhoListar") result.data = listaDoCarrinho(result.data);
+    return ok(result, requestId, cors);
   }
 
   // --- Escritas ---
@@ -312,7 +318,12 @@ async function handleAction(
         result = await xbzCarrinhoWrite("CarrinhoItemLancar", "POST", portal, {
           ProdutoId: produtoId,
           Quantidade: quantidade,
+          // Entra sem marca de envio: `GerarPedidos` só emite item marcado.
+          GerarPedido: 0,
         });
+        if (!itemConfirmado(result.data)) {
+          throw new XbzError(502, "A XBZ não confirmou o item. Confira o carrinho antes de repetir.");
+        }
         break;
       }
       case "itemAlterar":
@@ -354,22 +365,22 @@ async function handleAction(
         }
         // Deduplicação: evita que double-click / retry de rede gere o pedido
         // duas vezes na XBZ (operação sem idempotency key do lado deles).
-        const since = new Date(Date.now() - GERAR_PEDIDOS_DEDUP_SECONDS * 1000).toISOString();
+        const since = new Date(Date.now() - DEDUP_INCERTO_SEGUNDOS * 1000).toISOString();
         const { data: recent } = await admin
           .from("xbz_carrinho_log")
-          .select("id")
+          .select("success, response_status, created_at")
           .eq("tenant_id", caller.tenantId)
           .eq("action", "gerarPedidos")
-          .eq("success", true)
-          .gte("created_at", since)
-          .limit(1);
-        if (recent && recent.length > 0) {
+          .gte("created_at", since);
+        const bloqueio = bloqueioGerarPedidos(recent ?? [], Date.now());
+        if (bloqueio) throw new XbzError(409, bloqueio);
+        result = await xbzCarrinhoWrite("GerarPedidos", "PUT", portal);
+        if (!algumPedidoGerado(result.data)) {
           throw new XbzError(
-            409,
-            "Um pedido já foi gerado há poucos segundos. Confira a aba Pedidos antes de tentar novamente.",
+            502,
+            "A XBZ não confirmou nenhum pedido gerado. Confira a aba Pedidos e o carrinho antes de repetir.",
           );
         }
-        result = await xbzCarrinhoWrite("GerarPedidos", "PUT", portal);
         break;
       }
 

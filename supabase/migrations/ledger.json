@@ -2939,6 +2939,11 @@
       "sha256": "b4c13c1663658681c6308b6a123db6b49875a159613e14c4c4d943c759276507"
     },
     {
+      "arquivo": "20270111090000_xbz_api_write.sql",
+      "aplicada_em": null,
+      "sha256": "691763fbb959cd298b3c41d4cebf4414c14a25399e7ec1e6557d6a12e2351d97"
+    },
+    {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "aplicada_em": null,
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
