@@ -177,7 +177,7 @@ BEGIN
   -- 1. O comprador abre a solicitacao, logado.
   PERFORM set_config('request.jwt.claim.sub', v_comprador::text, true);
   PERFORM set_config('request.jwt.claim.role', 'authenticated', true);
-  SET LOCAL ROLE authenticated;
+  SET ROLE authenticated;
   INSERT INTO public.solicitacoes (titulo, solicitante_id, tenant_id, valor_total)
   VALUES ('camisetas para campanha', v_comprador, v_tenant, 8000)
   RETURNING id INTO v_sol;
@@ -194,7 +194,7 @@ BEGIN
   VALUES (v_sol, 8000, 1, v_tenant) RETURNING id INTO v_wf;
 
   PERFORM set_config('request.jwt.claim.sub', v_aprovador::text, true);
-  SET LOCAL ROLE authenticated;
+  SET ROLE authenticated;
   BEGIN
     INSERT INTO public.approval_steps (workflow_id, etapa, aprovador_id, tenant_id)
     VALUES (v_wf, 1, v_aprovador, v_tenant);
@@ -218,7 +218,7 @@ BEGIN
 
   -- 3. O comprador emite a compra; a solicitacao passa a em_andamento.
   PERFORM set_config('request.jwt.claim.sub', v_comprador::text, true);
-  SET LOCAL ROLE authenticated;
+  SET ROLE authenticated;
   INSERT INTO public.pedidos (numero, solicitacao_id, fornecedor_id, valor_total, comprador_id, tenant_id)
   VALUES ('OC-TESTE-1', v_sol, v_fornecedor, 8000, v_comprador, v_tenant)
   RETURNING id INTO v_ped;
@@ -233,10 +233,12 @@ BEGIN
   END IF;
 
   -- 4. Trava: o mesmo fornecedor, a mesma solicitacao, sem aprovacao, nao compra.
+  --    A solicitacao da trava nasce antes de assumir o papel de comprador: a policy
+  --    de escrita dela exige admin/coordinator, e quem abre pedido e o buyer.
   INSERT INTO public.solicitacoes (titulo, solicitante_id, tenant_id, valor_total)
   VALUES ('segunda compra sem aprovacao', v_comprador, v_tenant, 5000) RETURNING id INTO v_sol;
   PERFORM set_config('request.jwt.claim.sub', v_comprador::text, true);
-  SET LOCAL ROLE authenticated;
+  SET ROLE authenticated;
   BEGIN
     INSERT INTO public.pedidos (numero, solicitacao_id, fornecedor_id, valor_total, comprador_id, tenant_id)
     VALUES ('OC-TESTE-2', v_sol, v_fornecedor, 5000, v_comprador, v_tenant);
