@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "64ce6c8d4307fc231c10118b3c14bdfdfac0728a",
+  "commit": "ce90a10f85054715f6dfe0cbc9b1154fe40fa2fa",
   "branch": "main",
-  "data_commit": "2026-12-30T17:27:45-03:00",
+  "data_commit": "2026-12-30T17:40:34-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "ce90a10",
+    "data": "2026-12-30",
+    "assunto": "docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)"
+   },
    {
     "sha": "64ce6c8",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "d2ead27",
     "data": "2026-12-27",
     "assunto": "fix(triagem): encerrar a ocorrência só libera o saldo com a mercadoria aprovada (#1524)"
-   },
-   {
-    "sha": "63c1e81",
-    "data": "2026-12-27",
-    "assunto": "fix(xbz): incluir não muda de aba e a busca não carrega o catálogo inteiro (#1523)"
    }
   ],
-  "arquivos_mudados_7d": 556,
+  "arquivos_mudados_7d": 555,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2722,
+  "arquivos_total": 2723,
   "arquivos_codigo": 1624,
   "linhas_codigo": 300133,
   "rotas": 65,
@@ -331,7 +331,7 @@
   "testes": 789,
   "workflows": 21,
   "scripts": 62,
-  "docs_md": 162
+  "docs_md": 163
  },
  "por_pasta": {
   "eslint.config.js": {

@@ -377,9 +377,6 @@ Visão consolidada (inclui `storage.objects` e `realtime.messages`); detalhes po
 | public.user_tour_preferences | Users can update their own tour preferences | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.user_tour_preferences | Users can view their own tour preferences | SELECT | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.wal_rate_snapshots | wal_snapshots_admin_read | SELECT | PERMISSIVE | authenticated | `has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)` |  |
-| public.webauthn_challenges | Users can create their own challenges | INSERT | PERMISSIVE | public |  | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND ((user_id IS NULL) OR (user_id = ( SELECT auth.uid() AS uid)))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND ((email IS NULL) OR (email = ( SELECT auth.email() AS email)))))` |
-| public.webauthn_challenges | Users can delete their own challenges | DELETE | PERMISSIVE | public | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND (email = ( SELECT auth.email() AS email))))` |  |
-| public.webauthn_challenges | Users can view their own challenges | SELECT | PERMISSIVE | public | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND (email = ( SELECT auth.email() AS email))))` |  |
 | public.webauthn_credentials | Users can create their own credentials | INSERT | PERMISSIVE | public |  | `(( SELECT auth.uid() AS uid) = user_id)` |
 | public.webauthn_credentials | Users can delete their own credentials | DELETE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |
 | public.webauthn_credentials | Users can update their own credentials | UPDATE | PERMISSIVE | public | `(( SELECT auth.uid() AS uid) = user_id)` |  |

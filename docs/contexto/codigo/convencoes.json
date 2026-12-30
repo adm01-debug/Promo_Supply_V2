@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)",
    "security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)",
    "chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)",
    "chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)",
-   "test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)",
-   "test: prova E384 do fluxo solicitacao -> aprovacao -> compra em banco descartavel (#1563)"
+   "test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)"
   ]
  },
  "pr_template": null,

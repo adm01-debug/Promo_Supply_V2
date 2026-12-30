@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1532)",
    "SQL (823)",
-   "Markdown (162)",
+   "Markdown (163)",
    "JavaScript (89)",
    "Shell (32)",
    "JSON (28)",
@@ -865,6 +865,10 @@
   },
   {
    "pasta": "docs/ci",
+   "arquivos_md": 1
+  },
+  {
+   "pasta": "docs/garimpo",
    "arquivos_md": 1
   },
   {

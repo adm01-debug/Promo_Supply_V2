@@ -168,7 +168,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.user_tenants](tables/public/user_tenants.md) | table | sim | 4 | 5 | não |  |
 | [public.user_tour_preferences](tables/public/user_tour_preferences.md) | table | sim | 4 | 9 | não |  |
 | [public.wal_rate_snapshots](tables/public/wal_rate_snapshots.md) | table | sim | 1 | 6 | não | SEM PRODUTOR desde 10/12/2026: scan_wal_generation_rate() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-wal-rate-snapshots-daily roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao. |
-| [public.webauthn_challenges](tables/public/webauthn_challenges.md) | table | sim | 3 | 7 | não |  |
+| [public.webauthn_challenges](tables/public/webauthn_challenges.md) | table | sim | 0 | 7 | não |  |
 | [public.webauthn_credentials](tables/public/webauthn_credentials.md) | table | sim | 4 | 12 | não |  |
 | [public.webhook_events](tables/public/webhook_events.md) | table | sim | 1 | 9 | não |  |
 | [public.workflow_approvals](tables/public/workflow_approvals.md) | table | sim | 3 | 10 | não |  |

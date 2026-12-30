@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-30 21:11 UTC
+
+- **grants** removido (1): `public.webauthn_challenges:authenticated`
+- **lints** adicionado (1): `rls_no_policies:public.webauthn_challenges`
+- **migrations** adicionado (1): `20270111160000_webauthn_challenges_somente_servidor`
+- **policies (RLS)** removido (3): `public.webauthn_challenges.Users can create their own challenges`, `public.webauthn_challenges.Users can delete their own challenges`, `public.webauthn_challenges.Users can view their own challenges`
+
 ## 2026-12-30 01:22 UTC
 
 - **edge functions** alterado (1): `receive-os-sync`

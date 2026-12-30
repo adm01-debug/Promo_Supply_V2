@@ -63127,12 +63127,6 @@
           "table": "wal_rate_snapshots"
         },
         {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
-          "schema": "public",
-          "table": "webauthn_challenges"
-        },
-        {
           "grantee": "service_role",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -73483,6 +73477,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.webauthn_challenges",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.xbz_api_cache",
         "severity": "MÉDIA"
       },
@@ -76916,6 +76916,12 @@
         "statements": 1,
         "statements_sha": "9db1d2d7e32054f1",
         "version": "20270110130000"
+      },
+      {
+        "name": "webauthn_challenges_somente_servidor",
+        "statements": 5,
+        "statements_sha": "fae48ca9523df230",
+        "version": "20270111160000"
       },
       {
         "name": "saldo_so_com_mercadoria_aprovada",
@@ -81395,42 +81401,6 @@
         "schema": "public",
         "table": "wal_rate_snapshots",
         "using": "has_role(( SELECT auth.uid() AS uid), 'admin'::app_role)",
-        "with_check": null
-      },
-      {
-        "cmd": "INSERT",
-        "name": "Users can create their own challenges",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "webauthn_challenges",
-        "using": null,
-        "with_check": "(((( SELECT auth.uid() AS uid) IS NOT NULL) AND ((user_id IS NULL) OR (user_id = ( SELECT auth.uid() AS uid)))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND ((email IS NULL) OR (email = ( SELECT auth.email() AS email)))))"
-      },
-      {
-        "cmd": "DELETE",
-        "name": "Users can delete their own challenges",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "webauthn_challenges",
-        "using": "(((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND (email = ( SELECT auth.email() AS email))))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
-        "name": "Users can view their own challenges",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "webauthn_challenges",
-        "using": "(((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND (email = ( SELECT auth.email() AS email))))",
         "with_check": null
       },
       {

@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 0 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -43,35 +43,8 @@
 
 ## Policies (RLS)
 
-### `Users can create their own challenges`
+> ⚠️ RLS habilitado **sem policies**: nenhum acesso via API (anon/authenticated).
 
-| campo | valor |
-|---|---|
-| comando | INSERT |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING |  |
-| WITH CHECK | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND ((user_id IS NULL) OR (user_id = ( SELECT auth.uid() AS uid)))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND ((email IS NULL) OR (email = ( SELECT auth.email() AS email)))))` |
-
-### `Users can delete their own challenges`
-
-| campo | valor |
-|---|---|
-| comando | DELETE |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND (email = ( SELECT auth.email() AS email))))` |
-| WITH CHECK |  |
-
-### `Users can view their own challenges`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING | `(((( SELECT auth.uid() AS uid) IS NOT NULL) AND (user_id = ( SELECT auth.uid() AS uid))) OR ((( SELECT auth.email() AS email) IS NOT NULL) AND (email = ( SELECT auth.email() AS email))))` |
-| WITH CHECK |  |
 
 
 ## Triggers
@@ -85,5 +58,4 @@
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
