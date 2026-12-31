@@ -26,6 +26,7 @@
 | 8 | `created_by` | `uuid` | sim |  |  |  |
 | 9 | `created_at` | `timestamp with time zone` | sim | `now()` |  |  |
 | 10 | `tenant_id` | `uuid` | não |  |  | rollback:default_tenant_zero:20261128195000 |
+| 11 | `competencia` | `date` | não | `CURRENT_DATE` |  |  |
 
 
 ## Constraints
@@ -46,6 +47,7 @@
 | budget_transactions_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX budget_transactions_pkey ON public.budget_transactions USING btree (id)` |
 | idx_budget_transactions_cost_center_id | btree | cost_center_id | não | sim |  | `CREATE INDEX idx_budget_transactions_cost_center_id ON public.budget_transactions USING btree (cost_center_id)` |
 | idx_budget_transactions_created_by | btree | created_by | não | sim |  | `CREATE INDEX idx_budget_transactions_created_by ON public.budget_transactions USING btree (created_by)` |
+| idx_budget_transactions_ref | btree | reference_type, reference_id | não | sim |  | `CREATE INDEX idx_budget_transactions_ref ON public.budget_transactions USING btree (reference_type, reference_id)` |
 | idx_budget_transactions_tenant_id | btree | tenant_id | não | sim |  | `CREATE INDEX idx_budget_transactions_tenant_id ON public.budget_transactions USING btree (tenant_id)` |
 
 

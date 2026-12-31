@@ -149,7 +149,7 @@
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 | trg_assign_numero_sequencial | BEFORE | INSERT | ROW | enabled | public.assign_numero_sequencial |
 | trg_audit_pagamentos | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.audit_pagamento_changes |
-| trg_sync_budget_payment | AFTER | INSERT OR UPDATE | ROW | enabled | public.sync_budget_on_payment |
+| trg_orcamento_pagamentos | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.orcamento_ao_mudar |
 | trg_update_pagamentos_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_update_saldo_on_pagamento | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.trigger_update_saldo_on_pagamento |
 | trg_validate_pagamento_status | BEFORE | UPDATE | ROW | enabled | public.validate_pagamento_status_transition |

@@ -425,15 +425,15 @@
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1798723485760,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 180
+        "version": 181
       },
       {
         "created_at": 1795210713630,
@@ -473,27 +473,27 @@
       },
       {
         "created_at": 1797330000090,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-despachante/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798723497873,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 65
+        "version": 66
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798723500902,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 100
+        "version": 101
       },
       {
         "created_at": 1785935927495,
@@ -581,15 +581,15 @@
       },
       {
         "created_at": 1798723406349,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/portal-fornecedor-convite/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/portal-fornecedor-convite/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "portal-fornecedor-convite",
         "slug": "portal-fornecedor-convite",
         "status": "ACTIVE",
-        "updated_at": 1798723523069,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 2
+        "version": 3
       },
       {
         "created_at": 1785935855305,
@@ -605,15 +605,15 @@
       },
       {
         "created_at": 1785935883056,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/process-outbox/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "process-outbox",
         "slug": "process-outbox",
         "status": "ACTIVE",
-        "updated_at": 1798723528937,
+        "updated_at": 1798725533855,
         "verify_jwt": true,
-        "version": 87
+        "version": 88
       },
       {
         "created_at": 1795183975258,
@@ -641,15 +641,15 @@
       },
       {
         "created_at": 1785935851193,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-receive/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/punchout-receive/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1798723538111,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 168
+        "version": 169
       },
       {
         "created_at": 1785935848102,
@@ -665,39 +665,39 @@
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798723545087,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 156
+        "version": 157
       },
       {
         "created_at": 1785935914012,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/run-audit/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "run-audit",
         "slug": "run-audit",
         "status": "ACTIVE",
-        "updated_at": 1798723548014,
+        "updated_at": 1798725533855,
         "verify_jwt": true,
-        "version": 95
+        "version": 96
       },
       {
         "created_at": 1785935900512,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/scim-v2/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/scim-v2/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798723551062,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1796961668003,
@@ -725,39 +725,39 @@
       },
       {
         "created_at": 1797010584152,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1798723559875,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 114
+        "version": 115
       },
       {
         "created_at": 1797026436469,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1798723562681,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 96
+        "version": 97
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798723565439,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 176
+        "version": 177
       },
       {
         "created_at": 1785935930982,
@@ -773,75 +773,75 @@
       },
       {
         "created_at": 1785935919139,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/system-simulation/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1798723571552,
+        "updated_at": 1798725533855,
         "verify_jwt": true,
-        "version": 108
+        "version": 109
       },
       {
         "created_at": 1797902623804,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-api/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-api/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-api",
         "slug": "tarefas-api",
         "status": "ACTIVE",
-        "updated_at": 1798723575064,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1797902627793,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/tarefas-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-inbox",
         "slug": "tarefas-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798723578652,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 36
+        "version": 37
       },
       {
         "created_at": 1785935906684,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/telemetry/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1798723581633,
+        "updated_at": 1798725533855,
         "verify_jwt": true,
-        "version": 109
+        "version": 110
       },
       {
         "created_at": 1785935896372,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-authenticate/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webauthn-authenticate/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798723584519,
+        "updated_at": 1798725533855,
         "verify_jwt": false,
-        "version": 171
+        "version": 172
       },
       {
         "created_at": 1785935893295,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-register/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/webauthn-register/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-register",
         "slug": "webauthn-register",
         "status": "ACTIVE",
-        "updated_at": 1798723587403,
+        "updated_at": 1798725533855,
         "verify_jwt": true,
-        "version": 77
+        "version": 78
       },
       {
         "created_at": 1785935886703,
@@ -3897,6 +3897,19 @@
         "schema": "public",
         "table": "budget_transactions",
         "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": "CURRENT_DATE",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "competencia",
+        "nullable": false,
+        "position": 11,
+        "schema": "public",
+        "table": "budget_transactions",
+        "type": "date"
       },
       {
         "comment": null,
@@ -45563,8 +45576,13 @@
       {
         "args": "p_pedido_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.fechar_ocorrencia_fornecedor",
@@ -46627,6 +46645,43 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.approval_steps.trg_approval_steps_fecha_fluxo"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1212aec4e3396ef7",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "approval_steps_fecha_fluxo",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -47771,12 +47826,17 @@
             {
               "file": "supabase/migrations/20261207040000_trava_orcamento_no_update.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 11,
           "cron": [],
           "db": [
-            "public.guard_solicitacao_exige_orcamento"
+            "public.guard_solicitacao_exige_orcamento",
+            "public.orcamento_ao_mudar"
           ],
           "triggers": [],
           "views": []
@@ -47786,7 +47846,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "886c5e9ea59de1ae",
+        "definition_sha": "816d931423666b76",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -47806,6 +47866,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/rls-audit.ts",
+              "hits": 1
+            },
+            {
               "file": "src/lib/supabaseRpc.ts",
               "hits": 1
             },
@@ -47816,9 +47880,13 @@
             {
               "file": "supabase/migrations/20261208170000_fecha_inventario_secdef_e_fk_de_pai_raiz.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -48831,8 +48899,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -48863,8 +48936,13 @@
       {
         "args": "p_pedido_id uuid, p_motivo text, p_motivo_do_aviso text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.compra_cancelada_encerra",
@@ -48896,8 +48974,13 @@
       {
         "args": "p_pedido_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.registrar_pedido_pagamento"
@@ -48928,8 +49011,13 @@
       {
         "args": "p_pedido_id uuid, p_em_curso uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.compra_fechar",
@@ -49180,6 +49268,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/rls-audit.ts",
+              "hits": 1
+            },
+            {
               "file": "src/features/auth/hooks/useAuth.tsx",
               "hits": 1
             },
@@ -49290,9 +49382,13 @@
             {
               "file": "supabase/migrations/20261220090000_fila_eventos_visivel_para_admin.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 28,
+          "code_total_files": 30,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -49324,8 +49420,17 @@
       {
         "args": "p_pedido_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.compra_fechar",
@@ -49361,8 +49466,13 @@
       {
         "args": "p_pedido_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.aceitas_sem_aprovacao",
@@ -49904,11 +50014,19 @@
               "hits": 11
             },
             {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 14,
+          "code_total_files": 16,
           "cron": [],
           "db": [
             "public.autorizar_coleta_pedido",
@@ -50663,8 +50781,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -50853,11 +50976,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 20,
+          "code_total_files": 21,
           "cron": [],
           "db": [
             "public.assign_numero_sequencial",
@@ -51236,6 +51363,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/rls-audit.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useAccountLockout.ts",
               "hits": 1
             },
@@ -51250,9 +51381,13 @@
             {
               "file": "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51330,6 +51465,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/rls-audit.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260507205950_2c5935a1-33c9-4058-a56f-1c2fad76969f.sql",
               "hits": 1
             },
@@ -51356,9 +51495,13 @@
             {
               "file": "supabase/migrations/20261210013700_agenda_cleanups_orfaos_e_remove_funcoes_mortas.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 9,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -51612,6 +51755,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/rls-audit.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql",
               "hits": 5
             },
@@ -51696,11 +51843,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 22,
+          "code_total_files": 24,
           "cron": [],
           "db": [
             "public.get_compras_dashboard_metrics",
@@ -51953,8 +52104,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [
@@ -52333,9 +52489,13 @@
             {
               "file": "supabase/migrations/20261207040000_trava_orcamento_no_update.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -52343,12 +52503,12 @@
           ],
           "views": []
         },
-        "comment": "Auditoria 05/12 item #4: INSERT e UPDATE em solicitacoes sem saldo no centro de custo sao recusados (P0001 orcamento_insuficiente). No UPDATE checa o DELTA, porque o valor antigo ja esta somado em valor_comprometido. Urgente passa com WARNING; service_role/postgres passam; centro sem orcamento cadastrado passa.",
+        "comment": "Recusa (P0001 orcamento_insuficiente) criar, aprovar, trocar de centro ou aumentar valor_estimado sem saldo. Reserva so na aprovacao. Urgente passa com WARNING; service_role/postgres passam; centro sem orcamento passa.",
         "config": [
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "aa5af6fad5c16a10",
+        "definition_sha": "8e94db2f42795de1",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -52472,14 +52632,16 @@
             {
               "file": "supabase/migrations/20261113180500_gatilhos_duplicados_e_orcamento_do_pedido.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
-          "triggers": [
-            "public.pedidos.trg_pedido_budget_sync"
-          ],
+          "triggers": [],
           "views": []
         },
         "comment": null,
@@ -52487,7 +52649,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "1c97542f7cc27eac",
+        "definition_sha": "9e89faa248d647db",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -52498,7 +52660,7 @@
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
-        "security_definer": true,
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -52506,6 +52668,10 @@
         "args": "_user_id uuid, _role app_role",
         "callers": {
           "code": [
+            {
+              "file": "scripts/rls-audit.ts",
+              "hits": 1
+            },
             {
               "file": "src/lib/supabaseRpc.ts",
               "hits": 1
@@ -52532,6 +52698,10 @@
             },
             {
               "file": "supabase/functions/migrate-storage-paths/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/portal-fornecedor-convite/acoes.ts",
               "hits": 1
             },
             {
@@ -52617,17 +52787,9 @@
             {
               "file": "supabase/migrations/20260317192813_fdf8b9ee-e383-42f2-9b2c-ed0b62e83734.sql",
               "hits": 20
-            },
-            {
-              "file": "supabase/migrations/20260317202549_8a2518a2-563d-41b9-8f9b-dcd8fab34b7d.sql",
-              "hits": 6
-            },
-            {
-              "file": "supabase/migrations/20260317204838_15b0f235-e22e-45b4-ac0e-311a32d9e58b.sql",
-              "hits": 14
             }
           ],
-          "code_total_files": 122,
+          "code_total_files": 127,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -53039,8 +53201,13 @@
       {
         "args": "p_pedido_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.compra_fechar",
@@ -53203,6 +53370,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/rls-audit.ts",
+              "hits": 1
+            },
+            {
               "file": "src/lib/supabaseRpc.ts",
               "hits": 1
             },
@@ -53229,9 +53400,13 @@
             {
               "file": "supabase/migrations/20261206150000_tentativas_restantes_contam_falhas_reais.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.get_email_lockout_status",
@@ -53556,8 +53731,13 @@
       {
         "args": "p_texto text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.descontos_da_compra",
@@ -53589,8 +53769,13 @@
       {
         "args": "p_oc pedido_ocorrencias",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.compra_recalcular",
@@ -53624,8 +53809,13 @@
       {
         "args": "p_ocorrencia_id uuid, p_sempre_com_valor boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.compra_recalcular",
@@ -53659,8 +53849,13 @@
       {
         "args": "p_oc pedido_ocorrencias",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.compra_recalcular",
@@ -53706,9 +53901,17 @@
             {
               "file": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.encerrar_compra",
@@ -53740,10 +53943,167 @@
         "volatility": "stable"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pagamentos.trg_orcamento_pagamentos",
+            "public.pedidos.trg_orcamento_pedidos",
+            "public.solicitacoes.trg_orcamento_solicitacoes"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "66a42731a164f63a",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "orcamento_ao_mudar",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_cc uuid, p_ano integer, p_mes integer, OUT reservado numeric, OUT consumido numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.check_budget_availability",
+            "public.orcamento_saldo_inicial",
+            "public.recalculate_department_budgets"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "1ca00f6931d00c50",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "orcamento_saldo_do_razao",
+        "owner": "postgres",
+        "returns": "record",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.department_budgets.trg_orcamento_saldo_inicial"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2ea2423d807a8de0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "orcamento_saldo_inicial",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_tipo text, p_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 13
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.orcamento_ao_mudar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "e396d27c4360490f",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "orcamento_sincronizar",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_pedido_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.compra_fechar",
@@ -53940,8 +54300,13 @@
       {
         "args": "p_invitation_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111140000_portal_fornecedor_leitura.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -53970,8 +54335,13 @@
       {
         "args": "",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111140000_portal_fornecedor_leitura.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54000,8 +54370,13 @@
       {
         "args": "p_invitation_id uuid, p_itens jsonb, p_respostas jsonb, p_observacoes text, p_termos boolean",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111150000_portal_fornecedor_proposta.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54030,8 +54405,13 @@
       {
         "args": "p_invitation_id uuid, p_motivo text",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111150000_portal_fornecedor_proposta.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -54072,9 +54452,13 @@
             {
               "file": "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.registrar_ocorrencia_aberta"
@@ -54240,8 +54624,17 @@
       {
         "args": "p_pedido_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 7
+            },
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 11
+            }
+          ],
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.compra_cancelada_encerra",
@@ -54383,9 +54776,7 @@
           ],
           "code_total_files": 3,
           "cron": [],
-          "db": [
-            "public.check_budget_availability"
-          ],
+          "db": [],
           "triggers": [],
           "views": []
         },
@@ -54394,7 +54785,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0c26e12b1c46db1a",
+        "definition_sha": "42ae34526a27b890",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -55318,9 +55709,17 @@
             {
               "file": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.compra_fechar",
@@ -55360,9 +55759,17 @@
             {
               "file": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.encerrar_compra",
@@ -57155,9 +57562,7 @@
           ],
           "code_total_files": 2,
           "cron": [],
-          "db": [
-            "public.update_budget_on_solicitacao_change"
-          ],
+          "db": [],
           "triggers": [],
           "views": []
         },
@@ -57330,11 +57735,15 @@
               "hits": 2
             },
             {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.pedido_de_cotacao_fechar_tarefa",
@@ -57417,14 +57826,16 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
-          "triggers": [
-            "public.pagamentos.trg_sync_budget_payment"
-          ],
+          "triggers": [],
           "views": []
         },
         "comment": null,
@@ -57432,7 +57843,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "0a280125805655b8",
+        "definition_sha": "2e7890a78d57f5c7",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -57443,7 +57854,7 @@
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
-        "security_definer": true,
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -60804,6 +61215,10 @@
         "callers": {
           "code": [
             {
+              "file": "scripts/rls-audit.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260619205841_08fc0043-6b1e-4ed9-9c1a-89440df3c816.sql",
               "hits": 10
             },
@@ -60918,13 +61333,9 @@
             {
               "file": "supabase/migrations/20261206080000_revoga_grants_do_papel_anon_em_public.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20261206120000_atualiza_assinatura_de_6_funcoes_no_baseline.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 52,
+          "code_total_files": 57,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -61287,9 +61698,17 @@
             {
               "file": "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 5
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.compra_cancelada_encerra",
@@ -61327,8 +61746,13 @@
       {
         "args": "p_pedido_id uuid",
         "callers": {
-          "code": [],
-          "code_total_files": 0,
+          "code": [
+            {
+              "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
           "cron": [],
           "db": [
             "public.compra_fechar",
@@ -61538,14 +61962,16 @@
             {
               "file": "supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
-          "triggers": [
-            "public.solicitacoes.trg_update_budget_on_solicitacao"
-          ],
+          "triggers": [],
           "views": []
         },
         "comment": null,
@@ -61553,7 +61979,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "aad0303ebf6cd9c5",
+        "definition_sha": "16f1d98262c4d873",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -61564,7 +61990,7 @@
         "owner": "postgres",
         "returns": "trigger",
         "schema": "public",
-        "security_definer": true,
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -61594,7 +62020,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "a9eb460a69e2adce",
+        "definition_sha": "937475c1728955d2",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -67082,6 +67508,21 @@
         "is_valid": true,
         "method": "btree",
         "name": "idx_budget_transactions_created_by",
+        "predicate": null,
+        "schema": "public",
+        "table": "budget_transactions"
+      },
+      {
+        "columns": [
+          "reference_type",
+          "reference_id"
+        ],
+        "definition": "CREATE INDEX idx_budget_transactions_ref ON public.budget_transactions USING btree (reference_type, reference_id)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_budget_transactions_ref",
         "predicate": null,
         "schema": "public",
         "table": "budget_transactions"
@@ -79383,6 +79824,12 @@
         "version": "20270111100500"
       },
       {
+        "name": "orcamento_reserva_na_aprovacao_consumo_no_pagamento",
+        "statements": 36,
+        "statements_sha": "3db5df4933201fe6",
+        "version": "20270111110000"
+      },
+      {
         "name": "portal_fornecedor_isolamento",
         "statements": 26,
         "statements_sha": "3b6416a6af96bc0f",
@@ -88130,6 +88577,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_approval_steps_fecha_fluxo AFTER UPDATE OF status ON approval_steps FOR EACH ROW WHEN (new.status = 'approved'::text AND old.status IS DISTINCT FROM 'approved'::text) EXECUTE FUNCTION approval_steps_fecha_fluxo()",
+        "events": "UPDATE",
+        "function": "public.approval_steps_fecha_fluxo",
+        "level": "ROW",
+        "name": "trg_approval_steps_fecha_fluxo",
+        "schema": "public",
+        "status": "enabled",
+        "table": "approval_steps",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER a1_guard_workflow_status_legitimo BEFORE UPDATE ON approval_workflows FOR EACH ROW EXECUTE FUNCTION guard_workflow_status_legitimo()",
         "events": "UPDATE",
         "function": "public.guard_workflow_status_legitimo",
@@ -88630,6 +89088,17 @@
         "function": "public.fill_tenant_id_from_profile",
         "level": "ROW",
         "name": "a_fill_tenant_id",
+        "schema": "public",
+        "status": "enabled",
+        "table": "department_budgets",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_orcamento_saldo_inicial BEFORE INSERT ON department_budgets FOR EACH ROW EXECUTE FUNCTION orcamento_saldo_inicial()",
+        "events": "INSERT",
+        "function": "public.orcamento_saldo_inicial",
+        "level": "ROW",
+        "name": "trg_orcamento_saldo_inicial",
         "schema": "public",
         "status": "enabled",
         "table": "department_budgets",
@@ -89230,11 +89699,11 @@
         "timing": "AFTER"
       },
       {
-        "definition": "CREATE TRIGGER trg_sync_budget_payment AFTER INSERT OR UPDATE OF status ON pagamentos FOR EACH ROW EXECUTE FUNCTION sync_budget_on_payment()",
-        "events": "INSERT OR UPDATE",
-        "function": "public.sync_budget_on_payment",
+        "definition": "CREATE TRIGGER trg_orcamento_pagamentos AFTER INSERT OR DELETE OR UPDATE ON pagamentos FOR EACH ROW EXECUTE FUNCTION orcamento_ao_mudar()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.orcamento_ao_mudar",
         "level": "ROW",
-        "name": "trg_sync_budget_payment",
+        "name": "trg_orcamento_pagamentos",
         "schema": "public",
         "status": "enabled",
         "table": "pagamentos",
@@ -89450,11 +89919,11 @@
         "timing": "AFTER"
       },
       {
-        "definition": "CREATE TRIGGER trg_pedido_budget_sync AFTER INSERT OR UPDATE ON pedidos FOR EACH ROW EXECUTE FUNCTION handle_pedido_budget_realization()",
-        "events": "INSERT OR UPDATE",
-        "function": "public.handle_pedido_budget_realization",
+        "definition": "CREATE TRIGGER trg_orcamento_pedidos AFTER INSERT OR DELETE OR UPDATE ON pedidos FOR EACH ROW EXECUTE FUNCTION orcamento_ao_mudar()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.orcamento_ao_mudar",
         "level": "ROW",
-        "name": "trg_pedido_budget_sync",
+        "name": "trg_orcamento_pedidos",
         "schema": "public",
         "status": "enabled",
         "table": "pedidos",
@@ -89923,6 +90392,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_orcamento_solicitacoes AFTER INSERT OR DELETE OR UPDATE ON solicitacoes FOR EACH ROW EXECUTE FUNCTION orcamento_ao_mudar()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.orcamento_ao_mudar",
+        "level": "ROW",
+        "name": "trg_orcamento_solicitacoes",
+        "schema": "public",
+        "status": "enabled",
+        "table": "solicitacoes",
+        "timing": "AFTER"
+      },
+      {
         "definition": "CREATE TRIGGER trg_solicitacao_quantidade_compra BEFORE INSERT OR UPDATE OF quantidade, grupo_material, grupo_producao, quantidade_compra ON solicitacoes FOR EACH ROW EXECUTE FUNCTION tg_solicitacao_quantidade_compra()",
         "events": "INSERT OR UPDATE",
         "function": "public.tg_solicitacao_quantidade_compra",
@@ -89932,17 +90412,6 @@
         "status": "enabled",
         "table": "solicitacoes",
         "timing": "BEFORE"
-      },
-      {
-        "definition": "CREATE TRIGGER trg_update_budget_on_solicitacao AFTER INSERT OR DELETE OR UPDATE ON solicitacoes FOR EACH ROW EXECUTE FUNCTION update_budget_on_solicitacao_change()",
-        "events": "INSERT OR DELETE OR UPDATE",
-        "function": "public.update_budget_on_solicitacao_change",
-        "level": "ROW",
-        "name": "trg_update_budget_on_solicitacao",
-        "schema": "public",
-        "status": "enabled",
-        "table": "solicitacoes",
-        "timing": "AFTER"
       },
       {
         "definition": "CREATE TRIGGER trg_update_solicitacoes_updated_at BEFORE UPDATE ON solicitacoes FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",

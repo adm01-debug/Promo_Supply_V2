@@ -167,7 +167,7 @@
 | trg_auto_create_pagamento_on_delivery | AFTER | UPDATE | ROW | enabled | public.auto_create_pagamento_on_delivery |
 | trg_auto_penalty_on_late_delivery | AFTER | UPDATE | ROW | enabled | public.auto_calculate_delivery_penalty |
 | trg_auto_update_supplier_score | AFTER | UPDATE | ROW | enabled | public.auto_update_supplier_score_on_delivery |
-| trg_pedido_budget_sync | AFTER | INSERT OR UPDATE | ROW | enabled | public.handle_pedido_budget_realization |
+| trg_orcamento_pedidos | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.orcamento_ao_mudar |
 | trg_pedido_created_status | AFTER | INSERT | ROW | enabled | public.auto_transition_solicitacao_on_pedido_created |
 | trg_pedido_entregue_status | AFTER | UPDATE | ROW | enabled | public.trg_pedido_entregue_transition |
 | trg_update_pedidos_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |

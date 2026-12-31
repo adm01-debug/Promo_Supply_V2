@@ -21,6 +21,8 @@ DECLARE
     v_cc_used NUMERIC;
     v_calc_committed NUMERIC;
     v_calc_used NUMERIC;
+    v_tot_committed NUMERIC;
+    v_tot_used NUMERIC;
     v_mes_total NUMERIC;
     v_mes_committed NUMERIC;
     v_mes_used NUMERIC;
@@ -72,42 +74,16 @@ BEGIN
             v_source := 'cost_centers';
             v_total := v_cc_total;
 
-            -- QA-090 caso 1: nenhum gatilho alimenta committed_amount/used_amount
-            -- de cost_centers, entao o consumo e calculado aqui com as mesmas
-            -- formulas de recalculate_department_budgets().
-            SELECT COALESCE(SUM(s.valor_estimado), 0)
-              INTO v_calc_committed
-              FROM public.solicitacoes s
-             WHERE s.cost_center_id = p_cost_center_id
-               AND s.status NOT IN ('cancelada', 'rejeitada')
-               AND NOT EXISTS (
-                     SELECT 1 FROM public.pedidos p
-                      WHERE p.solicitacao_id = s.id
-                        AND p.status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial')
-                   )
-               AND EXTRACT(YEAR FROM s.created_at) = v_ano;
+            SELECT reservado, consumido INTO v_calc_committed, v_calc_used
+              FROM public.orcamento_saldo_do_razao(p_cost_center_id, v_ano, NULL);
+            SELECT reservado, consumido INTO v_tot_committed, v_tot_used
+              FROM public.orcamento_saldo_do_razao(p_cost_center_id, NULL, NULL);
 
-            SELECT COALESCE(SUM(p.valor_total), 0)
-              INTO v_calc_used
-              FROM public.pedidos p
-              JOIN public.solicitacoes s ON s.id = p.solicitacao_id
-             WHERE s.cost_center_id = p_cost_center_id
-               AND p.status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial')
-               AND EXTRACT(YEAR FROM s.created_at) = v_ano;
-
-            v_calc_used := v_calc_used + COALESCE((
-                SELECT SUM(pg.valor)
-                  FROM public.pagamentos pg
-                 WHERE pg.cost_center_id = p_cost_center_id
-                   AND pg.pedido_id IS NULL
-                   AND pg.status = 'pago'
-                   AND EXTRACT(YEAR FROM pg.created_at) = v_ano
-            ), 0);
-
-            -- As colunas de cost_centers viram PISO: se alguem as alimentou a
-            -- mao com um numero maior, ele vale. Subestimar consumo e o defeito.
-            v_committed := GREATEST(v_cc_committed, v_calc_committed);
-            v_used := GREATEST(v_cc_used, v_calc_used);
+            -- As colunas de cost_centers viram PISO: se alguem as alimentou a mao
+            -- com um numero maior, ele vale. Elas acumulam o razao de todos os
+            -- anos, entao o que e de outro ano sai do piso.
+            v_committed := GREATEST(v_cc_committed - (v_tot_committed - v_calc_committed), v_calc_committed);
+            v_used := GREATEST(v_cc_used - (v_tot_used - v_calc_used), v_calc_used);
         ELSE
             v_source := 'sem_orcamento';
             v_total := 0; v_committed := 0; v_used := 0;

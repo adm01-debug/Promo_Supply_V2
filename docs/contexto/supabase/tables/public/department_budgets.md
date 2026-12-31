@@ -117,6 +117,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
+| trg_orcamento_saldo_inicial | BEFORE | INSERT | ROW | enabled | public.orcamento_saldo_inicial |
 | trigger_log_budget_changes | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.log_budget_changes |
 | update_department_budgets_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

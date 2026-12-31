@@ -224,8 +224,8 @@
 | guard_solicitacao_exige_orcamento | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_solicitacao_exige_orcamento |
 | trg_assign_numero_sequencial | BEFORE | INSERT | ROW | enabled | public.assign_numero_sequencial |
 | trg_auto_approve_low_value | BEFORE | INSERT | ROW | enabled | public.auto_approve_low_value_solicitacao |
+| trg_orcamento_solicitacoes | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.orcamento_ao_mudar |
 | trg_solicitacao_quantidade_compra | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tg_solicitacao_quantidade_compra |
-| trg_update_budget_on_solicitacao | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.update_budget_on_solicitacao_change |
 | trg_update_solicitacoes_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | validate_solicitacao_status | BEFORE | UPDATE | ROW | enabled | public.validate_solicitacao_status_transition |
 

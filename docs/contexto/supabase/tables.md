@@ -23,7 +23,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.blocked_countries](tables/public/blocked_countries.md) | table | sim | 2 | 7 | não | Paises bloqueados no acesso. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.blocked_ips](tables/public/blocked_ips.md) | table | sim | 2 | 8 | não |  |
 | [public.budget_audit_logs](tables/public/budget_audit_logs.md) | table | sim | 1 | 7 | não |  |
-| [public.budget_transactions](tables/public/budget_transactions.md) | table | sim | 2 | 10 | não |  |
+| [public.budget_transactions](tables/public/budget_transactions.md) | table | sim | 2 | 11 | não |  |
 | [public.categorias](tables/public/categorias.md) | table | sim | 5 | 10 | não |  |
 | [public.category_strategies](tables/public/category_strategies.md) | table | sim | 4 | 12 | não |  |
 | [public.chave_mestra_alvo](tables/public/chave_mestra_alvo.md) | table | sim | 0 | 3 | não | Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo. |

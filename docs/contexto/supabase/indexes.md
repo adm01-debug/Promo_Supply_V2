@@ -99,6 +99,7 @@ Uso e tamanho em `stats.md`.
 | public.budget_transactions | budget_transactions_pkey | btree | id | sim | sim |  |
 | public.budget_transactions | idx_budget_transactions_cost_center_id | btree | cost_center_id | não | sim |  |
 | public.budget_transactions | idx_budget_transactions_created_by | btree | created_by | não | sim |  |
+| public.budget_transactions | idx_budget_transactions_ref | btree | reference_type, reference_id | não | sim |  |
 | public.budget_transactions | idx_budget_transactions_tenant_id | btree | tenant_id | não | sim |  |
 | public.categorias | categorias_pkey | btree | id | sim | sim |  |
 | public.categorias | idx_categorias_codigo_unspsc | btree | codigo_unspsc | não | sim |  |

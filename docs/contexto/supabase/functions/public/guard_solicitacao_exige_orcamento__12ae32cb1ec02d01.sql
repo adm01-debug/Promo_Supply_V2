@@ -7,56 +7,54 @@ AS $function$
 DECLARE
     v_check json;
     v_papel text;
+    v_val numeric := COALESCE(NEW.valor_estimado, 0);
     v_requerido numeric;
-    v_old_contado boolean := false;
 BEGIN
-    IF NEW.cost_center_id IS NULL OR COALESCE(NEW.valor_estimado, 0) <= 0 THEN
-        RETURN NEW;
-    END IF;
-
-    IF NEW.status IN ('cancelada', 'rejeitada') THEN
-        RETURN NEW;
-    END IF;
-
     BEGIN
         v_papel := coalesce(auth.role(), current_user);
     EXCEPTION WHEN others THEN
         v_papel := current_user;
     END;
 
+    -- created_at decide o ano/mes da reserva e da conferencia: quem vem pela API
+    -- nao o escolhe (senao jogaria a reserva num periodo sem consumo).
+    IF v_papel IN ('authenticated', 'anon') THEN
+        IF TG_OP = 'INSERT' THEN NEW.created_at := now(); ELSE NEW.created_at := OLD.created_at; END IF;
+    END IF;
+
+    IF NEW.cost_center_id IS NULL OR v_val <= 0 THEN
+        RETURN NEW;
+    END IF;
+
+    IF NEW.status IN ('cancelada', 'rejeitada', 'concluida') THEN
+        RETURN NEW;
+    END IF;
+
     IF v_papel = 'service_role' OR v_papel = 'postgres' THEN
         RETURN NEW;
     END IF;
 
-    IF TG_OP = 'UPDATE' THEN
-        -- Nada que mexa em orcamento mudou: nao ha o que checar.
-        IF NEW.valor_estimado IS NOT DISTINCT FROM OLD.valor_estimado
-           AND NEW.cost_center_id IS NOT DISTINCT FROM OLD.cost_center_id
-           AND NEW.status IS NOT DISTINCT FROM OLD.status THEN
-            RETURN NEW;
-        END IF;
-
-        -- O valor antigo ja esta somado no consumo do MESMO centro, a menos que
-        -- a solicitacao estivesse em status terminal (nao soma em lugar nenhum).
-        v_old_contado := NEW.cost_center_id IS NOT DISTINCT FROM OLD.cost_center_id
-                         AND COALESCE(OLD.status, '') NOT IN ('cancelada', 'rejeitada')
-                         AND COALESCE(OLD.valor_estimado, 0) > 0;
-
-        v_requerido := COALESCE(NEW.valor_estimado, 0)
-                       - CASE WHEN v_old_contado THEN COALESCE(OLD.valor_estimado, 0) ELSE 0 END;
-
-        -- Reduzir valor, ou manter, nunca estoura o teto.
-        IF v_requerido <= 0 THEN
-            RETURN NEW;
-        END IF;
+    IF TG_OP = 'INSERT' THEN
+        v_requerido := v_val;
+    ELSIF NEW.cost_center_id IS DISTINCT FROM OLD.cost_center_id
+       OR (NEW.status = 'aprovada' AND OLD.status IN ('pendente', 'em_cotacao'))
+       OR (NEW.status = 'pendente' AND OLD.status = 'rejeitada') THEN
+        v_requerido := v_val;
+    ELSIF v_val > COALESCE(OLD.valor_estimado, 0) THEN
+        -- So o que ja estava reservado (aprovada/em_andamento) desconta.
+        v_requerido := v_val - CASE WHEN OLD.status IN ('aprovada', 'em_andamento')
+                                    THEN COALESCE(OLD.valor_estimado, 0) ELSE 0 END;
     ELSE
-        v_requerido := COALESCE(NEW.valor_estimado, 0);
+        RETURN NEW;
     END IF;
+
+    -- Duas aprovacoes ao mesmo tempo nao furam o teto: a segunda espera a primeira.
+    PERFORM 1 FROM public.cost_centers WHERE id = NEW.cost_center_id FOR NO KEY UPDATE;
 
     v_check := public.check_budget_availability(
         NEW.cost_center_id,
         v_requerido,
-        COALESCE(NEW.data_necessidade::date, CURRENT_DATE)
+        COALESCE(NEW.created_at, now())::date
     );
 
     IF v_check IS NULL OR COALESCE((v_check ->> 'has_budget')::boolean, false) = false THEN
