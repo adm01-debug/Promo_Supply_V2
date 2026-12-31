@@ -164,8 +164,6 @@ const bancoCompras: BancoDeCompras = {
 };
 
 const bancoCotacao: BancoCotacao = {
-
-const bancoCotacao: BancoCotacao = {
   async registrar(tipo, e) {
     const fn = tipo === 'cotacao.solicitada' ? 'registrar_cotacao_solicitada' : 'registrar_cotacao_cancelada';
     const { data, error } = await supabase.rpc(fn, {
