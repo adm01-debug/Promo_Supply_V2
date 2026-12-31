@@ -18,8 +18,8 @@ ROLLBACK_OC="$RAIZ/supabase/rollbacks/20261215103000_revert_ocorrencia_aberta_re
 # E354: encerrar a ocorrencia usa a mesma conta da triagem.
 MIG_SALDO="$RAIZ/supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql"
 ROLLBACK_SALDO="$RAIZ/supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql"
-MIG_ENCERRA="$RAIZ/supabase/migrations/20270111180000_compra_encerrada_e_quantidade.sql"
-ROLLBACK_ENCERRA="$RAIZ/supabase/rollbacks/20270111180000_revert_compra_encerrada_e_quantidade.sql"
+MIG_ENCERRA="$RAIZ/supabase/migrations/20270112120000_compra_encerrada_e_quantidade.sql"
+ROLLBACK_ENCERRA="$RAIZ/supabase/rollbacks/20270112120000_revert_compra_encerrada_e_quantidade.sql"
 MIG3="$RAIZ/supabase/migrations/20261221090000_triagem_total_valida_quantidade_e_reprovada.sql"
 ROLLBACK3="$RAIZ/supabase/rollbacks/20261221090000_revert_triagem_total_valida_quantidade_e_reprovada.sql"
 

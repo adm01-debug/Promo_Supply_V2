@@ -1,4 +1,4 @@
--- Volta da 20270111180000: repoe os corpos anteriores. As colunas novas ficam: guardam quem
+-- Volta da 20270112120000: repoe os corpos anteriores. As colunas novas ficam: guardam quem
 -- encerrou, o motivo e o valor de antes, e nada se apaga.
 drop trigger if exists a3_compra_cancelada_encerra on public.pedidos;
 drop function if exists public.compra_cancelada_encerra();

@@ -1,4 +1,4 @@
--- 20270111180000: Compras encerra a ordem que nao vai completar, e o pedido de pagamento leva a
+-- 20270112120000: Compras encerra a ordem que nao vai completar, e o pedido de pagamento leva a
 -- quantidade. Roda pelo triagem_ok.sh, com a guarda real dos pagamentos; desfaz tudo.
 begin;
 create function pg_temp.papel(p text) returns void language sql as $$ select set_config('request.jwt.claims', json_build_object('role', p)::text, true) $$;

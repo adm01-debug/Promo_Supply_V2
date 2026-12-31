@@ -1,4 +1,4 @@
--- Pecas de producao que a 20270111180000 usa e o banco do triagem_ok.sh nao tem.
+-- Pecas de producao que a 20270112120000 usa e o banco do triagem_ok.sh nao tem.
 alter table public.solicitacoes add column if not exists quantidade numeric;
 alter table public.pedido_itens add column if not exists created_at timestamptz not null default clock_timestamp();
 alter table public.fornecedores add column if not exists razao_social text, add column if not exists cnpj text;

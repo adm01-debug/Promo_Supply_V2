@@ -7,7 +7,7 @@
 --    o total da ordem menos as pecas que faltaram; o que ja saiu a mais vira aviso a Compras.
 -- 3. Cancelar uma ordem ja emitida ou ja pedida ao Financeiro tambem encerra a compra.
 -- Sai `compra.encerrada` v1 (kit 0.23.3). Contrato: docs do Finance, saldo-da-compra.md.
--- Idempotente. Volta: supabase/rollbacks/20270111180000_revert_compra_encerrada_e_quantidade.sql.
+-- Idempotente. Volta: supabase/rollbacks/20270112120000_revert_compra_encerrada_e_quantidade.sql.
 
 alter table public.pedidos
   add column if not exists encerrada_em timestamptz,
