@@ -128,7 +128,7 @@ const regraCom = (ids: string[]) => ({
 
 async function criar() {
   const { result } = renderHook(() => useApprovalWorkflow(), { wrapper: criarWrapper() });
-  await act(async () => { await result.current.createWorkflow('sol-1', 5000, 'cat-1'); });
+  await act(async () => { await result.current.createWorkflow('sol-1'); });
 }
 
 describe('useApprovalWorkflow.createWorkflow — delegacao resolvida em lote (QA-217)', () => {

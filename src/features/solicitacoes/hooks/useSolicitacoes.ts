@@ -5,7 +5,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/features/auth';
 import { toast } from '@/lib/feedbackToast';
 import { auditHelpers } from '@/services/auditService';
-import { useApprovalWorkflow } from '@/hooks/useApprovalWorkflow';
 import { escapeIlike } from '@/lib/supabaseQuery';
 import type { Database } from '@/integrations/supabase/types';
 import { CreateSolicitacaoSchema, type CreateSolicitacaoInput } from '../schemas/solicitacao.schemas';
@@ -225,7 +224,6 @@ export async function fetchSolicitacoesData(userId: string | undefined, organiza
 export function useSolicitacoes(filters?: SolicitacaoFilters) {
   const { user, organizationId, tenantId } = useAuth();
   const queryClient = useQueryClient();
-  const { createWorkflow } = useApprovalWorkflow();
 
   const queryKey = useMemo(
     () => solicitacoesQueryKey(user?.id, organizationId, filters),
@@ -329,15 +327,9 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
         throw solError;
       }
 
-      // Iniciar Workflow de Aprovação se houver valor ou centro de custo.
-      // O trigger auto_approve_low_value_solicitacao pode devolver a solicitação já como
-      // 'aprovada' (hoje por um limite fixo no banco); criar o workflow nesse caso deixa uma
-      // aprovação pendente que ninguém consegue concluir, porque
-      // auto_transition_solicitacao_on_workflow_approved só age em 'pendente'/'em_cotacao'.
+      // A aprovação já nasceu junto, no banco: abaixo da alçada a solicitação volta 'aprovada';
+      // acima, o fluxo é aberto para quem decide aquele valor.
       const autoAprovada = solData?.status === 'aprovada';
-      if (solData && (input.valor_estimado || input.cost_center_id) && !autoAprovada) {
-        await createWorkflow(solData.id, input.valor_estimado || 0, input.categoria_id || undefined);
-      }
 
       // QA-073/074: o log de auditoria vivia DENTRO do `if` do workflow, entao
       // solicitacao sem valor e sem centro de custo era criada sem deixar
@@ -365,7 +357,7 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
       toast.error('Erro ao criar solicitação: ' + msg);
       return null;
     }
-  }, [user, organizationId, invalidate, createWorkflow]);
+  }, [user, organizationId, invalidate]);
 
   const updateSolicitacao = useCallback(async (id: string, updates: Database['public']['Tables']['solicitacoes']['Update']) => {
     try {
