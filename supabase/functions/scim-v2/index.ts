@@ -15,6 +15,7 @@ import {
   type ScimType,
 } from "./contrato.ts";
 import { mensagemDeErro, operacaoDoPatch, registrarProvisionamento, type ScimOperacao, tenantDoToken } from "./log.ts";
+import { temVinculoNoPortal } from "./portal.ts";
 
 const POR_PAGINA = 1000;
 const MAX_PAGINAS = 10;
@@ -235,6 +236,14 @@ serve(async (req) => {
         const displayName = parsed.data.displayName ?? parsed.data.name?.formatted ?? email;
 
         registrarFalha = (e) => registrar("create", email, {}, e);
+        const vinculo = await supabaseAdmin.from("fornecedor_usuarios").select("id")
+          .eq("email", email.trim().toLowerCase()).eq("ativo", true).limit(1);
+        if (temVinculoNoPortal(vinculo)) {
+          const detalhe = `${email} tem acesso ativo ao portal do fornecedor; revogue o acesso antes de criar o usuario interno`;
+          await registrar("create", email, {}, new Error(detalhe));
+          registrarFalha = null;
+          return scimErrorResponse(detalhe, 409, cors, "uniqueness");
+        }
         const { data, error } = await supabaseAdmin.auth.admin.createUser({
           email,
           email_confirm: true,

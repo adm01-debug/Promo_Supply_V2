@@ -13,6 +13,7 @@
  */
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { buildResponseHeaders } from "../_shared/http.ts";
+import { ehSessaoInterna, recusarSessaoExterna } from "../_shared/sessao_interna.ts";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { validateBody, errorResponse } from "../_shared/validation.ts";
 import { buildCorsHeaders } from "../_shared/security.ts";
@@ -53,6 +54,7 @@ Deno.serve(async (req) => {
 
     const { data: { user }, error: authError } = await supabase.auth.getUser();
     if (authError || !user) throw new Error("Nao autorizado: token invalido");
+    if (!ehSessaoInterna(user)) return recusarSessaoExterna(cors);
 
     const rl = await checkRateLimit({ identifier: user.id, endpoint: "process-solicitacao-neural", maxRequests: 30, windowSeconds: 60 });
     if (!rl.allowed) return rateLimitedResponse(rl.retryAfterSeconds, cors);

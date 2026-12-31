@@ -35,6 +35,7 @@ const workflow = {
   registrarProposta: { mutate: vi.fn(), isPending: false },
   removerConvite: { mutate: vi.fn(), isPending: false },
   convidarFornecedor: { mutate: vi.fn(), isPending: false },
+  reabrirConvite: { mutate: vi.fn(), isPending: false },
 };
 
 vi.mock('@/hooks/useLicitacoes', () => ({
@@ -53,6 +54,9 @@ vi.mock('@/hooks/useSourcingWorkflow', async (importOriginal) => {
     useFornecedoresParaConvite: () => estadoFornecedores,
   };
 });
+
+// O acesso ao portal tem teste proprio (AcessoPortalCard.test.tsx) e precisa de AuthProvider.
+vi.mock('../AcessoPortalCard', () => ({ AcessoPortalCard: () => null }));
 
 import RFxDetails from '../RFxDetails';
 
@@ -114,6 +118,8 @@ beforeEach(() => {
   estadoEvento.event = evento();
   workflow.convidarFornecedor.mutate.mockReset();
   workflow.convidarFornecedor.isPending = false;
+  workflow.reabrirConvite.mutate.mockReset();
+  workflow.reabrirConvite.isPending = false;
   estadoFornecedores.data = [];
 });
 
@@ -350,6 +356,21 @@ describe('RFxDetails — comprador registra a proposta do convidado (CRUD-02)', 
     expect(workflow.convidarFornecedor.mutate).not.toHaveBeenCalled();
   });
 
+  it('falha ao listar fornecedores nao vira "nenhum disponivel" e oferece tentar de novo', () => {
+    estadoEvento.event = evento({ invitations: convites });
+    const refetch = vi.fn();
+    Object.assign(estadoFornecedores, { data: undefined, isError: true, refetch });
+    tela();
+    abrirAbaRespostas();
+    fireEvent.click(screen.getByText('Convidar fornecedor'));
+
+    expect(screen.getByText('Não foi possível carregar os fornecedores.')).toBeInTheDocument();
+    expect(screen.queryByText('Nenhum fornecedor disponível para convidar.')).toBeNull();
+    fireEvent.click(screen.getByText('Tentar de novo'));
+    expect(refetch).toHaveBeenCalled();
+    Object.assign(estadoFornecedores, { isError: false, refetch: undefined });
+  });
+
   it('exige preco em todos os lotes e manda itens, total e convite para a mutation', () => {
     estadoEvento.event = evento({ invitations: convites, lots: lotes });
     tela();
@@ -390,5 +411,116 @@ describe('RFxDetails — comprador registra a proposta do convidado (CRUD-02)', 
       expect.objectContaining({ invitationId: 'inv1', itens: [], totalDireto: 800 }),
       expect.anything(),
     );
+  });
+});
+
+describe('RFxDetails — resposta pelo portal do fornecedor', () => {
+  const abrirAbaRespostas = () => fireEvent.mouseDown(screen.getByRole('tab', { name: /Respostas/ }), { button: 0 });
+
+  it('mostra o questionario e as observacoes dentro da proposta', () => {
+    estadoEvento.event = evento({
+      type: 'rfq',
+      status: 'evaluation',
+      questions: [
+        { id: 'q2', ordem: 2, type: 'multi_choice', pergunta: 'Cores?' },
+        { id: 'q1', ordem: 1, type: 'date', pergunta: 'Primeira entrega?' },
+        { id: 'q3', ordem: 3, type: 'number', pergunta: 'Capacidade mensal?' },
+        { id: 'q4', ordem: 4, type: 'text', pergunta: 'Garantia?' },
+      ],
+      responses: [
+        {
+          ...respostas[0],
+          respostas: { q1: '2027-03-01', q2: ['azul', 'preto'], q3: 5000 },
+          observacoes: 'Frete incluso',
+        },
+        { ...respostas[1], respostas: {}, observacoes: null },
+      ],
+    });
+    tela();
+    abrirAbaRespostas();
+
+    const termos = screen.getAllByRole('term').map((e) => e.textContent);
+    expect(termos).toEqual(['Primeira entrega?', 'Cores?', 'Capacidade mensal?', 'Garantia?']);
+    expect(screen.getAllByRole('definition').map((e) => e.textContent)).toEqual([
+      '01/03/2027',
+      'azul, preto',
+      '5.000',
+      'Sem resposta',
+    ]);
+    expect(screen.getByText('Frete incluso')).toBeInTheDocument();
+  });
+
+  it('lista quem recusou o convite, com o motivo', () => {
+    estadoEvento.event = evento({
+      type: 'rfq',
+      invitations: [
+        {
+          id: 'inv9',
+          fornecedor_id: 'forn9',
+          status: 'declined',
+          declined_at: '2026-12-02T10:00:00Z',
+          declined_reason: 'Sem estoque',
+          fornecedor: { razao_social: 'Fornecedor Gama' },
+        },
+      ],
+    });
+    tela();
+    abrirAbaRespostas();
+    expect(screen.getByText('Convites recusados')).toBeInTheDocument();
+    expect(screen.getByText('Fornecedor Gama')).toBeInTheDocument();
+    expect(screen.getByText('Sem estoque')).toBeInTheDocument();
+  });
+
+  const recusado = {
+    id: 'inv9',
+    fornecedor_id: 'forn9',
+    status: 'declined',
+    viewed_at: '2026-12-02T09:00:00Z',
+    declined_at: '2026-12-02T10:00:00Z',
+    declined_reason: 'Sem estoque',
+    fornecedor: { razao_social: 'Fornecedor Gama' },
+  };
+  const aberto = (over: Record<string, unknown> = {}) =>
+    evento({ type: 'rfq', closes_at: '2099-01-01T00:00:00Z', invitations: [recusado], ...over });
+
+  it('reabrir convite recusado pede confirmacao e so entao chama a mutation', () => {
+    estadoEvento.event = aberto();
+    tela();
+    abrirAbaRespostas();
+
+    fireEvent.click(screen.getByText('Reabrir convite'));
+    expect(screen.getByText('Reabrir o convite de Fornecedor Gama?')).toBeInTheDocument();
+    expect(workflow.reabrirConvite.mutate).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByText('Confirmar reabertura'));
+    expect(workflow.reabrirConvite.mutate).toHaveBeenCalledWith(
+      { invitationId: 'inv9', viewedAt: '2026-12-02T09:00:00Z', razaoSocial: 'Fornecedor Gama' },
+      expect.objectContaining({ onSuccess: expect.any(Function) }),
+    );
+  });
+
+  it('manter a recusa fecha o dialogo sem chamar a mutation', () => {
+    estadoEvento.event = aberto();
+    tela();
+    abrirAbaRespostas();
+    fireEvent.click(screen.getByText('Reabrir convite'));
+    fireEvent.click(screen.getByText('Manter recusa'));
+    expect(workflow.reabrirConvite.mutate).not.toHaveBeenCalled();
+    expect(screen.queryByText('Reabrir o convite de Fornecedor Gama?')).toBeNull();
+  });
+
+  it.each([
+    ['em avaliação', { status: 'evaluation' }],
+    ['adjudicado', { status: 'awarded' }],
+    ['cancelado', { status: 'cancelled' }],
+    ['em rascunho', { status: 'draft' }],
+    ['com prazo vencido', { closes_at: '2020-01-01T00:00:00Z' }],
+    ['de leilão', { type: 'auction' }],
+  ])('processo %s não oferece reabrir', (_caso, over) => {
+    estadoEvento.event = aberto(over);
+    tela();
+    abrirAbaRespostas();
+    expect(screen.getByText('Convites recusados')).toBeInTheDocument();
+    expect(screen.queryByText('Reabrir convite')).toBeNull();
   });
 });

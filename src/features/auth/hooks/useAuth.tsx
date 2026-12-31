@@ -35,6 +35,8 @@ const newSessionToken = (): string => {
  * localStorage). Falha de RLS/rede nunca bloqueia o login.
  */
 export async function registerActiveSession(userId: string, session: Session): Promise<void> {
+  // `active_sessions` e' tabela interna: a conta do portal do fornecedor nao grava nela.
+  if (session.user?.role === 'supplier') return;
   try {
     const tenantId = await getStorageTenantId(userId, null);
     if (!tenantId) return;
@@ -153,7 +155,22 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     // invalidação blanket removida para não causar refetch desnecessário.
   }, []);
 
-  const fetchUserData = useCallback(async (userId: string) => {
+  const fetchUserData = useCallback(async (userId: string, papelDaConta?: string) => {
+    // Conta do portal do fornecedor (papel `supplier` no JWT): nao tem privilegio em tabela
+    // nenhuma, entao nao ha perfil nem empresa para ler. A geracao avanca para descartar uma
+    // leitura em voo de quem estava logado antes nesta aba.
+    if (papelDaConta === 'supplier') {
+      fetchGenerationRef.current += 1;
+      fetchedUserIdRef.current = userId;
+      setRole('supplier');
+      setProfile(null);
+      setOrganizationId(null);
+      setTenantId(null);
+      logger.setTenantId(null);
+      setAvailableTenants([]);
+      setErroDadosDaConta(null);
+      return;
+    }
     // Deduplicate: skip if already fetched for this user or currently fetching
     if (fetchedUserIdRef.current === userId || isFetchingRef.current) return;
     isFetchingRef.current = true;
@@ -265,7 +282,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
         // sessao aal1 valida; sem reavaliar o AAL aqui o app abriria sozinho.
         const pendente = await sessaoExigeSegundoFator();
         if (mounted) setMfaPendente(pendente);
-        await fetchUserData(session.user.id);
+        await fetchUserData(session.user.id, session.user.role);
       }
 
       if (mounted) {
@@ -301,7 +318,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
               // onde o SIGNED_IN e o unico aviso que chega. O `loading` so cai
               // depois do AAL: do contrario o app chegaria a montar com a sessao
               // aal1 na janela entre carregar o perfil e saber do fator.
-              const tarefas: Promise<unknown>[] = [fetchUserData(session.user.id)];
+              const tarefas: Promise<unknown>[] = [fetchUserData(session.user.id, session.user.role)];
               if (event === 'SIGNED_IN') {
                 tarefas.push(
                   sessaoExigeSegundoFator().then((pendente) => {
@@ -461,8 +478,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     // intervalo entre os dois estados renderiza "sem empresa vinculada".
     setCarregandoDadosDaConta(true);
     setErroDadosDaConta(null);
-    void fetchUserData(userId);
-  }, [user?.id, fetchUserData]);
+    void fetchUserData(userId, user?.role);
+  }, [user?.id, user?.role, fetchUserData]);
 
   const isAdmin = useMemo(() => role === 'admin', [role]);
 

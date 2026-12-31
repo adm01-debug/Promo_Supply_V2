@@ -2940,7 +2940,23 @@
     },
     {
       "arquivo": "20270111100500_bloqueia_autoaprovacao.sql",
+      "aplicada_em": null,
       "sha256": "cb3b4eecd4e441f8f3d83400c310b39caad2a8da9a918590f9d2b3d22088fa28"
+    },
+    {
+      "arquivo": "20270111120000_portal_fornecedor_isolamento.sql",
+      "aplicada_em": null,
+      "sha256": "dd295336cf43002dbb409a3ca6a2f34a34980ad764b8a247d4d65fe3db7e05f6"
+    },
+    {
+      "arquivo": "20270111140000_portal_fornecedor_leitura.sql",
+      "aplicada_em": null,
+      "sha256": "5749820456c813ceda962b4985be9b1bb73fb532c4d71dca20b852e2fe48e1c5"
+    },
+    {
+      "arquivo": "20270111150000_portal_fornecedor_proposta.sql",
+      "aplicada_em": null,
+      "sha256": "61aca1e73c5e57617751f2a1b21927bb65de532a251b390093a7a9a318b10171"
     },
     {
       "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",
@@ -2949,6 +2965,7 @@
     },
     {
       "arquivo": "20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
+      "aplicada_em": null,
       "sha256": "b3cae2d4a7a08fe35be470adacb6722a8527adc415ee54f892df205bea62088f"
     },
     {
@@ -2958,10 +2975,12 @@
     },
     {
       "arquivo": "20270111172000_uma_compra_por_item.sql",
+      "aplicada_em": null,
       "sha256": "3ee06712cf35ed8e74c2a089c13ba8aad1f8cbb9728aea56a2b8421edecf2266"
     },
     {
       "arquivo": "20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+      "aplicada_em": null,
       "sha256": "91893f08b373a68c441f0dea8a14fa4187ddf3e8edd0e8b7cc563ccc36ea1364"
     },
     {
