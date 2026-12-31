@@ -608,24 +608,20 @@ BEGIN
   -- nao veio de documento nenhum, entra no razao como saldo_sem_origem para a coluna
   -- e o razao continuarem batendo. A sobra e a diferenca entre o que a linha anual
   -- tinha e o razao do ano que a regra antiga deixou: primeiro tira-se a foto.
-  CREATE TEMP TABLE IF NOT EXISTS conv_foto (cc uuid, res numeric, con numeric);
+  CREATE TEMP TABLE IF NOT EXISTS conv_foto (cc uuid, res numeric, con numeric, tinha boolean);
   TRUNCATE pg_temp.conv_foto;
-  INSERT INTO pg_temp.conv_foto (cc, res, con)
-  SELECT b.cost_center_id, COALESCE(b.valor_comprometido, 0), COALESCE(b.valor_utilizado, 0)
+  INSERT INTO pg_temp.conv_foto (cc, res, con, tinha)
+  SELECT b.cost_center_id, COALESCE(b.valor_comprometido, 0), COALESCE(b.valor_utilizado, 0), true
     FROM public.department_budgets b WHERE b.mes IS NULL;
+  -- Centro sem linha anual: nasce com o total previsto no cadastro e marcada como nova.
+  INSERT INTO pg_temp.conv_foto (cc, res, con, tinha)
+  SELECT c.id, COALESCE(c.total_budget, 0), 0, false
+    FROM public.cost_centers c
+   WHERE NOT EXISTS (SELECT 1 FROM pg_temp.conv_foto f WHERE f.cc = c.id);
   INSERT INTO public.department_budgets (cost_center_id, tenant_id, valor_total)
   SELECT c.id, c.tenant_id, COALESCE(c.total_budget, 0)
     FROM public.cost_centers c
-   WHERE NOT EXISTS (SELECT 1 FROM pg_temp.conv_foto f WHERE f.cc = c.id);
-
-  CREATE TEMP TABLE IF NOT EXISTS conv_sobra (cc uuid, res numeric, con numeric);
-  TRUNCATE pg_temp.conv_sobra;
-  INSERT INTO pg_temp.conv_sobra (cc, res, con)
-  SELECT f.cc,
-         GREATEST(f.res - COALESCE(r.reservado, 0), 0),
-         GREATEST(f.con - COALESCE(r.consumido, 0), 0)
-    FROM pg_temp.conv_foto f
-    CROSS JOIN LATERAL public.orcamento_saldo_do_razao(f.cc, EXTRACT(year FROM CURRENT_DATE)::int, NULL) r;
+   WHERE NOT EXISTS (SELECT 1 FROM pg_temp.conv_foto f WHERE f.cc = c.id AND f.tinha);
 
   PERFORM public.orcamento_sincronizar('solicitacao', id)
      FROM public.solicitacoes WHERE cost_center_id IS NOT NULL;
@@ -633,9 +629,28 @@ BEGIN
   -- consumo por pedido ficava fora do razao e o saldo nao fechava.
   PERFORM public.orcamento_sincronizar('pedido', pe.id)
      FROM public.pedidos pe JOIN public.solicitacoes so ON so.id = pe.solicitacao_id
-    WHERE so.cost_center_id IS NOT NULL;
+    WHERE so.cost_center_id IS NOT NULL AND pe.status <> 'cancelado';
   PERFORM public.orcamento_sincronizar('pagamento', id)
-     FROM public.pagamentos WHERE cost_center_id IS NOT NULL;
+     FROM public.pagamentos a
+    WHERE a.cost_center_id IS NOT NULL
+      AND NOT EXISTS (SELECT 1 FROM public.pedidos p
+                        JOIN public.solicitacoes so ON so.id = p.solicitacao_id
+                       WHERE p.id = a.pedido_id AND so.cost_center_id IS NOT NULL);
+
+  -- A sobra e medida DEPOIS dos syncs: o que a linha anual tinha menos o razao
+  -- do ano que os documentos acabaram de preencher. Antes de tudo sincronizado
+  -- o razao do ano estava vazio e a sobra saia com o total inteiro.
+  CREATE TEMP TABLE IF NOT EXISTS conv_sobra (cc uuid, res numeric, con numeric);
+  TRUNCATE pg_temp.conv_sobra;
+  CREATE TEMP TABLE IF NOT EXISTS conv_dbg (passo text, v text);
+  INSERT INTO conv_dbg SELECT 'A', 'antes='||count(*) FROM pg_temp.conv_sobra;
+  INSERT INTO pg_temp.conv_sobra (cc, res, con)
+  SELECT f.cc, GREATEST(f.res - r.reservado, 0), GREATEST(f.con - r.consumido, 0)
+    FROM pg_temp.conv_foto f
+    JOIN LATERAL public.orcamento_saldo_do_razao(f.cc, EXTRACT(year FROM CURRENT_DATE)::int, NULL) r ON f.tinha;
+  INSERT INTO conv_dbg SELECT 'B', 'depois='||count(*)||' cc='||COALESCE(string_agg(cc::text,','),'nul') FROM pg_temp.conv_sobra;
+  INSERT INTO conv_dbg SELECT 'C', 'foto='||string_agg(cc::text||':'||res||'/'||con,',') FROM pg_temp.conv_foto;
+  INSERT INTO conv_dbg SELECT 'D', 'delta='||(X.res||'/'||X.con) FROM (SELECT GREATEst(f.res - r.reservado, 0) AS res, GREATEst(f.con - r.consumido, 0) AS con FROM pg_temp.conv_foto f JOIN LATERAL public.orcamento_saldo_do_razao(f.cc, EXTRACT(year FROM CURRENT_DATE)::int, NULL) r ON f.tinha) X;
 
   -- Saldo sem origem no razao: commitment com a reserva+consumo, actual com o
   -- consumo. O gatilho soma commitment e, do actual, soma o consumo e tira da
@@ -677,6 +692,8 @@ BEGIN
    WHERE b.id = r.id;
 END;
 $conv$;
+
+SELECT 'DBG', passo, v FROM pg_temp.conv_dbg ORDER BY 1;
 
 -- As 4 funcoes abaixo deixaram de ser chamadas (os gatilhos que as usavam foram
 -- trocados pelos trg_orcamento_* acima), mas NAO sao apagadas: rotina de outro
