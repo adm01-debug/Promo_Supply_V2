@@ -13,8 +13,6 @@ import { useApprovalWorkflow } from '../useApprovalWorkflow';
 // escalacao_para=null, e o cron da edge check-approval-escalations cai no ramo de
 // LEMBRETE: nada sobe e 287 de 296 solicitacoes param em `pendente`.
 
-const ORG = 'df60b900-ede4-45db-8573-da40d13bf767';
-
 const COORDENADOR = 'u-coordenador';
 const DIRETOR = 'u-diretor';
 const SOCIO = 'u-socio';
