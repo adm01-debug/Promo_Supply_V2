@@ -11,10 +11,9 @@
 begin;
 
 -- `on_auth_user_created` NAO e' tocado por este desfazer: ele existe em producao desde o
--- cadastro original, dono `supabase_auth_admin`, e nenhuma migration o recria. Derrubá-lo
--- como `postgres` para em "must be owner of relation users" e o desfazer fica pela metade.
--- Quem devolve o comportamento de antes e' o `handle_new_user` restaurado no fim do arquivo.
--- O gatilho novo (`forcar_papel_fornecedor`, dono `postgres`) e' quem sai.
+-- cadastro original e a main ja o dropa/recria como `postgres` em 20261117150000. Quem
+-- devolve o comportamento de antes e' o `handle_new_user` restaurado no fim do arquivo.
+-- O gatilho novo (`forcar_papel_fornecedor`) e' quem sai.
 
 do $guarda$
 declare
@@ -29,18 +28,8 @@ begin
 end
 $guarda$;
 
--- `forcar_papel_fornecedor` fica na tabela mas DESLIGADO: derrubar o gatilho ou a funcao exige
--- ser dono de `auth.users` (do `supabase_auth_admin`, nao do `postgres` que roda o desfazer) ou
--- deixa o gatilho apontando para funcao inexistente. Desligado nao roda em cadastro nenhum,
--- que e' o efeito esperado; o desfazer pode ser aplicado de novo sem erro.
-do $desliga$
-begin
-  if exists (select 1 from pg_catalog.pg_trigger
-              where tgname = 'forcar_papel_fornecedor' and not tgisinternal) then
-    alter table auth.users disable trigger forcar_papel_fornecedor;
-  end if;
-end
-$desliga$;
+-- `forcar_papel_fornecedor` e o gatilho novo: saem aqui, como a migration os criou.
+drop trigger if exists forcar_papel_fornecedor on auth.users;
 drop trigger if exists guard_fornecedor_usuario_conta on public.fornecedor_usuarios;
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS trigger
@@ -81,6 +70,7 @@ END;
 $fn$;
 
 drop function if exists public.guard_fornecedor_usuario_conta();
+drop function if exists public.forcar_papel_fornecedor();
 
 drop policy if exists fornecedor_usuarios_select_compras on public.fornecedor_usuarios;
 drop policy if exists fornecedor_usuarios_select_grupo on public.fornecedor_usuarios;

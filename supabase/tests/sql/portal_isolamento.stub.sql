@@ -53,10 +53,8 @@ GRANT USAGE ON SCHEMA storage TO postgres, anon, authenticated, service_role;
 CREATE TABLE storage.objects (id uuid PRIMARY KEY, name text);
 GRANT ALL ON storage.objects TO postgres, anon, authenticated, service_role;
 
--- Producao (medido em lmypcdfsrgfftzhxawao): os gatilhos de `auth.users` sao do `supabase_auth_admin`,
--- nao do `postgres`, e ninguem recria `on_auth_user_created` por migration. Com o dono errado aqui,
--- o desfazer (que sai como `postgres`) para em "must be owner of relation users" -- erro que nunca
--- apareceria em producao. O gatilho nasce no fim do arquivo, depois de `handle_new_user` existir.
+-- Producao: os gatilhos de `auth.users` sao do `postgres` (a main faz DROP + CREATE em
+-- 20261117150000_religa_cadastro_de_usuarios), o mesmo papel que roda o desfazer.
 
 -- Default privileges de producao (pg_default_acl do papel postgres).
 ALTER DEFAULT PRIVILEGES FOR ROLE postgres REVOKE EXECUTE ON FUNCTIONS FROM PUBLIC;
@@ -447,9 +445,7 @@ INSERT INTO public.fornecedores (id, tenant_id, email) VALUES
   ('00000000-0000-0000-0000-0000000000f3', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com'),
   ('00000000-0000-0000-0000-0000000000f4', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com');
 
--- Gatilho do cadastro com o dono de producao (ver a nota no topo do arquivo).
-GRANT EXECUTE ON FUNCTION public.handle_new_user() TO supabase_auth_admin;
-SET SESSION AUTHORIZATION supabase_auth_admin;
+-- Gatilho do cadastro: a main ja' o recria como `postgres` (20261117150000_religa_cadastro_de_usuarios
+-- faz DROP + CREATE), entao o dono aqui e' o mesmo de producao e o desfazer pode mexe-lo.
 CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
-RESET SESSION AUTHORIZATION;
