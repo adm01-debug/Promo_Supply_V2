@@ -107,6 +107,10 @@ const VALIDOS: Record<string, { payload: Record<string, unknown>; obrigatorios: 
     payload: { acao: "definir_ativo", user_id: UUID, ativo: false },
     obrigatorios: ["acao", "user_id", "ativo"],
   },
+  "portal-fornecedor-convite": {
+    payload: { acao: "aceitar", token: "t".repeat(43), senha: "senha-segura-1" },
+    obrigatorios: ["acao", "token", "senha"],
+  },
   "escalate-solicitacao": {
     payload: { solicitacao_id: UUID, target: "comprador" },
     obrigatorios: ["solicitacao_id"],

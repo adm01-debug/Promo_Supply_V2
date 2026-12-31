@@ -35,7 +35,7 @@ import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
 import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDialog";
 import { LiberarColetaBotao } from "@/components/pedidos/LiberarColetaDialog";
 import { ComprovantesPagamentoPedido } from "@/components/pedidos/ComprovantesPagamentoPedido";
-import { TriagemRecebimentoCard } from "@/components/pedidos/TriagemRecebimentoCard";
+import { SituacaoDaCompra } from "@/components/pedidos/SituacaoDaCompra";
 import { OcorrenciasFornecedorPedido } from "@/components/pedidos/OcorrenciasFornecedorPedido";
 import { useAuth } from "@/features/auth";
 import {
@@ -835,7 +835,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                   </Card>
                   <OcorrenciasFornecedorPedido pedidoId={pedido.id} />
                   <ComprovantesPagamentoPedido pedidoId={pedido.id} />
-                  <TriagemRecebimentoCard triagemOkEm={pedido.triagem_ok_em} resumo={pedido.triagem_resumo} />
+                  <SituacaoDaCompra pedido={pedido} />
                 </TabsContent>
 
                 <TabsContent value="history" className="mt-0 focus-visible:ring-0">

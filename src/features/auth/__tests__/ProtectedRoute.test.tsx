@@ -160,6 +160,24 @@ describe('ProtectedRoute', () => {
     expect(screen.getByText('login')).toBeInTheDocument();
   });
 
+  it('manda a conta do portal do fornecedor para /portal, sem renderizar tela da empresa', () => {
+    authState.user = { id: 'f1', role: 'supplier' };
+    authState.role = 'supplier';
+    authState.profile = null;
+    authState.tenantId = null;
+    render(
+      <MemoryRouter initialEntries={['/auditoria']}>
+        <Routes>
+          <Route path="/auditoria" element={<ProtectedRoute>conteudo</ProtectedRoute>} />
+          <Route path="/portal" element={<div>portal</div>} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(screen.getByText('portal')).toBeInTheDocument();
+    expect(screen.queryByText('conteudo')).not.toBeInTheDocument();
+    expect(screen.queryByText('Conta sem empresa vinculada')).not.toBeInTheDocument();
+  });
+
   // QA-043 (AUT-08): sem o state.from o login sempre voltava para /compras e o
   // usuario perdia a tela onde estava, inclusive a query string.
   it('entrega a rota de origem (path + busca) para o login devolver o usuario la', () => {
