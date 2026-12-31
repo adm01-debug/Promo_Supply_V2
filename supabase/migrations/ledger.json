@@ -2943,6 +2943,11 @@
       "sha256": "cb3b4eecd4e441f8f3d83400c310b39caad2a8da9a918590f9d2b3d22088fa28"
     },
     {
+      "arquivo": "20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+      "aplicada_em": null,
+      "sha256": "7fd964e950ab6fede5c8d496ba808d1edbf0996ac589c0a0ec74ba4bc683e8dc"
+    },
+    {
       "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",
       "aplicada_em": null,
       "sha256": "99914bd66f34a0d3a71aac7d73545d11461e76c8a4717b27c2c41418e460f908"

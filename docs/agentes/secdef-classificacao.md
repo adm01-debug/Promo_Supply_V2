@@ -72,6 +72,11 @@ Chamadas entre funções `SECURITY DEFINER` rodam como o dono (`postgres`) e nã
 
 Assinaturas exatas: a lista da migration (cada uma passa por `::regprocedure`, que aborta tudo se alguma não existir).
 
+Depois dela, a `20270111110000` esvaziou `update_budget_on_solicitacao_change`, `handle_pedido_budget_realization` e
+`sync_budget_on_payment` (existem sem uso e sem `SECURITY DEFINER`) e criou
+`orcamento_sincronizar(text,uuid)`, `orcamento_ao_mudar()` e `approval_steps_fecha_fluxo()` sem EXECUTE para
+anon e authenticated.
+
 ## Default privileges (funções futuras)
 
 | Dono | Antes | Depois |

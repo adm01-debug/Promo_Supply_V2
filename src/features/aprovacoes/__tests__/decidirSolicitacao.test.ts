@@ -80,6 +80,15 @@ describe('decidirSolicitacao (QA J3-24)', () => {
     expect(h.trilhas).toHaveLength(0);
   });
 
+  it('sem saldo no centro de custo, devolve o motivo do banco e nao grava trilha', async () => {
+    h.erroNoUpdate = { code: 'P0001', message: 'orcamento_insuficiente: Saldo insuficiente. Disponível: 10' };
+
+    const r = await decidirSolicitacao(ctx());
+
+    expect(r).toEqual({ situacao: 'erro', mensagem: 'Saldo insuficiente. Disponível: 10' });
+    expect(h.trilhas).toHaveLength(0);
+  });
+
   it('sem fluxo aberto, decide E grava a trilha com origem, usuario e valor', async () => {
     const r = await decidirSolicitacao(ctx());
 
