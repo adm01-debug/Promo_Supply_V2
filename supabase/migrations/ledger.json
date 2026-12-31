@@ -2939,6 +2939,11 @@
       "sha256": "b4c13c1663658681c6308b6a123db6b49875a159613e14c4c4d943c759276507"
     },
     {
+      "arquivo": "20270111090000_xbz_api_write.sql",
+      "aplicada_em": null,
+      "sha256": "691763fbb959cd298b3c41d4cebf4414c14a25399e7ec1e6557d6a12e2351d97"
+    },
+    {
       "arquivo": "20270111100500_bloqueia_autoaprovacao.sql",
       "aplicada_em": null,
       "sha256": "cb3b4eecd4e441f8f3d83400c310b39caad2a8da9a918590f9d2b3d22088fa28"
