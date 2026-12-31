@@ -604,18 +604,28 @@ BEGIN
     RETURN;
   END IF;
 
-  -- Tudo sai da coluna do centro (cost_centers.committed_amount/used_amount), que e
-  -- a mesma que a regra antiga alimentava. Nao ha valores fixos nem leitura da linha
-  -- de department_budgets: sincronizar o razao APENAS reescreve as linhas de
-  -- department_budgets, as colunas do centro ficam intactas ate aqui.
-  --
-  -- A sobra (o que a coluna do centro tinha alem do razao) vira saldo_sem_origem:
-  -- 50 de reserva e 70 de consumo. Ela e historico, nao lancamento do ano.
+  -- O que as colunas tinham ANTES de tirar a regra antiga vira saldo sem origem:
+  -- nao veio de documento nenhum, entra no razao como saldo_sem_origem para a coluna
+  -- e o razao continuarem batendo. A sobra e a diferenca entre o que a linha anual
+  -- tinha e o razao do ano que a regra antiga deixou: primeiro tira-se a foto.
+  CREATE TEMP TABLE IF NOT EXISTS conv_foto (cc uuid, res numeric, con numeric);
+  TRUNCATE pg_temp.conv_foto;
+  INSERT INTO pg_temp.conv_foto (cc, res, con)
+  SELECT b.cost_center_id, COALESCE(b.valor_comprometido, 0), COALESCE(b.valor_utilizado, 0)
+    FROM public.department_budgets b WHERE b.mes IS NULL;
+  INSERT INTO public.department_budgets (cost_center_id, tenant_id, valor_total)
+  SELECT c.id, c.tenant_id, COALESCE(c.total_budget, 0)
+    FROM public.cost_centers c
+   WHERE NOT EXISTS (SELECT 1 FROM pg_temp.conv_foto f WHERE f.cc = c.id);
+
   CREATE TEMP TABLE IF NOT EXISTS conv_sobra (cc uuid, res numeric, con numeric);
   TRUNCATE pg_temp.conv_sobra;
   INSERT INTO pg_temp.conv_sobra (cc, res, con)
-  SELECT c.id, GREATEST(COALESCE(c.committed_amount, 0), 0), GREATEST(COALESCE(c.used_amount, 0), 0)
-    FROM public.cost_centers c;
+  SELECT f.cc,
+         GREATEST(f.res - COALESCE(r.reservado, 0), 0),
+         GREATEST(f.con - COALESCE(r.consumido, 0), 0)
+    FROM pg_temp.conv_foto f
+    CROSS JOIN LATERAL public.orcamento_saldo_do_razao(f.cc, EXTRACT(year FROM CURRENT_DATE)::int, NULL) r;
 
   PERFORM public.orcamento_sincronizar('solicitacao', id)
      FROM public.solicitacoes WHERE cost_center_id IS NOT NULL;
@@ -630,7 +640,6 @@ BEGIN
   -- Saldo sem origem no razao: commitment com a reserva+consumo, actual com o
   -- consumo. O gatilho soma commitment e, do actual, soma o consumo e tira da
   -- reserva: sobra res/con, sobra 0 = 0/0, sem lancamento se res e con forem 0.
-  -- A linha anual de department_budgets nao e tocada pelo gatilho (so a do mes).
   INSERT INTO public.budget_transactions
     (cost_center_id, type, amount, reference_type, reference_id, description, created_by, tenant_id, competencia)
   SELECT s.cc, v.tipo, v.valor, 'saldo_sem_origem', NULL, 'Sobra', auth.uid(), c.tenant_id,
@@ -641,7 +650,7 @@ BEGIN
    WHERE v.valor <> 0;
 
   -- Ano e centro de custo sao SOMA do razao (ele e a fonte de verdade). A sobra
-  -- entra pelo lancamento acima, entao anual = 400+50 e 100+70 e centro = 400/100.
+  -- entrou pelo lancamento acima: 400+50=450 e 100+70=170 no ano; 400/100 no centro.
   UPDATE public.cost_centers c
      SET committed_amount = r.reservado, used_amount = r.consumido
     FROM (SELECT c2.id,
@@ -692,9 +701,10 @@ REVOKE ALL ON FUNCTION
   public.solicitacao_retem_orcamento(uuid, text)
 FROM PUBLIC, anon, authenticated;
 
--- As 3 funcoes da regra antiga continuam existindo com o mesmo nome e assinatura,
--- mas de corpo vazio: nenhum gatilho as chama (foram trocadas pelos trg_orcamento_*)
--- e, se alguma rotina de outro sistema chamar por engano, nao soma nada em dobro.
+-- As 4 funcoes da regra antiga continuam existindo com o mesmo nome e assinatura,
+-- mas de corpo vazio: nenhum gatilho as chama (foram trocados pelos trg_orcamento_*)
+-- e, se o gatilho antigo ainda estiver ligado em alguma tabela (banco de desenvolvimento
+-- ou restauracao que nao criou o gatilho novo), ele nao soma nada em dobro.
 -- Nao sao apagadas: apagar funcao e irreversivel e quebra quem ainda aponta para ela.
 CREATE OR REPLACE FUNCTION public.update_budget_on_solicitacao_change()
 RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $noop$
@@ -714,6 +724,20 @@ CREATE OR REPLACE FUNCTION public.sync_budget_on_payment()
 RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $noop$
 BEGIN
   RETURN COALESCE(NEW, OLD);
+END
+$noop$;
+
+-- O gatilho de budget_transactions tambem deixa de somar por coluna: quem recalcula
+-- e a conciliacao. Sem isso, cada INSERT no razao somava de novo nas colunas antigas
+-- (que ja estavam contadas) e o saldo do centro dobrava.
+CREATE OR REPLACE FUNCTION public.update_cost_center_budget_totals()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $noop$
+BEGIN
+  IF NEW.type = 'adjustment' THEN
+    UPDATE public.cost_centers SET total_budget = COALESCE(total_budget, 0) + NEW.amount
+     WHERE id = NEW.cost_center_id;
+  END IF;
+  RETURN NEW;
 END
 $noop$;
 
