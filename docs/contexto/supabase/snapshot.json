@@ -52789,7 +52789,7 @@
               "hits": 20
             }
           ],
-          "code_total_files": 127,
+          "code_total_files": 128,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -52813,6 +52813,7 @@
             "public.marcar_comprovante_enviado",
             "public.resolve_alert",
             "public.responder_pedido_de_cotacao",
+            "public.set_savings_goal",
             "public.situacao_da_compra",
             "public.solicitar_pagamento_pedido",
             "public.tirar_desconto_da_ocorrencia",
@@ -54064,9 +54065,13 @@
             {
               "file": "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
               "hits": 13
+            },
+            {
+              "file": "supabase/migrations/20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.orcamento_ao_mudar"
@@ -54079,7 +54084,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "e396d27c4360490f",
+        "definition_sha": "cf0a8bc158f71889",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -57346,7 +57351,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ac17603323b466c8",
+        "definition_sha": "637011c9b14d2576",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -62454,9 +62459,13 @@
             {
               "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111171000_meta_de_economia_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 8,
+          "code_total_files": 9,
           "cron": [],
           "db": [
             "public.set_savings_goal",
@@ -79866,6 +79875,12 @@
         "version": "20270111170000"
       },
       {
+        "name": "meta_de_economia_por_papel",
+        "statements": 1,
+        "statements_sha": "b242d84fcf595092",
+        "version": "20270111171000"
+      },
+      {
         "name": "uma_compra_por_item",
         "statements": 8,
         "statements_sha": "39bc0402d114e55e",
@@ -79894,6 +79909,12 @@
         "statements": 18,
         "statements_sha": "829802b913ebe9f9",
         "version": "20270112110000"
+      },
+      {
+        "name": "orcamento_devolve_sobra_da_compra_encerrada",
+        "statements": 2,
+        "statements_sha": "8c00216fbb6c6372",
+        "version": "20270113090000"
       }
     ],
     "policies": [

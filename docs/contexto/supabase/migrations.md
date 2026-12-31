@@ -599,8 +599,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270111160000 | [webauthn_challenges_somente_servidor](migrations/20270111160000_webauthn_challenges_somente_servidor.sql) | 5 |
 | 20270111165000 | [destino_finance_ocorrencia_e_encerramento](migrations/20270111165000_destino_finance_ocorrencia_e_encerramento.sql) | 2 |
 | 20270111170000 | [saldo_so_com_mercadoria_aprovada](migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql) | 15 |
+| 20270111171000 | [meta_de_economia_por_papel](migrations/20270111171000_meta_de_economia_por_papel.sql) | 1 |
 | 20270111172000 | [uma_compra_por_item](migrations/20270111172000_uma_compra_por_item.sql) | 8 |
 | 20270111180000 | [compra_encerrada_e_quantidade](migrations/20270111180000_compra_encerrada_e_quantidade.sql) | 27 |
 | 20270111190000 | [ocorrencia_resolvida](migrations/20270111190000_ocorrencia_resolvida.sql) | 49 |
 | 20270112090000 | [cotacao_de_item_fora_do_catalogo](migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql) | 21 |
 | 20270112110000 | [sla_config_por_empresa](migrations/20270112110000_sla_config_por_empresa.sql) | 18 |
+| 20270113090000 | [orcamento_devolve_sobra_da_compra_encerrada](migrations/20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql) | 2 |

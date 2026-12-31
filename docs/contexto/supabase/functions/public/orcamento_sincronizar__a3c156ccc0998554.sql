@@ -26,7 +26,7 @@ BEGIN
       v_doc := s.numero;
 
       SELECT count(*) FILTER (WHERE p.status <> 'cancelado'),
-             COALESCE(SUM(GREATEST(p.valor_total - x.baixa, 0)) FILTER (WHERE p.status <> 'cancelado'), 0),
+             COALESCE(SUM(GREATEST(COALESCE(p.valor_devido, p.valor_total) - x.baixa, 0)) FILTER (WHERE p.status <> 'cancelado'), 0),
              COALESCE(SUM(x.pago), 0)
         INTO v_pedidos, v_aberto, v_con
         FROM public.pedidos p

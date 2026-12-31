@@ -11,6 +11,11 @@ BEGIN
     RAISE EXCEPTION 'Sem permissao para configurar esta empresa' USING ERRCODE = '42501';
   END IF;
 
+  IF NOT (public.has_role(auth.uid(), 'admin'::public.app_role)
+          OR public.has_role(auth.uid(), 'coordinator'::public.app_role)) THEN
+    RAISE EXCEPTION 'So o coordenador de compras ou a direcao muda a meta de economia' USING ERRCODE = '42501';
+  END IF;
+
   IF p_meta_mensal IS NULL OR p_meta_mensal < 0 THEN
     RAISE EXCEPTION 'Meta mensal invalida' USING ERRCODE = '22023';
   END IF;

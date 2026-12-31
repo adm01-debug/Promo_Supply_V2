@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 19:14 UTC
+
+- **functions** alterado (4): `public.has_role(_user_id uuid, _role app_role)`, `public.orcamento_sincronizar(p_tipo text, p_id uuid)`, `public.set_savings_goal(p_tenant_id uuid, p_meta_mensal numeric, p_alerta_percentual integer)`, `public.user_belongs_to_tenant(_user_id uuid, _tenant_id uuid)`
+- **migrations** adicionado (2): `20270111171000_meta_de_economia_por_papel`, `20270113090000_orcamento_devolve_sobra_da_compra_encerrada`
+
 ## 2026-12-31 15:13 UTC
 
 - **colunas** adicionado (1): `public.budget_transactions.competencia`
