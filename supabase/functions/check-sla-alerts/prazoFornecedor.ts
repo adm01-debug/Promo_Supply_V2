@@ -28,6 +28,7 @@ import {
   telefoneEntregavel,
   type ResultadoZapp,
 } from "../_shared/zappMensagens.ts";
+import { faixaDoPrazo, limitesPorEmpresa, type LimitesPorEmpresa, somarDias } from "./limitesSla.ts";
 
 // deno-lint-ignore no-explicit-any
 type Db = any;
@@ -81,13 +82,23 @@ export type RegistrarAviso = (
 ) => Promise<{ ok: boolean; skipped?: string }>;
 
 /**
- * Dias inteiros entre hoje e a previsao, na mesma convencao do resto da edge
- * (`toISOString().slice(0, 10)`). Negativo = previsao ja venceu.
+ * Dia civil de Sao Paulo (UTC-3, sem horario de verao desde 2019) de um
+ * instante, no formato `AAAA-MM-DD`. A edge roda em UTC: entre 21h e 24h de
+ * Sao Paulo `toISOString()` ja esta no dia seguinte e o pedido com previsao
+ * para hoje saia como vencido ("venceu ha 1 dia") antes da meia-noite.
+ */
+export function diaEmSaoPaulo(agora: Date): string {
+  return new Date(agora.getTime() - 3 * 3_600_000).toISOString().slice(0, 10);
+}
+
+/**
+ * Dias inteiros entre hoje (dia civil de Sao Paulo) e a previsao. Negativo =
+ * previsao ja venceu.
  */
 export function diasAte(dataPrevisao: string, agora: Date): number {
   const alvo = Date.parse(`${dataPrevisao.slice(0, 10)}T00:00:00.000Z`);
   if (Number.isNaN(alvo)) return 0;
-  const hoje = Date.UTC(agora.getUTCFullYear(), agora.getUTCMonth(), agora.getUTCDate());
+  const hoje = Date.parse(`${diaEmSaoPaulo(agora)}T00:00:00.000Z`);
   return Math.round((alvo - hoje) / DIA_MS);
 }
 
@@ -95,6 +106,13 @@ export function diasAte(dataPrevisao: string, agora: Date): number {
 export function dataBR(dataPrevisao: string): string {
   const [ano, mes, dia] = dataPrevisao.slice(0, 10).split("-");
   return `${dia}/${mes}/${ano}`;
+}
+
+/** Soma dias a uma data `AAAA-MM-DD` sem sair do calendario. */
+export function somaDias(dia: string, dias: number): string {
+  const alvo = new Date(`${dia}T00:00:00.000Z`);
+  alvo.setUTCDate(alvo.getUTCDate() + dias);
+  return alvo.toISOString().slice(0, 10);
 }
 
 export function prazoEmPalavras(dias: number): string {
@@ -151,6 +169,8 @@ export async function cobrarPrazoDosFornecedores(opcoes: {
   logger: Logger;
   agora?: Date;
   janelaHoras?: number;
+  /** Janela de risco por empresa; sem configuracao valem 2 dias. */
+  limites?: LimitesPorEmpresa;
   enviarZapp?: typeof enviarPeloZapp;
   enviarGrupo?: typeof enviarParaGrupo;
   registrarAviso?: RegistrarAviso;
@@ -161,6 +181,7 @@ export async function cobrarPrazoDosFornecedores(opcoes: {
   const enviarZapp = opcoes.enviarZapp ?? enviarPeloZapp;
   const enviarGrupo = opcoes.enviarGrupo ?? enviarParaGrupo;
   const registrarAviso: RegistrarAviso = opcoes.registrarAviso ?? insertNotification;
+  const limites = opcoes.limites ?? limitesPorEmpresa([]);
 
   const resultado: ResultadoCobrancaPrazo = {
     prazo_pedidos_em_risco: 0,
@@ -171,22 +192,23 @@ export async function cobrarPrazoDosFornecedores(opcoes: {
     prazo_sem_contato: 0,
   };
 
-  const limite = new Date(agora.getTime() + 2 * DIA_MS).toISOString().slice(0, 10);
   const { data, error } = await supabase
     .from("pedidos")
     .select("id, numero, data_previsao, status, comprador_id, tenant_id, fornecedor:fornecedores(razao_social, nome_fantasia, telefone)")
     .in("status", [...STATUS_DO_FORNECEDOR])
-    .lte("data_previsao", limite);
+    .lte("data_previsao", somarDias(agora, limites.maiorAtencao));
 
   if (error) {
     logger.error("Pedidos em risco de prazo ilegiveis", { error });
     return resultado;
   }
 
-  const pedidos = (data ?? []) as PedidoEmRisco[];
+  const pedidos = ((data ?? []) as PedidoEmRisco[]).filter(
+    (p) => faixaDoPrazo(p.data_previsao, agora, limites.de(p.tenant_id)) !== null,
+  );
   resultado.prazo_pedidos_em_risco = pedidos.length;
   const desde = new Date(agora.getTime() - janelaHoras * 3_600_000).toISOString();
-  const dia = agora.toISOString().slice(0, 10);
+  const dia = diaEmSaoPaulo(agora);
 
   for (const pedido of pedidos) {
     if (!pedido.comprador_id) {

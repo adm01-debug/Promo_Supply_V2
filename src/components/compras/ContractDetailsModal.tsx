@@ -38,12 +38,11 @@ import {
   Trash2,
 } from "lucide-react";
 import { format } from "date-fns/format";
-import { differenceInDays } from "date-fns/differenceInDays";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
 import { useAuth } from "@/features/auth";
-import { formatCurrency, formatDate } from "@/lib/utils";
+import { diasAteData, formatCurrency, formatDate } from "@/lib/utils";
 import { logger } from "@/lib/logger";
 import { getStorageTenantId, privateStoragePath, resolveStoredFileUrl, storagePathFromStoredValue } from "@/lib/storageFiles";
 import { formatBytes } from "@/lib/imageCompression";
@@ -51,6 +50,7 @@ import type { Contract, ContractItem, ContractPenalty, ContractDocument, Contrac
 import { Input } from "@/components/ui/input";
 import { ContractSLAReadonlyTab } from "./contract/ContractDetailsTabs";
 import { ContractPenaltiesTab } from "./contract/ContractPenaltiesTab";
+import { ContractOrdersTab, type OrderContractLink } from "./contract/ContractOrdersTab";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
@@ -81,7 +81,8 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   const [items, setItems] = useState<ContractItem[]>([]);
   const [documents, setDocuments] = useState<ContractDocument[]>([]);
   const [history, setHistory] = useState<ContractHistory[]>([]);
-  const [linkedOrders, setLinkedOrders] = useState<{ id: string; contract_id: string; order_id: string; tenant_id: string; created_at: string }[]>([]);
+  const [linkedOrders, setLinkedOrders] = useState<OrderContractLink[]>([]);
+  const [linksError, setLinksError] = useState(false);
   const [penalties, setPenalties] = useState<ContractPenalty[]>([]);
   const [loading, setLoading] = useState(true);
   const [generatingPdf, setGeneratingPdf] = useState(false);
@@ -97,6 +98,9 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   // (20260317202549_...sql:41). O buyer so LE (buyer_le_contract_documents,
   // 20261112223906_comprador_le_contratos.sql:25).
   const podeGerenciar = hasRole(["admin", "coordinator", "finance"]);
+  // order_contracts so tem policy para estes papeis (leitura e escrita): para os
+  // demais o SELECT volta vazio sem erro, o que nao significa "sem vinculos".
+  const acessaPedidos = hasRole(["admin", "coordinator", "buyer"]);
 
   const fetchContractDetails = useCallback(async () => {
     setLoading(true);
@@ -112,10 +116,12 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
       setItems(itemsRes.data || []);
       setHistory((historyRes.data || []) as unknown as ContractHistory[]);
       setLinkedOrders(ordersRes.data || []);
+      setLinksError(Boolean(ordersRes.error));
       setPenalties((penaltiesRes.data || []) as unknown as ContractPenalty[]);
       setDocuments(docsRes.data || []);
     } catch (error) {
       logger.error('Error fetching contract details', { error });
+      setLinksError(true);
     } finally {
       setLoading(false);
     }
@@ -263,7 +269,7 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
   const status = statusConfig[contract.status] || statusConfig["draft"];
   const type = typeConfig[contract.contract_type] || typeConfig["service"];
   const StatusIcon = status.icon;
-  const daysRemaining = differenceInDays(new Date(contract.end_date), new Date());
+  const daysRemaining = diasAteData(contract.end_date);
   const multasVigentes = penalties.filter((p) => p.status !== 'waived');
   const totalPenalties = multasVigentes.reduce((sum, p) => sum + Number(p.penalty_value), 0);
 
@@ -313,13 +319,14 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
           </div>
 
           <Tabs defaultValue="general" className="w-full">
-            <TabsList className="grid w-full grid-cols-6">
+            <TabsList className="grid w-full grid-cols-7">
               <TabsTrigger value="general">Geral</TabsTrigger>
               <TabsTrigger value="sla" className="gap-1">
                 <ShieldAlert className="w-3 h-3" />
                 SLA
               </TabsTrigger>
               <TabsTrigger value="items">Itens ({items.length})</TabsTrigger>
+              <TabsTrigger value="orders">Pedidos{acessaPedidos && ` (${linkedOrders.length})`}</TabsTrigger>
               <TabsTrigger value="docs" className="gap-1">
                 <Paperclip className="w-3 h-3" />
                 Docs ({documents.length})
@@ -356,7 +363,7 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                       {formatDate(contract.start_date)} - {formatDate(contract.end_date)}
                     </p>
                     <p className="text-sm text-muted-foreground">
-                      {daysRemaining > 0 ? `${daysRemaining} dias restantes` : `Expirado há ${Math.abs(daysRemaining)} dias`}
+                      {daysRemaining >= 0 ? `${daysRemaining} dias restantes` : `Expirado há ${Math.abs(daysRemaining)} dias`}
                     </p>
                   </CardContent>
                 </Card>
@@ -445,12 +452,23 @@ export function ContractDetailsModal({ open, onOpenChange, contract }: ContractD
                   </TableBody>
                 </Table>
               )}
+            </TabsContent>
 
-              {!loading && (
-                <p className="text-xs text-muted-foreground">
-                  {linkedOrders.length === 0
-                    ? "Nenhuma ordem de compra vinculada a este contrato"
-                    : `${linkedOrders.length} ${linkedOrders.length === 1 ? "ordem de compra vinculada" : "ordens de compra vinculadas"} a este contrato`}
+            <TabsContent value="orders">
+              {acessaPedidos ? (
+                <ContractOrdersTab
+                  contractId={contract.id}
+                  supplierId={contract.supplier_id}
+                  tenantId={contract.tenant_id}
+                  links={linkedOrders}
+                  loadingLinks={loading}
+                  linksError={linksError}
+                  onChanged={fetchContractDetails}
+                />
+              ) : (
+                <p className="text-sm text-muted-foreground text-center py-8">
+                  Seu perfil não tem acesso aos pedidos vinculados. Somente administração,
+                  coordenação e compradores veem e vinculam pedidos.
                 </p>
               )}
             </TabsContent>

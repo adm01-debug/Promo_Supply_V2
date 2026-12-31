@@ -15,8 +15,8 @@
 | 01 | [Arquitetura Geral](./01_ARQUITETURA_GERAL.md) | Stack, camadas, boot, diagrama macro |
 | 02 | [Fluxos Críticos](./02_FLUXOS_CRITICOS.md) | Auth, Compra→Cotação→Pedido→Pagamento, Aprovação, Fiscal (Mermaid) |
 | 03 | [Frontend Map](./03_FRONTEND_MAP.md) | `src/` pasta por pasta (features, pages, components) |
-| 04 | [Backend Map](./04_BACKEND_MAP.md) | 123 tabelas, funções SQL, triggers, jobs cron |
-| 05 | [Edge Functions](./05_EDGE_FUNCTIONS.md) | 32 funções Deno: contrato, auth, side-effects |
+| 04 | [Backend Map](./04_BACKEND_MAP.md) | 171 tabelas, funções SQL, triggers, jobs cron (ver `inventario/estado/banco.json`) |
+| 05 | [Edge Functions](./05_EDGE_FUNCTIONS.md) | 52 pastas de função Deno: contrato, auth, side-effects |
 | 06 | [UI Components](./06_UI_COMPONENTS.md) | Design system + botões críticos |
 | 07 | [Hooks & Stores](./07_HOOKS_STORES.md) | ~60 hooks + 5 stores Zustand |
 | 08 | [Segurança & RLS](./08_SEGURANCA_RLS.md) | Modelo multi-tenant, `has_role`, `tenant_in_my_group` |

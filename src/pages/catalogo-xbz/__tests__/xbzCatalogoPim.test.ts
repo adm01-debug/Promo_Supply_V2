@@ -1,4 +1,7 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+
+// Estes casos valem para a compra ligada; a pausa tem teste próprio.
+vi.mock('../pausaCompraXbz', () => ({ COMPRA_XBZ_PAUSADA: null }));
 
 import { lerCatalogoXbzNoPim, mapearProdutoPim, XBZ_PIM_LIMITE, XBZ_SUPPLIER_CODE, type XbzPimRow } from '../xbzCatalogoPim';
 
@@ -33,10 +36,10 @@ describe('mapearProdutoPim (etapa 166)', () => {
       preco: 12.34,
       quantidade: 480,
       vendaMinima: 50,
-      multiplos: 50,
       disponivel: 'Estoque confiável',
       imagem: 'https://pim.example/img/09182.png',
       podeComprar: true,
+      semCompraPor: null,
     });
   });
 
@@ -82,15 +85,12 @@ describe('mapearProdutoPim (etapa 166)', () => {
     for (const ruim of [0, -5, null, undefined, 'abc', 0.4]) {
       const r = mapearProdutoPim({ ...linha, min_order_quantity: ruim as never, min_quantity: ruim as never });
       expect(r.vendaMinima, String(ruim)).toBe(1);
-      expect(r.multiplos, String(ruim)).toBe(1);
     }
   });
 
   it('min_order_quantity tem precedencia sobre min_quantity no minimo de venda', () => {
     const r = mapearProdutoPim({ ...linha, min_order_quantity: 100, min_quantity: 25 });
     expect(r.vendaMinima).toBe(100);
-    // multiplo sai de min_quantity: o PIM nao expoe multiplo separado hoje
-    expect(r.multiplos).toBe(25);
   });
 
   it('min_order_quantity ausente usa min_quantity', () => {

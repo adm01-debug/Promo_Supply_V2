@@ -4,14 +4,17 @@ import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import {
   cobrarPrazoDosFornecedores,
   dataBR,
+  diaEmSaoPaulo,
   diasAte,
+  textoParaFornecedor,
   mensagemParaComprador,
   nomeDoFornecedor,
   prazoEmPalavras,
-  textoParaFornecedor,
+  somaDias,
   textoParaGrupo,
   type PedidoEmRisco,
 } from "./prazoFornecedor.ts";
+import { limitesPorEmpresa } from "./limitesSla.ts";
 
 /** Todo destino possivel do canal, para os fakes aceitarem a uniao real. */
 type DestinoDoTeste = { telefone?: string; email?: string; grupoKey?: string };
@@ -59,6 +62,25 @@ Deno.test("diasAte: passado, hoje, amanha e depois de amanha", () => {
   assertEquals(diasAte("2026-12-15", AGORA), 0);
   assertEquals(diasAte("2026-12-16", AGORA), 1);
   assertEquals(diasAte("2026-12-17T23:59:00Z", AGORA), 2);
+});
+
+Deno.test("diasAte: conta o dia civil de Sao Paulo, nao o de UTC", () => {
+  // 01:30 de 27/12 em Sao Paulo ainda e 27/12 (04:30Z): nao pode sair "vencido".
+  const madrugadaSP = new Date("2026-12-27T04:30:00.000Z");
+  assertEquals(diaEmSaoPaulo(madrugadaSP), "2026-12-27");
+  assertEquals(diasAte("2026-12-27", madrugadaSP), 0);
+  assertEquals(diasAte("2026-12-26", madrugadaSP), -1);
+  // 22:00 de 26/12 em Sao Paulo ja e 27/12 em UTC: o dia ainda e 26.
+  const noiteSP = new Date("2026-12-27T01:00:00.000Z");
+  assertEquals(diaEmSaoPaulo(noiteSP), "2026-12-26");
+  assertEquals(diasAte("2026-12-26", noiteSP), 0);
+  assertEquals(diasAte("2026-12-27", noiteSP), 1);
+});
+
+Deno.test("texto ao fornecedor mostra o dia gravado na previsao", () => {
+  const texto = textoParaFornecedor(pedido({ data_previsao: "2026-12-01" }), 0);
+  assertEquals(texto.includes("01/12/2026"), true);
+  assertEquals(texto.includes("30/11/2026"), false);
 });
 
 Deno.test("prazoEmPalavras: plural, hoje e amanha", () => {
@@ -248,4 +270,47 @@ Deno.test("cobranca: erro ao ler os pedidos nao derruba a edge", async () => {
 
   assertEquals(resultado.prazo_pedidos_em_risco, 0);
   assertEquals(resultado.prazo_cobrancas, 0);
+});
+
+Deno.test("cobranca: a janela de risco segue o configurado pela empresa do pedido", async () => {
+  const cobrar = (atencao: number | null) =>
+    cobrarPrazoDosFornecedores({
+      supabase: dbFalso([pedido({ data_previsao: "2026-12-20" })]),
+      logger: loggerMudo,
+      agora: AGORA,
+      limites: limitesPorEmpresa(
+        atencao === null ? [] : [{ tenant_id: pedido().tenant_id!, warning_days: atencao, critical_days: 1 }],
+      ),
+      enviarGrupo: () => Promise.resolve({ ok: true, entregues: 1, duplicado: false }),
+      enviarZapp: () => Promise.resolve({ ok: true, entregues: 1, duplicado: false }),
+      registrarAviso: () => Promise.resolve({ ok: true }),
+    });
+
+  assertEquals((await cobrar(null)).prazo_cobrancas, 0);
+  assertEquals((await cobrar(5)).prazo_cobrancas, 1);
+});
+
+// --- Janela e "vencido" do bloco de SLA da edge (index.ts) ---------------
+// A edge roda em UTC: as 22h de Sao Paulo o relogio ja esta no dia seguinte.
+// Antes da correcao `today` vinha de `toISOString()` e o pedido com previsao
+// para hoje entrava como `sla_overdue` ("SLA Vencido") antes da meia-noite.
+Deno.test("janela do SLA: as 22h de Sao Paulo hoje ainda e hoje", () => {
+  const agora = new Date("2026-12-27T01:00:00.000Z"); // 22h de 26/12 em SP
+  const today = diaEmSaoPaulo(agora);
+  assertEquals(today, "2026-12-26");
+  assertEquals(agora.toISOString().split("T")[0], "2026-12-27", "UTC ja virou o dia");
+});
+
+Deno.test("vencido do SLA: previsao de hoje nao esta atrasada, a de ontem esta", () => {
+  const agora = new Date("2026-12-27T01:00:00.000Z"); // 22h de 26/12 em SP
+  const today = diaEmSaoPaulo(agora);
+  const isOverdue = (previsao: string) => previsao.slice(0, 10) < today;
+  assertEquals(isOverdue("2026-12-26"), false, "vence hoje nao e vencido");
+  assertEquals(isOverdue("2026-12-25"), true, "vencida ontem e");
+});
+
+Deno.test("somaDias: vira o mes e o ano sem perder o dia", () => {
+  assertEquals(somaDias("2026-12-31", 1), "2027-01-01");
+  assertEquals(somaDias("2026-12-26", 2), "2026-12-28");
+  assertEquals(somaDias("2027-01-01", -1), "2026-12-31");
 });

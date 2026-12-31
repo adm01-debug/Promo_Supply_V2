@@ -1,6 +1,7 @@
 import { Eye, BarChart3, FileText, Check, Trash2, Edit, CheckCircle, XCircle, Archive, Copy, Clock, AlertTriangle, ChevronRight, GitBranch, MessageSquare } from "lucide-react";
 import type { EventoAprovacao, FluxoAprovacao, StatusEtapaAprovacao } from "@/features/solicitacoes/fluxoAprovacao";
 import { SolicitacaoAnexos } from "@/components/compras/SolicitacaoAnexos";
+import { AVISO_PEDIDO_PROPRIO } from "@/features/aprovacoes/pedidoProprio";
 import { StatusTimeline } from "@/components/compras/StatusTimeline";
 import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
@@ -8,13 +9,13 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { cn, formatCurrency } from '@/lib/utils';
+import { parseLocalDate, formatDateBR, isPastDay } from '@/lib/dateUtils';
 import type { Solicitacao } from "@/types/legacyTypes";
 import { getTipoLabel, getStatusColor } from "@/types/legacyTypes";
 import { rotuloCurtoDaOrigem, veioDeFora } from "@/pages/solicitacoes/origemDaSolicitacao";
 import { SwipeableListItem, type SwipeAction } from "@/components/mobile/SwipeableListItem";
 import { useHapticFeedback } from "@/hooks/useMobileGestures";
-import { differenceInDays } from "date-fns/differenceInDays";
-import { isPast } from "date-fns/isPast";
+import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
 import {
   Popover,
   PopoverContent,
@@ -39,6 +40,8 @@ interface SolicitacaoCardProps {
   onEdit?: () => void;
   onApprove?: () => void;
   onReject?: () => void;
+  /** Pedido do proprio usuario esperando decisao: mostra quem precisa decidir. */
+  aguardaOutroAprovador?: boolean;
   onArchive?: () => void;
   onDuplicate?: () => void;
   /** Etapas reais de aprovacao da solicitacao (`approval_steps`). */
@@ -113,6 +116,7 @@ export const SolicitacaoCard = ({
   onEdit,
   onApprove,
   onReject,
+  aguardaOutroAprovador = false,
   onArchive,
   onDuplicate,
   fluxo = null,
@@ -124,9 +128,10 @@ export const SolicitacaoCard = ({
   const statusColor = getStatusColor(solicitacao.status);
   const haptic = useHapticFeedback();
 
-  const deadline = new Date(solicitacao.prazoEntrega);
-  const daysRemaining = differenceInDays(deadline, new Date());
-  const isOverdue = isPast(deadline) && solicitacao.status !== 'ENTREGUE';
+  const deadline = parseLocalDate(solicitacao.prazoEntrega);
+  const daysRemaining = deadline ? differenceInCalendarDays(deadline, new Date()) : 0;
+  // Prazo e data, nao instante: so atrasa depois que o dia do prazo termina.
+  const isOverdue = isPastDay(solicitacao.prazoEntrega) && solicitacao.status !== 'ENTREGUE';
   
   const getUrgencyInfo = () => {
     if (isOverdue) return { color: "text-rose-400", bg: "bg-rose-500/10", label: "Atrasado", icon: AlertTriangle, pulse: true };
@@ -323,6 +328,10 @@ export const SolicitacaoCard = ({
               </div>
             )}
             
+            {aguardaOutroAprovador && (
+              <p className="mb-3 text-[10px] font-bold uppercase tracking-widest text-amber-300">{AVISO_PEDIDO_PROPRIO}</p>
+            )}
+
             {(solicitacao.referenciasExternas ?? []).length > 0 && (
               <dl
                 className="flex flex-wrap gap-x-5 gap-y-1"
@@ -363,8 +372,13 @@ export const SolicitacaoCard = ({
               >
                 {rotuloCurtoDaOrigem(solicitacao.origemSistema)}
               </Badge>
-              <span className="hidden md:inline">BY: {solicitacao.vendedor}</span>
-               <span className="hidden sm:inline">DUE: {new Date(solicitacao.prazoEntrega).toLocaleDateString('pt-BR')}</span>
+              <span className="hidden md:inline">Gestor: {solicitacao.vendedor}</span>
+              {solicitacao.vendedorDaVenda && (
+                <span data-testid={`solicitacao-vendedor-${solicitacao.id}`}>
+                  Vendedor: {solicitacao.vendedorDaVenda.nome}
+                </span>
+              )}
+               <span className="hidden sm:inline">DUE: {formatDateBR(solicitacao.prazoEntrega)}</span>
                {solicitacao.costCenterName && (
                  <span className="bg-white/5 text-violet-300 px-2 py-1 rounded-lg border border-white/5 lowercase italic font-medium">
                    {solicitacao.costCenterCode}: {solicitacao.costCenterName}

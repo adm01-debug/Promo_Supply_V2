@@ -172,9 +172,11 @@ export type Database = {
           colaborador_id: string
           departamento_id: string | null
           dp_atualizado_em: string | null
+          dp_colaborador_id: string | null
           email: string
           situacao: string | null
           time_id: string | null
+          user_id: string | null
           valido_ate: string | null
         }
         ComputedFields: never
@@ -187,9 +189,11 @@ export type Database = {
           colaborador_id: string
           departamento_id?: string | null
           dp_atualizado_em?: string | null
+          dp_colaborador_id?: string | null
           email: string
           situacao?: string | null
           time_id?: string | null
+          user_id?: string | null
           valido_ate?: string | null
         }
         Update: {
@@ -201,9 +205,11 @@ export type Database = {
           colaborador_id?: string
           departamento_id?: string | null
           dp_atualizado_em?: string | null
+          dp_colaborador_id?: string | null
           email?: string
           situacao?: string | null
           time_id?: string | null
+          user_id?: string | null
           valido_ate?: string | null
         }
         Relationships: []
@@ -3085,6 +3091,7 @@ export type Database = {
           dados: NonNullable<Json>
           evento_id: string
           ids: NonNullable<Json>
+          motivo: string | null
           ocorrido_em: string | null
           origem: string | null
           processado_em: string | null
@@ -3096,6 +3103,7 @@ export type Database = {
           dados?: NonNullable<Json>
           evento_id: string
           ids?: NonNullable<Json>
+          motivo?: string | null
           ocorrido_em?: string | null
           origem?: string | null
           processado_em?: string | null
@@ -3106,6 +3114,7 @@ export type Database = {
           dados?: NonNullable<Json>
           evento_id?: string
           ids?: NonNullable<Json>
+          motivo?: string | null
           ocorrido_em?: string | null
           origem?: string | null
           processado_em?: string | null
@@ -5342,6 +5351,87 @@ export type Database = {
           },
         ]
       }
+      pedidos_de_cotacao: {
+        Row: {
+          cotacao_id: string | null
+          criado_em: string
+          descricao: string
+          foto_ref: string | null
+          gifts_item_id: string
+          gifts_orcamento_id: string
+          gravacao: Json | null
+          id: string
+          motivo: string | null
+          observacao: string | null
+          orcamento_numero: string
+          quantidade: number
+          responder_ate: string | null
+          respondido_em: string | null
+          respondido_por: string | null
+          resposta: Json | null
+          revisao: number
+          singu_fornecedor_sugerido_id: string | null
+          status: string
+          tenant_id: string
+          vendedor_dp_colaborador_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cotacao_id?: string | null
+          criado_em?: string
+          descricao: string
+          foto_ref?: string | null
+          gifts_item_id: string
+          gifts_orcamento_id: string
+          gravacao?: Json | null
+          id?: string
+          motivo?: string | null
+          observacao?: string | null
+          orcamento_numero: string
+          quantidade: number
+          responder_ate?: string | null
+          respondido_em?: string | null
+          respondido_por?: string | null
+          resposta?: Json | null
+          revisao: number
+          singu_fornecedor_sugerido_id?: string | null
+          status?: string
+          tenant_id: string
+          vendedor_dp_colaborador_id?: string | null
+        }
+        Update: {
+          cotacao_id?: string | null
+          criado_em?: string
+          descricao?: string
+          foto_ref?: string | null
+          gifts_item_id?: string
+          gifts_orcamento_id?: string
+          gravacao?: Json | null
+          id?: string
+          motivo?: string | null
+          observacao?: string | null
+          orcamento_numero?: string
+          quantidade?: number
+          responder_ate?: string | null
+          respondido_em?: string | null
+          respondido_por?: string | null
+          resposta?: Json | null
+          revisao?: number
+          singu_fornecedor_sugerido_id?: string | null
+          status?: string
+          tenant_id?: string
+          vendedor_dp_colaborador_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedidos_de_cotacao_cotacao_id_fkey"
+            columns: ["cotacao_id"]
+            isOneToOne: false
+            referencedRelation: "cotacoes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       penalty_escalation_config: {
         Row: {
           action_type: string
@@ -6297,18 +6387,22 @@ export type Database = {
           atualizado_em: string
           campos_travados: string[]
           chave_negocio: string | null
+          chave_regra: string | null
           checklist_modelo: NonNullable<Json>
           coluna_id: string | null
           conclusao: string
           condicao: NonNullable<Json>
+          condicao_conclusao: NonNullable<Json>
           criado_em: string
           descricao_modelo: string | null
           evento: string
           evento_conclusao: string | null
           id: string
           nome: string
+          para_cada: string | null
           prazo_campo: string | null
           prazo_dias_uteis: number | null
+          prazo_horas_corridas: number | null
           prioridade: string
           quadro_id: string | null
           responsavel: NonNullable<Json>
@@ -6324,18 +6418,22 @@ export type Database = {
           atualizado_em?: string
           campos_travados?: string[]
           chave_negocio?: string | null
+          chave_regra?: string | null
           checklist_modelo?: NonNullable<Json>
           coluna_id?: string | null
           conclusao?: string
           condicao?: NonNullable<Json>
+          condicao_conclusao?: NonNullable<Json>
           criado_em?: string
           descricao_modelo?: string | null
           evento: string
           evento_conclusao?: string | null
           id?: string
           nome: string
+          para_cada?: string | null
           prazo_campo?: string | null
           prazo_dias_uteis?: number | null
+          prazo_horas_corridas?: number | null
           prioridade?: string
           quadro_id?: string | null
           responsavel?: NonNullable<Json>
@@ -6350,18 +6448,22 @@ export type Database = {
           atualizado_em?: string
           campos_travados?: string[]
           chave_negocio?: string | null
+          chave_regra?: string | null
           checklist_modelo?: NonNullable<Json>
           coluna_id?: string | null
           conclusao?: string
           condicao?: NonNullable<Json>
+          condicao_conclusao?: NonNullable<Json>
           criado_em?: string
           descricao_modelo?: string | null
           evento?: string
           evento_conclusao?: string | null
           id?: string
           nome?: string
+          para_cada?: string | null
           prazo_campo?: string | null
           prazo_dias_uteis?: number | null
+          prazo_horas_corridas?: number | null
           prioridade?: string
           quadro_id?: string | null
           responsavel?: NonNullable<Json>
@@ -6911,6 +7013,39 @@ export type Database = {
           },
         ]
       }
+      sla_config: {
+        Row: {
+          created_at: string
+          critical_days: number
+          tenant_id: string
+          updated_at: string
+          warning_days: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          critical_days?: number
+          tenant_id: string
+          updated_at?: string
+          warning_days?: number
+        }
+        Update: {
+          created_at?: string
+          critical_days?: number
+          tenant_id?: string
+          updated_at?: string
+          warning_days?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_config_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       solicitacoes: {
         Row: {
           anexos: Json | null
@@ -6936,6 +7071,7 @@ export type Database = {
           observacoes: string | null
           organization_id: string | null
           origem_sistema: string | null
+          papel_compra: string
           personalizacao: Json | null
           pim_product_id: string | null
           pim_variant_id: string | null
@@ -6983,6 +7119,7 @@ export type Database = {
           observacoes?: string | null
           organization_id?: string | null
           origem_sistema?: string | null
+          papel_compra?: string
           personalizacao?: Json | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
@@ -7029,6 +7166,7 @@ export type Database = {
           observacoes?: string | null
           organization_id?: string | null
           origem_sistema?: string | null
+          papel_compra?: string
           personalizacao?: Json | null
           pim_product_id?: string | null
           pim_variant_id?: string | null
@@ -8681,6 +8819,37 @@ export type Database = {
           origem?: string | null
           removido_em?: string | null
           uf?: string | null
+        }
+        Relationships: []
+      }
+      tarefa_ferias: {
+        Row: {
+          atualizado_em: string
+          colaborador_id: string
+          dp_ferias_id: string
+          fim: string
+          inicio: string
+          ocorrido_em: string
+          situacao: string
+        }
+        ComputedFields: never
+        Insert: {
+          atualizado_em?: string
+          colaborador_id: string
+          dp_ferias_id: string
+          fim: string
+          inicio: string
+          ocorrido_em: string
+          situacao: string
+        }
+        Update: {
+          atualizado_em?: string
+          colaborador_id?: string
+          dp_ferias_id?: string
+          fim?: string
+          inicio?: string
+          ocorrido_em?: string
+          situacao?: string
         }
         Relationships: []
       }
@@ -10630,6 +10799,17 @@ export type Database = {
         ComputedFields: never
         Relationships: []
       }
+      evento_inbox_sem_tratador: {
+        Row: {
+          mais_antigo: string | null
+          mais_recente: string | null
+          origem: string | null
+          quantidade: number | null
+          tipo: string | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
       evento_rota_entrada: {
         Row: {
           origem: string | null
@@ -10731,6 +10911,17 @@ export type Database = {
           status: string | null
           total_bonus_value: number | null
           total_penalty_value: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
+      tarefa_inbox_sem_tratador: {
+        Row: {
+          mais_antigo: string | null
+          mais_recente: string | null
+          origem: string | null
+          quantidade: number | null
+          tipo: string | null
         }
         ComputedFields: never
         Relationships: []
@@ -10942,10 +11133,20 @@ export type Database = {
         Returns: number
       }
       acesso_chefe_id: { Args: { p_time_id: string }; Returns: string }
+      acesso_colegas_do_time: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          cargo_id: string
+          colaborador_id: string
+          departamento_id: string
+          email: string
+        }[]
+      }
       acesso_meu_colaborador_id: {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      acesso_meu_time_id: { Args: Record<PropertyKey, never>; Returns: string }
       acesso_meus_papeis: {
         Args: { p_sistema?: string }
         Returns: {
@@ -11409,6 +11610,10 @@ export type Database = {
         Args: { p_evento_id: string }
         Returns: boolean
       }
+      eventos_reprocessar_sem_tratador: {
+        Args: { p_desde?: string; p_limite?: number; p_tipo?: string }
+        Returns: number
+      }
       eventos_republicar_sem_destino: {
         Args: { p_limite?: number; p_tipo?: string }
         Returns: number
@@ -11640,6 +11845,16 @@ export type Database = {
         Args: { p_pedido_id: string }
         Returns: number
       }
+      pedido_de_cotacao_fechar_tarefa: {
+        Args: {
+          p: Omit<
+            Database["public"]["Tables"]["pedidos_de_cotacao"]["Row"],
+            Database["public"]["Tables"]["pedidos_de_cotacao"]["ComputedFields"]
+          >
+          p_desfecho: string
+        }
+        Returns: undefined
+      }
       perfil_no_meu_grupo: {
         Args: { _org_id: string; _tenant_id: string }
         Returns: boolean
@@ -11701,6 +11916,26 @@ export type Database = {
           p_valor_total?: number
         }
         Returns: string
+      }
+      registrar_cotacao_cancelada: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+        }
+        Returns: Json
+      }
+      registrar_cotacao_solicitada: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+        }
+        Returns: Json
       }
       registrar_falha_arquivo_comprovante: {
         Args: { p_comprovante_id: string; p_erro: string }
@@ -11789,10 +12024,19 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      responder_pedido_de_cotacao: {
+        Args: { p_pedido_id: string; p_resposta: Json }
+        Returns: Json
+      }
       run_all_health_scans: {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      saldo_do_fabricado_atualizar: {
+        Args: { p_aprovar: boolean; p_pedido_id: string }
+        Returns: number
+      }
+      saldo_retido_por: { Args: { p_pedido_id: string }; Returns: string }
       scan_autovacuum_starvation: {
         Args: {
           crit_dead_pct?: number
@@ -12174,6 +12418,10 @@ export type Database = {
         Args: { p_dados: Json; p_tipo: string }
         Returns: Json
       }
+      tarefas_aplicar_ferias: {
+        Args: { p_dados: Json; p_tipo: string }
+        Returns: Json
+      }
       tarefas_avaliar_condicao: {
         Args: { p_condicao: Json; p_dados: Json }
         Returns: boolean
@@ -12194,6 +12442,10 @@ export type Database = {
       tarefas_cronometro: {
         Args: { p_acao: string; p_minutos?: number; p_tarefa_id: string }
         Returns: Json
+      }
+      tarefas_dados_por_item: {
+        Args: { p_dados: Json; p_para_cada: string }
+        Returns: Json[]
       }
       tarefas_dia_util: {
         Args: { p_data: string; p_feriados: string[] }
@@ -12279,6 +12531,17 @@ export type Database = {
         Args: { p_quadro_id: string }
         Returns: boolean
       }
+      tarefas_prazo_da_regra: {
+        Args: {
+          p_agora?: string
+          p_dados: Json
+          p_regra: Omit<
+            Database["public"]["Tables"]["regras_tarefa"]["Row"],
+            Database["public"]["Tables"]["regras_tarefa"]["ComputedFields"]
+          >
+        }
+        Returns: string
+      }
       tarefas_prazo_horas_uteis: {
         Args: { p_horas: number; p_inicio: string }
         Returns: string
@@ -12316,6 +12579,12 @@ export type Database = {
         Returns: Json
       }
       tarefas_regra_salvar: { Args: { p_regra: Json }; Returns: Json }
+      tarefas_regras_ligar: {
+        Args: { p_chaves: string[]; p_ligar?: boolean; p_sistema: string }
+        Returns: number
+      }
+      tarefas_regras_semear: { Args: { p_sistema: string }; Returns: Json }
+      tarefas_regras_semente: { Args: { p_sistema?: string }; Returns: Json[] }
       tarefas_resolver_responsavel: {
         Args: {
           p_base?: string
@@ -12396,10 +12665,15 @@ export type Database = {
         }
         Returns: string
       }
+      tarefas_status_publicacao: {
+        Args: { p_retorno: string }
+        Returns: string
+      }
       tarefas_subtrair_dias_uteis: {
         Args: { p_feriados: string[]; p_fim: string; p_n: number }
         Returns: string
       }
+      tarefas_trata_tipo: { Args: { p_tipo: string }; Returns: boolean }
       tarefas_ultimo_dia_util_ate: {
         Args: { p_data: string; p_feriados: string[] }
         Returns: string
@@ -12408,6 +12682,15 @@ export type Database = {
       tarefas_varrer_atrasos: { Args: { p_agora?: string }; Returns: number }
       tarefas_varrer_prazos: { Args: { p_agora?: string }; Returns: number }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
+      triagem_somada: {
+        Args: { p_pedido_id: string }
+        Returns: {
+          aprovada: number
+          avisos: number
+          repetida: boolean
+          teve_reprovada: boolean
+        }[]
+      }
       upsert_cron_heartbeat: {
         Args: { p_error?: string; p_job_name: string; p_status: string }
         Returns: undefined

@@ -142,7 +142,7 @@ export async function fetchEntity(
 ): Promise<ErpFetchResult> {
   if (action === "push") {
     throw new ErpConfigError(
-      "envio para o ERP (push) ainda nao suportado: use pull para importar ou configure um adaptador",
+      "envio para o ERP (push) ainda nao suportado: use pull para ler (nada e importado) ou configure um adaptador",
     );
   }
 

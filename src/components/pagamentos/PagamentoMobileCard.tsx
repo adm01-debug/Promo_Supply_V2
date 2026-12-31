@@ -1,5 +1,3 @@
-import { format } from "date-fns/format";
-import { differenceInDays } from "date-fns/differenceInDays";
 import { motion } from "framer-motion";
 import { 
   CreditCard, 
@@ -21,8 +19,9 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SwipeableListItem } from "@/components/mobile/SwipeableListItem";
-import { cn, formatCurrency, formatDate } from "@/lib/utils";
+import { cn, diasAteData, formatCurrency } from "@/lib/utils";
 import type { Pagamento } from "@/hooks/usePagamentos";
+import { formatDateBR } from "@/lib/dateUtils";
 
 interface PagamentoMobileCardProps {
   pagamento: Pagamento;
@@ -43,7 +42,7 @@ const getVencimentoStatus = (vencimento: string, status: string) => {
     };
   }
   
-  const dias = differenceInDays(new Date(vencimento), new Date());
+  const dias = diasAteData(vencimento);
   
   if (dias < 0) return { 
     label: "Vencido", 
@@ -216,10 +215,10 @@ export const PagamentoMobileCard = ({
                 <p className={cn("font-semibold", vencStatus.color)}>{vencStatus.label}</p>
                 <p className="text-xs text-muted-foreground">
                   {isPago && pagamento.data_pagamento
-                    ? format(new Date(pagamento.data_pagamento), 'dd/MM/yyyy')
+                    ? formatDateBR(pagamento.data_pagamento)
                                       : pagamento.status === 'agendado' && pagamento.data_agendamento
-                                        ? `Agendado: ${formatDate(pagamento.data_agendamento)}`
-                                        : format(new Date(pagamento.data_vencimento), 'dd/MM/yyyy')
+                                        ? `Agendado: ${formatDateBR(pagamento.data_agendamento)}`
+                                        : formatDateBR(pagamento.data_vencimento)
                   }
                 </p>
               </div>

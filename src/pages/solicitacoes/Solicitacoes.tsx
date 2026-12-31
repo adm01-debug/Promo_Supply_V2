@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { formatDateBR } from "@/lib/dateUtils";
 import { SolicitacaoCard } from "@/components/compras/SolicitacaoCard";
 import { SolicitacaoKanban } from "@/components/compras/SolicitacaoKanban";
 import { NovaSolicitacaoModal } from "@/components/compras/NovaSolicitacaoModal";
@@ -33,7 +34,9 @@ import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { EnhancedSearch } from "@/components/ui/enhanced-search";
 import { KanbanSkeleton } from "@/components/ui/contextual-skeletons";
 import { useAuth } from "@/features/auth";
-import { useSolicitacoes, useSolicitacoesKPIs } from "@/features/solicitacoes";
+import { useSolicitacoes } from "@/features/solicitacoes";
+import { ehPedidoProprio } from "@/features/aprovacoes/pedidoProprio";
+import { toast } from "@/lib/feedbackToast";
 import { useFluxosAprovacao } from "@/features/solicitacoes/hooks/useFluxosAprovacao";
 import { useEmpresaFilter } from "@/features/empresas/hooks/useEmpresaFilter";
 import { EnhancedBulkActionsBar } from "@/components/compras/EnhancedBulkActionsBar";
@@ -47,7 +50,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
-import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds, indicadoresDaLista } from "@/lib/solicitacoesHelpers";
+import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds, indicadoresDaLista, SEM_GESTOR, GESTOR_SEM_NOME } from "@/lib/solicitacoesHelpers";
 import { useNomesDeGestor } from "@/features/solicitacoes/hooks/useNomesDeGestor";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
@@ -127,6 +130,7 @@ const Solicitacoes = () => {
       !!f.dateRange?.from || !!f.dateRange?.to ||
       f.valorMin !== initialFilters.valorMin || f.valorMax !== initialFilters.valorMax ||
       (f.empresas?.length ?? 0) > 0 || (f.vendedores?.length ?? 0) > 0 ||
+      (f.vendedoresDaVenda?.length ?? 0) > 0 ||
       (f.fornecedores?.length ?? 0) > 0 || (f.tipos?.length ?? 0) > 0 ||
       (f.prioridades?.length ?? 0) > 0 || (f.status?.length ?? 0) > 0
     );
@@ -207,6 +211,16 @@ const Solicitacoes = () => {
     [solicitacoes],
   );
 
+  // Pedidos do proprio usuario que ainda esperam decisao: so levam o aviso.
+  const idsAguardandoOutro = useMemo(
+    () => new Set(
+      solicitacoes
+        .filter((s) => (s.status === 'pendente' || s.status === 'em_cotacao') && ehPedidoProprio(s.solicitante_id, user?.id))
+        .map((s) => s.id),
+    ),
+    [solicitacoes, user?.id],
+  );
+
   useRealtimeSubscription({
     tables: ['solicitacoes'],
     queryKeysToInvalidate: [['solicitacoes']],
@@ -220,6 +234,39 @@ const Solicitacoes = () => {
     () => solicitacoes.map((s) => adaptToLegacyFormat(s, nomesDeGestor)),
     [solicitacoes, nomesDeGestor],
   );
+
+  // E052 (B3-452): opcoes de gestor, vendedor e fornecedor do painel de filtro
+  // avancado, tiradas das solicitacoes carregadas -- sao os unicos valores que existem.
+  // O gestor e filtrado pelo id do aprovador (`aprovador_id`), nao pelo nome
+  // exibido: o mapa de nomes chega depois da lista, dois gestores podem ter o
+  // mesmo nome e um perfil sem nome nunca casaria. O nome e' so o rotulo.
+  const opcoesDoFiltroAvancado = useMemo(() => {
+    const gestores = new Map<string, string>();
+    const vendedores = new Map<string, string>();
+    const fornecedores = new Set<string>();
+    for (const s of adaptedSolicitacoes) {
+      const id = (s.aprovadorId ?? '').trim();
+      const nome = s.gestorNome;
+      if (id && nome && nome !== SEM_GESTOR && nome !== GESTOR_SEM_NOME) {
+        gestores.set(id, nome);
+      }
+      // Linha sem nome usa o e-mail como rotulo: nao sobrescreve um nome ja visto.
+      const venda = s.vendedorDaVenda;
+      if (venda && (!vendedores.has(venda.id) || venda.nome !== venda.id)) {
+        vendedores.set(venda.id, venda.nome);
+      }
+      if (s.fornecedor) fornecedores.add(s.fornecedor);
+    }
+    const ordenar = (mapa: Map<string, string>) =>
+      [...mapa.entries()]
+        .map(([id, nome]) => ({ id, nome }))
+        .sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+    return {
+      gestores: ordenar(gestores),
+      vendedores: ordenar(vendedores),
+      fornecedores: [...fornecedores].sort((a, b) => a.localeCompare(b, 'pt-BR')),
+    };
+  }, [adaptedSolicitacoes]);
 
   // A busca ja' foi resolvida no servidor (titulo/numero/descricao/departamento):
     // refiltra-la aqui por `id`/`empresa`/`produto` descartava linhas legitimas —
@@ -239,9 +286,10 @@ const Solicitacoes = () => {
         : statusFilter === "todas" || s.status === statusFilter;
       const matchesTipo = tipoFilter === "todos" || s.tipo === tipoFilter;
 
-      const solicitacaoDate = new Date(s.prazoEntrega);
-      const matchesDateFrom = !advancedFilters.dateRange.from || solicitacaoDate >= new Date(advancedFilters.dateRange.from);
-      const matchesDateTo = !advancedFilters.dateRange.to || solicitacaoDate <= new Date(advancedFilters.dateRange.to);
+      // Compara dia com dia (AAAA-MM-DD). Sem prazo, `prazoEntrega` e a criacao, que tem hora: vale o dia local dela.
+      const dia = formatDateBR(s.prazoEntrega, 'yyyy-MM-dd', '');
+      const matchesDateFrom = !advancedFilters.dateRange.from || dia >= advancedFilters.dateRange.from;
+      const matchesDateTo = !advancedFilters.dateRange.to || dia <= advancedFilters.dateRange.to;
 
       const solicitacaoValor = s.valorTotal || 0;
       const matchesValorMin = solicitacaoValor >= advancedFilters.valorMin;
@@ -263,8 +311,24 @@ const Solicitacoes = () => {
         prioridadesAvancado.length === 0 ||
         (s.prioridade !== null && prioridadesAvancado.includes(s.prioridade));
 
+        // E052: gestor e fornecedor tambem eram coletados no contrato sem
+        // campo na interface -- agora tem campo e filtram de verdade.
+        const gestoresAvancado = advancedFilters.vendedores ?? [];
+        const vendedoresAvancado = advancedFilters.vendedoresDaVenda ?? [];
+        const fornecedoresAvancado = advancedFilters.fornecedores ?? [];
+        // Compara pelo id de quem responde (`aprovadorId`), nao pelo nome: dois
+        // gestores podem ter o mesmo nome e um perfil sem nome nunca casaria.
+        const matchesGestor =
+          gestoresAvancado.length === 0 ||
+          (!!s.aprovadorId && gestoresAvancado.includes(s.aprovadorId));
+        const matchesVendedor =
+          vendedoresAvancado.length === 0 ||
+          (!!s.vendedorDaVenda && vendedoresAvancado.includes(s.vendedorDaVenda.id));
+        const matchesFornecedor = fornecedoresAvancado.length === 0 || (!!s.fornecedor && fornecedoresAvancado.includes(s.fornecedor));
+
         return matchesStatus && matchesTipo && matchesDateFrom && matchesDateTo && matchesValorMin && matchesValorMax
-          && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade;
+          && matchesTiposAvancado && matchesStatusAvancado && matchesPrioridade
+          && matchesGestor && matchesVendedor && matchesFornecedor;
     });
     }, [adaptedSolicitacoes, statusFilter, tipoFilter, advancedFilters, apenasMeus, solicitantePorId, user?.id, searchParams]);
 
@@ -286,17 +350,12 @@ const Solicitacoes = () => {
 
   // QA J1-24: a regra de escopo vive em `indicadoresDaLista` (solicitacoesHelpers),
   // com teste proprio -- a tela so a consome.
-  // E051: os cartoes do topo somavam so a pagina carregada. `useSolicitacoesKPIs`
-  // ja existia -- agregando no banco pela RPC get_solicitacoes_kpis, com o recorte
-  // de empresa do seletor -- e nao tinha nenhum chamador. A tela passa a consumir o
-  // numero do banco; a contagem da pagina continua visivel, mas rotulada como tal.
-  const { kpis, loading: kpisCarregando } = useSolicitacoesKPIs();
   const stats = useMemo(() => indicadoresDaLista(filteredSolicitacoes, totalCount), [filteredSolicitacoes, totalCount]);
   const escopoDaPagina = stats.escopoDaPagina;
 
   const handleStatusChange = useCallback(async (id: string, newLegacyStatus: string) => {
     const dbStatus = mapLegacyStatusToDb(newLegacyStatus);
-    await updateStatus(id, dbStatus);
+    return updateStatus(id, dbStatus);
   }, [updateStatus]);
 
   const handleSelectChange = useCallback((id: string, selected: boolean) => {
@@ -316,6 +375,17 @@ const Solicitacoes = () => {
     setSelectedIds(new Set());
   }, []);
 
+  /** Aprovar e rejeitar em lote deixam de fora o que o proprio usuario criou. */
+  const executarStatusEmLote = useCallback(async (ids: string[], status: Parameters<typeof bulkUpdateStatus>[1]) => {
+    if (status !== 'aprovada' && status !== 'rejeitada') return bulkUpdateStatus(ids, status);
+    const alheias = ids.filter((id) => !ehPedidoProprio(solicitantePorId.get(id), user?.id));
+    const proprias = ids.length - alheias.length;
+    if (proprias > 0) {
+      toast.warning(`${proprias} solicitação(ões) criada(s) por você ficaram de fora: outro administrador ou coordenador precisa decidir.`);
+    }
+    return alheias.length > 0 && bulkUpdateStatus(alheias, status);
+  }, [bulkUpdateStatus, solicitantePorId, user?.id]);
+
   const handleBulkExecute = useCallback(async (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => {
     if (action.id === 'delete') {
       return await bulkDelete(itemIds);
@@ -323,14 +393,14 @@ const Solicitacoes = () => {
     const targetStatusOption = options?.['targetStatus'] as string | undefined;
     if (action.id === 'change-status' && targetStatusOption) {
       const dbStatus = mapLegacyStatusToDb(targetStatusOption);
-      return await bulkUpdateStatus(itemIds, dbStatus);
+      return await executarStatusEmLote(itemIds, dbStatus);
     }
     if (action.targetStatus) {
       const dbStatus = mapLegacyStatusToDb(action.targetStatus);
-      return await bulkUpdateStatus(itemIds, dbStatus);
+      return await executarStatusEmLote(itemIds, dbStatus);
     }
     return false;
-  }, [bulkDelete, bulkUpdateStatus]);
+  }, [bulkDelete, executarStatusEmLote]);
 
   const bulkSelectedItems = useMemo((): BulkItem[] => {
     return filteredSolicitacoes
@@ -461,21 +531,21 @@ const Solicitacoes = () => {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6" data-tour="solicitacoes-stats">
             <ExecutiveMetricCard
               title="Total de Solicitações"
-              value={kpisCarregando ? stats.total : kpis.total}
+              value={stats.total}
               icon={Package}
               delay={0}
             />
             <ExecutiveMetricCard
               title="Aguardando Cotação"
-              value={kpisCarregando ? stats.pending : kpis.pendentes}
+              value={stats.pending}
               icon={BarChart3}
               delay={1}
               subtitle={escopoDaPagina}
-              urgent={(kpisCarregando ? stats.pending : kpis.pendentes) > 5 ? (kpisCarregando ? stats.pending : kpis.pendentes) : 0}
+              urgent={stats.pending > 5 ? stats.pending : 0}
             />
             <ExecutiveMetricCard
               title="Volume Estimado"
-              value={kpisCarregando ? stats.value : kpis.valorTotal}
+              value={stats.value}
               icon={TrendingUp}
               format="currency"
               delay={2}
@@ -532,7 +602,16 @@ const Solicitacoes = () => {
                  >
                    Meus Itens
                  </Button>
-                 <FiltrosAvancados filters={advancedFilters} onFiltersChange={setAdvancedFilters} onApply={() => {}} />
+                 <FiltrosAvancados
+                   filters={advancedFilters}
+                   onFiltersChange={setAdvancedFilters}
+                   // E052: `onApply` vazio fazia "Aplicar" nao resetar a pagina --
+                   // com a pagina 3 aberta, o recorte novo abria numa fatia vazia.
+                   onApply={() => setPage(PRIMEIRA_PAGINA)}
+                   gestoresDisponiveis={opcoesDoFiltroAvancado.gestores}
+                   vendedoresDisponiveis={opcoesDoFiltroAvancado.vendedores}
+                   fornecedoresDisponiveis={opcoesDoFiltroAvancado.fornecedores}
+                 />
                  <SavedFiltersMenu
                    entityType="solicitacoes"
                    className="h-12 px-6 rounded-xl font-black text-[10px] uppercase tracking-widest bg-white/[0.03] border-white/10 text-zinc-400"
@@ -573,6 +652,7 @@ const Solicitacoes = () => {
                 <SolicitacaoKanban 
                   solicitacoes={filteredSolicitacoes} 
                   onStatusChange={handleStatusChange} 
+                  idsAguardandoOutro={idsAguardandoOutro}
                   selectable
                   selectedIds={selectedIds}
                   onSelectChange={handleSelectChange}
@@ -626,8 +706,9 @@ const Solicitacoes = () => {
                         selectable
                         selected={selectedIds.has(s.id)}
                         onSelectChange={(selected) => handleSelectChange(s.id, selected)}
-                        onApprove={() => { void updateStatus(s.id, 'aprovada'); }}
-                        onReject={() => { void updateStatus(s.id, 'rejeitada'); }}
+                        onApprove={ehPedidoProprio(solicitantePorId.get(s.id), user?.id) ? undefined : () => { void updateStatus(s.id, 'aprovada'); }}
+                        onReject={ehPedidoProprio(solicitantePorId.get(s.id), user?.id) ? undefined : () => { void updateStatus(s.id, 'rejeitada'); }}
+                        aguardaOutroAprovador={idsAguardandoOutro.has(s.id)}
                         fluxo={fluxosAprovacao[s.id] ?? null}
                         fluxoLoading={fluxosLoading}
                         fluxoErro={fluxosErro}

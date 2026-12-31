@@ -12,6 +12,7 @@ import { statusSlaKanban } from "@/lib/kanbanSla";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/features/auth";
 import { decidirSolicitacao, type DecisaoSolicitacao } from "@/features/aprovacoes/decidirSolicitacao";
+import { AVISO_PEDIDO_PROPRIO, ehPedidoProprio } from "@/features/aprovacoes/pedidoProprio";
 
 const STATUS_COLUMNS = [
   { id: "pendente", label: "Pendente", color: "bg-warning/10 border-yellow-500/30", textColor: "text-warning" },
@@ -40,7 +41,7 @@ const KanbanWorkflow = () => {
   const navigate = useNavigate();
   const { user, tenantId, organizationId } = useAuth();
 
-  const { data: solicitacoes } = useQuery({
+  const { data: solicitacoes, error: erroDaLista } = useQuery({
     queryKey: ["kanban-solicitacoes"],
     queryFn: async () => {
       // `.limit(200)` cortava a carteira em silencio: passada a 201a solicitacao os
@@ -49,12 +50,12 @@ const KanbanWorkflow = () => {
       const linhas: {
         id: string; numero: string; titulo: string; status: string; prioridade: string;
         valor_estimado: number | null; created_at: string;
-        data_necessidade: string | null; departamento: string | null;
+        data_necessidade: string | null; departamento: string | null; solicitante_id: string | null;
       }[] = [];
       for (let pagina = 0; pagina < 100; pagina++) {
         const { data, error } = await supabase
           .from("solicitacoes")
-          .select("id, numero, titulo, status, prioridade, valor_estimado, created_at, data_necessidade, departamento")
+          .select("id, numero, titulo, status, prioridade, valor_estimado, created_at, data_necessidade, departamento, solicitante_id")
           .order("created_at", { ascending: false })
           .range(pagina * PAGINA, pagina * PAGINA + PAGINA - 1);
         if (error) throw error;
@@ -131,8 +132,8 @@ const KanbanWorkflow = () => {
   const getColumnItems = (statusId: string) =>
     filtered?.filter(s => s.status === statusId) || [];
 
-  const getValidTargets = (currentStatus: string) => {
-    const targets = VALID_TRANSITIONS[currentStatus] || [];
+  const getValidTargets = (currentStatus: string, proprio: boolean) => {
+    const targets = (VALID_TRANSITIONS[currentStatus] || []).filter(t => !(proprio && DECISOES_DE_ALCADA.has(t)));
     return STATUS_COLUMNS.filter(c => targets.includes(c.id));
   };
 
@@ -169,6 +170,12 @@ const KanbanWorkflow = () => {
           </div>
         </div>
 
+        {erroDaLista && (
+          <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+            Não foi possível carregar as solicitações: {erroDaLista.message}. Coluna vazia aqui não quer dizer que não há solicitação.
+          </p>
+        )}
+
         <div className="flex gap-3 overflow-x-auto pb-4" style={{ minHeight: "70vh" }}>
           {STATUS_COLUMNS.map(col => {
             const items = getColumnItems(col.id);
@@ -181,7 +188,8 @@ const KanbanWorkflow = () => {
                 <div className="space-y-2 max-h-[65vh] overflow-y-auto">
                   {items.map(item => {
                     const sla = getSLAStatus(item.created_at, item.status, item.data_necessidade);
-                    const validTargets = getValidTargets(col.id);
+                    const proprio = ehPedidoProprio(item.solicitante_id, user?.id);
+                    const validTargets = getValidTargets(col.id, proprio);
                     return (
                       <Card key={item.id} className="cursor-pointer hover:shadow-md transition-shadow">
                         <CardContent className="p-3 space-y-2">
@@ -207,6 +215,9 @@ const KanbanWorkflow = () => {
                           </div>
                           {item.departamento && (
                             <p className="text-[10px] text-muted-foreground">{item.departamento}</p>
+                          )}
+                          {proprio && (col.id === "pendente" || col.id === "em_cotacao") && (
+                            <p className="text-[10px] text-warning">{AVISO_PEDIDO_PROPRIO}</p>
                           )}
                           {validTargets.length > 0 && (
                             <div className="flex gap-1 pt-1 flex-wrap">

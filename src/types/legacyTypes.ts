@@ -13,9 +13,14 @@ export interface LegacySolicitacao {
   quantidadeReal: number;
   tipo: 'PE_LISO' | 'FAB_LISO' | 'FAB_PERSONALIZADO' | 'GRAVACAO_EXTERNA';
   status: 'AGUARDANDO_COTACAO' | 'EM_COTACAO' | 'FORNECEDOR_SELECIONADO' | 'PEDIDO_GERADO' | 'AGUARDANDO_PAGAMENTO' | 'PAGO' | 'EM_TRANSITO' | 'ENTREGUE' | 'REJEITADA' | 'CANCELADA';
+  /** Nome do GESTOR/aprovador responsavel (`aprovador_id`), apesar do nome do campo. */
   vendedor: string;
+  /** Vendedor que fechou a venda no Champions (`vendedor_nome`/`vendedor_email`). */
+  vendedorDaVenda?: { id: string; nome: string } | null;
   prazoEntrega: string;
   fornecedorSelecionado?: string;
+  /** Nome do fornecedor da solicitacao (`solicitacoes.fornecedor_id`), quando ha. */
+  fornecedor?: string | null;
   valorUnitario?: number;
   valorTotal?: number;
   /** Motivo de triagem vinda do banco (`solicitacoes.triagem_motivo`). */

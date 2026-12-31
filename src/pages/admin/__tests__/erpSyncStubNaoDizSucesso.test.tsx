@@ -77,6 +77,19 @@ describe("ERPConnections - stub do erp-sync nao vira sucesso (PR #654)", () => {
     expect(String(toastSpy.error.mock.calls[0][0])).toMatch(/n[aã]o implementado|n[aã]o executada/i);
   });
 
+  it("sucesso diz quantos foram lidos e que nada foi importado", async () => {
+    invokeSpy.mockResolvedValue({ data: { status: "success", imported: 3 }, error: null });
+
+    render(envolver(<ERPConnections />));
+
+    fireEvent.click(await screen.findByRole("button", { name: /Sync Forn/i }));
+
+    await vi.waitFor(() =>
+      expect(toastSpy.success).toHaveBeenCalledWith("Leitura concluída: 3 registro(s) lidos do ERP, não importados"),
+    );
+    expect(screen.getByText(/os\s+registros são lidos, não importados/)).toBeInTheDocument();
+  });
+
   it("status de sucesso de verdade continua passando", async () => {
     invokeSpy.mockResolvedValue({ data: { status: "success" }, error: null });
 

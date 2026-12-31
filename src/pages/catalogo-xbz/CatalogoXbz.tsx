@@ -22,6 +22,8 @@ const CatalogoXbz = () => {
   const [dashboard, setDashboard] = useState<XbzDashboard | null>(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [activeTab, setActiveTab] = useState('catalogo');
+  // Muda a cada inclusão concluída, para o carrinho já aberto reler a lista.
+  const [versaoCarrinho, setVersaoCarrinho] = useState(0);
 
   const loadStatus = useCallback(async () => {
     const data = await getCredentialStatus();
@@ -34,7 +36,8 @@ const CatalogoXbz = () => {
   const permissions = status?.permissions;
   const showPrices = permissions?.WebExibePreco !== false;
   const canWrite = permissions?.WebCarrinhoInserir !== false;
-  const canGenerateOrders = Boolean(permissions?.WebPedidoEnviar);
+  // A edge só aceita gerar pedido e portador de admin/coordenador (ORDER_ROLES).
+  const canGenerateOrders = Boolean(permissions?.WebPedidoEnviar) && hasRole(['admin', 'coordinator']);
   const canAudit = hasRole(['admin', 'coordinator']);
 
 
@@ -122,12 +125,12 @@ const CatalogoXbz = () => {
               <XbzCatalogoTab
                 canAddToCart={canWrite}
                 showPrices={showPrices}
-                onCartChanged={() => setActiveTab('catalogo')}
+                onCartChanged={() => setVersaoCarrinho((v) => v + 1)}
               />
             </TabsContent>
 
             <TabsContent value="carrinho">
-              <XbzCarrinhoTab canGenerateOrders={canGenerateOrders} canWrite={canWrite} />
+              <XbzCarrinhoTab canGenerateOrders={canGenerateOrders} canWrite={canWrite} versao={versaoCarrinho} />
             </TabsContent>
 
             <TabsContent value="pedidos">

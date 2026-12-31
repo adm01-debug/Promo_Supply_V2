@@ -158,11 +158,11 @@ const PunchOutCatalogs = () => {
         }
       });
 
-      if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao iniciar a sess?o PunchOut."));
-      if (!data?.setup_xml) throw new Error("A edge punchout-setup n?o devolveu o XML de SetupRequest.");
+      if (error) throw new Error(await mensagemDeErroDaEdge(error, "Falha ao iniciar a sessão PunchOut."));
+      if (!data?.setup_xml) throw new Error("A edge punchout-setup não devolveu o XML de SetupRequest.");
 
       setHandshake({ xml: data.setup_xml, catalogo: nomeFornecedor ?? 'Fornecedor' });
-      toast.success("SetupRequest gerado ? envie ao fornecedor para validar o handshake");
+      toast.success("XML de setup gerado — nada foi enviado ao fornecedor");
     } catch (err: unknown) {
       toast.error("Erro ao iniciar PunchOut: " + (err as Error).message);
     } finally {
@@ -176,7 +176,7 @@ const PunchOutCatalogs = () => {
       await navigator.clipboard.writeText(handshake.xml);
       toast.success("XML copiado");
     } catch {
-      toast.error("N?o foi poss?vel copiar o XML ? selecione o texto manualmente");
+      toast.error("Não foi possível copiar o XML — selecione o texto manualmente");
     }
   };
 
@@ -185,7 +185,9 @@ const PunchOutCatalogs = () => {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-2xl font-bold">Catálogos PunchOut (cXML/OCI)</h1>
-          <p className="text-muted-foreground text-sm">Gerencie integrações de catálogo direto com fornecedores enterprise.</p>
+          <p className="text-muted-foreground text-sm">
+            Cadastro de catálogos PunchOut. Esta tela só gera o XML de setup: ela não envia nada ao fornecedor nem abre o catálogo dele.
+          </p>
         </div>
         <Button className="gap-2" onClick={openNew}>
           <Plus className="h-4 w-4" /> Novo Catálogo
@@ -224,7 +226,7 @@ const PunchOutCatalogs = () => {
                   </TableCell>
                   <TableCell className="text-right space-x-2">
                     <Button variant="outline" size="sm" onClick={() => handleLaunch(cat.id, cat.fornecedores?.razao_social)}>
-                      <ExternalLink className="h-4 w-4 mr-2" /> Testar Setup
+                      <ExternalLink className="h-4 w-4 mr-2" /> Gerar XML de setup
                     </Button>
                     <Button variant="ghost" size="sm" onClick={() => openEdit(cat)}>
                       <Settings2 className="h-4 w-4" />
@@ -313,11 +315,11 @@ const PunchOutCatalogs = () => {
       <Dialog open={!!handshake} onOpenChange={(v) => { if (!v) setHandshake(null); }}>
         <DialogContent className="max-w-3xl">
           <DialogHeader>
-            <DialogTitle>Handshake PunchOut ? {handshake?.catalogo}</DialogTitle>
+            <DialogTitle>XML de setup PunchOut — {handshake?.catalogo}</DialogTitle>
             <DialogDescription>
-              Envie este <code>PunchOutSetupRequest</code> para o endpoint configurado no cat?logo.
-              A sess?o s? ? considerada aberta quando o fornecedor devolve o navegador para a nossa
-              URL de retorno; se o fornecedor responder com erro, corrija identity/segredo e teste de novo.
+              Este <code>PunchOutSetupRequest</code> não foi enviado: o envio ao endpoint do catálogo é feito fora
+              desta tela, e o XML não inclui o shared secret. A solicitação só é criada no sistema quando o fornecedor
+              devolve o carrinho para a nossa URL de recebimento.
             </DialogDescription>
           </DialogHeader>
           <pre className="max-h-80 overflow-auto rounded-md bg-muted p-3 text-xs whitespace-pre-wrap break-all">

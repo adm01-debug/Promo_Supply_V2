@@ -31,6 +31,13 @@ vi.mock('@/hooks/usePersonalizacoesDoProduto', () => ({
 vi.mock('@/features/solicitacoes', () => ({
   useSolicitacoes: () => ({ costCenters: [], loadingCostCenters: false }),
 }));
+vi.mock('@/features/auth', () => ({
+  useAuth: () => ({ user: { id: 'u-1' }, organizationId: 'org-1', tenantId: 'org-1' }),
+}));
+vi.mock('@/hooks/useLimiteAlcada', async () => {
+  const real = await import('@/hooks/useLimiteAlcada');
+  return { ...real, useLimiteAlcada: () => ({ limite: null, loading: false, erro: null, refetch: () => {} }) };
+});
 
 const FORNECEDORES = [{ id: 'forn-1', nomeFantasia: 'Alfa Insumos' }] as any;
 
@@ -98,7 +105,7 @@ describe('Campos de formulario com nome acessivel (etapa 237)', () => {
 
     expect(screen.getByLabelText(/Entidade Solicitante/).id).toBe('empresa');
     expect(screen.getByLabelText(/Gestor Responsável/).id).toBe('vendedor');
-    expect(screen.getByRole('group', { name: 'Nível de Prioridade Neural' })).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Nível de Prioridade' })).toBeTruthy();
   });
 
   it('o erro de validacao da etapa 1 aponta para o campo e o campo aponta de volta', () => {

@@ -12,6 +12,7 @@ import { PagamentoDetailModal } from "@/components/pagamentos/PagamentoDetailMod
 import { PagamentoMobileCard } from "@/components/pagamentos/PagamentoMobileCard";
 import { PagamentoFinancialDashboard } from "@/components/pagamentos/PagamentoFinancialDashboard";
 import { PagamentoNotificationsWidget } from "@/components/pagamentos/PagamentoNotificationsWidget";
+import { formatDateBR } from "@/lib/dateUtils";
 import { PagamentoExportPanel } from "@/components/pagamentos/PagamentoExportPanel";
 import {
   Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
@@ -33,8 +34,7 @@ import { useEmpresaFilter } from "@/features/empresas/hooks/useEmpresaFilter";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { toast } from "@/lib/feedbackToast";
 import { format } from "date-fns/format";
-import { differenceInDays } from "date-fns/differenceInDays";
-import { cn, formatCurrency, formatDate } from "@/lib/utils";
+import { cn, diasAteData, formatCurrency, formatDate } from "@/lib/utils";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { motion, AnimatePresence } from "framer-motion";
@@ -118,7 +118,7 @@ const Pagamentos = () => {
     // Um pagamento cancelado nao esta vencido: mostrar "Xd VENCIDO" na mesma linha
     // do badge CANCELADO afirmava duas coisas diferentes sobre o mesmo registro.
     if (status === 'cancelado') return { label: "CANCELADO", color: "text-muted-foreground", bg: "bg-muted", icon: XCircle };
-    const dias = differenceInDays(new Date(venc), new Date());
+    const dias = diasAteData(venc);
     if (dias < 0) return { label: `${Math.abs(dias)}d VENCIDO`, color: "text-destructive", bg: "bg-destructive/10", icon: AlertTriangle };
     if (dias === 0) return { label: "HOJE", color: "text-destructive", bg: "bg-destructive/10", icon: AlertTriangle };
     if (dias <= 3) return { label: `${dias}d RESTANTE${dias > 1 ? 's' : ''}`, color: "text-warning", bg: "bg-warning/10", icon: Clock };
@@ -296,7 +296,7 @@ const Pagamentos = () => {
                                <vencInfo.icon className="h-3 w-3" />
                                {vencInfo.label}
                              </div>
-                             <p className="text-[10px] text-muted-foreground font-medium mt-1">{format(new Date(p.data_vencimento), 'dd MMM yyyy')}</p>
+                             <p className="text-[10px] text-muted-foreground font-medium mt-1">{formatDateBR(p.data_vencimento, 'dd MMM yyyy')}</p>
                              {p.status === 'agendado' && p.data_agendamento && (
                                                             <p className="text-[10px] font-bold text-purple-600 mt-1">AGENDADO: {formatDate(p.data_agendamento)}</p>
                              )}

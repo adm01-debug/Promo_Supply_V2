@@ -112,14 +112,14 @@ async function anexarSolicitantes(
   ];
   if (ids.length === 0) return linhas;
 
-  const { data, error } = await supabase.from('profiles').select('id, full_name').in('id', ids);
+  const { data, error } = await supabase.from('profiles').select('user_id, full_name').in('user_id', ids);
   if (error) {
     // O nome e complemento: sem ele o card ainda mostra numero, valor e prazo.
     logger.warn('Nao foi possivel resolver o nome dos solicitantes da fila', { error });
     return linhas;
   }
 
-  const nomePorId = new Map((data ?? []).map((perfil) => [perfil.id, perfil.full_name]));
+  const nomePorId = new Map((data ?? []).map((perfil) => [perfil.user_id, perfil.full_name]));
   return linhas.map((linha) => {
     const id = linha.solicitacoes?.solicitante_id;
     if (!id || !linha.solicitacoes) return linha;
@@ -421,7 +421,7 @@ async function anexarSolicitantes(
           toast.error('Segregação de funções: a solicitação não pode ser aprovada por quem a criou.');
           // A recusa precisa virar registro: o KPI "Violacoes Bloqueadas" de
           // Workflow & Compliance conta estas tentativas em audit_logs.
-          void supabase.from('audit_logs').insert({
+          const { error: auditError } = await supabase.from('audit_logs').insert({
             action_type: 'block',
             entity_type: 'configuracao',
             entity_description: 'SoD Violation: tentativa de aprovar a propria solicitacao',
@@ -429,6 +429,7 @@ async function anexarSolicitantes(
             metadata: { origem: 'useApprovalWorkflow', workflow_id: step.workflow_id, solicitacao_id: workflow.solicitacao_id },
             tenant_id: resolverTenantId(tenantId, organizationId),
           });
+          if (auditError) logger.error('Recusa por segregacao de funcao nao registrada', { stepId, error: auditError });
           return false;
         }
       }
@@ -494,8 +495,29 @@ async function anexarSolicitantes(
     try {
       setLoading(true);
       const { data: step, error: stepError } = await supabase.from('approval_steps')
-        .select('*').eq('id', stepId).single();
+        .select('*, approval_workflows(solicitacao_id)').eq('id', stepId).single();
       if (stepError) throw stepError;
+
+      // Segregacao de funcao, como em approveStep: quem criou tambem nao rejeita.
+      const solicitacaoId = step.approval_workflows?.solicitacao_id;
+      if (solicitacaoId) {
+        const { data: solicitacao } = await supabase.from('solicitacoes')
+          .select('solicitante_id').eq('id', solicitacaoId).single();
+        if (solicitacao?.solicitante_id && solicitacao.solicitante_id === user?.id) {
+          logger.error('Rejeicao recusada por segregacao de funcao', { stepId });
+          toast.error('Segregação de funções: a solicitação não pode ser rejeitada por quem a criou.');
+          // `await`: o builder do PostgREST so envia a requisicao quando alguem o aguarda.
+          await supabase.from('audit_logs').insert({
+            action_type: 'block',
+            entity_type: 'configuracao',
+            entity_description: 'SoD Violation: tentativa de rejeitar a propria solicitacao',
+            entity_id: stepId,
+            metadata: { origem: 'useApprovalWorkflow', workflow_id: step.workflow_id, solicitacao_id: solicitacaoId },
+            tenant_id: resolverTenantId(tenantId, organizationId),
+          });
+          return false;
+        }
+      }
 
       const { data: stepRejeitado, error: rejectUpdateError } = await supabase.from('approval_steps').update({
         status: 'rejected', aprovador_efetivo_id: user?.id, comentario,

@@ -21,6 +21,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SwipeableListItem } from "@/components/mobile/SwipeableListItem";
 import { cn, formatCurrency } from "@/lib/utils";
+import { formatDateBR, parseLocalDate } from "@/lib/dateUtils";
 import { saudeDoPrazo, type SaudeDoPrazoStatus } from "@/pages/pedidos/pedidosHelpers";
 import type { Pedido } from "@/features/pedidos";
 
@@ -104,8 +105,9 @@ const PRAZO_POR_SAUDE: Record<SaudeDoPrazoStatus, { color: string; urgent: boole
 
 const getPrazoStatus = (pedido: Pedido, status: PedidoStatus) => {
   if (!pedido.data_previsao) return { label: 'Sem prazo', color: 'text-muted-foreground', urgent: false, icon: Calendar };
-  const parsed = new Date(pedido.data_previsao);
-  if (Number.isNaN(parsed.getTime())) return { label: 'Prazo inválido', color: 'text-muted-foreground', urgent: false, icon: Calendar };
+  // `data_previsao` e coluna DATE: `new Date("AAAA-MM-DD")` ancora em UTC e o
+  // vazio ou invalido continua caindo no "Prazo invalido".
+  if (!parseLocalDate(pedido.data_previsao)) return { label: 'Prazo inválido', color: 'text-muted-foreground', urgent: false, icon: Calendar };
 
   const saude = saudeDoPrazo(pedido);
   const apresentacao = PRAZO_POR_SAUDE[saude.status];
@@ -124,8 +126,8 @@ export const PedidoMobileCard = ({
   const prazoStatus = getPrazoStatus(pedido, status);
   const PrazoIcon = prazoStatus.icon;
 
-  const emissaoDate = pedido.data_emissao ? new Date(pedido.data_emissao) : null;
-  const emissaoLabel = emissaoDate && !Number.isNaN(emissaoDate.getTime())
+  const emissaoDate = parseLocalDate(pedido.data_emissao);
+  const emissaoLabel = emissaoDate
     ? `Emitido em ${format(emissaoDate, 'dd/MM/yyyy')}`
     : 'Data de emissão indisponível';
 
@@ -206,7 +208,7 @@ export const PedidoMobileCard = ({
               <div className="text-sm">
                 {pedido.data_previsao ? (
                   <div className="flex flex-col">
-                    <span className="font-medium">{format(new Date(pedido.data_previsao), 'dd/MM/yy')}</span>
+                    <span className="font-medium">{formatDateBR(pedido.data_previsao, 'dd/MM/yy')}</span>
                     {prazoStatus.label && (
                       <span className={cn("text-xs font-medium", prazoStatus.color)}>
                         {prazoStatus.label}

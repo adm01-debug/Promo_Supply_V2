@@ -27,10 +27,14 @@
  *    OC e saem no evento `compra.emitida` (contrato v1 exige o id do pedido).
  *    Ausentes ou fora do formato UUID viram null: o payload antigo continua
  *    valendo e a solicitacao nasce do mesmo jeito.
+ *  - A O.S. do Design manda os mesmos dois ids, e sem eles e recusada: o item e a chave que
+ *    impede comprar duas vezes o que o vendedor e o Design pedem (ver `decidirCompra`).
  *  - `produto_sku` (SKU do Promo Gifts, dono do catalogo) e' gravado na coluna
  *    `solicitacoes.produto_sku`, alem do texto da descricao, para sair em
  *    `compra.emitida` como `dados.itens[].sku` (o Estoki casa com `produtos.sku`).
  */
+
+import { comAvisoDeGravacao, type EventoDeCompras } from "../_shared/tarefasDeCompras.ts";
 
 export interface OsPayload {
   os_id?: unknown;
@@ -51,9 +55,9 @@ export interface OsPayload {
   valor_total?: unknown;
   valor?: unknown;
   total?: unknown;
-  /** Champions `orders.id`. So vale com `source: promo_champions`. */
+  /** Champions `orders.id`. Vem das duas origens; obrigatorio na O.S. do Design. */
   champions_pedido_id?: unknown;
-  /** Champions `order_items.id`. So vale com `source: promo_champions`. */
+  /** Champions `order_items.id`. Vem das duas origens; obrigatorio na O.S. do Design. */
   champions_item_id?: unknown;
   /** Cor vendida do item (Champions `order_items`). Texto do cadastro. */
   cor?: unknown;
@@ -76,6 +80,8 @@ export interface OsPayload {
    * aparecer como pronta-entrega liso na tela de compras.
    */
   grupo_producao?: unknown;
+  /** Como no contrato `os.fechada`: `interna` = gravada no Fast; `externa` = fabricado ou gravadora. */
+  execucao?: unknown;
   /**
    * Grupo de material do catalogo do Gifts (vidro, porcelana, madeira, metais,
    * tecidos, plastico flexivel/rigido). Decide a sobra de +3% em vidro e
@@ -237,6 +243,8 @@ export interface PersonalizacaoEstruturada {
   cor?: string;
   local?: string;
   quantidade_personalizada?: number;
+  /** So da O.S. do Design: `interna` ou `externa`. */
+  execucao?: Execucao;
   /** Uma entrada por gravacao; campo ausente na origem fica de fora. */
   gravacoes?: Array<{ tecnica?: string; local?: string; quantidade?: number }>;
 }
@@ -257,7 +265,80 @@ function personalizacaoDe(payload: OsPayload): PersonalizacaoEstruturada | null 
   if (local) p.local = local;
   if (qtd) p.quantidade_personalizada = qtd;
   if (gravacoes.length) p.gravacoes = gravacoes;
+  const execucao = origemDe(payload.source) === "promo_design" ? execucaoDe(payload.execucao) : null;
+  if (execucao) p.execucao = execucao;
   return Object.keys(p).length ? p : null;
+}
+
+export type Execucao = "interna" | "externa";
+
+function execucaoDe(value: unknown): Execucao | null {
+  const bruto = text(value, 20)?.toLowerCase();
+  return bruto === "interna" || bruto === "externa" ? bruto : null;
+}
+
+/**
+ * O item do pedido tem no maximo duas compras: a do produto (`principal`) e, so quando a
+ * gravacao e feita fora, a da gravacao. O banco garante uma de cada
+ * (`uq_solicitacoes_item_papel`, migration 20270111172000).
+ */
+export type PapelCompra = "principal" | "gravacao";
+
+export interface CompraDoItem {
+  id: string;
+  numero: string;
+  papel_compra: PapelCompra | null;
+  grupo_producao: string | null;
+  origem_sistema: string | null;
+  external_ref: string | null;
+  personalizacao: { execucao?: unknown } | null;
+}
+
+export type DecisaoDeCompra =
+  | { acao: "criar"; papel: PapelCompra }
+  /** A compra ja existe. `avisar`: quem compra precisa saber que nada novo foi aberto. */
+  | { acao: "devolver"; compra: CompraDoItem; avisar: boolean }
+  /** A O.S. de gravacao externa chegou antes do pedido e ocupou o lugar da principal. */
+  | { acao: "ceder_principal"; compra: CompraDoItem };
+
+/**
+ * O vendedor (Champions) e o Design pedem a compra do mesmo item. Quem chega depois so abre
+ * outra solicitacao quando ha mesmo duas coisas a comprar: o produto liso e a gravacao fora.
+ *
+ * `execucao: externa` sozinha nao prova isso: ela vale tambem para o fabricado que ja vem
+ * gravado, que e a MESMA compra do pedido. Quem separa e o grupo de producao que o pedido
+ * trouxe (`gravacao_externa`). Sem o grupo, nao abre a segunda e avisa quem compra: na
+ * duvida, nao comprar.
+ */
+export function decidirCompra(payload: OsPayload, existentes: CompraDoItem[]): DecisaoDeCompra {
+  const gravacao = existentes.find((c) => c.papel_compra === "gravacao");
+  const principal = existentes.find((c) => c.papel_compra !== "gravacao");
+
+  if (origemDe(payload.source) === "promo_champions") {
+    if (!principal) return { acao: "criar", papel: "principal" };
+    const veioDaOsExterna = principal.origem_sistema === "promo_design" &&
+      principal.personalizacao?.execucao === "externa";
+    if (veioDaOsExterna && !gravacao && normalizarGrupoProducao(payload.grupo_producao) === "gravacao_externa") {
+      return { acao: "ceder_principal", compra: principal };
+    }
+    return { acao: "devolver", compra: principal, avisar: false };
+  }
+
+  const osId = text(payload.os_id, 64);
+  const mesmaOs = existentes.find((c) => c.external_ref === osId);
+  if (mesmaOs) return { acao: "devolver", compra: mesmaOs, avisar: false };
+  if (!principal) {
+    return gravacao ? { acao: "devolver", compra: gravacao, avisar: true } : { acao: "criar", papel: "principal" };
+  }
+  if (execucaoDe(payload.execucao) === "externa" && principal.grupo_producao === "gravacao_externa") {
+    return gravacao ? { acao: "devolver", compra: gravacao, avisar: true } : { acao: "criar", papel: "gravacao" };
+  }
+  return { acao: "devolver", compra: principal, avisar: true };
+}
+
+/** O item do pedido, chave da compra unica. Null = origem antiga, que nao mandava. */
+export function itemDoPedido(payload: OsPayload): string | null {
+  return uuidOuNull(payload.champions_item_id);
 }
 
 interface Vendedor {
@@ -314,6 +395,46 @@ export function chaveIdempotencia(payload: OsPayload): string {
     if (pedidoId && itemId && osId === pedidoId) return `${pedidoId}:${itemId}`;
   }
   return osId;
+}
+
+/**
+ * O mesmo payload como evento do quadro Compras: pedido do Champions vira
+ * `pedido.criado` (cotar e comprar); O.S. do Design vira `os.fechada` (liberar a
+ * compra do fabricado). Quando nao ha tarefa a gerar, devolve o motivo: sem os ids que
+ * formam a chave ela duplicaria a cada reenvio; fabricado com gravacao espera a O.S.; e
+ * gravacao interna (feita no Fast) ou pronta entrega nao tem fabricado para comprar.
+ */
+export function eventoDeCompras(
+  payload: OsPayload,
+): Omit<EventoDeCompras, "evento_id"> | "sem_ids" | "aguarda_os" | "sem_fabricado" {
+  const grupo = normalizarGrupoProducao(payload.grupo_producao);
+  if (origemDe(payload.source) === "promo_champions") {
+    const champions_pedido_id = uuidOuNull(payload.champions_pedido_id);
+    const champions_item_id = uuidOuNull(payload.champions_item_id);
+    if (!champions_pedido_id || !champions_item_id) return "sem_ids";
+    // So o fabricado com gravacao espera a O.S.; `fabricado_liso` se compra ja.
+    if (grupo === "fabricado_personalizado") return "aguarda_os";
+    const numero = text(payload.os_number, 60) ?? champions_pedido_id;
+    const descricao = text(payload.produto, 200) ?? `item do pedido ${numero}`;
+    return {
+      tipo: "pedido.criado",
+      origem: "champions",
+      dados: {
+        champions_pedido_id,
+        champions_item_id,
+        numero,
+        item: { descricao: grupo ? descricao : comAvisoDeGravacao(descricao), quantidade: quantidade(payload.quantidade) },
+      },
+    };
+  }
+  const design_os_id = text(payload.os_id, 64);
+  if (!design_os_id) return "sem_ids";
+  if (text(payload.execucao, 20) === "interna" || grupo === "pronta_entrega_liso") return "sem_fabricado";
+  return {
+    tipo: "os.fechada",
+    origem: "design",
+    dados: { design_os_id, os: text(payload.os_number, 60) ?? design_os_id },
+  };
 }
 
 /**
@@ -390,9 +511,10 @@ export interface SolicitacaoDraft {
    */
   solicitante_id: string | null;
   origem_sistema: Origem;
-  /** null quando a origem nao e' o Champions ou o payload nao mandou. */
+  /** null so no payload antigo do Champions, que nao mandava os ids. */
   champions_pedido_id: string | null;
   champions_item_id: string | null;
+  papel_compra: PapelCompra;
   /** SKU do Promo Gifts vindo em `payload.produto_sku`; null quando nao veio. */
   produto_sku: string | null;
   /** null quando a origem nao manda o grupo (Champions hoje, RB-053). */
@@ -432,6 +554,12 @@ export function validateOsPayload(payload: OsPayload): { osId: string; quantidad
   if (!qtd) {
     throw new OsPayloadError("quantidade", "quantidade ausente ou nao positiva");
   }
+  if (origemDe(payload.source) === "promo_design") {
+    // Sem o item nao ha como saber se o vendedor ja pediu esta compra.
+    for (const campo of ["champions_pedido_id", "champions_item_id"] as const) {
+      if (!uuidOuNull(payload[campo])) throw new OsPayloadError(campo, `${campo} ausente ou nao e UUID`);
+    }
+  }
   return { osId, quantidade: qtd };
 }
 
@@ -443,6 +571,7 @@ export function buildSolicitacaoDraft(
     solicitanteId?: string | null;
     /** Nome do perfil do solicitante; completa o vendedor do Champions. */
     solicitanteNome?: string | null;
+    papel?: PapelCompra;
   },
 ): SolicitacaoDraft {
   const { osId, quantidade: qtd } = validateOsPayload(payload);
@@ -461,6 +590,7 @@ export function buildSolicitacaoDraft(
   const resumoPersonalizacaoTexto = resumoPersonalizacao(payload);
   const personalizacao = personalizacaoDe(payload);
   const giftsItemId = uuidOuNull(payload.gifts_item_id);
+  const papel = opts.papel ?? "principal";
   const grupoProducao = normalizarGrupoProducao(payload.grupo_producao);
   const grupoMaterial = text(payload.grupo_material, 80)?.toLowerCase() ?? null;
   const vendedor = vendedorDe(payload, origem, text(opts.solicitanteNome, 200));
@@ -468,6 +598,7 @@ export function buildSolicitacaoDraft(
 
   const descricaoPartes = [
     `Solicitacao gerada pelo ${documento} ${osNumber} no ${rotuloOrigem}.`,
+    papel === "gravacao" ? "So a gravacao: o produto liso tem solicitacao propria." : null,
     `Produto: ${produto}.`,
     sku ? `SKU: ${sku}.` : null,
     tecnica ? `Tecnica: ${tecnica}.` : null,
@@ -488,7 +619,7 @@ export function buildSolicitacaoDraft(
 
   return {
     numero: opts.numero ?? null,
-    titulo: `Compra p/ ${documento} ${osNumber} — ${produto}`.slice(0, 200),
+    titulo: `${papel === "gravacao" ? "Gravação externa" : "Compra"} p/ ${documento} ${osNumber} — ${produto}`.slice(0, 200),
     descricao: descricaoPartes.join("\n").slice(0, 4000),
     tipo: "material",
     status: "pendente",
@@ -507,8 +638,9 @@ export function buildSolicitacaoDraft(
     external_ref: chaveIdempotencia(payload),
     solicitante_id: opts.solicitanteId ?? null,
     origem_sistema: origem,
-    champions_pedido_id: origem === "promo_champions" ? uuidOuNull(payload.champions_pedido_id) : null,
-    champions_item_id: origem === "promo_champions" ? uuidOuNull(payload.champions_item_id) : null,
+    champions_pedido_id: uuidOuNull(payload.champions_pedido_id),
+    champions_item_id: itemDoPedido(payload),
+    papel_compra: papel,
     produto_sku: sku,
     grupo_producao: grupoProducao,
     grupo_material: grupoMaterial,

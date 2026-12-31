@@ -15,6 +15,7 @@ import { format } from "date-fns/format";
 import { SLAStatus } from "@/components/ui/indicators/MiscIndicators";
 import { differenceInCalendarDays, parseISO } from "date-fns";
 import { ptBR } from "date-fns/locale/pt-BR";
+import { formatDateBR } from "@/lib/dateUtils";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { type Pedido } from "@/features/pedidos";
@@ -90,9 +91,10 @@ export function montarInteracoesPedido(
     interacoes.push({
       id: `follow-up-${cotacao.id}`,
       origem: 'sistema',
-      texto: 'Follow-up automatico enviado ao fornecedor pelo agendador (cotacao sem resposta ha mais de 48h).',
+      // O aviso vai para quem pediu a compra; nada sai daqui para o fornecedor.
+      texto: 'Aviso do agendador a quem pediu a compra: cotacao sem resposta do fornecedor ha mais de 48h.',
       quando: cotacao.last_follow_up_at,
-      situacao: cotacao.follow_up_status ?? null,
+      situacao: cotacao.follow_up_status === 'so_no_sistema' ? 'e-mail nao enviado' : cotacao.follow_up_status ?? null,
     });
   }
 
@@ -415,7 +417,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                 </DialogTitle>
                 <p className="text-[10px] text-zinc-500 font-black uppercase tracking-[0.2em] mt-1.5 flex items-center gap-2">
                    <Calendar className="w-3 h-3" />
-                   Emitido em: {format(new Date(pedido.data_emissao), 'dd MMM yyyy')}
+                   Emitido em: {formatDateBR(pedido.data_emissao, 'dd MMM yyyy')}
                 </p>
               </div>
                   {(() => {

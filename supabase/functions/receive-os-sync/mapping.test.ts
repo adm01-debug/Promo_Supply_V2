@@ -6,9 +6,12 @@ import {
   toInsertRow,
   validateOsPayload,
   type OsPayload,
+  eventoDeCompras,
 } from "./mapping.ts";
 
 const OS_ID = "8a1b0f43-2c1e-4d5a-9f77-1c2d3e4f5a6b";
+const PEDIDO_CHAMPIONS = "0b6c7d8e-1f2a-4b3c-8d4e-5f6a7b8c9d0e";
+const ITEM_CHAMPIONS = "1c7d8e9f-2a3b-4c4d-9e5f-6a7b8c9d0e1f";
 
 function payload(over: Partial<OsPayload> = {}): OsPayload {
   return {
@@ -24,6 +27,8 @@ function payload(over: Partial<OsPayload> = {}): OsPayload {
     prazo_entrega: "2026-12-01",
     observacoes: "arte aprovada",
     source: "promo_design",
+    champions_pedido_id: PEDIDO_CHAMPIONS,
+    champions_item_id: ITEM_CHAMPIONS,
     ...over,
   };
 }
@@ -189,9 +194,6 @@ Deno.test("origem ausente ou desconhecida cai no Promo Design (comportamento ant
   assertEquals(desconhecida.descricao.includes("Promo Design"), true);
 });
 
-const PEDIDO_CHAMPIONS = "0b6c7d8e-1f2a-4b3c-8d4e-5f6a7b8c9d0e";
-const ITEM_CHAMPIONS = "1c7d8e9f-2a3b-4c4d-9e5f-6a7b8c9d0e1f";
-
 Deno.test("origem Champions grava origem_sistema e os ids do pedido e do item", () => {
   const d = buildSolicitacaoDraft(
     payload({
@@ -208,7 +210,10 @@ Deno.test("origem Champions grava origem_sistema e os ids do pedido e do item", 
 });
 
 Deno.test("payload antigo do Champions (sem os ids novos) continua valendo, ids nulos", () => {
-  const d = buildSolicitacaoDraft(payload({ source: "promo_champions" }), opts);
+  const d = buildSolicitacaoDraft(
+    payload({ source: "promo_champions", champions_pedido_id: undefined, champions_item_id: undefined }),
+    opts,
+  );
   assertEquals(d.origem_sistema, "promo_champions");
   assertEquals(d.champions_pedido_id, null);
   assertEquals(d.champions_item_id, null);
@@ -223,14 +228,18 @@ Deno.test("id do Champions fora do formato UUID vira null em vez de derrubar o i
   assertEquals(d.champions_item_id, null);
 });
 
-Deno.test("origem Design nunca grava id do Champions, mesmo que o payload mande", () => {
-  const d = buildSolicitacaoDraft(
-    payload({ champions_pedido_id: PEDIDO_CHAMPIONS, champions_item_id: ITEM_CHAMPIONS }),
-    opts,
-  );
+Deno.test("origem Design grava o pedido e o item: e a chave da compra unica", () => {
+  const d = buildSolicitacaoDraft(payload(), opts);
   assertEquals(d.origem_sistema, "promo_design");
-  assertEquals(d.champions_pedido_id, null);
-  assertEquals(d.champions_item_id, null);
+  assertEquals(d.champions_pedido_id, PEDIDO_CHAMPIONS);
+  assertEquals(d.champions_item_id, ITEM_CHAMPIONS);
+  assertEquals(d.papel_compra, "principal");
+});
+
+Deno.test("execucao da O.S. fica na personalizacao; o Champions nao a informa", () => {
+  assertEquals(buildSolicitacaoDraft(payload({ execucao: "Externa" }), opts).personalizacao?.execucao, "externa");
+  assertEquals(buildSolicitacaoDraft(payload({ execucao: "talvez" }), opts).personalizacao?.execucao, undefined);
+  assertEquals(buildSolicitacaoDraft(payload({ source: "promo_champions", execucao: "externa" }), opts).personalizacao?.execucao, undefined);
 });
 
 Deno.test("SKU do Gifts vai para a coluna produto_sku (sai em compra.emitida)", () => {
@@ -520,4 +529,31 @@ Deno.test("nome do vendedor: full_name valido vence o display_name", () => {
 Deno.test("nome do vendedor: sem nome real devolve null (nao grava e-mail como nome)", () => {
   assertEquals(nomeDoPerfil("ana.souza@promo.com", null, "ana.souza@promo.com"), null);
   assertEquals(nomeDoPerfil("  ", "  ", "ana.souza@promo.com"), null);
+});
+
+Deno.test("eventoDeCompras: pedido do Champions pede cotacao; O.S. do Design libera o fabricado", () => {
+  const pedido = "5b0f3a52-8c1e-4a57-9d55-2f4f0b7c9a10";
+  const item = "e21a7c34-0000-4000-8000-000000000077";
+  const champions = { source: "promo_champions", os_id: item, os_number: "PED-1", produto: "Caneca", quantidade: 10, champions_pedido_id: pedido, champions_item_id: item };
+  assertEquals(eventoDeCompras(champions), {
+    tipo: "pedido.criado",
+    origem: "champions",
+    dados: { champions_pedido_id: pedido, champions_item_id: item, numero: "PED-1", item: { descricao: "Caneca - conferir se tem gravação", quantidade: 10 } },
+  });
+  for (const grupo_producao of ["pronta_entrega_liso", "fabricado_liso", "gravacao_externa"]) {
+    const e = eventoDeCompras({ ...champions, grupo_producao });
+    assertEquals(typeof e === "string" ? e : e.dados.item, { descricao: "Caneca", quantidade: 10 }, grupo_producao);
+  }
+  assertEquals(eventoDeCompras({ ...champions, champions_item_id: undefined }), "sem_ids");
+  assertEquals(eventoDeCompras({ ...champions, grupo_producao: "fabricado_personalizado" }), "aguarda_os");
+  const semNome = eventoDeCompras({ ...champions, produto: undefined });
+  assertEquals(typeof semNome === "string" ? semNome : semNome.dados.item, { descricao: "item do pedido PED-1 - conferir se tem gravação", quantidade: 10 });
+  assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", os_number: "1234" }), {
+    tipo: "os.fechada",
+    origem: "design",
+    dados: { design_os_id: "OS1", os: "1234" },
+  });
+  assertEquals(eventoDeCompras({ source: "promo_design" }), "sem_ids");
+  assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", execucao: "interna" }), "sem_fabricado");
+  assertEquals(eventoDeCompras({ source: "promo_design", os_id: "OS1", grupo_producao: "pronta_entrega_liso" }), "sem_fabricado");
 });

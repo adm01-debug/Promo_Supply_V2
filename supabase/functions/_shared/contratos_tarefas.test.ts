@@ -2,24 +2,15 @@
  * Contrato das edges `tarefas-api` e `tarefas-inbox`: payload valido, campo
  * ausente, tipo incorreto e valor vazio.
  *
- * POR QUE SO TESTE, SEM CORRECAO: o handler inteiro das duas vem de
- * `_shared/promo-tarefas/` (api.ts, inbox.ts), que e **copia vendor travada por
- * lock** (`scripts/check-promo-tarefas.mjs`, versao 0.20.1). Os proprios
- * `tarefas-api/index.ts` e `tarefas-inbox/index.ts` estao na lista do lock --
- * medido: editar qualquer um dos dois faz `node scripts/check-promo-tarefas.mjs`
- * sair 1. E o repo dono (`adm01-debug/promo-tarefas`) nao aceita push desta
- * sessao (`add_repo` devolveu `push_check: "refused"`). Entao a divergencia
- * abaixo e TRAVADA aqui, nao corrigida:
+ * O handler inteiro das duas vem de `_shared/promo-tarefas/` (api.ts, inbox.ts),
+ * que e **copia vendor travada por lock** (`scripts/check-promo-tarefas.mjs`):
+ * mudanca de comportamento entra no repo dono (`adm01-debug/promo-tarefas`) e
+ * chega aqui por `vendor-sync`. Estes testes existem para que ela nao chegue
+ * calada.
  *
- *   - as duas recusam payload fora do contrato com **400**, nao 422 como o resto
- *     das edges deste repo;
- *   - e com **um codigo so** (`tarefa_id_invalido`, `evento_id_invalido`, ...),
- *     nunca a lista de campos errados: `codigoDoErro`
- *     (`promo-tarefas/eventos.ts:78-83`) percorre `CODIGO_POR_CAMPO` e devolve o
- *     PRIMEIRO que casou.
- *
- * Se um `vendor-sync` futuro trouxer o formato unico de 422, estes testes
- * reprovam e dizem exatamente o que mudou -- que e para o que servem.
+ * Desde a 0.23.0 a recusa e **422 no formato unico**: `erro` guarda o mesmo codigo
+ * de antes (quem ja lia continua lendo) e `campos` lista TODOS os campos errados,
+ * com o motivo de cada um. Ate a 0.20.1 era 400 com um codigo so.
  */
 import { assert, assertEquals } from "https://deno.land/std@0.190.0/testing/asserts.ts";
 import { cabecalhosAssinados } from "./promo-tarefas/assinatura.ts";
@@ -32,6 +23,8 @@ const AGORA = Date.parse("2026-12-15T14:05:00Z");
 const TAREFA = "5b0f3a52-8c1e-4a57-9d55-2f4f0b7c9a10";
 const AUTOR = "7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11";
 const EVENTO = "c1d2e3f4-0000-4000-8000-000000000001";
+
+type Recusa = { erro: string; codigo: string; campos: Array<{ campo: string; motivo: string }> };
 
 /** Conta o que chegou ao banco: payload recusado nao pode tocar nele. */
 function bancoFalso() {
@@ -141,28 +134,24 @@ const CASOS_API: Array<[string, Record<string, unknown>, string]> = [
 ];
 
 for (const [nome, corpo, esperado] of CASOS_API) {
-  Deno.test(`api: ${nome} -> 400 ${esperado}, nada chega ao banco`, async () => {
+  Deno.test(`api: ${nome} -> 422 ${esperado}, nada chega ao banco`, async () => {
     const { handler, chamadas } = api();
     const res = await handler(await post(corpo));
-    // TRAVA A DIVERGENCIA: e 400, nao o 422 do resto do repo. So muda com
-    // vendor-sync do kit.
-    assertEquals(res.status, 400, nome);
+    assertEquals(res.status, 422, nome);
     assertEquals((await res.json() as { erro: string }).erro, esperado, nome);
     assertEquals(chamadas.listar + chamadas.atualizar, 0, nome);
   });
 }
 
-Deno.test("api: a recusa traz UM codigo, nunca a lista de campos errados", async () => {
-  // Tres campos errados de uma vez: o kit devolve so o primeiro que casou, e
-  // nenhuma lista. Quem corrige um reenvia e leva outra recusa pelo seguinte.
+Deno.test("api: a recusa lista todos os campos errados de uma vez", async () => {
+  // Quem corrige ve tudo de uma vez, em vez de levar uma recusa por campo.
   const { handler } = api();
   const res = await handler(await post({ acao: "atualizar", tarefa_id: "x", autor_id: "y", versao: "z", patch: 1 }));
-  assertEquals(res.status, 400);
-  const corpo = await res.json() as Record<string, unknown>;
+  assertEquals(res.status, 422);
+  const corpo = await res.json() as Recusa;
   assertEquals(corpo.erro, "tarefa_id_invalido");
-  assertEquals(Object.keys(corpo), ["erro"]);
-  assertEquals(corpo.fields, undefined);
-  assertEquals(corpo.code, undefined);
+  assertEquals(corpo.codigo, "tarefa_id_invalido");
+  assertEquals(corpo.campos.map((c) => c.campo), ["tarefa_id", "autor_id", "versao", "patch"]);
 });
 
 // -----------------------------------------------------------------------------
@@ -213,24 +202,23 @@ const CASOS_INBOX: Array<[string, Record<string, unknown>, string]> = [
 ];
 
 for (const [nome, corpo, esperado] of CASOS_INBOX) {
-  Deno.test(`inbox: ${nome} -> 400 ${esperado}, nada chega ao banco`, async () => {
+  Deno.test(`inbox: ${nome} -> 422 ${esperado}, nada chega ao banco`, async () => {
     const { handler, chamadas } = inbox();
     const res = await handler(await post(corpo));
-    assertEquals(res.status, 400, nome);
+    assertEquals(res.status, 422, nome);
     assertEquals((await res.json() as { erro: string }).erro, esperado, nome);
     assertEquals(chamadas.processarEvento, 0, nome);
   });
 }
 
-Deno.test("inbox: envelope com varios campos errados devolve so o primeiro", async () => {
-  // Mesma limitacao do api: `codigoDoErro` percorre CODIGO_POR_CAMPO na ordem
-  // declarada e retorna o primeiro que casou.
+Deno.test("inbox: a recusa lista todos os campos errados de uma vez", async () => {
   const { handler } = inbox();
   const res = await handler(await post({ evento_id: "x", tipo: "y", dados: [], ids: { "A-B": "c" }, ocorrido_em: "ontem" }));
-  assertEquals(res.status, 400);
-  const corpo = await res.json() as Record<string, unknown>;
+  assertEquals(res.status, 422);
+  const corpo = await res.json() as Recusa;
   assertEquals(corpo.erro, "evento_id_invalido");
-  assertEquals(Object.keys(corpo), ["erro"]);
+  assertEquals(corpo.codigo, "evento_id_invalido");
+  assertEquals([...new Set(corpo.campos.map((c) => c.campo.split(".")[0]))].sort(), ["dados", "evento_id", "ids", "ocorrido_em", "tipo"]);
 });
 
 // -----------------------------------------------------------------------------

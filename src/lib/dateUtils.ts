@@ -33,3 +33,17 @@ export function formatDateBR(
   const date = parseLocalDate(value);
   return date ? format(date, pattern, { locale: ptBR }) : fallback;
 }
+
+/**
+ * `true` quando o dia do prazo ja terminou (depois das 23:59:59.999 locais).
+ *
+ * Prazo e uma data, nao um instante: `isPast(meia-noite do dia do prazo)`
+ * marcava "Atrasado" no proprio dia do prazo. Atrasado so a partir do dia
+ * seguinte.
+ */
+export function isPastDay(value: string | Date | null | undefined, now: Date = new Date()): boolean {
+  const date = parseLocalDate(value);
+  if (!date) return false;
+  const endOfDeadline = new Date(date.getFullYear(), date.getMonth(), date.getDate(), 23, 59, 59, 999);
+  return now.getTime() > endOfDeadline.getTime();
+}

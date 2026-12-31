@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { format } from "date-fns/format";
+import { formatDateBR, parseLocalDate } from "@/lib/dateUtils";
 import {
   Building2, Package, FileText, TrendingUp, Clock,
   CheckCircle, AlertTriangle, DollarSign, Eye, Search,
@@ -65,7 +65,13 @@ export default function PortalFornecedor() {
     const pedidosAbertos = pedidos.filter(p => !['entregue', 'cancelado'].includes(p.status)).length;
     const cotacoesPendentes = cotacoes.filter(c => c.status === 'pendente').length;
     const volumeTotal = pedidos.reduce((s, p) => s + Number(p.valor_total || 0), 0);
-    const entregasNoPrazo = pedidos.filter(p => p.data_entrega && p.data_previsao && new Date(p.data_entrega) <= new Date(p.data_previsao)).length;
+    // `data_entrega`/`data_previsao` sao colunas DATE: comparadas como instante,
+    // a entrega no mesmo dia da previsao voltava 21h do dia anterior em Sao Paulo.
+    const entregasNoPrazo = pedidos.filter(p => {
+      const entrega = parseLocalDate(p.data_entrega);
+      const previsao = parseLocalDate(p.data_previsao);
+      return entrega !== null && previsao !== null && entrega <= previsao;
+    }).length;
     const totalEntregues = pedidos.filter(p => p.data_entrega && p.data_previsao).length;
     const otif = totalEntregues > 0 ? Math.round((entregasNoPrazo / totalEntregues) * 100) : 0;
 
@@ -397,7 +403,7 @@ export default function PortalFornecedor() {
                                 </Badge>
                               </TableCell>
                               <TableCell className="hidden md:table-cell text-sm text-muted-foreground">
-                                {format(new Date(ct.start_date), 'dd/MM/yy')} — {format(new Date(ct.end_date), 'dd/MM/yy')}
+                                {formatDateBR(ct.start_date, 'dd/MM/yy')} — {formatDateBR(ct.end_date, 'dd/MM/yy')}
                               </TableCell>
                               <TableCell className="text-right font-medium">{formatCurrency(ct.total_value)}</TableCell>
                             </TableRow>

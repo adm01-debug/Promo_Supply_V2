@@ -12,8 +12,10 @@
 #       endereco de coleta; contrato incompleto vira falha;
 #   (g) coleta autorizada sai assinada para a Loggi;
 #   (h) pedido.criado cria R-16 e nao duplica;
-#   (i) os.fechada cria R-17 com prazo no fim do mesmo dia util, e depois das
-#       18:00 no fim do proximo dia util (um so'), nos dois lados do relogio;
+#   (i) os.fechada cria R-17 com prazo no fim do mesmo dia util, e a menos de 1 hora
+#       das 18:00 no meio-dia do proximo dia util, nos dois lados do relogio;
+#   (j) os mesmos aceites com o gatilho da evento_inbox instalado, como em producao: ele
+#       entrega ao motor, com os dados crus, toda linha nova sem carimbo;
 #   e a E076 e' reaplicavel sem duplicar quadro/regras.
 # Nunca aponta para o banco de verdade: TMP proprio, socket proprio, trap de limpeza.
 set -euo pipefail
@@ -54,6 +56,11 @@ MODELO="$RAIZ/supabase/migrations/20261221100000_promo_tarefas_modelo.sql"
 MIG="$RAIZ/supabase/migrations/20261222120000_promo_tarefas_supply_compras.sql"
 # 20261230120000 reescreve o gatilho do prazo da R-17 (o "+1" duplo depois das 18:00).
 R17="$RAIZ/supabase/migrations/20261230120000_r17_prazo_fim_do_expediente.sql"
+# Aceite (j): o kit que traz o gatilho e a migration que carimba o evento na entrada.
+GATILHO="$RAIZ/supabase/migrations/20261227095000_promo_eventos_01931.sql"
+CARIMBO="$RAIZ/supabase/migrations/20270110120000_evento_entra_carimbado.sql"
+# 20270110130000: O.S. fechada depois das 17:00 vence na manha do proximo dia util.
+PRAZO="$RAIZ/supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql"
 DIR="$RAIZ/supabase/tests/sql"
 
 echo "== stub do Supply"
@@ -81,12 +88,22 @@ echo "== E076 (1a aplicacao)"
 psql_ -f "$MIG"
 echo "== 20261230120000 (prazo da R-17 sem o +1 duplo depois das 18:00)"
 psql_ -f "$R17"
+psql_ -f "$PRAZO"
+psql_ -c "create database com_gatilho template postgres"
 echo "== aceites"
 psql_ -f "$DIR/e076_tarefas_compras.test.sql"
 echo "== E076 reaplicada (idempotencia)"
 psql_ -f "$MIG"
 psql_ -f "$R17"
+psql_ -f "$PRAZO"
 psql_ -c "select case when (select count(*) from public.regras_tarefa where nome like 'R-%') = 4
                            and (select count(*) from public.tarefa_quadros where sistema = 'supply') = 1
                       then 'ok' else 'ERRO: reaplicacao duplicou quadro/regras' end" > /dev/null
+echo "== aceites com o gatilho da evento_inbox (como em producao)"
+psql_ -d com_gatilho -f "$GATILHO"
+# Esta versao do kit recria a visao sem a opcao; a 20270110100000 ja a repos em producao.
+psql_ -d com_gatilho -c "alter view public.evento_fila_saude set (security_invoker = on)"
+psql_ -d com_gatilho -f "$CARIMBO"
+psql_ -d com_gatilho -f "$CARIMBO"
+psql_ -d com_gatilho -f "$DIR/e076_tarefas_compras.test.sql"
 echo "OK e076_tarefas_compras"

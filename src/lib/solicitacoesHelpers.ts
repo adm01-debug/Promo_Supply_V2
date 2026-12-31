@@ -14,6 +14,7 @@ type Solicitacao = Database["public"]["Tables"]["solicitacoes"]["Row"] & {
 };
 import type { Solicitacao as MockSolicitacao, LegacySolicitacao } from "@/types/legacyTypes";
 import { nullishStr, nullishNum } from "@/lib/dbMapping";
+import { parseLocalDate } from "@/lib/dateUtils";
 import { referenciasDaOrigem } from "@/pages/solicitacoes/origemDaSolicitacao";
 
 // Map DB status to legacy status for UI compatibility
@@ -111,6 +112,19 @@ export const tipoLegadoDoGrupo = (
   return tipo === 'material' ? 'PE_LISO' : tipo === 'servico' ? 'FAB_LISO' : 'FAB_PERSONALIZADO';
 };
 
+/**
+ * Vendedor que fechou a venda (RB-071), que nao e o gestor aprovador. O `id`
+ * do filtro e o e-mail, que identifica a pessoa; sem e-mail, o nome.
+ */
+export const vendedorDaVenda = (
+  sol: { vendedor_nome?: string | null; vendedor_email?: string | null },
+): { id: string; nome: string } | null => {
+  const email = (sol.vendedor_email ?? '').trim().toLowerCase();
+  const nome = (sol.vendedor_nome ?? '').trim();
+  const id = email || nome;
+  return id ? { id, nome: nome || email } : null;
+};
+
 // Adapt DB solicitacao to legacy format for components.
 // Nullable DB columns (`departamento`, `data_necessidade`, `valor_estimado`)
 // are funnelled through `nullishStr` / `nullishNum` so `null` cleanly becomes
@@ -123,8 +137,14 @@ export const adaptToLegacyFormat = (
   organizationName?: string;
   prioridade: string | null;
   tenantId: string | null;
+  /** Id do gestor que responde -- e o que o filtro Gestor/Aprovador compara. */
+  aprovadorId: string | null;
+  /** Nome do gestor, sem a normalizacao de `vendedor` (`GESTOR_SEM_NOME`). */
+  gestorNome: string;
 } => ({
   id: sol.id,
+  aprovadorId: sol.aprovador_id ?? null,
+  gestorNome: (nomesDeGestor?.get((sol.aprovador_id ?? '').trim()) ?? '').trim(),
   itemNumber: sol.numero || sol.id.slice(0, 8),
   empresa: nullishStr(sol.departamento, 'Empresa'),
   produto: sol.titulo,
@@ -139,6 +159,10 @@ export const adaptToLegacyFormat = (
   prioridade: sol.prioridade ?? null,
   tenantId: sol.tenant_id ?? null,
   vendedor: nomeDoGestor(sol, nomesDeGestor),
+  vendedorDaVenda: vendedorDaVenda(sol),
+  // E052 (B3-452): o fornecedor vem no join da lista e o filtro avancado agora
+  // tem campo. Sem join, a linha simplesmente nao casa o filtro de fornecedor.
+  fornecedor: (sol.fornecedor?.nome_fantasia || sol.fornecedor?.razao_social || '').trim() || null,
   prazoEntrega: nullishStr(sol.data_necessidade, sol.created_at),
   valorTotal: nullishNum(sol.valor_estimado),
   triagemMotivo: sol.triagem_motivo ?? null,
@@ -183,7 +207,9 @@ export const posicoesDaMatriz = (
 
   return solicitacoes.map((s) => {
     const valor = s.valorTotal || 0;
-    const prazo = s.prazoEntrega ? new Date(s.prazoEntrega).getTime() : Number.NaN;
+    // `prazoEntrega` vem de `data_necessidade` (coluna DATE): `new Date` num
+    // AAAA-MM-DD ancora em UTC e, em Sao Paulo, cai no dia anterior.
+    const prazo = parseLocalDate(s.prazoEntrega)?.getTime() ?? Number.NaN;
     const diasRestantes = Number.isFinite(prazo) ? Math.ceil((prazo - agora.getTime()) / 86_400_000) : null;
     const urgencia = diasRestantes === null
       ? URGENCIA_SEM_PRAZO

@@ -135,11 +135,11 @@
 - **Escopo — NÃO fazer:** adicionar filtros novos além dos 4 existentes.
 - **Arquivos/objetos esperados:** `src/pages/solicitacoes/Solicitacoes.tsx`, `src/components/compras/FiltrosAvancados.tsx`
 - **Checklist de conclusão:**
-  - [ ] 🔄 `onApply` vazio reconfirmado no HEAD
-  - [ ] Teste: selecionar 1 empresa → só solicitações dela
-  - [ ] `git grep -n "onApply={() => {}}" src/` devolve 0
-  - [ ] Inventário atualizado: B1-294, B3-370, B3-452 → resolvido (E052)
-  - [ ] CP-R1 completo
+  - [x] `onApply` vazio reconfirmado no HEAD -- nao existe mais em `src/`
+  - [x] Teste: selecionar 1 vendedor → só solicitações dele (`solicitacoesFiltroAvancado.test.tsx`, 2 casos: filtro e reabertura)
+  - [x] `git grep -n "onApply={() => {}}" src/` devolve 0
+  - [x] Inventário atualizado: B1-294, B3-370, B3-452 → resolvido (E052)
+  - [x] CP-R1 completo
 - **Evidência a anexar:** teste e gravação.
 - **Rollback:** RB-R1
 - **Se travar:** ST.
@@ -175,10 +175,10 @@
 - **Escopo — NÃO fazer:** alterar a regra de alçada (Onda 6); renomear "Neural" fora do fluxo de nova solicitação.
 - **Arquivos/objetos esperados:** `src/components/compras/solicitacao/SolicitacaoReviewStep.tsx`, `src/components/compras/solicitacao/SolicitacaoFormSteps.tsx`, `src/components/**/NovaSolicitacaoModal.tsx` ⚠ confirmar caminho na execução
 - **Checklist de conclusão:**
-  - [ ] 🔄 Os 2 pontos reconfirmados no HEAD
-  - [ ] `git grep -n "< 1000" src/components/compras/solicitacao` devolve 0
-  - [ ] `git grep -ci neural` nos 3 arquivos devolve 0
-  - [ ] Inventário atualizado: B3-477, B3-478 → resolvido (E054)
+  - [x] 🔄 Os 2 pontos reconfirmados no HEAD
+  - [x] `git grep -n "< 1000" src/components/compras/solicitacao` devolve 0
+  - [x] `git grep -ci neural` nos 3 arquivos devolve 0
+  - [x] Inventário atualizado: B3-477, B3-478 → resolvido (E054)
   - [ ] CP-R1 completo
 - **Evidência a anexar:** grep e captura.
 - **Rollback:** RB-R1
@@ -195,11 +195,11 @@
 - **Escopo — NÃO fazer:** chamar IA nova para justificar.
 - **Arquivos/objetos esperados:** `src/features/aprovacoes/components/ApprovalStats.tsx`, `src/components/compras/pending-approvals/ApprovalModals.tsx`, `src/components/compras/VisualComparadorCotacoes.tsx`, `src/pages/aprovacoes/` (tratamento de erro)
 - **Checklist de conclusão:**
-  - [ ] 🔄 Os 4 pontos reconfirmados no HEAD
-  - [ ] Teste: consulta com erro → card mostra erro, não 0
-  - [ ] `git grep -nE "\+2\.3%|-0\.8h|confidence: 94" src/` devolve 0
-  - [ ] Inventário atualizado: B1-293, B3-469, B3-476, B3-524 → resolvido (E055)
-  - [ ] CP-R1 completo
+  - [x] 🔄 Os 4 pontos reconfirmados no HEAD
+  - [x] Teste: consulta com erro → card mostra erro, não 0
+  - [x] `git grep -nE "\+2\.3%|-0\.8h|confidence: 94" src/` devolve 0
+  - [x] Inventário atualizado: B1-293, B3-469, B3-476, B3-524 → resolvido (E055)
+  - [x] CP-R1 completo
 - **Evidência a anexar:** teste e capturas.
 - **Rollback:** RB-R1
 - **Se travar:** ST.

@@ -6,6 +6,7 @@
 # nao-e-bug:
 #   - nome-do-arquivo: o `name:` ainda e "Freight Quest CI/CD", herdado de outro projeto; renomear quebraria a lista de `workflows:` do notifica-falha-main.yml, que casa por nome
 #   - deno-faixa-flutuante: `deno-version: v2.x` nao e versao fixa de proposito, e por isso deno NAO esta em .github/toolchain.json. A faixa precisa ser v2.x: o runtime das edge functions e Deno 2.x e o codigo usa tipagem de TS >= 5.7 (Uint8Array generico), que o Deno 1.x rejeita com TS2315
+#   - rascunho-sem-bateria: PR em rascunho roda so o Quality Gate. A suite e o E2E ficam pulados e o GitHub publica o job pulado com o nome cru (com `${{ '' }}`), entao o check obrigatorio "Unit & Integration Tests (Frontend + Edge)" fica AUSENTE e a PR nao entra. Sair do rascunho (ready_for_review) roda tudo. Nao tire o `${{ '' }}` do nome: sem ele o job pulado contaria como verde
 #   - e2e-com-placeholder: sem os secrets VITE_*, o E2E sobe o dev server com valores de placeholder e falha nos fluxos logados
 name: Freight Quest CI/CD
 
@@ -17,6 +18,12 @@ on:
     branches: [ main, develop ]
   pull_request:
     branches: [ main ]
+    types: [ opened, synchronize, reopened, ready_for_review ]
+
+# Envio novo na mesma PR cancela a rodada anterior; na main nada é cancelado.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality-gate:
@@ -100,7 +107,8 @@ jobs:
           fi
 
   unit-integration-tests:
-    name: Unit & Integration Tests (Frontend + Edge)
+    name: Unit & Integration Tests (Frontend + Edge)${{ '' }}
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -247,6 +255,9 @@ jobs:
       # Imagem sem os binarios do Postgres avisa e nao reprova: a prova nao e opcional, mas
       # derrubar todo PR do repo por mudanca de imagem de runner seria pior.
       - name: Provas SQL de banco (comprovante, triagem, porta do prazo, outbox do kit)
+        # Os passos de cima falham por outros motivos (Deno, vitest): sem isto as provas do dinheiro
+        # sairiam "skipped" justo quando a PR esta vermelha.
+        if: ${{ !cancelled() }}
         run: |
           if [ -z "$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null)" ]; then
             echo "::warning::Provas SQL de banco nao executadas: a imagem do runner nao tem os binarios do Postgres (initdb)"
@@ -265,6 +276,7 @@ jobs:
 
   e2e-tests:
     name: End-to-End Tests (Playwright)
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     needs: [quality-gate]
     env:
