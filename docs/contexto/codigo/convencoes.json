@@ -23,7 +23,7 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (564)",
+   "co-localizado (__tests__) (565)",
    "co-localizado (*.test) (90)",
    "outro (87)"
   ],
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(compras): meta de economia so muda por coordenador ou direcao (#1608)",
    "fix(orcamento): compra encerrada com menos peças devolve a sobra ao centro (#1604)",
    "docs(auditoria): registra as restaurações prontas e a varredura do banco (#1607)",
    "chore: inventario do estado real [auto] (#1539)",
-   "docs(auditoria): segunda conferência do que foi descartado em 31/12 (#1605)",
-   "feat(orcamento): reserva na aprovação, consumo no pagamento e as telas que faltavam (#1600)"
+   "docs(auditoria): segunda conferência do que foi descartado em 31/12 (#1605)"
   ]
  },
  "pr_template": null,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57b20b60661f0050ac608923e1e7f8a682f2ed97` (2026-12-31T14:51:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b86fe425293c9885db51d234dc1eafe2baa7c72` (2026-12-31T15:54:04-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1569), SQL (862), Markdown (164), JavaScript (89), Shell (36), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1570), SQL (864), Markdown (164), JavaScript (89), Shell (36), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2804 |
-| arquivos_codigo | 1661 |
-| linhas_codigo | 305935 |
+| arquivos_total | 2807 |
+| arquivos_codigo | 1662 |
+| linhas_codigo | 305987 |
 | rotas | 68 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 122 |
 | edge_functions | 51 |
 | tabelas | 191 |
-| migrations | 601 |
+| migrations | 602 |
 | cron_jobs | 98 |
-| testes | 820 |
+| testes | 821 |
 | workflows | 21 |
 | scripts | 62 |
 | docs_md | 164 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (231), src/pages (125), src/features (33)
 - hooks: src/hooks (86), src/features (18), src/components (9)
 - servicos_logica: src/lib (59), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (564), co-localizado (*.test) (90), outro (87)
+- testes: co-localizado (__tests__) (565), co-localizado (*.test) (90), outro (87)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -349,7 +349,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): CRON_SECRET, DEEPSEEK_API_KEY, GITHUB_DISPATCH_TOKEN, PROMO_CHAMPIONS_WEBHOOK_SECRET, PROMO_DESIGN_WEBHOOK_SECRET, PROMO_EVENTOS_CRON_SECRET, PROMO_TAREFAS_WEBHOOK_SECRETS, RESEND_API_KEY, SCIM_BEARER_TOKEN, SEFAZ_API_TOKEN, SEFAZ_WEBHOOK_URL, SLACK_WEBHOOK_URL, VITE_SENTRY_DSN
 
 ## Permissões / papéis
-- papéis no código: admin (19), user (9), system (7), supplier (5), buyer (4), principal (2), assistant (1), authenticated (1), button (1), gravacao (1), sem_papel (1), todos (1)
+- papéis no código: admin (20), user (9), system (7), supplier (5), buyer (4), principal (2), assistant (1), authenticated (1), button (1), gravacao (1), sem_papel (1), todos (1)
 - enums de papel: app_role: admin|coordinator|buyer|finance|viewer|supplier|diretor|assistente
 - guards: src/features/auth/components/ProtectedRoute.tsx · rotas protegidas: 58 · públicas: /__dev/visual-comparador, /__dev/xbz-network-panel, /*, /auth, /auth/nova-senha, /portal, /portal/convites/:id, /portal/entrar, /privacidade, /termos
 - feature flags: ENABLE_ANALYTICS, ENABLE_DEBUG
@@ -376,7 +376,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/migrations/ledger.json (47)
+- supabase/migrations/ledger.json (48)
 - src/integrations/supabase/types.ts (19)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (17)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (13)
@@ -385,12 +385,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package-lock.json (10)
 - supabase/functions/eventos-inbox/index.ts (10)
 - bun.lock (9)
-- docs/pendencias/_indice.md (9)
 - package.json (9)
 - src/components/compras/SolicitacaoCard.tsx (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
 - src/pages/solicitacoes/Solicitacoes.tsx (9)
 - supabase/functions/spot-api/index.ts (9)
+- .github/workflows/main.yml (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -469,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `0b86fe4` fix(compras): meta de economia so muda por coordenador ou direcao (#1608)
 - 2026-12-31 `57b20b6` fix(orcamento): compra encerrada com menos peças devolve a sobra ao centro (#1604)
 - 2026-12-31 `e15f862` docs(auditoria): registra as restaurações prontas e a varredura do banco (#1607)
 - 2026-12-31 `d784fcf` chore: inventario do estado real [auto] (#1539)
@@ -483,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `dcd0ed2` fix(rollbacks): 18 desfazers abrem transacao para a recusa parar de verdade (#1594)
 - 2026-12-31 `8131c0f` docs(garimpo): prova dos 256 apagados por simbolo vivo, nao por texto de commit (#1593)
 - 2026-12-31 `966494b` refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)
-- 2026-12-30 `6d42cfc` chore(db): sincronizar types.ts com o banco [auto] (#1544)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

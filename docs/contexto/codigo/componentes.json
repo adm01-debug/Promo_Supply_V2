@@ -1588,7 +1588,7 @@
     "SavingsGoalPanel"
    ],
    "export_default": null,
-   "linhas": 352,
+   "linhas": 355,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `57b20b6066` · branch `main` · 2026-12-31 18:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0b86fe4252` · branch `main` · 2026-12-31 19:01 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -905,10 +905,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `assinar_documento` | sem acesso a esta empresa | `supabase/migrations/20261205210000_assinatura_digital_persistida.sql` |
 | `assinar_documento` | solicitacao ja esta % | `supabase/migrations/20261205210000_assinatura_digital_persistida.sql` |
 | `assinar_documento` | solicitacao expirada | `supabase/migrations/20261205210000_assinatura_digital_persistida.sql` |
-| `set_savings_goal` | Sem permissao para configurar esta empresa | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
-| `set_savings_goal` | Meta mensal invalida | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
-| `set_savings_goal` | Limite de alerta deve ficar entre 0 e 100 | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
-| `set_savings_goal` | Empresa nao encontrada | `supabase/migrations/20261206020000_savings_goal_por_empresa.sql` |
 | `fornecedores_recusa_cadastro_manual` | Fornecedor com CNPJ e cadastrado no Singu. Selecione o fornecedor existente em vez de criar um novo. | `supabase/migrations/20261206180000_fornecedores_espelho_singu.sql` |
 | `solicitar_pagamento_pedido` | Sessão obrigatória para pedir pagamento. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
 | `solicitar_pagamento_pedido` | Pedido de compra não encontrado. | `supabase/migrations/20261207010000_supply_pede_pagamento_ao_finance.sql` |
@@ -1010,6 +1006,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `autorizar_coleta_pedido` | Informe o peso total em kg. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `autorizar_coleta_pedido` | Importadora só libera a coleta depois do pagamento integral confirmado pelo Financeiro. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `autorizar_coleta_pedido` | Nenhum sistema está ligado para receber a liberação da coleta. Nada foi gravado. | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
+| `set_savings_goal` | Sem permissao para configurar esta empresa | `supabase/rollbacks/20270111171000_revert_meta_de_economia_por_papel.sql` |
+| `set_savings_goal` | Meta mensal invalida | `supabase/rollbacks/20270111171000_revert_meta_de_economia_por_papel.sql` |
+| `set_savings_goal` | Limite de alerta deve ficar entre 0 e 100 | `supabase/rollbacks/20270111171000_revert_meta_de_economia_por_papel.sql` |
+| `set_savings_goal` | Empresa nao encontrada | `supabase/rollbacks/20270111171000_revert_meta_de_economia_por_papel.sql` |
 | `registrar_triagem_ok` | origem_invalida: triagem.ok so e aceito do Estoki (veio %). | `supabase/rollbacks/20270111180000_revert_compra_encerrada_e_quantidade.sql` |
 | `registrar_triagem_ok` | pedido_desconhecido: o evento nao trouxe supply_pedido_compra_id. | `supabase/rollbacks/20270111180000_revert_compra_encerrada_e_quantidade.sql` |
 | `registrar_triagem_ok` | triagem_incompleta: o evento nao trouxe `liberacao` (total\|parcial); nada foi registrado nem liberado. | `supabase/rollbacks/20270111180000_revert_compra_encerrada_e_quantidade.sql` |
@@ -3880,6 +3880,7 @@ _nenhum item encontrado_
 | Valor comparado | Arquivo |
 |---|---|
 | `coordinator` | `src/components/compras/ContractDetailsModal.tsx` |
+| `coordinator` | `src/components/compras/SavingsGoalPanel.tsx` |
 | `coordinator` | `src/components/compras/SupplierBonificationsPanel.tsx` |
 | `granted` | `src/components/notifications/NotificationSettingsPanel.tsx` |
 | `coordinator` | `src/components/pedidos/ComprovantesPagamentoPedido.tsx` |
@@ -3965,7 +3966,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql` |
 | `finance` | `supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql` |
 
-## K. Testes como especificação (7187 testes em 656 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7190 testes em 657 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4269,7 +4270,7 @@ _nenhum item encontrado_
 | `tests-rls/rls-isolation.test.ts` | 8 | RLS · anon isolation (tabelas críticas) · anon não consegue ler linhas de public.%s · anon não consegue inserir em audit_logs · anon não consegue chamar RPC administrativa count_legacy_storage_urls … |
 | `src/components/compras/__tests__/bonificacaoRevogar.test.tsx` | 7 | SupplierBonificationsPanel — revogar e reativar · bonificacao ativa oferece Revogar · revogar pede confirmacao antes de gravar · confirmar desliga is_active da linha certa, sem apagar o registro … |
 | `src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx` | 7 | solicitacoes: Desfazer so quando da para voltar · %s: sem botao · lote em que so parte volta: sem botao · rejeitar pendente: o botao aparece e volta para pendente … |
-| … +356 linhas — lista completa em `context.json` | | |
+| … +357 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
