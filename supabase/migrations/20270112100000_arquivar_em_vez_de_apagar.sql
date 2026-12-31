@@ -19,7 +19,13 @@ COMMENT ON COLUMN public.pedidos.arquivado_em IS
 COMMENT ON COLUMN public.solicitacoes.arquivado_em IS
   'Quando a solicitacao foi arquivada. Nulo = na lista padrao. Arquivar nao apaga registro.';
 
--- Quem arquivou fica gravado: a tela nao envia arquivado_por, o banco preenche.
+-- Quem arquivou fica SEMPRE gravado pelo banco, em nome de quem chamou.
+--
+-- O valor enviado pelo cliente e ignorado de proposito. Antes eu so preenchia
+-- quando vinha nulo; isso deixava mandar arquivado_por = <id de outra pessoa> e
+-- arquivar em nome dela, e a trilha passaria a apontar para o inocente.
+-- Fora de sessao (sem JWT) a coluna fica nula e a auditoria nao credita ninguem,
+-- que e melhor do que creditar a pessoa errada.
 CREATE OR REPLACE FUNCTION public.registrar_autor_do_arquivamento()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -28,15 +34,16 @@ SET search_path = public
 AS $$
 BEGIN
   IF NEW.arquivado_em IS DISTINCT FROM OLD.arquivado_em
-     AND NEW.arquivado_em IS NOT NULL
-     AND NEW.arquivado_por IS NULL THEN
+     AND NEW.arquivado_em IS NOT NULL THEN
     NEW.arquivado_por := auth.uid();
   END IF;
   RETURN NEW;
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.registrar_autor_do_arquivamento() FROM PUBLIC;
+-- Funcao de gatilho nao e chamavel por visitante nem por PUBLIC. O gatilho
+-- continua disparando para quem fez o UPDATE, porque o gatilho roda como tabela.
+REVOKE ALL ON FUNCTION public.registrar_autor_do_arquivamento() FROM PUBLIC, anon, authenticated;
 
 DROP TRIGGER IF EXISTS trg_pedidos_autor_arquivamento ON public.pedidos;
 CREATE TRIGGER trg_pedidos_autor_arquivamento
@@ -81,6 +88,21 @@ BEGIN
     AND NOT tgisinternal;
   IF v_ok <> 2 THEN
     RAISE EXCEPTION 'esperava 2 triggers de autor do arquivamento, achei %', v_ok;
+  END IF;
+
+  -- A catraca que importa: visitante nao executa a funcao de gatilho.
+  IF has_function_privilege('anon', 'public.registrar_autor_do_arquivamento()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'anon ainda executa registrar_autor_do_arquivamento';
+  END IF;
+  IF has_function_privilege('authenticated', 'public.registrar_autor_do_arquivamento()', 'EXECUTE') THEN
+    RAISE EXCEPTION 'authenticated ainda executa registrar_autor_do_arquivamento';
+  END IF;
+
+  -- O autor e sobrescrito, nao aceito: o corpo da funcao precisa conter a
+  -- atribuicao incondicional a auth.uid().
+  IF position('NEW.arquivado_por := auth.uid();' IN pg_get_functiondef(
+       'public.registrar_autor_do_arquivamento()'::regprocedure)) = 0 THEN
+    RAISE EXCEPTION 'registrar_autor_do_arquivamento nao grava auth.uid()';
   END IF;
 END;
 $$;
