@@ -41,7 +41,8 @@ const DEFAULT_CONFIG: SavingsGoalConfig = {
 };
 
 export const SavingsGoalPanel = () => {
-  const { tenantId } = useAuth();
+  const { tenantId, hasRole } = useAuth();
+  const podeMudarMeta = hasRole(['admin', 'coordinator']);
   const queryClient = useQueryClient();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [tempConfig, setTempConfig] = useState<SavingsGoalConfig>(DEFAULT_CONFIG);
@@ -162,9 +163,11 @@ export const SavingsGoalPanel = () => {
             <Target className="w-5 h-5 text-primary" />
             Meta de Economia Mensal
           </h2>
-          <Button variant="ghost" size="icon" onClick={handleOpenSettings}>
-            <Settings className="w-4 h-4" />
-          </Button>
+          {podeMudarMeta && (
+            <Button variant="ghost" size="icon" onClick={handleOpenSettings} aria-label="Configurar meta de economia">
+              <Settings className="w-4 h-4" />
+            </Button>
+          )}
         </div>
 
         {isBelowTarget && !alertDismissed && !isGoalReached && (
