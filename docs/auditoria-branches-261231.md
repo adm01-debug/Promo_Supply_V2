@@ -224,7 +224,9 @@ Pergunta: o que foi descartado (81 branches excluídas e 7 PRs repetidas fechada
 
 As duas branches prontas foram testadas e não criam conflito novo com essas PRs. Não apagar.
 
-**Banco e remoções.** As 218 funções com mais de uma versão nas migrations foram comparadas versão a versão. Os casos em que uma versão desfez outra foram troca intencional; `tarefas_pode`, `tarefas_pode_configurar` e as duas de contrato por fornecedor foram relidas em produção. Nenhuma rota sumiu desde 15/11, e os 19 arquivos removidos de `src/` e das edges saíram em commits de remoção deliberada.
+**Banco.** As 218 funções com mais de uma versão nas migrations foram comparadas por script. Em dez uma versão desfez outra; nove foram troca intencional (corpo relido em produção ou motivo escrito na migration). Uma foi perda: a subida do kit (`20270110100000`) tirou `tarefas-varrer-prazos` de `promo_tarefas_agenda_saude`, e o robô ficou sem vigilância. Correção em `20270113100000`.
+
+**Remoções.** Nenhuma rota sumiu desde 15/11. Os 19 arquivos removidos de `src/` e das edges saíram em commits cujo título diz a remoção ou a troca.
 
 **Entregue pela metade.** `src/pages/cotacao/PedidosDoOrcamento.tsx` está na `main`, com teste, mas nenhuma tela o usa. A ligação em `CotacoesComerciais.tsx` está na #1526, aberta.
 
