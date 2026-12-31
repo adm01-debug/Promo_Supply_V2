@@ -637,20 +637,38 @@ BEGIN
                         JOIN public.solicitacoes so ON so.id = p.solicitacao_id
                        WHERE p.id = a.pedido_id AND so.cost_center_id IS NOT NULL);
 
-  -- A sobra e medida DEPOIS dos syncs: o que a linha anual tinha menos o razao
-  -- do ano que os documentos acabaram de preencher. Antes de tudo sincronizado
-  -- o razao do ano estava vazio e a sobra saia com o total inteiro.
+  -- A sobra e o que a regra antiga somava SOZINHA (saldo que nao veio de
+  -- documento nenhum): pendente + avulso pago. No legado a foto 1050/570 fica
+  -- com a aprovada 500, o pedido 400 e a sobra 50/70, que entra no ano pelo
+  -- lancamento abaixo e fica fora do centro (la o razao dos documentos: 400/100).
   CREATE TEMP TABLE IF NOT EXISTS conv_sobra (cc uuid, res numeric, con numeric);
   TRUNCATE pg_temp.conv_sobra;
-  CREATE TEMP TABLE IF NOT EXISTS conv_dbg (passo text, v text);
-  INSERT INTO conv_dbg SELECT 'A', 'antes='||count(*) FROM pg_temp.conv_sobra;
+  WITH doc AS (
+    SELECT s.cost_center_id AS cc,
+           COALESCE(SUM(CASE WHEN s.status NOT IN ('aprovada','em_andamento','concluida','rejeitada','cancelada')
+                             THEN COALESCE(s.valor_estimado, 0) ELSE 0 END), 0) AS res_pend,
+           COALESCE(SUM(CASE WHEN s.status IN ('aprovada','em_andamento','concluida')
+                             THEN COALESCE(s.valor_estimado, 0) ELSE 0 END), 0) AS res_aprov
+      FROM public.solicitacoes s WHERE s.cost_center_id IS NOT NULL GROUP BY s.cost_center_id),
+    ped AS (
+      SELECT so.cost_center_id AS cc, COALESCE(SUM(COALESCE(p.valor_total, 0)), 0) AS con_ped
+        FROM public.pedidos p JOIN public.solicitacoes so ON so.id = p.solicitacao_id
+       WHERE p.status <> 'cancelado' GROUP BY so.cost_center_id),
+    av AS (
+      SELECT a.cost_center_id AS cc, COALESCE(SUM(COALESCE(NULLIF(a.valor_pago, 0), a.valor, 0)), 0) AS con_av
+        FROM public.pagamentos a WHERE a.status = 'pago'
+         AND NOT EXISTS (SELECT 1 FROM public.pedidos p JOIN public.solicitacoes so ON so.id = p.solicitacao_id
+                          WHERE p.id = a.pedido_id AND so.cost_center_id IS NOT NULL)
+       GROUP BY a.cost_center_id)
   INSERT INTO pg_temp.conv_sobra (cc, res, con)
-  SELECT f.cc, GREATEST(f.res - r.reservado, 0), GREATEST(f.con - r.consumido, 0)
+  SELECT f.cc,
+         GREATEST(f.res - COALESCE(d.res_pend + d.res_aprov, 0), 0),
+         GREATEST(f.con - COALESCE(pe.con_ped + av.con_av, 0), 0)
     FROM pg_temp.conv_foto f
-    JOIN LATERAL public.orcamento_saldo_do_razao(f.cc, EXTRACT(year FROM CURRENT_DATE)::int, NULL) r ON f.tinha;
-  INSERT INTO conv_dbg SELECT 'B', 'depois='||count(*)||' cc='||COALESCE(string_agg(cc::text,','),'nul') FROM pg_temp.conv_sobra;
-  INSERT INTO conv_dbg SELECT 'C', 'foto='||string_agg(cc::text||':'||res||'/'||con,',') FROM pg_temp.conv_foto;
-  INSERT INTO conv_dbg SELECT 'D', 'delta='||(X.res||'/'||X.con) FROM (SELECT GREATEst(f.res - r.reservado, 0) AS res, GREATEst(f.con - r.consumido, 0) AS con FROM pg_temp.conv_foto f JOIN LATERAL public.orcamento_saldo_do_razao(f.cc, EXTRACT(year FROM CURRENT_DATE)::int, NULL) r ON f.tinha) X;
+    LEFT JOIN doc d ON d.cc = f.cc
+    LEFT JOIN ped pe ON pe.cc = f.cc
+    LEFT JOIN av ON av.cc = f.cc
+   WHERE f.tinha;
 
   -- Saldo sem origem no razao: commitment com a reserva+consumo, actual com o
   -- consumo. O gatilho soma commitment e, do actual, soma o consumo e tira da
@@ -664,16 +682,22 @@ BEGIN
     CROSS JOIN LATERAL (VALUES (1, 'commitment', s.res + s.con), (2, 'actual', s.con)) v(ord, tipo, valor)
    WHERE v.valor <> 0;
 
-  -- Ano e centro de custo sao SOMA do razao (ele e a fonte de verdade). A sobra
-  -- entrou pelo lancamento acima: 400+50=450 e 100+70=170 no ano; 400/100 no centro.
+  -- Ano e centro de custo sao SOMA do razao (ele e a fonte de verdade). O
+  -- gatilho do INSERT acima ja atualizou o centro e as linhas mensais com o
+  -- saldo_sem_origem; aqui as duas colunas sao recalculadas do zero para a foto
+  -- antiga nao sobrar em linha nenhuma que o gatilho nao alcancou.
+  -- Ano = razao inteiro (inclui a sobra): 400+50=450, 100+70=170.
+  -- Centro = razao sem a sobra: 400/100.
   UPDATE public.cost_centers c
      SET committed_amount = r.reservado, used_amount = r.consumido
     FROM (SELECT c2.id,
                  COALESCE(SUM(CASE x.type WHEN 'commitment' THEN x.amount WHEN 'release' THEN -x.amount
                                           WHEN 'actual' THEN -x.amount ELSE 0 END), 0) AS reservado,
-                 COALESCE(SUM(CASE WHEN x.type = 'actual' THEN x.amount ELSE 0 END), 0) AS consumido
+                 COALESCE(SUM(CASE WHEN x.type = 'actual' AND x.reference_type IS DISTINCT FROM 'saldo_sem_origem'
+                                   THEN x.amount ELSE 0 END), 0) AS consumido
             FROM public.cost_centers c2
             LEFT JOIN public.budget_transactions x ON x.cost_center_id = c2.id
+             AND x.reference_type IS DISTINCT FROM 'saldo_sem_origem'
            GROUP BY c2.id) r
    WHERE c.id = r.id;
 
@@ -692,8 +716,6 @@ BEGIN
    WHERE b.id = r.id;
 END;
 $conv$;
-
-SELECT 'DBG', passo, v FROM pg_temp.conv_dbg ORDER BY 1;
 
 -- As 4 funcoes abaixo deixaram de ser chamadas (os gatilhos que as usavam foram
 -- trocados pelos trg_orcamento_* acima), mas NAO sao apagadas: rotina de outro
