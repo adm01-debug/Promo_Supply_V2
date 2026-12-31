@@ -33,6 +33,18 @@ export function podeTransicionar(de: SourcingStatus, para: SourcingStatus): bool
   return (TRANSICOES_SOURCING[de] ?? []).includes(para);
 }
 
+/** Mesma regra de `portal_enviar_proposta`: aberto, dentro do prazo e sem ser leilao. */
+export function recebeRespostaPeloPortal(
+  evento: { status: string; type: string; closes_at: string },
+  agora = new Date(),
+): boolean {
+  return (
+    ['published', 'in_progress'].includes(evento.status) &&
+    evento.type !== 'auction' &&
+    new Date(evento.closes_at) > agora
+  );
+}
+
 export type AuctionBid = Database['public']['Tables']['auction_bids']['Row'] & {
   fornecedor?: { razao_social: string } | null;
 };
@@ -423,7 +435,48 @@ export function useSourcingWorkflow(eventId: string | null) {
     onError: (err: Error) => toast.error('Erro: ' + err.message),
   });
 
-  return { alterarStatus, adjudicar, registrarProposta, removerConvite, convidarFornecedor };
+  // Quem recusa pelo portal le "fale com o comprador": e' aqui que o comprador reabre.
+  const reabrirConvite = useMutation({
+    mutationFn: async (input: { invitationId: string; viewedAt: string | null; razaoSocial: string }) => {
+      if (!eventId) throw new Error('Evento não identificado');
+      // Relido do banco: o processo pode ter encerrado depois que a tela carregou.
+      const { data: evento, error: erroEvento } = await supabase
+        .from('sourcing_events')
+        .select('status, type, closes_at')
+        .eq('id', eventId)
+        .maybeSingle();
+      if (erroEvento) throw erroEvento;
+      if (!evento || !recebeRespostaPeloPortal(evento)) {
+        throw new Error('Este processo não está mais recebendo respostas');
+      }
+      const { data, error } = await supabase
+        .from('sourcing_invitations')
+        .update({
+          status: input.viewedAt ? 'viewed' : 'pending',
+          declined_at: null,
+          declined_reason: null,
+        })
+        .eq('id', input.invitationId)
+        .eq('event_id', eventId)
+        .eq('status', 'declined')
+        .select('id');
+      if (error) throw error;
+      // 0 linhas sem erro = outra sessao ja reabriu, ou o RLS nao deixa este papel gravar.
+      if (!data || data.length === 0) {
+        throw new Error('O convite não foi reaberto: ele mudou de estado ou seu perfil não permite');
+      }
+    },
+    onSuccess: (_d, { razaoSocial }) => {
+      invalidate();
+      toast.success(`Convite de ${razaoSocial} reaberto.`);
+    },
+    onError: (err: Error) => {
+      invalidate();
+      toast.error('Erro: ' + err.message);
+    },
+  });
+
+  return { alterarStatus, adjudicar, registrarProposta, removerConvite, convidarFornecedor, reabrirConvite };
 }
 
 export type ResponseItem = Database['public']['Tables']['sourcing_response_items']['Row'];

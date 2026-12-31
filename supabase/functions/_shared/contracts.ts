@@ -492,6 +492,20 @@ export const AdminUsuariosContract = z.discriminatedUnion("acao", [
 ]);
 
 /**
+ * `portal-fornecedor-convite`: `criar`/`revogar` sao do comprador; `aceitar` e' anonimo e define a
+ * senha, entao o tamanho e' limitado nos dois sentidos (72 bytes e' o teto do bcrypt).
+ */
+export const PortalFornecedorConviteContract = z.discriminatedUnion("acao", [
+  z.object({ acao: z.literal("criar"), invitation_id: z.string().uuid("invitation_id precisa ser um uuid") }),
+  z.object({
+    acao: z.literal("aceitar"),
+    token: z.string().min(32, "token invalido").max(128, "token invalido"),
+    senha: z.string().min(8, "a senha precisa de pelo menos 8 caracteres").max(72, "a senha passa de 72 caracteres"),
+  }),
+  z.object({ acao: z.literal("revogar"), vinculo_id: z.string().uuid("vinculo_id precisa ser um uuid") }),
+]);
+
+/**
  * `escalate-solicitacao`: cobra andamento de uma solicitacao parada.
  *
  * Dois defeitos de payload:
@@ -705,7 +719,8 @@ export const FunctionContracts: Record<string, z.ZodSchema> = {
   "punchout-setup": PunchoutSetupContract,
   "ai-supplier-risk": SupplierRiskContract,
   "xbz-proxy": XbzProxyContract,
-  "receive-os-sync": ReceiveOsSyncContract
+  "receive-os-sync": ReceiveOsSyncContract,
+  "portal-fornecedor-convite": PortalFornecedorConviteContract
 };
 
 

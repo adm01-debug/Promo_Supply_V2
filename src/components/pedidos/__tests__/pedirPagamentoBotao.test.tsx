@@ -1,9 +1,9 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import React from 'react';
 
-const h = vi.hoisted(() => ({ papeis: [] as string[] }));
+const h = vi.hoisted(() => ({ papeis: [] as string[], solicitar: vi.fn(async (_input: unknown) => null) }));
 
 vi.mock('@/features/auth', () => ({
   useAuth: () => ({ hasRole: (r: string[]) => r.some((x) => h.papeis.includes(x)) }),
@@ -11,10 +11,18 @@ vi.mock('@/features/auth', () => ({
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     rpc: vi.fn(),
-    from: () => ({
-      select: () => ({ eq: () => ({ eq: () => ({ order: () => Promise.resolve({ data: [], error: null }) }) }) }),
+    from: (tabela: string) => ({
+      select: () => ({
+        eq: () =>
+          tabela === 'pedidos'
+            ? { maybeSingle: () => Promise.resolve({ data: { solicitacoes: { cost_center_id: 'cc1' } }, error: null }) }
+            : { eq: () => ({ order: () => Promise.resolve({ data: [{ id: 'cc1', name: 'Marketing', code: null }], error: null }) }) },
+      }),
     }),
   },
+}));
+vi.mock('@/hooks/useSolicitarPagamento', () => ({
+  useSolicitarPagamento: () => ({ solicitar: h.solicitar, enviando: false }),
 }));
 vi.mock('@/lib/feedbackToast', () => ({ toast: { error: vi.fn(), success: vi.fn(), info: vi.fn() } }));
 
@@ -36,6 +44,17 @@ describe('RB-008 · botao PEDIR PAGAMENTO', () => {
     expect(screen.getAllByTestId('parcela-linha')).toHaveLength(2);
     expect(screen.getByText(/500,01/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Pedir pagamento$/ })).toBeEnabled();
+  });
+
+  it('ja vem com o centro de custo da solicitacao do pedido', async () => {
+    h.papeis = ['buyer'];
+    montar();
+    fireEvent.click(screen.getByRole('button', { name: 'PEDIR PAGAMENTO' }));
+    await waitFor(() =>
+      expect(screen.getByRole('combobox', { name: 'Centro de custo' })).toHaveTextContent('Marketing'),
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Pedir pagamento$/ }));
+    expect(h.solicitar).toHaveBeenCalledWith(expect.objectContaining({ costCenterId: 'cc1' }));
   });
 
   it('financeiro e leitor nao pedem pagamento (quem paga nao pede)', () => {
