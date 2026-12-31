@@ -623,9 +623,35 @@ BEGIN
             WHERE s.cost_center_id = b.cost_center_id
               AND p.status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial')
               AND EXTRACT(YEAR FROM s.created_at) = b.ano
-              AND (b.mes IS NULL OR EXTRACT(MONTH FROM s.created_at) = b.mes)), 0), 0))
+              AND (b.mes IS NULL OR EXTRACT(MONTH FROM s.created_at) = b.mes)), 0))
    WHERE EXISTS (SELECT 1 FROM public.solicitacoes s WHERE s.cost_center_id = b.cost_center_id)
       OR EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.cost_center_id = b.cost_center_id);
+
+  -- O que sobrou nas colunas depois de tirar a regra antiga e saldo sem origem: nao
+  -- veio de documento nenhum, entao entra no razao como saldo_sem_origem para a coluna
+  -- e o razao continuarem batendo (o app le os dois).
+  CREATE TEMP TABLE IF NOT EXISTS conv_sobra (cc uuid, ano int, mes int, res numeric, con numeric);
+  TRUNCATE pg_temp.conv_sobra;
+  INSERT INTO pg_temp.conv_sobra (cc, ano, mes, res, con)
+  SELECT b.cost_center_id, b.ano, b.mes, b.valor_comprometido, b.valor_utilizado
+    FROM public.department_budgets b
+   WHERE b.mes IS NULL AND (b.valor_comprometido <> 0 OR b.valor_utilizado <> 0);
+  -- O gatilho do razao desconta o lancamento 'actual' da reserva e soma no consumo. A
+  -- sobra tem de ser lancada ja compensada: reserva = o que sobra + o que consome.
+  UPDATE pg_temp.conv_sobra s
+     SET res = s.res + s.con;
+  INSERT INTO public.budget_transactions
+    (cost_center_id, type, amount, reference_type, description, tenant_id, competencia)
+  SELECT s.cc, 'commitment', s.res, 'saldo_sem_origem', 'Sobra', c.tenant_id,
+         make_date(s.ano, COALESCE(s.mes, 1), 1)
+    FROM pg_temp.conv_sobra s JOIN public.cost_centers c ON c.id = s.cc
+   WHERE s.res <> 0;
+  INSERT INTO public.budget_transactions
+    (cost_center_id, type, amount, reference_type, description, tenant_id, competencia)
+  SELECT s.cc, 'actual', s.con, 'saldo_sem_origem', 'Sobra', c.tenant_id,
+         make_date(s.ano, COALESCE(s.mes, 1), 1)
+    FROM pg_temp.conv_sobra s JOIN public.cost_centers c ON c.id = s.cc
+   WHERE s.con <> 0;
 
   PERFORM public.orcamento_sincronizar('solicitacao', id)
      FROM public.solicitacoes WHERE cost_center_id IS NOT NULL;
@@ -666,6 +692,14 @@ BEGIN
      AND COALESCE(NULLIF(a.valor_pago, 0), a.valor) > 0
      AND NOT (b.type = 'commitment' AND b.amount = COALESCE(NULLIF(a.valor_pago, 0), a.valor))
      AND NOT (b.type = 'actual' AND b.amount = COALESCE(NULLIF(a.valor_pago, 0), a.valor));
+
+  -- A idempotencia: a segunda passada da migration nao pode duplicar o par canonico.
+  DELETE FROM public.budget_transactions b
+   USING public.budget_transactions b2, public.pagamentos a
+   WHERE b.reference_type = 'pagamento' AND b.reference_id = a.id
+     AND b2.reference_type = 'pagamento' AND b2.reference_id = a.id
+     AND b.id > b2.id
+     AND b.type = b2.type AND b.amount = b2.amount AND b.competencia = b2.competencia;
 
   -- O gatilho do razao ajusta o centro que recebeu o lancamento, mas a linha anual
   -- (mes nulo) nunca era recalculada. Reconcilia as duas com o que o razao tem.
