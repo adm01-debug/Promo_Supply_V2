@@ -27,13 +27,27 @@ begin
 end
 $guarda$;
 
-revoke execute on function public.portal_enviar_proposta(uuid, jsonb) from authenticated, anon;
-revoke execute on function public.portal_recusar(uuid, text) from authenticated, anon;
-drop function if exists public.portal_enviar_proposta(uuid, jsonb);
+-- A assinatura tem de bater com a da migration: portal_enviar_proposta e
+-- (uuid, jsonb, jsonb, text, boolean). Com (uuid, jsonb) o revoke e o drop nao
+-- achavam a funcao e o desfazer falhava. O `to_regprocedure` devolve nulo quando
+-- a funcao nao existe, e ai o execute nao roda: assim o arquivo serve tanto para
+-- desfazer de uma base que tem a funcao quanto de uma que nunca a criou.
+do $revoga$
+begin
+  if to_regprocedure('public.portal_enviar_proposta(uuid,jsonb,jsonb,text,boolean)') is not null then
+    execute 'revoke execute on function public.portal_enviar_proposta(uuid,jsonb,jsonb,text,boolean) from authenticated, anon';
+  end if;
+  if to_regprocedure('public.portal_recusar(uuid,text)') is not null then
+    execute 'revoke execute on function public.portal_recusar(uuid,text) from authenticated, anon';
+  end if;
+end
+$revoga$;
+
+drop function if exists public.portal_enviar_proposta(uuid, jsonb, jsonb, text, boolean);
 drop function if exists public.portal_recusar(uuid, text);
 
 delete from public.security_definer_baseline
- where function_signature in ('public.portal_enviar_proposta(uuid,jsonb)',
+ where function_signature in ('public.portal_enviar_proposta(uuid,jsonb,jsonb,text,boolean)',
                               'public.portal_recusar(uuid,text)');
 
 commit;
