@@ -27,13 +27,21 @@ begin
 end
 $guarda$;
 
-revoke execute on function public.portal_enviar_proposta(uuid, jsonb) from authenticated, anon;
-revoke execute on function public.portal_recusar(uuid, text) from authenticated, anon;
-drop function if exists public.portal_enviar_proposta(uuid, jsonb);
+do $$ begin
+  if to_regprocedure('public.portal_enviar_proposta(uuid,jsonb,jsonb,text,boolean)') is not null then
+    revoke execute on function public.portal_enviar_proposta(uuid, jsonb, jsonb, text, boolean) from authenticated, anon;
+  end if;
+end $$;
+do $$ begin
+  if to_regprocedure('public.portal_recusar(uuid,text)') is not null then
+    revoke execute on function public.portal_recusar(uuid, text) from authenticated, anon;
+  end if;
+end $$;
+drop function if exists public.portal_enviar_proposta(uuid, jsonb, jsonb, text, boolean);
 drop function if exists public.portal_recusar(uuid, text);
 
 delete from public.security_definer_baseline
- where function_signature in ('public.portal_enviar_proposta(uuid,jsonb)',
+ where function_signature in ('public.portal_enviar_proposta(uuid,jsonb,jsonb,text,boolean)',
                               'public.portal_recusar(uuid,text)');
 
 commit;
