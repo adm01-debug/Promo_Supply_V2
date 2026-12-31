@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "22a619f51387b193294e2ee12e31c8b9acaaeb5a",
+  "commit": "d784fcf769a1937b19bf916f076e8f567986c028",
   "branch": "main",
-  "data_commit": "2026-12-31T11:11:34-03:00",
+  "data_commit": "2026-12-31T12:53:25-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d784fcf",
+    "data": "2026-12-31",
+    "assunto": "chore: inventario do estado real [auto] (#1539)"
+   },
+   {
+    "sha": "b2d3922",
+    "data": "2026-12-31",
+    "assunto": "docs(auditoria): segunda conferência do que foi descartado em 31/12 (#1605)"
+   },
    {
     "sha": "22a619f",
     "data": "2026-12-31",
@@ -121,19 +131,9 @@
     "sha": "481458e",
     "data": "2026-12-30",
     "assunto": "test: prova E384 do fluxo solicitacao -> aprovacao -> compra em banco descartavel (#1563)"
-   },
-   {
-    "sha": "3ae2680",
-    "data": "2026-12-29",
-    "assunto": "fix(datas): prazo conta por dia do calendário em pagamentos, contratos, pedidos e entregas (#1553)"
-   },
-   {
-    "sha": "20a2f60",
-    "data": "2026-12-29",
-    "assunto": "feat(tarefas): O.S. fechada no fim do expediente vence na manhã seguinte (#1528)"
    }
   ],
-  "arquivos_mudados_7d": 643,
+  "arquivos_mudados_7d": 631,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -214,10 +214,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/pages/pedidos/PedidoDetailsDialog.tsx",
     "mudancas": 12
    },
@@ -227,6 +223,10 @@
    },
    {
     "arquivo": "docs/ci/README.md",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "docs/pendencias/_indice.md",
     "mudancas": 10
    },
    {
@@ -305,11 +305,11 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 19
+    "commits": 20
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 5
    }
   ]
  },

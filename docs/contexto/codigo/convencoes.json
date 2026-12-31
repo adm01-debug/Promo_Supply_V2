@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "chore: inventario do estado real [auto] (#1539)",
+   "docs(auditoria): segunda conferência do que foi descartado em 31/12 (#1605)",
    "feat(orcamento): reserva na aprovação, consumo no pagamento e as telas que faltavam (#1600)",
    "fix(plano): registra E032 e E055 como concluídas (#1601)",
-   "fix(plano): devolve o status concluida de E045 a E048, apagado pela PR 1424 (#1599)",
-   "feat(portal): portal do fornecedor isolado por empresa, com convite desligado (#1596)",
-   "feat(ocorrencias): encerrar pede o desfecho, e o valor devido sai dos fatos (#1550)"
+   "fix(plano): devolve o status concluida de E045 a E048, apagado pela PR 1424 (#1599)"
   ]
  },
  "pr_template": null,
