@@ -104,6 +104,9 @@ function TabelaPorLote({ lotes, respostas, currency }: Props) {
                           ? 'Prazo não informado'
                           : `Prazo: ${item.prazo_dias} dias`}
                       </span>
+                      {item.validade_dias != null && (
+                        <span className="block text-xs">Validade: {item.validade_dias} dias</span>
+                      )}
                       {melhorPreco && (
                         <span className="block text-xs font-semibold text-success">Menor preço</span>
                       )}

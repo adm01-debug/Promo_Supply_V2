@@ -2944,6 +2944,21 @@
       "sha256": "cb3b4eecd4e441f8f3d83400c310b39caad2a8da9a918590f9d2b3d22088fa28"
     },
     {
+      "arquivo": "20270111120000_portal_fornecedor_isolamento.sql",
+      "aplicada_em": null,
+      "sha256": "dd295336cf43002dbb409a3ca6a2f34a34980ad764b8a247d4d65fe3db7e05f6"
+    },
+    {
+      "arquivo": "20270111140000_portal_fornecedor_leitura.sql",
+      "aplicada_em": null,
+      "sha256": "5749820456c813ceda962b4985be9b1bb73fb532c4d71dca20b852e2fe48e1c5"
+    },
+    {
+      "arquivo": "20270111150000_portal_fornecedor_proposta.sql",
+      "aplicada_em": null,
+      "sha256": "61aca1e73c5e57617751f2a1b21927bb65de532a251b390093a7a9a318b10171"
+    },
+    {
       "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",
       "aplicada_em": null,
       "sha256": "99914bd66f34a0d3a71aac7d73545d11461e76c8a4717b27c2c41418e460f908"
