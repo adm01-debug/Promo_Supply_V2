@@ -10,6 +10,7 @@ BEGIN
     SET status = 'aprovada', updated_at = now()
     WHERE s.id = NEW.solicitacao_id
       AND s.status IN ('pendente', 'em_cotacao')
+      AND (auth.uid() IS NULL OR s.solicitante_id IS DISTINCT FROM auth.uid())
       AND NOT EXISTS (
         SELECT 1
         FROM public.approval_workflows w

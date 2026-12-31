@@ -171,6 +171,7 @@
 | public.pedidos | organization_id | public.organizations | id | RESTRICT | CASCADE |
 | public.pedidos | solicitacao_id | public.solicitacoes | id | RESTRICT | CASCADE |
 | public.pedidos | tenant_id | public.tenants | id | RESTRICT | CASCADE |
+| public.pedidos_de_cotacao | cotacao_id | public.cotacoes | id | RESTRICT | NO ACTION |
 | public.penalty_escalation_config | contract_id | public.contracts | id | CASCADE | CASCADE |
 | public.penalty_escalation_config | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.produto_fornecedores | fornecedor_id | public.fornecedores | id | CASCADE | CASCADE |

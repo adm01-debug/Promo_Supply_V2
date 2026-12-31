@@ -92,6 +92,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.pedido_itens](tables/public/pedido_itens.md) | table | sim | 3 | 19 | não |  |
 | [public.pedido_ocorrencias](tables/public/pedido_ocorrencias.md) | table | sim | 2 | 20 | não | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). |
 | [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 34 | sim |  |
+| [public.pedidos_de_cotacao](tables/public/pedidos_de_cotacao.md) | table | sim | 1 | 21 | não | Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709). |
 | [public.penalty_escalation_config](tables/public/penalty_escalation_config.md) | table | sim | 3 | 13 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
 | [public.produto_fornecedores](tables/public/produto_fornecedores.md) | table | sim | 2 | 12 | não |  |

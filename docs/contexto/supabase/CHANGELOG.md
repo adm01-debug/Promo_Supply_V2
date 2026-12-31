@@ -2,6 +2,21 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 00:29 UTC
+
+- **colunas** adicionado (21): `public.pedidos_de_cotacao.cotacao_id`, `public.pedidos_de_cotacao.criado_em`, `public.pedidos_de_cotacao.descricao`, `public.pedidos_de_cotacao.foto_ref`, `public.pedidos_de_cotacao.gifts_item_id`, `public.pedidos_de_cotacao.gifts_orcamento_id`, `public.pedidos_de_cotacao.gravacao`, `public.pedidos_de_cotacao.id`, `public.pedidos_de_cotacao.motivo`, `public.pedidos_de_cotacao.observacao`, `public.pedidos_de_cotacao.orcamento_numero`, `public.pedidos_de_cotacao.quantidade`, `public.pedidos_de_cotacao.responder_ate`, `public.pedidos_de_cotacao.respondido_em`, `public.pedidos_de_cotacao.respondido_por`, `public.pedidos_de_cotacao.resposta`, `public.pedidos_de_cotacao.revisao`, `public.pedidos_de_cotacao.singu_fornecedor_sugerido_id`, `public.pedidos_de_cotacao.status`, `public.pedidos_de_cotacao.tenant_id`, `public.pedidos_de_cotacao.vendedor_dp_colaborador_id`
+- **constraints** adicionado (10): `public.pedidos_de_cotacao.pedidos_de_cotacao_check`, `public.pedidos_de_cotacao.pedidos_de_cotacao_cotacao_id_fkey`, `public.pedidos_de_cotacao.pedidos_de_cotacao_descricao_check`, `public.pedidos_de_cotacao.pedidos_de_cotacao_gifts_item_id_check`, `public.pedidos_de_cotacao.pedidos_de_cotacao_gifts_orcamento_id_check`, `public.pedidos_de_cotacao.pedidos_de_cotacao_gifts_orcamento_id_gifts_item_id_revisao_key`, `public.pedidos_de_cotacao.pedidos_de_cotacao_pkey`, `public.pedidos_de_cotacao.pedidos_de_cotacao_quantidade_check`, `public.pedidos_de_cotacao.pedidos_de_cotacao_revisao_check`, `public.pedidos_de_cotacao.pedidos_de_cotacao_status_check`
+- **edge functions** alterado (1): `eventos-inbox`
+- **functions** adicionado (6): `public.guard_autoaprovacao_etapa()`, `public.guard_autoaprovacao_fluxo()`, `public.pedido_de_cotacao_fechar_tarefa(p pedidos_de_cotacao, p_desfecho text)`, `public.registrar_cotacao_cancelada(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.registrar_cotacao_solicitada(p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb)`, `public.responder_pedido_de_cotacao(p_pedido_id uuid, p_resposta jsonb)`
+- **functions** alterado (10): `public.auto_transition_solicitacao_on_cotacao_approval()`, `public.eventos_publicar(p_tipo text, p_origem text, p_dados jsonb, p_ids jsonb, p_chave_unica text, p_versao integer)`, `public.eventos_republicar_sem_destino(p_tipo text, p_limite integer)`, `public.generate_sequential_number(prefix text, table_name text)`, `public.get_user_grupo_id()`, `public.guard_solicitacao_escrita()`, `public.has_role(_user_id uuid, _role app_role)`, `public.supply_processar_evento_tarefas(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`, `public.tenant_in_my_group(_tenant_id uuid)`, `public.trg_cotacao_approved_transition()`
+- **grants** adicionado (2): `public.pedidos_de_cotacao:authenticated`, `public.pedidos_de_cotacao:service_role`
+- **indexes** adicionado (4): `public.pedidos_de_cotacao_abertos`, `public.pedidos_de_cotacao_cotacao`, `public.pedidos_de_cotacao_gifts_orcamento_id_gifts_item_id_revisao_key`, `public.pedidos_de_cotacao_pkey`
+- **lints** adicionado (1): `fk_without_index:public.pedidos_de_cotacao.pedidos_de_cotacao_cotacao_id_fkey`
+- **migrations** adicionado (3): `20270111100500_bloqueia_autoaprovacao`, `20270111165000_destino_finance_ocorrencia_e_encerramento`, `20270112090000_cotacao_de_item_fora_do_catalogo`
+- **policies (RLS)** adicionado (1): `public.pedidos_de_cotacao.Compras le os pedidos de cotacao`
+- **tabelas** adicionado (1): `public.pedidos_de_cotacao`
+- **triggers** adicionado (2): `public.approval_steps.b_guard_autoaprovacao_etapa`, `public.approval_workflows.b_guard_autoaprovacao_fluxo`
+
 ## 2026-12-30 23:10 UTC
 
 - **edge functions** alterado (1): `xbz-proxy`

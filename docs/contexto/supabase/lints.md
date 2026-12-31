@@ -27,6 +27,7 @@ Verificações objetivas feitas no catálogo. Um agente deve ler isto antes de p
 | MÉDIA | rls_no_policies | public.xbz_api_cache | RLS ligado sem policies: inacessível via API (só service_role). |
 | BAIXA | extension_in_public | btree_gist | Extensão instalada no schema public (recomendado: schema extensions). |
 | BAIXA | fk_without_index | public.fornecedor_homologacao_checklist.fornecedor_homologacao_checklist_tenant_id_fkey | FK sem índice nas colunas ['tenant_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
+| BAIXA | fk_without_index | public.pedidos_de_cotacao.pedidos_de_cotacao_cotacao_id_fkey | FK sem índice nas colunas ['cotacao_id']: joins e DELETE/UPDATE na tabela pai ficam lentos. |
 | BAIXA | policy_auth_fn_not_wrapped | public.acesso_usuario.acesso_usuario_ler_proprio | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.contract_documents.buyer_le_contract_documents | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |
 | BAIXA | policy_auth_fn_not_wrapped | public.contract_items.buyer_le_contract_items | Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect. |

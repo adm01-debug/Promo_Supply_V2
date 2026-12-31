@@ -155,6 +155,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
+| b_guard_autoaprovacao_etapa | BEFORE | INSERT OR DELETE OR UPDATE | ROW | enabled | public.guard_autoaprovacao_etapa |
 | trg_approval_steps_decisao | BEFORE | UPDATE | ROW | enabled | public.validar_decisao_approval_step |
 
 

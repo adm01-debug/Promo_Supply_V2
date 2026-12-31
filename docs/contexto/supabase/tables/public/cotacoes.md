@@ -77,6 +77,7 @@
 |---|---|---|---|
 | public.negotiation_analyses | negotiation_analyses_cotacao_id_fkey | cotacao_id | RESTRICT |
 | public.pedidos | pedidos_cotacao_id_fkey | cotacao_id | RESTRICT |
+| public.pedidos_de_cotacao | pedidos_de_cotacao_cotacao_id_fkey | cotacao_id | RESTRICT |
 
 
 ## Índices

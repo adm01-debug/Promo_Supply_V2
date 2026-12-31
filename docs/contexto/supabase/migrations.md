@@ -591,7 +591,10 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270110110000 | [fiscal_events_somente_servidor](migrations/20270110110000_fiscal_events_somente_servidor.sql) | 3 |
 | 20270110120000 | [evento_entra_carimbado](migrations/20270110120000_evento_entra_carimbado.sql) | 2 |
 | 20270110130000 | [prazo_os_fechada_no_fim_do_dia](migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql) | 1 |
+| 20270111100500 | [bloqueia_autoaprovacao](migrations/20270111100500_bloqueia_autoaprovacao.sql) | 13 |
 | 20270111160000 | [webauthn_challenges_somente_servidor](migrations/20270111160000_webauthn_challenges_somente_servidor.sql) | 5 |
+| 20270111165000 | [destino_finance_ocorrencia_e_encerramento](migrations/20270111165000_destino_finance_ocorrencia_e_encerramento.sql) | 2 |
 | 20270111170000 | [saldo_so_com_mercadoria_aprovada](migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql) | 15 |
 | 20270111172000 | [uma_compra_por_item](migrations/20270111172000_uma_compra_por_item.sql) | 8 |
+| 20270112090000 | [cotacao_de_item_fora_do_catalogo](migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql) | 21 |
 | 20270112110000 | [sla_config_por_empresa](migrations/20270112110000_sla_config_por_empresa.sql) | 18 |

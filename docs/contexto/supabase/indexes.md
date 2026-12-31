@@ -371,6 +371,10 @@ Uso e tamanho em `stats.md`.
 | public.pedidos | idx_pedidos_tenant_status | btree | tenant_id, status | não | sim |  |
 | public.pedidos | pedidos_pkey | btree | id | sim | sim |  |
 | public.pedidos | uq_pedidos_tenant_numero | btree | tenant_id, numero | sim | sim |  |
+| public.pedidos_de_cotacao | pedidos_de_cotacao_abertos | btree | tenant_id, criado_em | não | sim | `(status = 'aberto'::text)` |
+| public.pedidos_de_cotacao | pedidos_de_cotacao_cotacao | btree | cotacao_id | não | sim | `(cotacao_id IS NOT NULL)` |
+| public.pedidos_de_cotacao | pedidos_de_cotacao_gifts_orcamento_id_gifts_item_id_revisao_key | btree | gifts_orcamento_id, gifts_item_id, revisao | sim | sim |  |
+| public.pedidos_de_cotacao | pedidos_de_cotacao_pkey | btree | id | sim | sim |  |
 | public.penalty_escalation_config | idx_penalty_escalation_config_contract_id | btree | contract_id | não | sim |  |
 | public.penalty_escalation_config | idx_penalty_escalation_config_tenant_id | btree | tenant_id | não | sim |  |
 | public.penalty_escalation_config | penalty_escalation_config_pkey | btree | id | sim | sim |  |

@@ -485,15 +485,15 @@
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798559850365,
+        "updated_at": 1798674982628,
         "verify_jwt": false,
-        "version": 93
+        "version": 95
       },
       {
         "created_at": 1785935927495,
@@ -15416,6 +15416,279 @@
         "schema": "public",
         "table": "pedidos",
         "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tenant_id",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gifts_orcamento_id",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gifts_item_id",
+        "nullable": false,
+        "position": 4,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "revisao",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "orcamento_numero",
+        "nullable": false,
+        "position": 6,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "descricao",
+        "nullable": false,
+        "position": 7,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "quantidade",
+        "nullable": false,
+        "position": 8,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gravacao",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacao",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "foto_ref",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "responder_ate",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "vendedor_dp_colaborador_id",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "singu_fornecedor_sugerido_id",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'aberto'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "status",
+        "nullable": false,
+        "position": 15,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "motivo",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cotacao_id",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "resposta",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "respondido_por",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "respondido_em",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "criado_em",
+        "nullable": false,
+        "position": 21,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -37163,6 +37436,181 @@
       },
       {
         "columns": [
+          "status",
+          "cotacao_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK ((status = 'cotado'::text) = (cotacao_id IS NOT NULL))",
+        "name": "pedidos_de_cotacao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "cotacao_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (cotacao_id) REFERENCES cotacoes(id) ON DELETE RESTRICT",
+        "name": "pedidos_de_cotacao_cotacao_id_fkey",
+        "on_delete": "RESTRICT",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "cotacoes",
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "descricao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (btrim(descricao) <> ''::text)",
+        "name": "pedidos_de_cotacao_descricao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "gifts_item_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (btrim(gifts_item_id) <> ''::text)",
+        "name": "pedidos_de_cotacao_gifts_item_id_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "gifts_orcamento_id"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (btrim(gifts_orcamento_id) <> ''::text)",
+        "name": "pedidos_de_cotacao_gifts_orcamento_id_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "gifts_orcamento_id",
+          "gifts_item_id",
+          "revisao"
+        ],
+        "deferrable": false,
+        "definition": "UNIQUE (gifts_orcamento_id, gifts_item_id, revisao)",
+        "name": "pedidos_de_cotacao_gifts_orcamento_id_gifts_item_id_revisao_key",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "UNIQUE",
+        "validated": true
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "pedidos_de_cotacao_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "quantidade"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (quantidade > 0::numeric)",
+        "name": "pedidos_de_cotacao_quantidade_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "revisao"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (revisao >= 1)",
+        "name": "pedidos_de_cotacao_revisao_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "status"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (status = ANY (ARRAY['aberto'::text, 'cotado'::text, 'sem_fornecedor'::text, 'cancelado'::text, 'substituido'::text]))",
+        "name": "pedidos_de_cotacao_status_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "contract_id"
         ],
         "deferrable": false,
@@ -46250,9 +46698,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [
@@ -46265,7 +46717,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "c6121bb959153639",
+        "definition_sha": "852813a0459f1c26",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -48636,15 +49088,20 @@
             {
               "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
               "hits": 11
+            },
+            {
+              "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.autorizar_coleta_pedido",
             "public.eventos_republicar_sem_destino",
             "public.publicar_compra_emitida",
             "public.registrar_pedido_pagamento",
+            "public.responder_pedido_de_cotacao",
             "public.supply_autorizar_coleta",
             "public.tarefas_publicar_ponte",
             "public.tarefas_robo_acao",
@@ -48907,9 +49364,13 @@
             {
               "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -49542,14 +50003,19 @@
             {
               "file": "supabase/migrations/20261215120000_outbox_do_kit_e_despachante.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 19,
+          "code_total_files": 20,
           "cron": [],
           "db": [
             "public.assign_numero_sequencial",
             "public.assign_numero_solicitacao",
-            "public.registrar_pedido_pagamento"
+            "public.registrar_pedido_pagamento",
+            "public.responder_pedido_de_cotacao"
           ],
           "triggers": [],
           "views": []
@@ -50376,9 +50842,17 @@
             {
               "file": "supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 20,
+          "code_total_files": 22,
           "cron": [],
           "db": [
             "public.get_compras_dashboard_metrics",
@@ -50391,6 +50865,7 @@
             "public.get_solicitacoes_kpis",
             "public.guard_solicitacao_escrita",
             "public.perfil_no_meu_grupo",
+            "public.responder_pedido_de_cotacao",
             "public.tenant_in_my_group",
             "public.update_estoque_saldo",
             "public.verifica_acl_secdef"
@@ -50513,6 +50988,80 @@
         "returns": "trigger",
         "schema": "public",
         "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.approval_steps.b_guard_autoaprovacao_etapa"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "21c1ddca389dad10",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_autoaprovacao_etapa",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.approval_workflows.b_guard_autoaprovacao_fluxo"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "fad6c235d14d3927",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "guard_autoaprovacao_fluxo",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
         "strict": false,
         "volatility": "volatile"
       },
@@ -50859,9 +51408,13 @@
             {
               "file": "supabase/migrations/20261113123738_comprador_nao_altera_dados_de_outros.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -50874,7 +51427,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "df7f55a1b5740381",
+        "definition_sha": "f2fa5d9eb5faf86a",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -51194,7 +51747,7 @@
               "hits": 14
             }
           ],
-          "code_total_files": 120,
+          "code_total_files": 122,
           "cron": [],
           "db": [
             "public.admin_fila_eventos_reenfileirar",
@@ -51216,6 +51769,7 @@
             "public.homologar_fornecedor",
             "public.marcar_comprovante_enviado",
             "public.resolve_alert",
+            "public.responder_pedido_de_cotacao",
             "public.solicitar_pagamento_pedido",
             "public.verifica_acl_secdef",
             "public.verificar_integridade_audit_logs"
@@ -52130,6 +52684,45 @@
         "volatility": "stable"
       },
       {
+        "args": "p pedidos_de_cotacao, p_desfecho text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.registrar_cotacao_cancelada",
+            "public.registrar_cotacao_solicitada",
+            "public.responder_pedido_de_cotacao"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "4051ef35436d43ce",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "pedido_de_cotacao_fechar_tarefa",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -52765,6 +53358,66 @@
         "volatility": "volatile"
       },
       {
+        "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "de37100d5383490b",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_cotacao_cancelada",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
+        "callers": {
+          "code": [],
+          "code_total_files": 0,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "fe32b9e4c84e1073",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_cotacao_solicitada",
+        "owner": "postgres",
+        "returns": "jsonb",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_comprovante_id uuid, p_erro text",
         "callers": {
           "code": [
@@ -53239,6 +53892,41 @@
         "name": "resolve_stale_system_error_alerts",
         "owner": "postgres",
         "returns": "integer",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "p_pedido_id uuid, p_resposta jsonb",
+        "callers": {
+          "code": [
+            {
+              "file": "src/features/cotacoes/hooks/usePedidosDeCotacao.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "cc21a9bd2e7f5048",
+        "execute_api_roles": "authenticated",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "responder_pedido_de_cotacao",
+        "owner": "postgres",
+        "returns": "jsonb",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -55353,11 +56041,17 @@
             {
               "file": "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [
+            "public.pedido_de_cotacao_fechar_tarefa",
+            "public.registrar_cotacao_solicitada",
             "public.registrar_ocorrencia_aberta",
             "public.registrar_pagamento_efetuado"
           ],
@@ -58943,7 +59637,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 51,
+          "code_total_files": 52,
           "cron": [],
           "db": [
             "public.admin_outbox_reenfileirar",
@@ -58959,6 +59653,7 @@
             "public.homologar_fornecedor",
             "public.perfil_no_meu_grupo",
             "public.resolve_alert",
+            "public.responder_pedido_de_cotacao",
             "public.solicitar_pagamento_pedido",
             "public.verifica_acl_secdef"
           ],
@@ -59190,9 +59885,13 @@
             {
               "file": "supabase/migrations/20261112171300_secdef_revoga_anon.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -59205,7 +59904,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "838c81c04b88269b",
+        "definition_sha": "7aeef7ab8d421971",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -62302,6 +63001,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "pedidos"
+        },
+        {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "pedidos_de_cotacao"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "pedidos_de_cotacao"
         },
         {
           "grantee": "authenticated",
@@ -68805,6 +69516,65 @@
       },
       {
         "columns": [
+          "tenant_id",
+          "criado_em"
+        ],
+        "definition": "CREATE INDEX pedidos_de_cotacao_abertos ON public.pedidos_de_cotacao USING btree (tenant_id, criado_em) WHERE (status = 'aberto'::text)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pedidos_de_cotacao_abertos",
+        "predicate": "(status = 'aberto'::text)",
+        "schema": "public",
+        "table": "pedidos_de_cotacao"
+      },
+      {
+        "columns": [
+          "cotacao_id"
+        ],
+        "definition": "CREATE INDEX pedidos_de_cotacao_cotacao ON public.pedidos_de_cotacao USING btree (cotacao_id) WHERE (cotacao_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pedidos_de_cotacao_cotacao",
+        "predicate": "(cotacao_id IS NOT NULL)",
+        "schema": "public",
+        "table": "pedidos_de_cotacao"
+      },
+      {
+        "columns": [
+          "gifts_orcamento_id",
+          "gifts_item_id",
+          "revisao"
+        ],
+        "definition": "CREATE UNIQUE INDEX pedidos_de_cotacao_gifts_orcamento_id_gifts_item_id_revisao_key ON public.pedidos_de_cotacao USING btree (gifts_orcamento_id, gifts_item_id, revisao)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pedidos_de_cotacao_gifts_orcamento_id_gifts_item_id_revisao_key",
+        "predicate": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX pedidos_de_cotacao_pkey ON public.pedidos_de_cotacao USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "pedidos_de_cotacao_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "pedidos_de_cotacao"
+      },
+      {
+        "columns": [
           "contract_id"
         ],
         "definition": "CREATE INDEX idx_penalty_escalation_config_contract_id ON public.penalty_escalation_config USING btree (contract_id)",
@@ -73650,6 +74420,12 @@
         "severity": "BAIXA"
       },
       {
+        "code": "fk_without_index",
+        "detail": "FK sem índice nas colunas ['cotacao_id']: joins e DELETE/UPDATE na tabela pai ficam lentos.",
+        "object": "public.pedidos_de_cotacao.pedidos_de_cotacao_cotacao_id_fkey",
+        "severity": "BAIXA"
+      },
+      {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.acesso_usuario.acesso_usuario_ler_proprio",
@@ -77069,10 +77845,22 @@
         "version": "20270110130000"
       },
       {
+        "name": "bloqueia_autoaprovacao",
+        "statements": 13,
+        "statements_sha": "2e43da8a26ce01d8",
+        "version": "20270111100500"
+      },
+      {
         "name": "webauthn_challenges_somente_servidor",
         "statements": 5,
         "statements_sha": "fae48ca9523df230",
         "version": "20270111160000"
+      },
+      {
+        "name": "destino_finance_ocorrencia_e_encerramento",
+        "statements": 2,
+        "statements_sha": "00d180c9c188b198",
+        "version": "20270111165000"
       },
       {
         "name": "saldo_so_com_mercadoria_aprovada",
@@ -77085,6 +77873,12 @@
         "statements": 8,
         "statements_sha": "39bc0402d114e55e",
         "version": "20270111172000"
+      },
+      {
+        "name": "cotacao_de_item_fora_do_catalogo",
+        "statements": 21,
+        "statements_sha": "3b9773006b5f7695",
+        "version": "20270112090000"
       },
       {
         "name": "sla_config_por_empresa",
@@ -79649,6 +80443,18 @@
         "table": "pedidos",
         "using": "tenant_in_my_group(tenant_id)",
         "with_check": "tenant_in_my_group(tenant_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Compras le os pedidos de cotacao",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "pedidos_de_cotacao",
+        "using": "(tenant_in_my_group(tenant_id) AND (has_role(( SELECT auth.uid() AS uid), 'admin'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'coordinator'::app_role) OR has_role(( SELECT auth.uid() AS uid), 'buyer'::app_role)))",
+        "with_check": null
       },
       {
         "cmd": "ALL",
@@ -84117,6 +84923,21 @@
         "schema": "public"
       },
       {
+        "comment": "Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709).",
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "pedidos_de_cotacao",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
         "comment": null,
         "from_extension": false,
         "is_partition": false,
@@ -85661,6 +86482,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER b_guard_autoaprovacao_etapa BEFORE INSERT OR DELETE OR UPDATE ON approval_steps FOR EACH ROW EXECUTE FUNCTION guard_autoaprovacao_etapa()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.guard_autoaprovacao_etapa",
+        "level": "ROW",
+        "name": "b_guard_autoaprovacao_etapa",
+        "schema": "public",
+        "status": "enabled",
+        "table": "approval_steps",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_approval_steps_decisao BEFORE UPDATE ON approval_steps FOR EACH ROW EXECUTE FUNCTION validar_decisao_approval_step()",
         "events": "UPDATE",
         "function": "public.validar_decisao_approval_step",
@@ -85688,6 +86520,17 @@
         "function": "public.fill_tenant_id_from_profile",
         "level": "ROW",
         "name": "a_fill_tenant_id",
+        "schema": "public",
+        "status": "enabled",
+        "table": "approval_workflows",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER b_guard_autoaprovacao_fluxo BEFORE INSERT OR DELETE OR UPDATE ON approval_workflows FOR EACH ROW EXECUTE FUNCTION guard_autoaprovacao_fluxo()",
+        "events": "INSERT OR DELETE OR UPDATE",
+        "function": "public.guard_autoaprovacao_fluxo",
+        "level": "ROW",
+        "name": "b_guard_autoaprovacao_fluxo",
         "schema": "public",
         "status": "enabled",
         "table": "approval_workflows",

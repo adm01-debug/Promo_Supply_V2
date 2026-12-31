@@ -20,7 +20,7 @@ URL base: `https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/<slug>`. Metada
 | erp-sync | erp-sync | ACTIVE | 89 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/erp-sync/index.ts |
 | escalate-solicitacao | escalate-solicitacao | ACTIVE | 61 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/escalate-solicitacao/index.ts |
 | eventos-despachante | eventos-despachante | ACTIVE | 64 | não | file:///app/supabase/functions/eventos-despachante/index.ts |
-| eventos-inbox | eventos-inbox | ACTIVE | 93 | não | file:///app/supabase/functions/eventos-inbox/index.ts |
+| eventos-inbox | eventos-inbox | ACTIVE | 95 | não | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts |
 | external-db-bridge | external-db-bridge | ACTIVE | 77 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/external-db-bridge/index.ts |
 | fiscal-orchestrator | fiscal-orchestrator | ACTIVE | 91 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/fiscal-orchestrator/index.ts |
 | generate-contract-pdf | generate-contract-pdf | ACTIVE | 75 | sim | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/generate-contract-pdf/index.ts |
