@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0b86fe425293c9885db51d234dc1eafe2baa7c72` (2026-12-31T15:54:04-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7830fb2dd76cbbba57087b28cec61aad6e47eaac` (2026-12-31T17:25:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1570), SQL (864), Markdown (164), JavaScript (89), Shell (36), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1574), SQL (868), Markdown (164), JavaScript (89), Shell (37), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2807 |
-| arquivos_codigo | 1662 |
-| linhas_codigo | 305987 |
+| arquivos_total | 2816 |
+| arquivos_codigo | 1666 |
+| linhas_codigo | 306450 |
 | rotas | 68 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 122 |
 | edge_functions | 51 |
 | tabelas | 191 |
-| migrations | 602 |
+| migrations | 603 |
 | cron_jobs | 98 |
-| testes | 821 |
+| testes | 825 |
 | workflows | 21 |
 | scripts | 62 |
 | docs_md | 164 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (231), src/pages (125), src/features (33)
 - hooks: src/hooks (86), src/features (18), src/components (9)
 - servicos_logica: src/lib (59), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (565), co-localizado (*.test) (90), outro (87)
+- testes: co-localizado (__tests__) (565), co-localizado (*.test) (90), outro (89)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -376,7 +376,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/migrations/ledger.json (48)
+- supabase/migrations/ledger.json (49)
 - src/integrations/supabase/types.ts (19)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (17)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (13)
@@ -469,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `7830fb2` feat(xbz): escreve na API da XBZ com carrinho proprio e recusa mascarada (#1573) (#1588)
 - 2026-12-31 `0b86fe4` fix(compras): meta de economia so muda por coordenador ou direcao (#1608)
 - 2026-12-31 `57b20b6` fix(orcamento): compra encerrada com menos peças devolve a sobra ao centro (#1604)
 - 2026-12-31 `e15f862` docs(auditoria): registra as restaurações prontas e a varredura do banco (#1607)
@@ -483,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `19922ed` fix(plano): devolve o status de 18 etapas que a #1424 apagou por base antiga (#1597)
 - 2026-12-31 `dcd0ed2` fix(rollbacks): 18 desfazers abrem transacao para a recusa parar de verdade (#1594)
 - 2026-12-31 `8131c0f` docs(garimpo): prova dos 256 apagados por simbolo vivo, nao por texto de commit (#1593)
-- 2026-12-31 `966494b` refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

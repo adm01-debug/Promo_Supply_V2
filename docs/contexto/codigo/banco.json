@@ -6,13 +6,14 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 602,
+ "migrations": 603,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
  ],
  "extensoes": [
   "btree_gist",
+  "http",
   "pg_cron",
   "pg_net"
  ],
@@ -549,6 +550,7 @@
   "xbz_api_cache_put",
   "xbz_api_enqueue",
   "xbz_api_result",
+  "xbz_api_write",
   "xbz_sync_watchdog",
   "xbz_watchdog_resolve_por_tenant",
   "xbz_watchdog_resolve_por_tenant_tenant"
@@ -29855,6 +29857,11 @@
   },
   {
    "nome": "xbz_api_result",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "xbz_api_write",
    "definida": true,
    "usada_em": 1
   }

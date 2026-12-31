@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0b86fe425293c9885db51d234dc1eafe2baa7c72",
+  "commit": "7830fb2dd76cbbba57087b28cec61aad6e47eaac",
   "branch": "main",
-  "data_commit": "2026-12-31T15:54:04-03:00",
+  "data_commit": "2026-12-31T17:25:22-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "7830fb2",
+    "data": "2026-12-31",
+    "assunto": "feat(xbz): escreve na API da XBZ com carrinho proprio e recusa mascarada (#1573) (#1588)"
+   },
    {
     "sha": "0b86fe4",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "64ce6c8",
     "data": "2026-12-30",
     "assunto": "security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)"
-   },
-   {
-    "sha": "176c430",
-    "data": "2026-12-30",
-    "assunto": "chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)"
    }
   ],
-  "arquivos_mudados_7d": 633,
+  "arquivos_mudados_7d": 642,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -145,11 +145,11 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 149
+    "mudancas": 154
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 121
+    "mudancas": 124
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "pasta": "supabase/functions/eventos-inbox",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 48
+    "mudancas": 49
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2807,
-  "arquivos_codigo": 1662,
-  "linhas_codigo": 305987,
+  "arquivos_total": 2816,
+  "arquivos_codigo": 1666,
+  "linhas_codigo": 306450,
   "rotas": 68,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -326,9 +326,9 @@
   "hooks": 122,
   "edge_functions": 51,
   "tabelas": 191,
-  "migrations": 602,
+  "migrations": 603,
   "cron_jobs": 98,
-  "testes": 821,
+  "testes": 825,
   "workflows": 21,
   "scripts": 62,
   "docs_md": 164
@@ -503,8 +503,8 @@
    "linhas": 359
   },
   "supabase/functions": {
-   "arquivos": 270,
-   "linhas": 47566
+   "arquivos": 274,
+   "linhas": 48029
   },
   "tailwind.config.ts": {
    "arquivos": 1,

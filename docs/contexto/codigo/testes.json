@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 821,
+ "total": 825,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 734
+  "unit": 736
  },
  "onde_ficam": [
   {
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 87
+   "arquivos": 89
   },
   {
    "padrao": "tests-e2e/",
@@ -6126,6 +6126,17 @@
    "casos": 6
   },
   {
+   "arquivo": "supabase/functions/_shared/xbz_client_escrita_test.ts",
+   "tipo": "unit",
+   "linhas": 225,
+   "testa": [
+    "supabase/functions/_shared/circuit_breaker.ts",
+    "supabase/functions/_shared/xbz_carrinho.ts",
+    "supabase/functions/_shared/xbz_client.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/_shared/xbz_client_polling_test.ts",
    "tipo": "unit",
    "linhas": 41,
@@ -6165,6 +6176,15 @@
     "supabase/functions/_shared/xbz_portador.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/xbz_travas_test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "supabase/functions/_shared/xbz_travas.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/zappMensagens.test.ts",
@@ -6978,7 +6998,9 @@
   "supabase/tests/sql/uma_compra_por_item.stub.sql",
   "supabase/tests/sql/uma_compra_por_item.test.sql",
   "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
-  "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql"
+  "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql",
+  "supabase/tests/sql/xbz_api_write.stub.sql",
+  "supabase/tests/sql/xbz_api_write.test.sql"
  ],
  "cobertura_por_arquivo": {
   "scripts/automation.mjs": 1,
@@ -7420,6 +7442,7 @@
   "src/types/legacyTypes.ts": 8,
   "supabase/functions/_shared/actionUrl.ts": 1,
   "supabase/functions/_shared/allowed_origins.ts": 1,
+  "supabase/functions/_shared/circuit_breaker.ts": 1,
   "supabase/functions/_shared/contracts.ts": 15,
   "supabase/functions/_shared/contrato_erro.ts": 13,
   "supabase/functions/_shared/contrato_versao.ts": 2,
@@ -7455,9 +7478,11 @@
   "supabase/functions/_shared/tarefasDeCompras.ts": 2,
   "supabase/functions/_shared/validation.ts": 3,
   "supabase/functions/_shared/webauthn_verify.ts": 2,
-  "supabase/functions/_shared/xbz_client.ts": 1,
+  "supabase/functions/_shared/xbz_carrinho.ts": 1,
+  "supabase/functions/_shared/xbz_client.ts": 2,
   "supabase/functions/_shared/xbz_pedido_map.ts": 1,
   "supabase/functions/_shared/xbz_portador.ts": 1,
+  "supabase/functions/_shared/xbz_travas.ts": 1,
   "supabase/functions/_shared/zappMensagens.ts": 1,
   "supabase/functions/admin-usuarios/acoes.ts": 1,
   "supabase/functions/alert-dispatcher/dispatchStatus.ts": 1,

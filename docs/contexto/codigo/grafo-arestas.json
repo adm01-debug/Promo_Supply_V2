@@ -4897,6 +4897,9 @@
    "supabase/functions/_shared/xbz_client.ts",
    "supabase/functions/_shared/xbz_crypto.ts"
   ],
+  "supabase/functions/_shared/xbz_carrinho.ts": [
+   "supabase/functions/_shared/xbz_client.ts"
+  ],
   "supabase/functions/_shared/xbz_client.ts": [
    "supabase/functions/_shared/circuit_breaker.ts"
   ],
@@ -5425,9 +5428,11 @@
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
    "supabase/functions/_shared/xbz_auth.ts",
+   "supabase/functions/_shared/xbz_carrinho.ts",
    "supabase/functions/_shared/xbz_client.ts",
    "supabase/functions/_shared/xbz_crypto.ts",
-   "supabase/functions/_shared/xbz_portador.ts"
+   "supabase/functions/_shared/xbz_portador.ts",
+   "supabase/functions/_shared/xbz_travas.ts"
   ],
   "supabase/functions/xbz-sync-pedidos/index.ts": [
    "supabase/functions/_shared/cronHealth.ts",

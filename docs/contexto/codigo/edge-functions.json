@@ -106,8 +106,10 @@
   "supabase/functions/_shared/webauthn_verify.ts",
   "supabase/functions/_shared/webauthn_verify_test.ts",
   "supabase/functions/_shared/xbz_auth.ts",
+  "supabase/functions/_shared/xbz_carrinho.ts",
   "supabase/functions/_shared/xbz_client.ts",
   "supabase/functions/_shared/xbz_client_corpo_test.ts",
+  "supabase/functions/_shared/xbz_client_escrita_test.ts",
   "supabase/functions/_shared/xbz_client_polling_test.ts",
   "supabase/functions/_shared/xbz_client_timeout_test.ts",
   "supabase/functions/_shared/xbz_crypto.ts",
@@ -116,6 +118,8 @@
   "supabase/functions/_shared/xbz_pedido_map.ts",
   "supabase/functions/_shared/xbz_portador.test.ts",
   "supabase/functions/_shared/xbz_portador.ts",
+  "supabase/functions/_shared/xbz_travas.ts",
+  "supabase/functions/_shared/xbz_travas_test.ts",
   "supabase/functions/_shared/zappMensagens.test.ts",
   "supabase/functions/_shared/zappMensagens.ts"
  ],
@@ -2056,7 +2060,7 @@
    "nome": "xbz-proxy",
    "entrada": "supabase/functions/xbz-proxy/index.ts",
    "arquivos": 1,
-   "linhas": 526,
+   "linhas": 540,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2068,9 +2072,7 @@
     "xbz_credentials"
    ],
    "rpcs": [],
-   "env": [
-    "XBZ_GERAR_PEDIDOS"
-   ],
+   "env": [],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
@@ -2083,9 +2085,11 @@
     "rate_limit.ts",
     "security.ts",
     "xbz_auth.ts",
+    "xbz_carrinho.ts",
     "xbz_client.ts",
     "xbz_crypto.ts",
-    "xbz_portador.ts"
+    "xbz_portador.ts",
+    "xbz_travas.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useXbzIntegration.ts"

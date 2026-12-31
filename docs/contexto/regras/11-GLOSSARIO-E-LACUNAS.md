@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0b86fe4252` · branch `main` · 2026-12-31 19:01 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7830fb2dd7` · branch `main` · 2026-12-31 20:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -168,6 +168,8 @@
 | `sso_configurations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `stale_alert_tolerancia` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | types.ts |
 | `storage.objects` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `stub_curlopts` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
+| `stub_http_chamadas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `supabase_migrations.schema_migrations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `supplier_bonifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `supplier_documents` | Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. | 17 colunas | migration |
@@ -305,9 +307,7 @@
 | `SLAStatus` (TS) | atrasado \| critico \| atencao \| no_prazo \| entregue \| sem_prazo |  | `src/pages/acompanhamento/AcompanhamentoHelpers.ts` |
 | `EstadoRotina` (TS) | ok \| atencao \| alerta |  | `src/pages/admin/cronHeartbeats.ts` |
 | `Nivel` (TS) | ok \| atencao \| critico |  | `src/pages/admin/dbHealthSnapshot.ts` |
-| `StatusSaudeConexao` (TS) | healthy \| degraded \| down \| checking |  | `src/pages/admin/erpSaudeConexoes.ts` |
-| `EstadoDestino` (TS) | ok \| atencao \| alerta |  | `src/pages/admin/filaEventos.ts` |
-| … +67 linhas — lista completa em `context.json` | | | |
+| … +70 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -449,6 +449,7 @@
 | rls | `sla_config`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useSlaConfig.ts` |
 | rls | `supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useFornecedores.ts`<br>`src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_qualification_scores`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/hooks/useSupplierQualification.ts`<br>`src/pages/portal-fornecedor/portalFornecedorData.ts` |
+| rpc | RPC `xbz_api_write` chamada mas não definida nas migrations/types | `supabase/functions/_shared/xbz_client.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useOfflineSync.ts` |
 | dinâmico | 7 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useWorkflowDLQ.ts` |
 | dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/spot_api.ts` |
@@ -556,7 +557,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 210/230 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 212/232 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

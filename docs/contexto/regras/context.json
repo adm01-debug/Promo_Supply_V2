@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "0b86fe425293c9885db51d234dc1eafe2baa7c72",
+  "sha": "7830fb2dd76cbbba57087b28cec61aad6e47eaac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-31 19:01 UTC",
-  "files_total": 2809,
-  "code_files": 2527,
-  "code_lines": 428815,
+  "generated_at": "2026-12-31 20:42 UTC",
+  "files_total": 2818,
+  "code_files": 2535,
+  "code_lines": 429787,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "c7d18ce2b56039d6",
+ "facts_hash": "ea822a577d33eab0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,8 +326,8 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 864,
-   ".ts": 856,
+   ".sql": 868,
+   ".ts": 860,
    ".tsx": 713,
    ".mjs": 85,
    ".py": 5,
@@ -10701,108 +10701,73 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID PRIMARY KEY DEFAULT gen_random_uuid()",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE DEFAULT now()",
+      "type": "timestamptz DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql"
-     },
-     {
-      "name": "tenant_id",
-      "type": "UUID",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "alert_type",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "severity",
-      "type": "TEXT NOT NULL",
+      "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql"
-     },
-     {
-      "name": "message",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql"
-     },
-     {
-      "name": "metadata",
-      "type": "JSONB DEFAULT '{}'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql"
-     },
-     {
-      "name": "resolved_at",
-      "type": "TIMESTAMP WITH TIME ZONE",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql"
-     },
-     {
-      "name": "resolved_by",
-      "type": "UUID",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql"
-     },
-     {
-      "name": "dispatched_at",
-      "type": "TIMESTAMPTZ",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql"
-     },
-     {
-      "name": "dispatch_status",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql"
-     },
-     {
-      "name": "dispatch_error",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260711153129_a4440396-30a3-4ed9-ba97-23a2768e59b5.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "title",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712195408_36fb0763-69fd-42de-8270-201660eb8fe7.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "message",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "metadata",
+      "type": "jsonb DEFAULT '{}'::jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "resolved_at",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "description",
-      "type": "text",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712195408_36fb0763-69fd-42de-8270-201660eb8fe7.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "source",
-      "type": "text",
+      "name": "dispatch_error",
+      "type": "string | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20261117170000_corrige_alertas_sistema_e_agenda_scan_particoes.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "dispatch_lease_until",
@@ -10810,10 +10775,45 @@
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "dispatch_status",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "dispatched_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "resolved_by",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "source",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tenant_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260531125027_8ce8e485-e1fa-4ff6-99d5-57dad22363eb.sql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -11146,102 +11146,102 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql"
-     },
-     {
-      "name": "started_at",
-      "type": "timestamptz NOT NULL DEFAULT now()",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql"
-     },
-     {
-      "name": "finished_at",
-      "type": "timestamptz",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql"
-     },
-     {
-      "name": "total_scanners",
-      "type": "int NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql"
-     },
-     {
-      "name": "ok_count",
-      "type": "int NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql"
-     },
-     {
-      "name": "failed_count",
-      "type": "int NOT NULL DEFAULT 0",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql"
-     },
-     {
-      "name": "duration_ms",
-      "type": "int",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql"
-     },
-     {
-      "name": "results",
-      "type": "jsonb NOT NULL DEFAULT '[]'::jsonb",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "scan_name",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712223608_27e977bb-634d-42c4-b07d-23cb5f25956a.sql"
-     },
-     {
-      "name": "scanner_name",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260712223608_27e977bb-634d-42c4-b07d-23cb5f25956a.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "status",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712223608_27e977bb-634d-42c4-b07d-23cb5f25956a.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "duration_ms",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "details",
       "type": "jsonb",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712223608_27e977bb-634d-42c4-b07d-23cb5f25956a.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "failed_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "findings",
-      "type": "integer",
+      "type": "number | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712223608_27e977bb-634d-42c4-b07d-23cb5f25956a.sql"
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "findings_count",
-      "type": "integer",
+      "type": "number | null",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260712223608_27e977bb-634d-42c4-b07d-23cb5f25956a.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "finished_at",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "ok_count",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "results",
+      "type": "NonNullable<Json> not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "scanner_name",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "started_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "total_scanners",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260712195527_2f3ed84f-104a-4828-8d30-2e569a97d1e9.sql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -11354,60 +11354,60 @@
       "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "schema_name",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "function_name",
       "type": "text NOT NULL",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "function_signature",
       "type": "text NOT NULL UNIQUE",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "approved_by",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "approved_at",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "justification",
       "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      },
      {
       "name": "created_at",
       "type": "timestamptz NOT NULL DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
      }
     ],
     "constraints": [],
-    "src": "supabase/tests/sql/portal_isolamento.stub.sql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -18752,6 +18752,78 @@
     ],
     "constraints": [],
     "src": "supabase/tests/sql/rls_auth_subselect.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "stub_http_chamadas": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "serial PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "metodo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "uri",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "cabecalhos",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "content_type",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "content",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "stub_curlopts": {
+    "columns": [
+     {
+      "name": "curlopt",
+      "type": "text PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     },
+     {
+      "name": "valor",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -26458,7 +26530,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_added int := 0; v_removed int := 0; v_added_list text[]; v_removed_list text[]; v_started timestamptz := clock_timestamp(); BEGIN WITH current_sd AS ( SELECT n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public' AND p.prosecdef = true ), added AS ( SELECT sig FROM current_sd WHERE sig NOT IN (SELECT function_signature FROM public.security_definer_baseline) ) SELECT count(*), array_agg(sig) INTO v_added, v_added_list FROM added; WITH current_sd AS ( SELECT n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig FROM …",
@@ -30824,6 +30896,48 @@
     "raises": [],
     "tables": [
      "sessoes"
+    ]
+   },
+   "http_header": {
+    "args": "field varchar, value varchar",
+    "returns": "extensions.http_header",
+    "lang": "sql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT ($1, $2)::extensions.http_header",
+    "raises": [],
+    "tables": []
+   },
+   "http_set_curlopt": {
+    "args": "curlopt varchar, value varchar",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO public.stub_curlopts VALUES ($1, $2) ON CONFLICT ON CONSTRAINT stub_curlopts_pkey DO UPDATE SET valor = EXCLUDED.valor; RETURN true; END",
+    "raises": [],
+    "tables": [
+     "SET",
+     "stub_curlopts"
+    ]
+   },
+   "http": {
+    "args": "request extensions.http_request",
+    "returns": "extensions.http_response",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN IF request.content IS NOT NULL AND request.content_type IS NULL THEN RAISE EXCEPTION 'http_request.content_type is NULL'; END IF; IF request.content IS NULL AND request.method IN ('PUT', 'POST') THEN RAISE EXCEPTION 'http_request.content is NULL'; END IF; IF current_setting('stub.modo', true) = 'erro' THEN RAISE EXCEPTION 'Couldn''t connect to %', request.uri; END IF; IF current_setting('stub.modo', true) = 'lento' THEN PERFORM pg_sleep(5); END IF; INSERT INTO public.stub_http_chamadas (metodo, uri, cabecalhos, content_type, content) VALUES (request.method, request.uri, request.headers::text, request.content_type, request.content); RETURN ROW(200, 'application/json', NULL, '\"ok\"')::ext …",
+    "raises": [
+     "http_request.content_type is NULL",
+     "http_request.content is NULL",
+     "Couldn''t connect to %"
+    ],
+    "tables": [
+     "stub_http_chamadas"
     ]
    },
    "acesso_auditar": {
@@ -37952,6 +38066,7 @@
    "supabase/migrations/20270110110000_fiscal_events_somente_servidor.sql",
    "supabase/migrations/20270110120000_evento_entra_carimbado.sql",
    "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
+   "supabase/migrations/20270111090000_xbz_api_write.sql",
    "supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql",
    "supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
    "supabase/migrations/20270111120000_portal_fornecedor_isolamento.sql",
@@ -38112,6 +38227,7 @@
    "supabase/rollbacks/20270110100000_revert_promo_kit_tarefas_0231.sql",
    "supabase/rollbacks/20270110120000_revert_evento_entra_carimbado.sql",
    "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
+   "supabase/rollbacks/20270111090000_revert_xbz_api_write.sql",
    "supabase/rollbacks/20270111100500_revert_bloqueia_autoaprovacao.sql",
    "supabase/rollbacks/20270111110000_revert_orcamento_reserva_na_aprovacao.sql",
    "supabase/rollbacks/20270111120000_revert_portal_fornecedor_isolamento.sql",
@@ -38195,6 +38311,8 @@
    "supabase/tests/sql/uma_compra_por_item.test.sql",
    "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
    "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql",
+   "supabase/tests/sql/xbz_api_write.stub.sql",
+   "supabase/tests/sql/xbz_api_write.test.sql",
    "src/integrations/supabase/types.ts"
   ],
   "rls": {
@@ -48879,6 +48997,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "xbz_api_write",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270111090000_xbz_api_write.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_api_write",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270111090000_xbz_api_write.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "guard_autoaprovacao_etapa",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -53007,6 +53141,21 @@
     "function": "confere",
     "msg": "%: parcela % selo % (esperava solto=%)",
     "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql"
+   },
+   {
+    "function": "http",
+    "msg": "http_request.content_type is NULL",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+   },
+   {
+    "function": "http",
+    "msg": "http_request.content is NULL",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+   },
+   {
+    "function": "http",
+    "msg": "Couldn''t connect to %",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql"
    }
   ],
   "seed": [
@@ -55034,9 +55183,7 @@
      "xbz_carrinho_log",
      "xbz_credentials"
     ],
-    "env": [
-     "XBZ_GERAR_PEDIDOS"
-    ],
+    "env": [],
     "external": [],
     "invokes": [],
     "doc": "xbz-proxy — proxy seguro para a API XBZ Brindes. Regras: - POST obrigatório (405 nos demais métodos) - JWT validado em código; tenant resolvido de `user_tenants` (nunca do body) - Papéis: leitura = admin/coordinator/buyer/approver/viewer(conforme ação) escrita de carrinho = buyer+; gerarPedidos = ad …",
@@ -59271,8 +59418,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 270,
-   "lines": 47566,
+   "files": 274,
+   "lines": 48029,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -59368,13 +59515,13 @@
     "validation.ts: validateBody, errorResponse, validateMethod",
     "webauthn_verify.ts: CborValue, CborDecodeResult, decodeCborItem, base64UrlEncode, base64UrlDecode, asBufferSource",
     "xbz_auth.ts: Role, XbzCaller, serviceClient, authenticate, requireRole, XbzCredentialRow",
+    "xbz_carrinho.ts: listaDoCarrinho, itemConfirmado, algumPedidoGerado, DEDUP_INCERTO_SEGUNDOS, TentativaGerarPedidos, bloqueioGerarPedidos",
     "xbz_client.ts: XBZ_BASE, XBZ_NULL_DATE, toRequestId, XBZ_BODY_CHUNK, XbzError, XbzCircuitOpenError",
     "xbz_crypto.ts: encryptSecret, decryptSecret, maskSecret",
     "xbz_pedido_map.ts: XbzPedidoRow, mapPedido, normalizePedidos",
     "xbz_portador.ts: somenteDigitos, cpfValido, normalizarPlaca, placaValida, mascararPortador, montarPortador",
-    "zappMensagens.ts: TEXTO_MAX_ZAPP, DestinoZapp, ResultadoZapp, ConfiguracaoZapp, telefoneEntregavel, emailEntregavel",
-    "api.ts: PedidoListarSchema, PedidoAtualizarSchema, PedidoApiSchema, PedidoApi, lerPedidoApi, criarHandlerApi",
-    "assinatura.ts: JANELA_SEGUNDOS, CABECALHO_ASSINATURA, CABECALHO_TIMESTAMP, assinar, cabecalhosAssinados, MotivoAssinatura"
+    "xbz_travas.ts: ACOES_PROTEGIDAS, AcaoProtegida, chaveGeralLigada, recusaDaChave",
+    "zappMensagens.ts: TEXTO_MAX_ZAPP, DestinoZapp, ResultadoZapp, ConfiguracaoZapp, telefoneEntregavel, emailEntregavel"
    ],
    "docs": [
     "ai_gateway.ts: INT-01 extended: chamada unificada ao DeepSeek (OpenAI-compatible) com circuit breaker + retry (5xx/429/timeout) + timeout de 30s. Sob falha sustentada (5 erros seguidos) abre o breaker por 30s, retornando 503 imediato e preservando quota/latency.",
@@ -59452,8 +59599,10 @@
     "supabase/functions/_shared/webauthn_verify.ts",
     "supabase/functions/_shared/webauthn_verify_test.ts",
     "supabase/functions/_shared/xbz_auth.ts",
+    "supabase/functions/_shared/xbz_carrinho.ts",
     "supabase/functions/_shared/xbz_client.ts",
     "supabase/functions/_shared/xbz_client_corpo_test.ts",
+    "supabase/functions/_shared/xbz_client_escrita_test.ts",
     "supabase/functions/_shared/xbz_client_polling_test.ts",
     "supabase/functions/_shared/xbz_client_timeout_test.ts",
     "supabase/functions/_shared/xbz_crypto.ts",
@@ -59462,21 +59611,19 @@
     "supabase/functions/_shared/xbz_pedido_map.ts",
     "supabase/functions/_shared/xbz_portador.test.ts",
     "supabase/functions/_shared/xbz_portador.ts",
+    "supabase/functions/_shared/xbz_travas.ts",
+    "supabase/functions/_shared/xbz_travas_test.ts",
     "supabase/functions/_shared/zappMensagens.test.ts",
     "supabase/functions/_shared/zappMensagens.ts",
     "supabase/functions/_shared/promo-tarefas/api.ts",
     "supabase/functions/_shared/promo-tarefas/assinatura.compativel.test.ts",
-    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
-    "supabase/functions/_shared/promo-tarefas/banco.ts",
-    "supabase/functions/_shared/promo-tarefas/bancoSupabase.ts",
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.test.ts",
-    "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts"
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts"
    ]
   },
   {
    "module": "supabase/migrations",
-   "files": 602,
-   "lines": 89366,
+   "files": 603,
+   "lines": 89514,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59584,8 +59731,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 155,
-   "lines": 13046,
+   "files": 156,
+   "lines": 13056,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59676,8 +59823,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 68,
-   "lines": 11676,
+   "files": 70,
+   "lines": 12027,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59751,7 +59898,9 @@
     "supabase/tests/sql/uma_compra_por_item.stub.sql",
     "supabase/tests/sql/uma_compra_por_item.test.sql",
     "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
-    "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql"
+    "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql",
+    "supabase/tests/sql/xbz_api_write.stub.sql",
+    "supabase/tests/sql/xbz_api_write.test.sql"
    ]
   },
   {
@@ -63581,9 +63730,6 @@
    "XBZ_ENCRYPTION_KEY": [
     "supabase/functions/_shared/xbz_crypto.ts"
    ],
-   "XBZ_GERAR_PEDIDOS": [
-    "supabase/functions/xbz-proxy/index.ts"
-   ],
    "XDG_STATE_HOME": [
     "scripts/maintenance/run.mjs"
    ]
@@ -63896,6 +64042,9 @@
     "supabase/functions/_shared/xbz_client.ts"
    ],
    "xbz_api_result": [
+    "supabase/functions/_shared/xbz_client.ts"
+   ],
+   "xbz_api_write": [
     "supabase/functions/_shared/xbz_client.ts"
    ]
   },
@@ -64400,6 +64549,8 @@
    "spot_produtos",
    "spot_skus",
    "stale_alert_tolerancia",
+   "stub_curlopts",
+   "stub_http_chamadas",
    "tarefa_anexos",
    "tarefa_carteira",
    "tarefa_checklist",
@@ -66050,6 +66201,11 @@
     "file": "supabase/functions/_shared/xbz_client.ts",
     "name": "XBZ_PERMISSION_FLAGS",
     "values": "\"WebHabilitarAcessoPortal\", \"WebExibePreco\", \"WebExibeQuantidade\", \"WebIgnoraRestricoes\", \"WebConsultaProdutos\", \"WebConsultaPedidos\", \"WebExibePrecosPedidos\", \"WebCarrinhoInserir\", \"WebCarrinhoVisualizar\", \"WebPedidoEnviar\","
+   },
+   {
+    "file": "supabase/functions/_shared/xbz_travas.ts",
+    "name": "ACOES_PROTEGIDAS",
+    "values": "\"gerarPedidos\", \"cancelarPedido\", \"portadorAutorizar\", \"portadorRevogar\","
    },
    {
     "file": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
@@ -72288,6 +72444,10 @@
     "text": "* Validação do portador (motorista/placa) para `/api/expedicaoautorizacao/Autorizar`."
    },
    {
+    "file": "supabase/functions/_shared/xbz_travas_test.ts",
+    "text": "A regra vive em xbz-proxy (ordem das travas); aqui provamos a decisao pura:"
+   },
+   {
     "file": "supabase/functions/_shared/zappMensagens.ts",
     "text": "* Regra do dono (14/12/2026): mensagem dirigida a colaborador da Promo sai pelo"
    },
@@ -77766,28 +77926,28 @@
    },
    {
     "table": "health_scan_runs",
-    "column": "started_at",
-    "rule": "default now()"
-   },
-   {
-    "table": "health_scan_runs",
-    "column": "total_scanners",
-    "rule": "default 0"
+    "column": "failed_count",
+    "rule": "obrigatório"
    },
    {
     "table": "health_scan_runs",
     "column": "ok_count",
-    "rule": "default 0"
-   },
-   {
-    "table": "health_scan_runs",
-    "column": "failed_count",
-    "rule": "default 0"
+    "rule": "obrigatório"
    },
    {
     "table": "health_scan_runs",
     "column": "results",
-    "rule": "default '[]'::jsonb"
+    "rule": "obrigatório"
+   },
+   {
+    "table": "health_scan_runs",
+    "column": "started_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "health_scan_runs",
+    "column": "total_scanners",
+    "rule": "obrigatório"
    },
    {
     "table": "alert_subscriptions",
@@ -80965,6 +81125,16 @@
     "rule": "PK; default gen_random_uuid()"
    },
    {
+    "table": "stub_http_chamadas",
+    "column": "id",
+    "rule": "PK"
+   },
+   {
+    "table": "stub_curlopts",
+    "column": "curlopt",
+    "rule": "PK"
+   },
+   {
     "table": "acesso_auditoria",
     "column": "acao",
     "rule": "obrigatório"
@@ -82415,6 +82585,16 @@
     "file": "supabase/functions/_shared/webauthn_verify.ts",
     "name": "CBOR_MAX_DEPTH",
     "value": "16"
+   },
+   {
+    "file": "supabase/functions/_shared/xbz_carrinho.ts",
+    "name": "DEDUP_SUCESSO_SEGUNDOS",
+    "value": "30"
+   },
+   {
+    "file": "supabase/functions/_shared/xbz_carrinho.ts",
+    "name": "DEDUP_INCERTO_SEGUNDOS",
+    "value": "300"
    },
    {
     "file": "supabase/functions/_shared/xbz_client.ts",
@@ -92581,6 +92761,12 @@
     "body": "if (!methods.includes(req.method)) { throw new Error(`Method ${req.method} not allowed. Use: ${methods.join(', ')}`); }"
    },
    {
+    "file": "supabase/functions/_shared/xbz_carrinho.ts",
+    "name": "bloqueioGerarPedidos",
+    "params": "tentativas: TentativaGerarPedidos[], agoraMs: number",
+    "body": "const dentroDe = (t: TentativaGerarPedidos, segundos: number) => agoraMs - Date.parse(t.created_at) <= segundos * 1000; if (tentativas.some((t) => t.success && dentroDe(t, DEDUP_SUCESSO_SEGUNDOS))) { return \"Um pedido já foi gerado há poucos segundos. Confira a aba Pedidos antes de tentar novamente.\"; } if (tentativas.some((t) => t.response_status === 504 && dentroDe(t, DEDUP_INCERTO_SEGUNDOS))) { return \"A última tentativa terminou sem resposta da XBZ. Confira a aba Pedidos e aguarde 5 minutos …"
+   },
+   {
     "file": "supabase/functions/_shared/xbz_portador.ts",
     "name": "cpfValido",
     "params": "valor: unknown",
@@ -92705,12 +92891,6 @@
     "name": "formatCurrency",
     "params": "v: number",
     "body": ""
-   },
-   {
-    "file": "supabase/functions/xbz-proxy/index.ts",
-    "name": "gerarPedidosLiberado",
-    "params": "",
-    "body": "return (Deno.env.get(\"XBZ_GERAR_PEDIDOS\") ?? \"\").trim().toLowerCase() === \"habilitado\";"
    }
   ],
   "temporal": [
@@ -94137,6 +94317,14 @@
    {
     "file": "supabase/migrations/20270110100000_promo_kit_tarefas_0231.sql",
     "line": "v_resta := p_horas * interval '1 hour';"
+   },
+   {
+    "file": "supabase/migrations/20270111090000_xbz_api_write.sql",
+    "line": "AND 'statement_timeout=30s' = ANY (p.proconfig)"
+   },
+   {
+    "file": "supabase/migrations/20270111090000_xbz_api_write.sql",
+    "line": "RAISE EXCEPTION 'xbz_api_write: sem SECURITY DEFINER ou sem statement_timeout=30s';"
    },
    {
     "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
@@ -130416,7 +130604,7 @@
     "args": "",
     "returns": "jsonb",
     "lang": "plpgsql",
-    "src": "supabase/migrations/20261206090000_cron_vigilancia_de_seguranca.sql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
     "security_definer": true,
     "search_path": true,
     "body": "DECLARE v_added int := 0; v_removed int := 0; v_added_list text[]; v_removed_list text[]; v_started timestamptz := clock_timestamp(); BEGIN WITH current_sd AS ( SELECT n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace WHERE n.nspname = 'public' AND p.prosecdef = true ), added AS ( SELECT sig FROM current_sd WHERE sig NOT IN (SELECT function_signature FROM public.security_definer_baseline) ) SELECT count(*), array_agg(sig) INTO v_added, v_added_list FROM added; WITH current_sd AS ( SELECT n.nspname || '.' || p.proname || '(' || pg_get_function_identity_arguments(p.oid) || ')' AS sig FROM …",
@@ -134784,6 +134972,48 @@
      "sessoes"
     ]
    },
+   "http_header": {
+    "args": "field varchar, value varchar",
+    "returns": "extensions.http_header",
+    "lang": "sql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "SELECT ($1, $2)::extensions.http_header",
+    "raises": [],
+    "tables": []
+   },
+   "http_set_curlopt": {
+    "args": "curlopt varchar, value varchar",
+    "returns": "boolean",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN INSERT INTO public.stub_curlopts VALUES ($1, $2) ON CONFLICT ON CONSTRAINT stub_curlopts_pkey DO UPDATE SET valor = EXCLUDED.valor; RETURN true; END",
+    "raises": [],
+    "tables": [
+     "SET",
+     "stub_curlopts"
+    ]
+   },
+   "http": {
+    "args": "request extensions.http_request",
+    "returns": "extensions.http_response",
+    "lang": "plpgsql",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "BEGIN IF request.content IS NOT NULL AND request.content_type IS NULL THEN RAISE EXCEPTION 'http_request.content_type is NULL'; END IF; IF request.content IS NULL AND request.method IN ('PUT', 'POST') THEN RAISE EXCEPTION 'http_request.content is NULL'; END IF; IF current_setting('stub.modo', true) = 'erro' THEN RAISE EXCEPTION 'Couldn''t connect to %', request.uri; END IF; IF current_setting('stub.modo', true) = 'lento' THEN PERFORM pg_sleep(5); END IF; INSERT INTO public.stub_http_chamadas (metodo, uri, cabecalhos, content_type, content) VALUES (request.method, request.uri, request.headers::text, request.content_type, request.content); RETURN ROW(200, 'application/json', NULL, '\"ok\"')::ext …",
+    "raises": [
+     "http_request.content_type is NULL",
+     "http_request.content is NULL",
+     "Couldn''t connect to %"
+    ],
+    "tables": [
+     "stub_http_chamadas"
+    ]
+   },
    "acesso_auditar": {
     "args": "",
     "returns": "?",
@@ -136459,6 +136689,21 @@
     "function": "confere",
     "msg": "%: parcela % selo % (esperava solto=%)",
     "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql"
+   },
+   {
+    "function": "http",
+    "msg": "http_request.content_type is NULL",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+   },
+   {
+    "function": "http",
+    "msg": "http_request.content is NULL",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql"
+   },
+   {
+    "function": "http",
+    "msg": "Couldn''t connect to %",
+    "src": "supabase/tests/sql/xbz_api_write.stub.sql"
    }
   ],
   "db_generated": [
@@ -137335,7 +137580,7 @@
      "enum": "",
      "allowed": [],
      "default": "",
-     "type": "TEXT"
+     "type": "string | null"
     },
     {
      "table": "webhook_events",
@@ -141688,6 +141933,20 @@
      "authenticated: bucket_id = 'product-images' AND (owner = auth.uid() OR owner_id = (auth.uid())::text)"
     ]
    },
+   "stub_curlopts": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
+   "stub_http_chamadas": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "supabase_migrations.schema_migrations": {
     "rls": "não encontrado",
     "SELECT": [],
@@ -142548,6 +142807,7 @@
    "supabase/functions/_shared/telemetry.ts",
    "supabase/functions/_shared/xbz_auth.ts",
    "supabase/functions/_shared/xbz_client.ts",
+   "supabase/functions/_shared/xbz_client_escrita_test.ts",
    "supabase/functions/admin-usuarios/acoes.ts",
    "supabase/functions/admin-usuarios/index.ts",
    "supabase/functions/alert-dispatcher/index.ts",
@@ -153395,6 +153655,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "xbz_api_write",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270111090000_xbz_api_write.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "xbz_api_write",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270111090000_xbz_api_write.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "guard_autoaprovacao_etapa",
     "objkind": "function",
     "roles": "PUBLIC, anon, authenticated",
@@ -158033,6 +158309,8 @@
    "etapas": [],
    "travas": [],
    "mistas": [],
+   "stub_http_chamadas": [],
+   "stub_curlopts": [],
    "acesso_auditoria": [
     "criado_em"
    ],
@@ -158492,7 +158770,7 @@
    [
     "health_scan_runs",
     "total_scanners",
-    "int"
+    "number"
    ],
    [
     "table_size_snapshots",
@@ -158608,6 +158886,11 @@
     "comprovantes_fornecedor",
     "valor_solicitado",
     "numeric"
+   ],
+   [
+    "stub_curlopts",
+    "valor",
+    "text"
    ]
   ]
  },
@@ -159474,6 +159757,13 @@
     ]
    },
    {
+    "kind": "rpc",
+    "msg": "RPC `xbz_api_write` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/_shared/xbz_client.ts"
+    ]
+   },
+   {
     "kind": "dinâmico",
     "msg": "4 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
@@ -159915,7 +160205,7 @@
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "210/230 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
+   "212/232 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -201751,9 +202041,39 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/xbz_carrinho.ts": {
+   "path": "supabase/functions/_shared/xbz_carrinho.ts",
+   "lines": 62,
+   "exports": [
+    "function listaDoCarrinho",
+    "function itemConfirmado",
+    "function algumPedidoGerado",
+    "const DEDUP_INCERTO_SEGUNDOS",
+    "interface TentativaGerarPedidos",
+    "function bloqueioGerarPedidos"
+   ],
+   "params": [
+    {
+     "name": "DEDUP_SUCESSO_SEGUNDOS",
+     "value": "30"
+    },
+    {
+     "name": "DEDUP_INCERTO_SEGUNDOS",
+     "value": "300"
+    }
+   ],
+   "doc": "O que o `xbz-proxy` confere nas respostas do carrinho XBZ. HTTP 200 sozinho não prova que o item entrou nem que o pedido saiu. Funções puras, para teste.",
+   "calc_fns": [
+    {
+     "name": "bloqueioGerarPedidos",
+     "params": "tentativas: TentativaGerarPedidos[], agoraMs: number",
+     "body": "const dentroDe = (t: TentativaGerarPedidos, segundos: number) => agoraMs - Date.parse(t.created_at) <= segundos * 1000; if (tentativas.some((t) => t.success && dentroDe(t, DEDUP_SUCESSO_SEGUNDOS))) { return \"Um pedido já foi gerado há poucos segundos. Confira a aba Pedidos antes de tentar novamente.\"; } if (tentativas.some((t) => t.response_status === 504 && dentroDe(t, DEDUP_INCERTO_SEGUNDOS))) { return \"A última tentativa terminou sem resposta da XBZ. Confira a aba Pedidos e aguarde 5 minutos …"
+    }
+   ]
+  },
   "supabase/functions/_shared/xbz_client.ts": {
    "path": "supabase/functions/_shared/xbz_client.ts",
-   "lines": 660,
+   "lines": 729,
    "exports": [
     "const XBZ_BASE",
     "const XBZ_NULL_DATE",
@@ -201799,7 +202119,8 @@
     "xbz_api_body",
     "xbz_api_cache_put",
     "xbz_api_enqueue",
-    "xbz_api_result"
+    "xbz_api_result",
+    "xbz_api_write"
    ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -201851,6 +202172,12 @@
    "path": "supabase/functions/_shared/xbz_client_corpo_test.ts",
    "lines": 71,
    "doc": "O corpo da resposta XBZ estourava o statement_timeout do PostgREST quando vinha inteiro no jsonb do `xbz_api_result` (consultaPedidos: 522.261 bytes) e a sync terminava em 504 mesmo com a XBZ respondendo 200. Guarda o contrato: leitura so' em fatias de ate' 256 KB via `xbz_api_body`, gravacao explic …"
+  },
+  "supabase/functions/_shared/xbz_client_escrita_test.ts": {
+   "path": "supabase/functions/_shared/xbz_client_escrita_test.ts",
+   "lines": 225,
+   "doc": "Escrita na XBZ (POST/PUT/DELETE) pela RPC `xbz_api_write`. O `fetch` global é substituído: nada aqui sai para a rede, nem para a XBZ nem para o Supabase.",
+   "uses_service_role": true
   },
   "supabase/functions/_shared/xbz_client_polling_test.ts": {
    "path": "supabase/functions/_shared/xbz_client_polling_test.ts",
@@ -201977,6 +202304,30 @@
      "params": "valor: unknown",
      "body": "return /^[A-Z]{3}\\d[A-Z0-9]\\d{2}$/.test(normalizarPlaca(valor));"
     }
+   ]
+  },
+  "supabase/functions/_shared/xbz_travas.ts": {
+   "path": "supabase/functions/_shared/xbz_travas.ts",
+   "lines": 40,
+   "exports": [
+    "const ACOES_PROTEGIDAS",
+    "type AcaoProtegida",
+    "function chaveGeralLigada",
+    "function recusaDaChave"
+   ],
+   "enums": [
+    {
+     "name": "ACOES_PROTEGIDAS",
+     "values": "\"gerarPedidos\", \"cancelarPedido\", \"portadorAutorizar\", \"portadorRevogar\","
+    }
+   ],
+   "doc": "Travas de escrita de pedido na XBZ. `GerarPedidos`, cancelamento e portador (autorizar/revogar) mexem em compra de verdade ou liberam retirada de mercadoria no fornecedor. As tres dependem da chave geral `XBZ_GERAR_PEDIDOS`, que nasce **desligada**: so o valor exato `habilitado` liga. Qualquer outro …"
+  },
+  "supabase/functions/_shared/xbz_travas_test.ts": {
+   "path": "supabase/functions/_shared/xbz_travas_test.ts",
+   "lines": 53,
+   "rule_comments": [
+    "A regra vive em xbz-proxy (ordem das travas); aqui provamos a decisao pura:"
    ]
   },
   "supabase/functions/_shared/zappMensagens.test.ts": {
@@ -209811,7 +210162,7 @@
   },
   "supabase/functions/xbz-proxy/index.ts": {
    "path": "supabase/functions/xbz-proxy/index.ts",
-   "lines": 526,
+   "lines": 540,
    "tables": [
     {
      "table": "approval_workflows",
@@ -209856,14 +210207,11 @@
     "xbz_carrinho_log": [
      "action",
      "created_at",
-     "id",
+     "response_status",
      "success",
      "tenant_id"
     ]
    },
-   "env": [
-    "XBZ_GERAR_PEDIDOS"
-   ],
    "params": [
     {
      "name": "GERAR_PEDIDOS_DEDUP_SECONDS",
@@ -209883,13 +210231,6 @@
     "Rate limit por ação: escritas críticas têm janela muito mais estreita."
    ],
    "doc": "xbz-proxy — proxy seguro para a API XBZ Brindes. Regras: - POST obrigatório (405 nos demais métodos) - JWT validado em código; tenant resolvido de `user_tenants` (nunca do body) - Papéis: leitura = admin/coordinator/buyer/approver/viewer(conforme ação) escrita de carrinho = buyer+; gerarPedidos = ad …",
-   "calc_fns": [
-    {
-     "name": "gerarPedidosLiberado",
-     "params": "",
-     "body": "return (Deno.env.get(\"XBZ_GERAR_PEDIDOS\") ?? \"\").trim().toLowerCase() === \"habilitado\";"
-    }
-   ],
    "pagination": [
     "1"
    ]
@@ -213050,6 +213391,14 @@
    "path": "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
    "lines": 57
   },
+  "supabase/migrations/20270111090000_xbz_api_write.sql": {
+   "path": "supabase/migrations/20270111090000_xbz_api_write.sql",
+   "lines": 148,
+   "temporal": [
+    "AND 'statement_timeout=30s' = ANY (p.proconfig)",
+    "RAISE EXCEPTION 'xbz_api_write: sem SECURITY DEFINER ou sem statement_timeout=30s';"
+   ]
+  },
   "supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql": {
    "path": "supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql",
    "lines": 321
@@ -213878,6 +214227,10 @@
    "path": "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
    "lines": 42
   },
+  "supabase/rollbacks/20270111090000_revert_xbz_api_write.sql": {
+   "path": "supabase/rollbacks/20270111090000_revert_xbz_api_write.sql",
+   "lines": 10
+  },
   "supabase/rollbacks/20270111100500_revert_bloqueia_autoaprovacao.sql": {
    "path": "supabase/rollbacks/20270111100500_revert_bloqueia_autoaprovacao.sql",
    "lines": 99
@@ -214393,6 +214746,19 @@
     "VALUES (auth.uid(), auth.email(), 'x', 'registration', now() + interval '5 minutes')$q$,"
    ]
   },
+  "supabase/tests/sql/xbz_api_write.stub.sql": {
+   "path": "supabase/tests/sql/xbz_api_write.stub.sql",
+   "lines": 203,
+   "is_test": true
+  },
+  "supabase/tests/sql/xbz_api_write.test.sql": {
+   "path": "supabase/tests/sql/xbz_api_write.test.sql",
+   "lines": 148,
+   "is_test": true,
+   "temporal": [
+    "IS DISTINCT FROM 'CURLOPT_CONNECTTIMEOUT=5;CURLOPT_TIMEOUT_MS=25000;CURLOPT_USERAGENT=pg_net/0.20.4' THEN"
+   ]
+  },
   "tests-e2e/auth-navigation.spec.ts": {
    "path": "tests-e2e/auth-navigation.spec.ts",
    "lines": 83,
@@ -214639,10 +215005,32 @@
   }
  },
  "git": {
-  "sha": "0b86fe425293c9885db51d234dc1eafe2baa7c72",
+  "sha": "7830fb2dd76cbbba57087b28cec61aad6e47eaac",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "7830fb2",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "feat(xbz): escreve na API da XBZ com carrinho proprio e recusa mascarada (#1573) (#1588)",
+    "files": [
+     "DOCS/INTEGRACOES/XBZ.md",
+     "docs/agentes/servicos-externos.md",
+     "supabase/functions/_shared/xbz_carrinho.ts",
+     "supabase/functions/_shared/xbz_client.ts",
+     "supabase/functions/_shared/xbz_client_escrita_test.ts",
+     "supabase/functions/_shared/xbz_travas.ts",
+     "supabase/functions/_shared/xbz_travas_test.ts",
+     "supabase/functions/xbz-proxy/index.ts",
+     "supabase/migrations/20270111090000_xbz_api_write.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270111090000_revert_xbz_api_write.sql",
+     "supabase/tests/sql/xbz_api_write.sh",
+     "supabase/tests/sql/xbz_api_write.stub.sql",
+     "supabase/tests/sql/xbz_api_write.test.sql"
+    ]
+   },
    {
     "sha": "0b86fe4",
     "date": "2026-12-31",
@@ -215111,19 +215499,6 @@
      "src/pages/solicitacoes/Solicitacoes.tsx",
      "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx"
     ]
-   },
-   {
-    "sha": "20a2f60",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "feat(tarefas): O.S. fechada no fim do expediente vence na manhã seguinte (#1528)",
-    "files": [
-     "supabase/migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20270110130000_revert_prazo_os_fechada_no_fim_do_dia.sql",
-     "supabase/tests/sql/e076_tarefas_compras.sh",
-     "supabase/tests/sql/e076_tarefas_compras.test.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -215142,6 +215517,10 @@
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     3
+   ],
+   [
+    "supabase/functions/xbz-proxy/index.ts",
+    2
    ],
    [
     "docs/agentes/regras-dominio.md",
@@ -215188,23 +215567,19 @@
     2
    ],
    [
-    "src/components/compras/SavingsGoalPanel.tsx",
+    "DOCS/INTEGRACOES/XBZ.md",
     1
    ],
    [
-    "src/components/compras/__tests__/metaDeEconomiaPorPapel.test.tsx",
+    "docs/agentes/servicos-externos.md",
     1
    ],
    [
-    "supabase/migrations/20270111171000_meta_de_economia_por_papel.sql",
+    "supabase/functions/_shared/xbz_carrinho.ts",
     1
    ],
    [
-    "supabase/rollbacks/20270111171000_revert_meta_de_economia_por_papel.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql",
+    "supabase/functions/_shared/xbz_client.ts",
     1
    ]
   ]

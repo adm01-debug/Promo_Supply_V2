@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `0b86fe4252` · branch `main` · 2026-12-31 19:01 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `7830fb2dd7` · branch `main` · 2026-12-31 20:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -720,7 +720,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_tour_preferences` | `skipped` | default false |
 | `user_tour_preferences` | `created_at` | default now() |
 | `user_tour_preferences` | `updated_at` | default now() |
-| … +1361 linhas — lista completa em `context.json` | | |
+| … +1363 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1090,6 +1090,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
 | `espera_excecao` | %: deveria recusar com % | `supabase/tests/sql/prazo_prometido.test.sql` |
 | `confere` | %: parcela % selo % (esperava solto=%) | `supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql` |
+| `http` | http_request.content_type is NULL | `supabase/tests/sql/xbz_api_write.stub.sql` |
+| `http` | http_request.content is NULL | `supabase/tests/sql/xbz_api_write.stub.sql` |
+| `http` | Couldn''t connect to % | `supabase/tests/sql/xbz_api_write.stub.sql` |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -1611,6 +1614,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SemTarefa | gravacao_interna \| aguarda_os \| sem_regra_ativa | `supabase/functions/_shared/tarefasDeCompras.ts` |
 | Role | admin \| coordinator \| buyer \| approver \| viewer | `supabase/functions/_shared/xbz_auth.ts` |
 | XBZ_PERMISSION_FLAGS | "WebHabilitarAcessoPortal", "WebExibePreco", "WebExibeQuantidade", "WebIgnoraRestricoes", "WebConsultaProdutos", "WebConsultaPedidos", "WebExibePrecosPedidos", "WebCarrinhoInserir", "WebCarrinhoVisualizar", "WebPedidoEnviar", | `supabase/functions/_shared/xbz_client.ts` |
+| ACOES_PROTEGIDAS | "gerarPedidos", "cancelarPedido", "portadorAutorizar", "portadorRevogar", | `supabase/functions/_shared/xbz_travas.ts` |
 | MotivoAssinatura | sem_segredo \| sem_assinatura \| carimbo_invalido \| fora_da_janela \| assinatura_invalida | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
 | Dialeto | kit \| corpo | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
 | ModoAssinatura | estrito \| transicao | `supabase/functions/_shared/promo-tarefas/assinatura.ts` |
@@ -2683,6 +2687,10 @@ _nenhum item encontrado_
   ```
   if (!methods.includes(req.method)) { throw new Error(`Method ${req.method} not allowed. Use: ${methods.join(', ')}`); }
   ```
+- **bloqueioGerarPedidos(tentativas: TentativaGerarPedidos[], agoraMs: number)** — `supabase/functions/_shared/xbz_carrinho.ts`
+  ```
+  const dentroDe = (t: TentativaGerarPedidos, segundos: number) => agoraMs - Date.parse(t.created_at) <= segundos * 1000; if (tentativas.some((t) => t.success && dentroDe(t, DEDUP_SUCESSO_SEGUNDOS))) { return "Um pedido já foi gerado há poucos segundos. Confira a aba Pedidos antes de tentar novamente."; } if (tentativas.some((t) => t.response_status === 504 && dentroDe(t, DEDUP_INCERTO_SEGUNDOS))) { return "A última tentativa terminou sem resposta da XBZ. Confira a aba Pedidos e aguarde 5 minutos …
+  ```
 - **cpfValido(valor: unknown)** — `supabase/functions/_shared/xbz_portador.ts`
   ```
   const cpf = somenteDigitos(valor); if (cpf.length !== 11 || /^(\d)\1{10}$/.test(cpf)) return false; const digito = (quantidade: number) => { let soma = 0; for (let i = 0; i < quantidade; i += 1) soma += Number(cpf[i]) * (quantidade + 1 - i); const resto = (soma * 10) % 11; return resto === 10 ? 0 : resto; }; return digito(9) === Number(cpf[9]) && digito(10) === Number(cpf[10]);
@@ -2766,10 +2774,6 @@ _nenhum item encontrado_
 - **formatCurrency(v: number)** — `supabase/functions/weekly-report/index.ts`
   ```
   
-  ```
-- **gerarPedidosLiberado()** — `supabase/functions/xbz-proxy/index.ts`
-  ```
-  return (Deno.env.get("XBZ_GERAR_PEDIDOS") ?? "").trim().toLowerCase() === "habilitado";
   ```
 
 ### G.4 Percentuais e multiplicadores no código
@@ -3067,6 +3071,8 @@ _nenhum item encontrado_
 | `SPOT_ORDERS_PAGE` | `100` | `supabase/functions/_shared/spot_api.ts` |
 | `MOTOR_FALHOU` | `"motor_falhou"` | `supabase/functions/_shared/tarefasDeCompras.ts` |
 | `CBOR_MAX_DEPTH` | `16` | `supabase/functions/_shared/webauthn_verify.ts` |
+| `DEDUP_SUCESSO_SEGUNDOS` | `30` | `supabase/functions/_shared/xbz_carrinho.ts` |
+| `DEDUP_INCERTO_SEGUNDOS` | `300` | `supabase/functions/_shared/xbz_carrinho.ts` |
 | `XBZ_BASE` | `"https://api.minhaxbz.com.br:5001"` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_NULL_DATE` | `"2000-01-01T00:00:00"` | `supabase/functions/_shared/xbz_client.ts` |
 | `XBZ_RPC_WAIT_MS` | `100_000` | `supabase/functions/_shared/xbz_client.ts` |
@@ -3145,9 +3151,7 @@ _nenhum item encontrado_
 | `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/triagemOk_test.ts` |
 | `EVENTO` | `'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'` | `supabase/functions/eventos-inbox/triagemOk_test.ts` |
 | `NOME_CONTRATO` | `'pagamento.efetuado'` | `supabase/functions/eventos-inbox/versaoDoPagamento.ts` |
-| `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
-| `EVENTO` | `'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'` | `supabase/functions/eventos-inbox/versaoDoPagamento_test.ts` |
-| … +72 linhas — lista completa em `context.json` | | |
+| … +74 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3453,7 +3457,7 @@ _nenhum item encontrado_
 | `and s.created_at < now() - interval '24 hours'` | `supabase/migrations/20261209160000_stale_alerts_um_aberto_por_origem.sql` |
 | `else now() + least(power(2, greatest(e.tentativas, 1) - 1)::int, 32) * interval '1 minute' end,` | `supabase/migrations/20261211160000_promo_eventos.sql` |
 | `or (e.status = 'enviando' and e.reservado_em < now() - interval '5 minutes')` | `supabase/migrations/20261211160000_promo_eventos.sql` |
-| … +116 linhas — lista completa em `context.json` | |
+| … +118 linhas — lista completa em `context.json` | |
 
 ### H.3 Limites de paginação
 
@@ -4620,4 +4624,4 @@ _nenhum item encontrado_
 | casa os dois lados -- inventar aqui um limite de atraso daria numero | `src/pages/admin/cronHeartbeats.ts` |
 | passou do prazo dela. Ultimo status diferente de 'success' tambem. Erro | `src/pages/admin/cronHeartbeats.ts` |
 | - ligada e última sync acima do limite -> `degraded` | `src/pages/admin/erpSaudeConexoes.ts` |
-| … +385 linhas — lista completa em `context.json` | |
+| … +386 linhas — lista completa em `context.json` | |
