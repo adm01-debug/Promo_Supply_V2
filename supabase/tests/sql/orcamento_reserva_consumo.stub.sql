@@ -848,9 +848,9 @@ DECLARE
   v_parcela_chave text;
 BEGIN
   -- 1a trava: o mesmo evento_id nunca e processado 2x.
-  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados)
+  INSERT INTO public.evento_inbox (evento_id, tipo, origem, ocorrido_em, ids, dados, processado_em)
   VALUES (p_evento_id, 'pagamento.efetuado', p_origem, p_ocorrido_em,
-          COALESCE(p_ids, '{}'::jsonb), COALESCE(p_dados, '{}'::jsonb))
+          COALESCE(p_ids, '{}'::jsonb), COALESCE(p_dados, '{}'::jsonb), now())
   ON CONFLICT (evento_id) DO NOTHING;
   IF NOT FOUND THEN
     SELECT c.* INTO v_comp FROM public.comprovantes_fornecedor c WHERE c.evento_id = p_evento_id;
