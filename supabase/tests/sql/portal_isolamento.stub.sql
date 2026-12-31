@@ -368,8 +368,6 @@ CREATE TRIGGER trg_normalize_email BEFORE INSERT OR UPDATE OF email, phone ON pu
   FOR EACH ROW EXECUTE FUNCTION public.normalize_email_lowercase();
 CREATE TRIGGER trg_audit_user_roles AFTER INSERT OR DELETE OR UPDATE ON public.user_roles
   FOR EACH ROW EXECUTE FUNCTION public.audit_user_roles_changes();
-CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users
-  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
 -- PR3: o que as funcoes portal_* leem, com os tipos de producao e RLS ligada.
 ALTER TABLE public.tenants ADD COLUMN razao_social text, ADD COLUMN nome_fantasia text;
@@ -433,6 +431,12 @@ ALTER TABLE public.sourcing_response_items ENABLE ROW LEVEL SECURITY;
 RESET ROLE;
 
 -- Empresa unica, como em producao, e fornecedores com o MESMO contato.
+-- `auth.users` e' do `supabase_auth_admin` em producao; o `RESET ROLE` acima a tinha devolvido
+-- ao `postgres`, o que fazia o desfazer parar em "must be owner of relation users".
+SET ROLE supabase_auth_admin;
+ALTER TABLE auth.users OWNER TO supabase_auth_admin;
+RESET ROLE;
+
 INSERT INTO public.organizations (id, name, slug) VALUES
   ('00000000-0000-0000-0000-0000000000a1', 'Grupo', 'grupo');
 INSERT INTO public.tenants (id, name, slug, organization_id) VALUES
@@ -442,3 +446,11 @@ INSERT INTO public.fornecedores (id, tenant_id, email) VALUES
   ('00000000-0000-0000-0000-0000000000f2', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com'),
   ('00000000-0000-0000-0000-0000000000f3', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com'),
   ('00000000-0000-0000-0000-0000000000f4', '00000000-0000-0000-0000-0000000000b1', 'forn@ext.com');
+
+-- Gatilho do cadastro, criado como dono da tabela (o `supabase_auth_admin`), como em producao.
+-- Em producao esse papel tem EXECUTE na funcao; sem isso o gatilho nem pode ser criado por ele.
+GRANT EXECUTE ON FUNCTION public.handle_new_user() TO supabase_auth_admin;
+SET ROLE supabase_auth_admin;
+CREATE TRIGGER on_auth_user_created AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
+RESET ROLE;
