@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e15f862478c8c9a49967fce3f4fd611446b7b883` (2026-12-31T13:35:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `57b20b60661f0050ac608923e1e7f8a682f2ed97` (2026-12-31T14:51:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1569), SQL (859), Markdown (164), JavaScript (89), Shell (36), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1569), SQL (862), Markdown (164), JavaScript (89), Shell (36), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2801 |
+| arquivos_total | 2804 |
 | arquivos_codigo | 1661 |
 | linhas_codigo | 305935 |
 | rotas | 68 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 122 |
 | edge_functions | 51 |
 | tabelas | 191 |
-| migrations | 600 |
+| migrations | 601 |
 | cron_jobs | 98 |
-| testes | 819 |
+| testes | 820 |
 | workflows | 21 |
 | scripts | 62 |
 | docs_md | 164 |
@@ -376,16 +376,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/migrations/ledger.json (46)
+- supabase/migrations/ledger.json (47)
 - src/integrations/supabase/types.ts (19)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (17)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (13)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (12)
 - docs/ci/README.md (10)
-- docs/pendencias/_indice.md (10)
 - package-lock.json (10)
 - supabase/functions/eventos-inbox/index.ts (10)
 - bun.lock (9)
+- docs/pendencias/_indice.md (9)
 - package.json (9)
 - src/components/compras/SolicitacaoCard.tsx (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
@@ -469,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `57b20b6` fix(orcamento): compra encerrada com menos peças devolve a sobra ao centro (#1604)
 - 2026-12-31 `e15f862` docs(auditoria): registra as restaurações prontas e a varredura do banco (#1607)
 - 2026-12-31 `d784fcf` chore: inventario do estado real [auto] (#1539)
 - 2026-12-31 `b2d3922` docs(auditoria): segunda conferência do que foi descartado em 31/12 (#1605)
@@ -483,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `8131c0f` docs(garimpo): prova dos 256 apagados por simbolo vivo, nao por texto de commit (#1593)
 - 2026-12-31 `966494b` refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)
 - 2026-12-30 `6d42cfc` chore(db): sincronizar types.ts com o banco [auto] (#1544)
-- 2026-12-30 `6b9b61b` fix(aprovacoes): criador nao rejeita a propria solicitacao, escalacao grava e avisa o substituto (resgate #1498) (#1587)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

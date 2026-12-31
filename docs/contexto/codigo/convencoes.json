@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix(orcamento): compra encerrada com menos peças devolve a sobra ao centro (#1604)",
    "docs(auditoria): registra as restaurações prontas e a varredura do banco (#1607)",
    "chore: inventario do estado real [auto] (#1539)",
    "docs(auditoria): segunda conferência do que foi descartado em 31/12 (#1605)",
-   "feat(orcamento): reserva na aprovação, consumo no pagamento e as telas que faltavam (#1600)",
-   "fix(plano): registra E032 e E055 como concluídas (#1601)"
+   "feat(orcamento): reserva na aprovação, consumo no pagamento e as telas que faltavam (#1600)"
   ]
  },
  "pr_template": null,

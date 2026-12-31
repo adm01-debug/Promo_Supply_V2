@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 819,
+ "total": 820,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
@@ -6941,6 +6941,7 @@
   "supabase/tests/sql/ocorrencia_qualquer_ordem.test.sql",
   "supabase/tests/sql/ocorrencia_resolvida.stub.sql",
   "supabase/tests/sql/ocorrencia_resolvida.test.sql",
+  "supabase/tests/sql/orcamento_compra_encerrada.test.sql",
   "supabase/tests/sql/orcamento_reserva_consumo.stub.sql",
   "supabase/tests/sql/orcamento_reserva_consumo.test.sql",
   "supabase/tests/sql/outbox_do_kit.stub.sql",

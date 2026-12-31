@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `e15f862478` · branch `main` · 2026-12-31 17:21 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `57b20b6066` · branch `main` · 2026-12-31 18:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -483,6 +483,7 @@
 - `log_login_attempt`
 - `log_security_event`
 - `maintain_monthly_partitions`
+- `orcamento_sincronizar`
 - `pedido_ocorrencias_segura_parcela`
 - `pg_activity_watchdog`
 - `promo_tarefas_agenda_saude`
