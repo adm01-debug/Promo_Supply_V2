@@ -2,6 +2,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import { abrirCanalPostgres } from "@/lib/realtime";
 import { formatDateBR } from "@/lib/dateUtils";
+import { escapeCSV } from "@/lib/exportData";
 import type { Tables } from "@/integrations/supabase/types";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -351,7 +352,7 @@ export default function HealthDashboard() {
     const header = ["id", "created_at", "alert_type", "severity", "message"];
     const escape = (v: unknown) => {
       const s = v === null || v === undefined ? "" : String(v);
-      return `"${s.replace(/"/g, '""').replace(/\r?\n/g, " ")}"`;
+      return escapeCSV(s.replace(/\r?\n/g, " "), ",");
     };
     const lines = [
       header.join(","),

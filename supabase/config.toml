@@ -141,3 +141,7 @@ verify_jwt = true
 
 [functions.process-outbox]
 verify_jwt = true
+
+# Cadastrar passkey e acao de quem ja entrou; so `webauthn-authenticate` roda antes do login.
+[functions.webauthn-register]
+verify_jwt = true

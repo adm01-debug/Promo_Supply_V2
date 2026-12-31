@@ -31,7 +31,7 @@ import {
 import { CalendarIcon, Plus, Trash2, ShieldAlert, AlertTriangle } from "lucide-react";
 import { format } from "date-fns/format";
 import { ptBR } from "date-fns/locale/pt-BR";
-import { cn } from "@/lib/utils";
+import { cn, parseDateValue } from "@/lib/utils";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "@/lib/feedbackToast";
 import type { Contract, ContractItem } from "@/types/contract";
@@ -165,8 +165,8 @@ export function ContractModal({ open, onOpenChange, contract, onSuccess }: Contr
         supplier_name: contract.supplier_name,
         contract_type: contract.contract_type,
         status: contract.status,
-        start_date: new Date(contract.start_date),
-        end_date: new Date(contract.end_date),
+        start_date: parseDateValue(contract.start_date),
+        end_date: parseDateValue(contract.end_date),
         total_value: Number(contract.total_value),
         payment_terms: contract.payment_terms || "",
         renewal_type: contract.renewal_type || "manual",
