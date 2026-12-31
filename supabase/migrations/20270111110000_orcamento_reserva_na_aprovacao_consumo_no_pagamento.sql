@@ -643,31 +643,35 @@ BEGIN
   -- lancamento abaixo e fica fora do centro (la o razao dos documentos: 400/100).
   CREATE TEMP TABLE IF NOT EXISTS conv_sobra (cc uuid, res numeric, con numeric);
   TRUNCATE pg_temp.conv_sobra;
-  WITH doc AS (
+  -- Materializada de proposito: no mesmo comando do INSERT a subconsulta sobre
+  -- solicitacoes/pedidos/pagamentos lia o estado anterior aos syncs.
+  DROP TABLE IF EXISTS pg_temp.conv_doc;
+  CREATE TEMP TABLE conv_doc AS
     SELECT s.cost_center_id AS cc,
            COALESCE(SUM(CASE WHEN s.status NOT IN ('aprovada','em_andamento','concluida','rejeitada','cancelada')
                              THEN COALESCE(s.valor_estimado, 0) ELSE 0 END), 0) AS res_pend,
            COALESCE(SUM(CASE WHEN s.status IN ('aprovada','em_andamento','concluida')
                              THEN COALESCE(s.valor_estimado, 0) ELSE 0 END), 0) AS res_aprov
-      FROM public.solicitacoes s WHERE s.cost_center_id IS NOT NULL GROUP BY s.cost_center_id),
-    ped AS (
-      SELECT so.cost_center_id AS cc, COALESCE(SUM(COALESCE(p.valor_total, 0)), 0) AS con_ped
-        FROM public.pedidos p JOIN public.solicitacoes so ON so.id = p.solicitacao_id
-       WHERE p.status <> 'cancelado' GROUP BY so.cost_center_id),
-    av AS (
-      SELECT a.cost_center_id AS cc, COALESCE(SUM(COALESCE(NULLIF(a.valor_pago, 0), a.valor, 0)), 0) AS con_av
-        FROM public.pagamentos a WHERE a.status = 'pago'
-         AND NOT EXISTS (SELECT 1 FROM public.pedidos p JOIN public.solicitacoes so ON so.id = p.solicitacao_id
-                          WHERE p.id = a.pedido_id AND so.cost_center_id IS NOT NULL)
-       GROUP BY a.cost_center_id)
+      FROM public.solicitacoes s WHERE s.cost_center_id IS NOT NULL GROUP BY s.cost_center_id;
+  ALTER TABLE pg_temp.conv_doc ADD COLUMN con_ped numeric NOT NULL DEFAULT 0, ADD COLUMN con_av numeric NOT NULL DEFAULT 0;
+  UPDATE pg_temp.conv_doc d SET con_ped = COALESCE(p.con_ped, 0)
+    FROM (SELECT so.cost_center_id AS cc, COALESCE(SUM(COALESCE(pe.valor_total, 0)), 0) AS con_ped
+            FROM public.pedidos pe JOIN public.solicitacoes so ON so.id = pe.solicitacao_id
+           WHERE pe.status <> 'cancelado' GROUP BY so.cost_center_id) p
+   WHERE p.cc = d.cc;
+  UPDATE pg_temp.conv_doc d SET con_av = COALESCE(a.con_av, 0)
+    FROM (SELECT pa.cost_center_id AS cc, COALESCE(SUM(COALESCE(NULLIF(pa.valor_pago, 0), pa.valor, 0)), 0) AS con_av
+            FROM public.pagamentos pa WHERE pa.status = 'pago'
+             AND NOT EXISTS (SELECT 1 FROM public.pedidos pe JOIN public.solicitacoes so ON so.id = pe.solicitacao_id
+                              WHERE pe.id = pa.pedido_id AND so.cost_center_id IS NOT NULL)
+           GROUP BY pa.cost_center_id) a
+   WHERE a.cc = d.cc;
   INSERT INTO pg_temp.conv_sobra (cc, res, con)
   SELECT f.cc,
-         GREATEST(f.res - COALESCE(d.res_aprov, 0), 0),
-         GREATEST(f.con - COALESCE(pe.con_ped + av.con_av, 0), 0)
+         GREATEST(f.res - COALESCE(d.res_pend, 0), 0),
+         GREATEST(f.con - COALESCE(d.con_ped + d.con_av, 0), 0)
     FROM pg_temp.conv_foto f
-    LEFT JOIN doc d ON d.cc = f.cc
-    LEFT JOIN ped pe ON pe.cc = f.cc
-    LEFT JOIN av ON av.cc = f.cc
+    LEFT JOIN pg_temp.conv_doc d ON d.cc = f.cc
    WHERE f.tinha;
 
   -- Saldo sem origem no razao: commitment com a reserva+consumo, actual com o
@@ -688,32 +692,24 @@ BEGIN
   -- antiga nao sobrar em linha nenhuma que o gatilho nao alcancou.
   -- Ano = razao inteiro (inclui a sobra): 400+50=450, 100+70=170.
   -- Centro = razao sem a sobra: 400/100.
-  UPDATE public.cost_centers c
-     SET committed_amount = r.reservado, used_amount = r.consumido
-    FROM (SELECT c2.id,
-                 COALESCE(SUM(CASE x.type WHEN 'commitment' THEN x.amount WHEN 'release' THEN -x.amount
-                                          WHEN 'actual' THEN -x.amount ELSE 0 END), 0) AS reservado,
-                 COALESCE(SUM(CASE WHEN x.type = 'actual' AND x.reference_type IS DISTINCT FROM 'saldo_sem_origem'
-                                   THEN x.amount ELSE 0 END), 0) AS consumido
-            FROM public.cost_centers c2
-            LEFT JOIN public.budget_transactions x ON x.cost_center_id = c2.id
-             AND x.reference_type IS DISTINCT FROM 'saldo_sem_origem'
-           GROUP BY c2.id) r
-   WHERE c.id = r.id;
-
-  UPDATE public.department_budgets b
-     SET valor_comprometido = r.reservado, valor_utilizado = r.consumido, updated_at = now()
-    FROM (SELECT b2.id,
-                 COALESCE(SUM(CASE x.type WHEN 'commitment' THEN x.amount WHEN 'release' THEN -x.amount
-                                          WHEN 'actual' THEN -x.amount ELSE 0 END), 0) AS reservado,
-                 COALESCE(SUM(CASE WHEN x.type = 'actual' THEN x.amount ELSE 0 END), 0) AS consumido
-            FROM public.department_budgets b2
-            LEFT JOIN public.budget_transactions x
-              ON x.cost_center_id = b2.cost_center_id
-             AND EXTRACT(YEAR FROM x.competencia) = b2.ano
-             AND (b2.mes IS NULL OR EXTRACT(MONTH FROM x.competencia) = b2.mes)
-           GROUP BY b2.id) r
-   WHERE b.id = r.id;
+  -- As duas somas SAO lancadas no razao como `ajuste` (sem valor: valor_total nao
+  -- muda): a base de todo lancamento grava no dono a soma nova do razao, nunca no
+  -- que estava antes. Sem isso a reserva do pedido ficava no razao e sumia da
+  -- linha anual e do centro, que o gatilho antigo ja nao atualiza.
+  INSERT INTO public.budget_transactions
+    (cost_center_id, type, amount, reference_type, reference_id, description, created_by, tenant_id, competencia)
+  SELECT x.cc, 'adjustment', 0, 'conversao_saldo', x.id, 'Saldo convertido', auth.uid(), x.tenant_id,
+         make_date(x.ano, COALESCE(x.mes, 1), 1)
+    FROM (SELECT c.id AS cc, c.id, c.tenant_id, EXTRACT(year FROM CURRENT_DATE)::int AS ano, NULL::int AS mes,
+                 SUM(CASE WHEN v.tipo THEN v.valor ELSE 0 END) AS reservado,
+                 SUM(CASE WHEN NOT v.tipo THEN v.valor ELSE 0 END) AS consumido
+            FROM public.cost_centers c
+            CROSS JOIN LATERAL (VALUES (1, true,  c.committed_amount), (2, false, c.used_amount)) v(ord, tipo, valor)
+           GROUP BY c.id, c.tenant_id
+          UNION ALL
+          SELECT b.cost_center_id, b.id, b.tenant_id, b.ano, b.mes, b.valor_comprometido, b.valor_utilizado
+            FROM public.department_budgets b) x
+   WHERE x.reservado = x.reservado AND x.consumido = x.consumido;
 END;
 $conv$;
 
@@ -769,13 +765,43 @@ $noop$;
 -- O gatilho de budget_transactions tambem deixa de somar por coluna: quem recalcula
 -- e a conciliacao. Sem isso, cada INSERT no razao somava de novo nas colunas antigas
 -- (que ja estavam contadas) e o saldo do centro dobrava.
+-- Continua SECURITY DEFINER com o nome no security_definer_baseline: esse gatilho
+-- pode estar ligado em banco cujo inventario ja o aprovava, e a reescrita nao pode
+-- mudar a assinatura do inventario (REVOKE/grants ficam como estao).
+-- A soma NAO e ignorada: o dono do razao grava na coluna a soma nova do razao. Sem
+-- isso, `adjustment` gravado pela conversao nao chegava na linha anual e nao havia
+-- quem recalculasse a linha anual depois (o recalculo por gatilho saiu).
 CREATE OR REPLACE FUNCTION public.update_cost_center_budget_totals()
-RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $noop$
+RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $noop$
+DECLARE
+  v_res numeric;
+  v_con numeric;
 BEGIN
   IF NEW.type = 'adjustment' THEN
     UPDATE public.cost_centers SET total_budget = COALESCE(total_budget, 0) + NEW.amount
      WHERE id = NEW.cost_center_id;
   END IF;
+
+  SELECT r.reservado, r.consumido INTO v_res, v_con
+    FROM public.orcamento_saldo_do_razao(NEW.cost_center_id, NULL, NULL) r;
+
+  UPDATE public.cost_centers
+     SET committed_amount = v_res,
+         used_amount = COALESCE((SELECT SUM(x.amount) FROM public.budget_transactions x
+                                  WHERE x.cost_center_id = NEW.cost_center_id
+                                    AND x.type = 'actual'
+                                    AND x.reference_type IS DISTINCT FROM 'saldo_sem_origem'), 0)
+   WHERE id = NEW.cost_center_id;
+
+  UPDATE public.department_budgets b
+     SET valor_comprometido = r.reservado, valor_utilizado = r.consumido, updated_at = now()
+    FROM (SELECT COALESCE(SUM(CASE x.type WHEN 'commitment' THEN x.amount WHEN 'release' THEN -x.amount
+                                          WHEN 'actual' THEN -x.amount ELSE 0 END), 0) AS reservado,
+                 COALESCE(SUM(CASE WHEN x.type = 'actual' THEN x.amount ELSE 0 END), 0) AS consumido
+            FROM public.budget_transactions x
+           WHERE x.cost_center_id = b.cost_center_id
+             AND EXTRACT(YEAR FROM x.competencia) = b.ano) r
+   WHERE b.cost_center_id = NEW.cost_center_id;
   RETURN NEW;
 END
 $noop$;
