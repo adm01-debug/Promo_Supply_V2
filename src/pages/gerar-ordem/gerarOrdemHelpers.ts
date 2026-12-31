@@ -248,3 +248,12 @@ export function resolverCotacaoVencedora<T extends CotacaoDaOrdem>(
  */
 export const descontoSuperaSubtotal = (desconto: number, subtotal: number): boolean =>
   Number(desconto) > Number(subtotal);
+
+/**
+ * Todo pedido nasce de uma solicitacao: `pedidos.solicitacao_id` e NOT NULL e o
+ * orcamento, a alcada e o consumo do centro sao lidos a partir dela. Antes desta
+ * guarda o insert ia com nulo e a tela mostrava erro de banco depois de preencher
+ * a ordem inteira.
+ */
+export const pedidoSemSolicitacao = (solicitacaoId?: string | null): boolean =>
+  !solicitacaoId || !String(solicitacaoId).trim();

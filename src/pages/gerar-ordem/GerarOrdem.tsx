@@ -34,7 +34,7 @@ import { useCotacoes } from "@/features/cotacoes";
 import { Loader2 } from "lucide-react";
 import { buscarProdutoPorIdEstrito, camposFiscaisAusentes } from "@/hooks/useCatalogoPim";
 
-import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal, ocsQueImpedemNovaOrdem, resolverCotacaoVencedora } from './gerarOrdemHelpers';
+import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal, pedidoSemSolicitacao, ocsQueImpedemNovaOrdem, resolverCotacaoVencedora } from './gerarOrdemHelpers';
 import { formatCurrency } from "@/lib/utils";
 import { buildZappConversaUrl } from "@/lib/zappWeb";
 import { formatDateBR } from "@/lib/dateUtils";
@@ -425,10 +425,19 @@ const GerarOrdem = () => {
       return;
     }
 
+    if (pedidoSemSolicitacao(solicitacaoId)) {
+      toast({
+        title: "Ordem sem solicitacao",
+        description: "Abra a ordem a partir de uma solicitacao aprovada: todo pedido precisa da solicitacao de origem.",
+        variant: "destructive"
+      });
+      return;
+    }
+
     setIsSubmitting(true);
     try {
       const pedido = await createPedido({
-        solicitacao_id: solicitacaoId || undefined,
+        solicitacao_id: solicitacaoId,
         cotacao_id: selectedCotacao?.id || undefined,
         fornecedor_id: fornecedor.id,
         valor_total: total,
