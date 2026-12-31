@@ -662,7 +662,7 @@ BEGIN
        GROUP BY a.cost_center_id)
   INSERT INTO pg_temp.conv_sobra (cc, res, con)
   SELECT f.cc,
-         GREATEST(f.res - COALESCE(d.res_pend + d.res_aprov, 0), 0),
+         GREATEST(f.res - COALESCE(d.res_aprov, 0), 0),
          GREATEST(f.con - COALESCE(pe.con_ped + av.con_av, 0), 0)
     FROM pg_temp.conv_foto f
     LEFT JOIN doc d ON d.cc = f.cc
