@@ -28,9 +28,24 @@ begin
 end
 $guarda$;
 
--- `forcar_papel_fornecedor` e o gatilho novo: saem aqui, como a migration os criou.
-drop trigger if exists forcar_papel_fornecedor on auth.users;
+-- `forcar_papel_fornecedor` fica neutro em vez de ser derrubado. Derrubar gatilho de
+-- `auth.users` exige ser dono da tabela (do `supabase_auth_admin`, nao do papel que roda
+-- o desfazer), e o defeito de seguranca era o corpo da funcao recusar/corrigir conta de
+-- fornecedor. Corpo neutro deixa o gatilho inofensivo e o desfazer inteiro de uma vez,
+-- igual ao desfazer de `handle_new_user` (20261126122905), que tambem nao mexe no gatilho.
+CREATE OR REPLACE FUNCTION public.forcar_papel_fornecedor()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $corpo$
+BEGIN
+  RETURN NEW;
+END;
+$corpo$;
+
 drop trigger if exists guard_fornecedor_usuario_conta on public.fornecedor_usuarios;
+
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -70,7 +85,6 @@ END;
 $fn$;
 
 drop function if exists public.guard_fornecedor_usuario_conta();
-drop function if exists public.forcar_papel_fornecedor();
 
 drop policy if exists fornecedor_usuarios_select_compras on public.fornecedor_usuarios;
 drop policy if exists fornecedor_usuarios_select_grupo on public.fornecedor_usuarios;
