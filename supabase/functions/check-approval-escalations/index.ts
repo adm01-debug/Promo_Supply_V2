@@ -146,7 +146,7 @@ Deno.serve(async (req) => {
         }
 
         const horasDoPrazo = Number(rule.tempo_limite_horas) > 0 ? Number(rule.tempo_limite_horas) : 24;
-        const { error: novaEtapaError } = await supabase
+        const { data: novaEtapa, error: novaEtapaError } = await supabase
           .from('approval_steps')
           .insert({
             workflow_id: workflow.id,
@@ -155,11 +155,26 @@ Deno.serve(async (req) => {
             organization_id: workflow.organization_id ?? null,
             tenant_id: tenantId,
             prazo_limite: new Date(Date.now() + horasDoPrazo * 3600_000).toISOString(),
-          });
+          })
+          .select('aprovador_id')
+          .single();
 
         if (novaEtapaError) {
           await desfazEscalonamento(`etapa do escalonamento nao foi criada: ${novaEtapaError.message}`);
           continue;
+        }
+
+        // Se o destinatario criou a solicitacao, o gatilho do banco passa a etapa a outro
+        // admin/coordinator: registro e aviso seguem quem ficou na etapa.
+        const destinatario: string = novaEtapa?.aprovador_id ?? rule.escalacao_para;
+        if (destinatario !== rule.escalacao_para) {
+          const { error: destinatarioError } = await supabase
+            .from('approval_workflows')
+            .update({ escalado_para: destinatario })
+            .eq('id', workflow.id);
+          if (destinatarioError) {
+            logger.error('Error recording the substitute approver', { workflowId: workflow.id, error: destinatarioError });
+          }
         }
 
         // Update the step status
@@ -188,7 +203,7 @@ Deno.serve(async (req) => {
               detalhes: {
                 motivo: 'Prazo limite excedido',
                 prazo_original: step.prazo_limite,
-                escalado_para: rule.escalacao_para,
+                escalado_para: destinatario,
                 aprovador_original: step.aprovador_id
               }
             });
@@ -202,7 +217,7 @@ Deno.serve(async (req) => {
         // `insertNotification` nunca lança: sinaliza o descarte em `ok`/`skipped`,
         // então ler só `error` fazia a notificação perdida passar como enviada.
         const escalationNotif = await insertNotification(supabase, {
-            user_id: rule.escalacao_para,
+            user_id: destinatario,
             type: 'escalation',
             priority: 'high',
             title: 'Aprovação Escalada',

@@ -21,7 +21,7 @@
 | `check-approval-escalations` | `approval_history`, `approval_steps`, `approval_workflows`, `solicitacoes` |
 | `check-cotacao-followup` | `cotacoes`, `notifications`, `profiles` |
 | `check-expiry-alerts` | `contracts`, `cotacoes`, `pagamentos`, `profiles`, `user_roles` |
-| `check-sla-alerts` | `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
+| `check-sla-alerts` | `pagamentos`, `pedidos`, `sla_config`, `solicitacoes`, `user_roles` |
 | `cotacao-followup-request` | `cotacoes`, `notifications` |
 | `dependency-health` | `audit_logs`, `dependency_health`, `dependency_health_history` |
 | `erp-credential-encrypt` | `user_tenants` |
@@ -60,7 +60,7 @@
 | `weekly-report` | `cotacoes`, `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
 | `weekly-summary-report` | `cotacoes`, `pedidos`, `solicitacoes`, `user_roles` |
 | `workflow-engine` | `workflow_approvals`, `workflow_edges`, `workflow_instances`, `workflow_logs`, `workflow_nodes` |
-| `xbz-proxy` | `xbz_carrinho_log`, `xbz_credentials` |
+| `xbz-proxy` | `approval_workflows`, `xbz_carrinho_log`, `xbz_credentials` |
 | `xbz-sync-pedidos` | `tenants`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
 
 ## Por tabela
@@ -69,7 +69,7 @@
 |---|---|
 | `approval_history` | `check-approval-escalations`, `escalate-solicitacao` |
 | `approval_steps` | `check-approval-escalations` |
-| `approval_workflows` | `check-approval-escalations` |
+| `approval_workflows` | `check-approval-escalations`, `xbz-proxy` |
 | `audit_logs` | `admin-usuarios`, `dependency-health`, `health-dashboard`, `sincronizar-cadastros-singu` |
 | `contract_items` | `generate-contract-pdf` |
 | `contract_penalties` | `generate-contract-pdf` |
@@ -96,6 +96,7 @@
 | `scim_provisioning_log` | `scim-v2` |
 | `security_definer_baseline` | `run-audit` |
 | `security_logs` | `admin-usuarios` |
+| `sla_config` | `check-sla-alerts` |
 | `solicitacoes` | `check-approval-escalations`, `check-sla-alerts`, `escalate-solicitacao`, `punchout-receive`, `receive-os-sync`, `weekly-report`, `weekly-summary-report` |
 | `spot_api_sync_log` | `spot-api` |
 | `spot_pedidos` | `spot-api`, `spot-proxy` |
