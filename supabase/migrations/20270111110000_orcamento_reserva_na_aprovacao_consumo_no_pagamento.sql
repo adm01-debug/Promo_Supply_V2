@@ -111,8 +111,8 @@ DECLARE
 BEGIN
   UPDATE public.department_budgets b
      SET (valor_comprometido, valor_utilizado, updated_at) =
-         (SELECT c.committed_amount, c.used_amount, now()
-            FROM public.cost_centers c WHERE c.id = b.cost_center_id)
+         (SELECT r.reservado, r.consumido, now()
+            FROM public.orcamento_saldo_do_razao(b.cost_center_id, b.ano, b.mes) r)
    WHERE (p_cost_center_id IS NULL OR b.cost_center_id = p_cost_center_id)
      AND EXISTS (SELECT 1 FROM public.budget_transactions t WHERE t.cost_center_id = b.cost_center_id);
   GET DIAGNOSTICS v_afetadas = ROW_COUNT;
@@ -197,9 +197,6 @@ BEGIN
                          JOIN public.solicitacoes so ON so.id = p.solicitacao_id
                         WHERE p.id = a.pedido_id AND so.cost_center_id IS NOT NULL);
     v_con := COALESCE(v_con, 0);
-    -- Avulso pago reserva e consome o mesmo valor: sem a reserva o lancamento de
-    -- consumo deixaria a reserva do centro negativa.
-    v_res := v_con;
   END IF;
 
   -- Alvo x o que o razao ja tem, por centro e competencia (centro trocado zera o antigo).
@@ -605,27 +602,15 @@ BEGIN
     RETURN;
   END IF;
 
-
-
-  -- O que a regra antiga tinha somado nas colunas precisa ser medido antes de o razao
-  -- ser escrito: o gatilho do razao ja soma no centro cada lancamento novo.
-  -- Depois de tirar os lancamentos antigos, sincroniza solicitacao, pedido e pagamento
-  -- antes de calcular o que sobrou: o saldo sem origem e o que as colunas tinham
-  -- menos o que o razao passou a dizer. Medir antes de sincronizar contaria de novo
-  -- o que a regra antiga tinha somado e a sincronizacao apenas passou para o razao.
-  CREATE TEMP TABLE IF NOT EXISTS conv_antes (cc uuid PRIMARY KEY, res numeric, con numeric);
-  TRUNCATE pg_temp.conv_antes;
-  INSERT INTO pg_temp.conv_antes (cc, res, con)
-  SELECT c.id, COALESCE(b.valor_comprometido, 0), COALESCE(b.valor_utilizado, 0)
-    FROM public.cost_centers c
-    LEFT JOIN public.department_budgets b ON b.cost_center_id = c.id AND b.mes IS NULL;
-
-  -- Os lancamentos antigos saem primeiro: o razao e reescrito do zero a partir dos documentos.
-  DELETE FROM public.budget_transactions t
-   WHERE t.reference_type IS NULL
-      OR t.reference_type NOT IN ('saldo_sem_origem')
-        AND t.reference_id IS NOT NULL
-        AND t.reference_type IN ('solicitacao', 'pedido', 'pagamento');
+  -- O que as colunas tinham ANTES de tirar a regra antiga vira saldo sem origem: nao
+  -- veio de documento nenhum, entao entra no razao como saldo_sem_origem para a coluna
+  -- e o razao continuarem batendo (o app le os dois).
+  CREATE TEMP TABLE IF NOT EXISTS conv_sobra (cc uuid, ano int, mes int, res numeric, con numeric);
+  TRUNCATE pg_temp.conv_sobra;
+  INSERT INTO pg_temp.conv_sobra (cc, ano, mes, res, con)
+  SELECT b.cost_center_id, b.ano, b.mes, b.valor_comprometido, b.valor_utilizado
+    FROM public.department_budgets b
+   WHERE b.mes IS NULL AND (b.valor_comprometido <> 0 OR b.valor_utilizado <> 0);
 
   PERFORM public.orcamento_sincronizar('solicitacao', id)
      FROM public.solicitacoes WHERE cost_center_id IS NOT NULL;
@@ -637,96 +622,14 @@ BEGIN
   PERFORM public.orcamento_sincronizar('pagamento', id)
      FROM public.pagamentos WHERE cost_center_id IS NOT NULL;
 
-  -- O que sobrou nas colunas depois de tirar a regra antiga e saldo sem origem:
-  -- e tudo o que a coluna tinha, menos o que o razao agora explica (documentos
-  -- sincronizados + avulso pago). O razao e a fonte de verdade; a linha anual e o
-  -- centro sao somas dele.
-  INSERT INTO public.budget_transactions
-    (cost_center_id, type, amount, reference_type, description, tenant_id, competencia)
-  SELECT a.cc, 'commitment', a.res - r.reservado, 'saldo_sem_origem', 'Sobra', c.tenant_id,
-         make_date(EXTRACT(YEAR FROM CURRENT_DATE)::int, 1, 1)
-    FROM pg_temp.conv_antes a
-    JOIN public.cost_centers c ON c.id = a.cc
-    CROSS JOIN LATERAL public.orcamento_saldo_do_razao(a.cc, NULL, NULL) r
-   WHERE a.res - r.reservado <> 0;
-  INSERT INTO public.budget_transactions
-    (cost_center_id, type, amount, reference_type, description, tenant_id, competencia)
-  SELECT a.cc, 'actual', a.con - r.consumido, 'saldo_sem_origem', 'Sobra', c.tenant_id,
-         make_date(EXTRACT(YEAR FROM CURRENT_DATE)::int, 1, 1)
-    FROM pg_temp.conv_antes a
-    JOIN public.cost_centers c ON c.id = a.cc
-    CROSS JOIN LATERAL public.orcamento_saldo_do_razao(a.cc, NULL, NULL) r
-   WHERE a.con - r.consumido <> 0;
-
-  -- Avulso pago do cadastro antigo entra no razao como comprometido e realizado do
-  -- mesmo valor, na data do pagamento, com origem marcada e chave unica: o lancamento
-  -- antigo de mesmo tipo e valor e removido antes para o historico nao contar duas vezes.
-  -- So o avulso (pagamento sem pedido): pagamento de pedido ja tem o seu par no razao.
-  INSERT INTO public.budget_transactions
-    (cost_center_id, type, amount, reference_type, reference_id, description, created_by, tenant_id, competencia)
-  SELECT a.cost_center_id,
-         CASE k.tipo WHEN 'commitment' THEN 'commitment' ELSE 'actual' END,
-         COALESCE(NULLIF(a.valor_pago, 0), a.valor), 'pagamento', a.id,
-         k.rotulo || ' ' || COALESCE(a.numero, ''), auth.uid(), c.tenant_id, a.created_at::date
-    FROM public.pagamentos a
-    JOIN public.cost_centers c ON c.id = a.cost_center_id
-    JOIN (VALUES (1::int, 'commitment'::text, 'Reserva (legado)'::text),
-                 (2::int, 'actual'::text,     'Pagamento (legado)'::text)) AS k(ord, tipo, rotulo)
-      ON true
-   WHERE a.status = 'pago'
-     AND a.cost_center_id IS NOT NULL
-     AND a.pedido_id IS NULL
-     AND COALESCE(NULLIF(a.valor_pago, 0), a.valor) > 0
-     AND NOT EXISTS (SELECT 1 FROM public.budget_transactions b
-                      WHERE b.reference_type = 'pagamento' AND b.reference_id = a.id
-                        AND b.type = k.tipo
-                        AND b.amount = COALESCE(NULLIF(a.valor_pago, 0), a.valor)
-                        AND b.competencia = a.created_at::date);
-  DELETE FROM public.budget_transactions b
-   USING public.pagamentos a
-   WHERE b.reference_type = 'pagamento' AND b.reference_id = a.id
-     AND a.status = 'pago' AND a.cost_center_id IS NOT NULL AND a.pedido_id IS NULL
-     AND COALESCE(NULLIF(a.valor_pago, 0), a.valor) > 0
-     AND NOT (b.type = 'commitment' AND b.amount = COALESCE(NULLIF(a.valor_pago, 0), a.valor))
-     AND NOT (b.type = 'actual' AND b.amount = COALESCE(NULLIF(a.valor_pago, 0), a.valor))
-     AND b.description NOT LIKE '%(legado)%';
-
-  -- A idempotencia: a segunda passada da migration nao pode duplicar o par canonico.
-  DELETE FROM public.budget_transactions b
-   USING public.budget_transactions b2, public.pagamentos a
-   WHERE b.reference_type = 'pagamento' AND b.reference_id = a.id
-     AND b2.reference_type = 'pagamento' AND b2.reference_id = a.id
-     AND b.id > b2.id
-     AND b.type = b2.type AND b.amount = b2.amount AND b.competencia = b2.competencia;
-
-  UPDATE public.cost_centers c
-     SET committed_amount = COALESCE(y.res, 0), used_amount = COALESCE(y.con, 0)
-    FROM (SELECT c2.id,
-                 SUM(CASE t.type WHEN 'commitment' THEN t.amount WHEN 'release' THEN -t.amount
-                                 WHEN 'actual' THEN -t.amount ELSE 0 END) AS res,
-                 SUM(CASE WHEN t.type = 'actual' THEN t.amount ELSE 0 END) AS con
-            FROM public.cost_centers c2
-            LEFT JOIN public.budget_transactions t ON t.cost_center_id = c2.id
-             AND t.reference_type <> 'saldo_sem_origem'
-           GROUP BY c2.id) y
-   WHERE c.id = y.id
-     AND (c.committed_amount <> COALESCE(y.res, 0) OR c.used_amount <> COALESCE(y.con, 0));
-
-  -- O centro ja foi reconciliado: a linha anual e soma dele, sem depender do gatilho.
-  -- A linha anual (mes nulo) e soma do razao do ano, e a mensal soma o mes: o 'actual'
-  -- tira da reserva, entao reservado R e consumo C saem de R+C no comprometido.
+  -- A linha anual e o centro + o saldo sem origem (a sobra fica fora do razao do centro).
   UPDATE public.department_budgets b
-     SET valor_comprometido = x.res + x.con,
-         valor_utilizado = x.con,
-         updated_at = COALESCE(b.updated_at, now())
-    FROM (SELECT b2.id,
-                 r.reservado AS res, r.consumido AS con
-            FROM public.department_budgets b2
-            CROSS JOIN LATERAL public.orcamento_saldo_do_razao(b2.cost_center_id, b2.ano, b2.mes) r) x
-   WHERE b.id = x.id
-     AND (b.valor_comprometido IS DISTINCT FROM x.res + x.con
-          OR b.valor_utilizado IS DISTINCT FROM x.con);
-
+     SET valor_comprometido = c.committed_amount + COALESCE(so.res, 0),
+         valor_utilizado = c.used_amount + COALESCE(so.con, 0),
+         updated_at = now()
+    FROM public.cost_centers c
+    LEFT JOIN pg_temp.conv_sobra so ON so.cc = c.id
+   WHERE b.cost_center_id = c.id;
 END;
 $conv$;
 
