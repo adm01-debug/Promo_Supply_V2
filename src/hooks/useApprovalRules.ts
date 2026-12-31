@@ -5,6 +5,7 @@ import { resolverTenantId } from '@/lib/tenant';
 import { toast } from '@/lib/feedbackToast';
 import { logger } from '@/lib/logger';
 import type { ApprovalRule, ApprovalDelegation } from './approvalWorkflowTypes';
+import { regraDaAlcadaIncompleta, avisoEscalacaoParaMesmoAprovador } from '@/lib/alcadaRegraCompleta';
 
 export const useApprovalRules = () => {
   const { user, organizationId, tenantId } = useAuth();
@@ -48,6 +49,18 @@ export const useApprovalRules = () => {
 
   const saveRule = useCallback(async (rule: Partial<ApprovalRule>) => {
     if (!organizationId) return;
+    // E369: regra ativa sem aprovador -- ou com escalacao ligada e sem destino --
+    // nao pode ser salva. Sem esta recusa a faixa fica "verde" na tela e o pedido
+    // dela cai na DLQ (useApprovalWorkflow.ts:244), como aconteceu com as 4 regras
+    // de producao: prazo e nome certos, nenhum aprovador real e escalacao desligada.
+    const incompleta = regraDaAlcadaIncompleta(rule);
+    if (incompleta) {
+      toast.error(incompleta);
+      return;
+    }
+    // Salva, mas avisa: subir para quem ja aprova a faixa so repete o prazo.
+    const avisoEscalacao = avisoEscalacaoParaMesmoAprovador(rule);
+    if (avisoEscalacao) toast.warning(avisoEscalacao);
     try {
       setLoading(true);
       const ruleData = {
