@@ -1,4 +1,5 @@
 import { buildCorsHeaders, safeErrorMessage } from "../_shared/security.ts";
+import { ehSessaoInterna, recusarSessaoExterna } from "../_shared/sessao_interna.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.57.4";
 import { safeTruncate } from "../_shared/logLevel.ts";
 import { recordSnapshotAudit } from "./audit.ts";
@@ -546,6 +547,7 @@ async function handleGet(
   if (userErr || !userData.user) {
     return json({ error: "Unauthorized" }, cors, 401);
   }
+  if (!ehSessaoInterna(userData.user)) return recusarSessaoExterna(cors);
 
   const url = new URL(req.url);
   if (url.searchParams.get("history") === "true") {
