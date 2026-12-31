@@ -21,7 +21,7 @@
 | `check-approval-escalations` | `approval_history`, `approval_steps`, `approval_workflows`, `solicitacoes` |
 | `check-cotacao-followup` | `cotacoes`, `notifications`, `profiles` |
 | `check-expiry-alerts` | `contracts`, `cotacoes`, `pagamentos`, `profiles`, `user_roles` |
-| `check-sla-alerts` | `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
+| `check-sla-alerts` | `pagamentos`, `pedidos`, `sla_config`, `solicitacoes`, `user_roles` |
 | `cotacao-followup-request` | `cotacoes`, `notifications` |
 | `dependency-health` | `audit_logs`, `dependency_health`, `dependency_health_history` |
 | `erp-credential-encrypt` | `user_tenants` |
@@ -36,7 +36,6 @@
 | `health-dashboard` | `audit_logs`, `health_scan_runs`, `system_alerts`, `v_system_health_overview` |
 | `maintain-partitions` | — |
 | `migrate-storage-paths` | `profiles` |
-| `portal-fornecedor-convite` | `audit_logs`, `fornecedor_usuarios`, `sourcing_events`, `sourcing_invitations`, `user_tenants` |
 | `process-invoice-idp` | — |
 | `process-outbox` | `integration_outbox` |
 | `process-solicitacao-neural` | — |
@@ -61,7 +60,7 @@
 | `weekly-report` | `cotacoes`, `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
 | `weekly-summary-report` | `cotacoes`, `pedidos`, `solicitacoes`, `user_roles` |
 | `workflow-engine` | `workflow_approvals`, `workflow_edges`, `workflow_instances`, `workflow_logs`, `workflow_nodes` |
-| `xbz-proxy` | `xbz_carrinho_log`, `xbz_credentials` |
+| `xbz-proxy` | `approval_workflows`, `xbz_carrinho_log`, `xbz_credentials` |
 | `xbz-sync-pedidos` | `tenants`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
 
 ## Por tabela
@@ -70,8 +69,8 @@
 |---|---|
 | `approval_history` | `check-approval-escalations`, `escalate-solicitacao` |
 | `approval_steps` | `check-approval-escalations` |
-| `approval_workflows` | `check-approval-escalations` |
-| `audit_logs` | `admin-usuarios`, `dependency-health`, `health-dashboard`, `portal-fornecedor-convite`, `sincronizar-cadastros-singu` |
+| `approval_workflows` | `check-approval-escalations`, `xbz-proxy` |
+| `audit_logs` | `admin-usuarios`, `dependency-health`, `health-dashboard`, `sincronizar-cadastros-singu` |
 | `contract_items` | `generate-contract-pdf` |
 | `contract_penalties` | `generate-contract-pdf` |
 | `contracts` | `check-expiry-alerts`, `generate-contract-pdf` |
@@ -82,7 +81,6 @@
 | `erp_sync_log` | `erp-sync` |
 | `fiscal_documents` | `fiscal-orchestrator` |
 | `fiscal_events` | `fiscal-orchestrator` |
-| `fornecedor_usuarios` | `portal-fornecedor-convite` |
 | `fornecedores` | `guided-buying-ai`, `sincronizar-cadastros-singu` |
 | `health_scan_runs` | `health-dashboard` |
 | `integration_outbox` | `process-outbox` |
@@ -98,9 +96,8 @@
 | `scim_provisioning_log` | `scim-v2` |
 | `security_definer_baseline` | `run-audit` |
 | `security_logs` | `admin-usuarios` |
+| `sla_config` | `check-sla-alerts` |
 | `solicitacoes` | `check-approval-escalations`, `check-sla-alerts`, `escalate-solicitacao`, `punchout-receive`, `receive-os-sync`, `weekly-report`, `weekly-summary-report` |
-| `sourcing_events` | `portal-fornecedor-convite` |
-| `sourcing_invitations` | `portal-fornecedor-convite` |
 | `spot_api_sync_log` | `spot-api` |
 | `spot_pedidos` | `spot-api`, `spot-proxy` |
 | `spot_sessions` | `spot-api`, `spot-proxy` |
@@ -109,7 +106,7 @@
 | `telemetry_logs` | `telemetry` |
 | `tenants` | `admin-usuarios`, `receive-os-sync`, `spot-api`, `spot-proxy`, `xbz-sync-pedidos` |
 | `user_roles` | `admin-usuarios`, `check-expiry-alerts`, `check-sla-alerts`, `escalate-solicitacao`, `fiscal-orchestrator`, `send-push-notification`, `spot-api`, `spot-proxy`, `weekly-report`, `weekly-summary-report` |
-| `user_tenants` | `erp-credential-encrypt`, `portal-fornecedor-convite`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `scim-v2`, `send-push-notification`, `spot-api`, `spot-proxy` |
+| `user_tenants` | `erp-credential-encrypt`, `punchout-encrypt`, `punchout-setup`, `receive-os-sync`, `scim-v2`, `send-push-notification`, `spot-api`, `spot-proxy` |
 | `v_system_health_overview` | `health-dashboard` |
 | `webauthn_challenges` | `webauthn-authenticate`, `webauthn-register` |
 | `webauthn_credentials` | `webauthn-authenticate`, `webauthn-register` |

@@ -24,6 +24,7 @@ import {
   type XbzCaller,
 } from "../_shared/xbz_auth.ts";
 import { encryptSecret } from "../_shared/xbz_crypto.ts";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { mascararPortador, montarPortador } from "../_shared/xbz_portador.ts";
 import { ehErroDeContrato, erroCorpoNaoEJson, respostaDeContrato } from "../_shared/contrato_erro.ts";
 import { headersDeContrato, validarContratoVersionado } from "../_shared/contrato_versao.ts";
@@ -95,6 +96,42 @@ const DEFAULT_LIMIT = { maxRequests: 60, windowSeconds: 60 };
 
 /** Janela de deduplicação para geração de pedidos (double-submit / retry). */
 const GERAR_PEDIDOS_DEDUP_SECONDS = 30;
+
+/**
+ * Chave geral da escrita de pedido na XBZ. `GerarPedidos` e compra de verdade no
+ * fornecedor: fica **desligada por padrao** e so liga quando o dono marcar a
+ * data de uso (valor exato `habilitado` em `XBZ_GERAR_PEDIDOS`). Qualquer outro
+ * valor, inclusive vazio, mantem desligado.
+ */
+function gerarPedidosLiberado(): boolean {
+  return (Deno.env.get("XBZ_GERAR_PEDIDOS") ?? "").trim().toLowerCase() === "habilitado";
+}
+
+/**
+ * Compra so vai ao fornecedor com aprovacao de alcada registrada. A verdade e a
+ * tabela `approval_workflows`: `solicitacao_id` = solicitacao, `status` = approved.
+ */
+async function compraAprovadaPelaAlcada(
+  admin: SupabaseClient,
+  tenantId: string,
+  solicitacaoId: string,
+): Promise<{ ok: true } | { ok: false; motivo: string }> {
+  const { data, error } = await admin
+    .from("approval_workflows")
+    .select("status")
+    .eq("tenant_id", tenantId)
+    .eq("solicitacao_id", solicitacaoId)
+    .eq("status", "approved")
+    .limit(1);
+  if (error) return { ok: false, motivo: `Falha ao conferir a alcada: ${error.message}` };
+  if (!data || data.length === 0) {
+    return {
+      ok: false,
+      motivo: "A compra ainda nao tem aprovacao de alcada registrada. Pedido ao fornecedor fica bloqueado.",
+    };
+  }
+  return { ok: true };
+}
 
 interface Body {
   action?: string;
@@ -351,6 +388,23 @@ async function handleAction(
         requirePortalPermission(creds, "WebPedidoEnviar");
         if (body.confirm !== true) {
           throw new XbzError(400, "Confirmação explícita obrigatória para gerar pedidos na XBZ");
+        }
+        // Chave geral: compra de verdade no fornecedor so sai com o dono ligando.
+        if (!gerarPedidosLiberado()) {
+          throw new XbzError(
+            403,
+            "Gerar pedidos na XBZ esta desligado. O dono habilita na data de uso (chave geral XBZ_GERAR_PEDIDOS).",
+          );
+        }
+        // Alçada: com a compra identificada, o pedido so sai com aprovacao registrada.
+        // Sem `solicitacaoId` a tela do catalogo nao tem como conferir; a chave geral
+        // acima continua sendo a trava obrigatoria para qualquer pedido.
+        const solicitacaoId = String(body.solicitacaoId ?? "").trim();
+        if (solicitacaoId) {
+          const alcada = await compraAprovadaPelaAlcada(admin, caller.tenantId, solicitacaoId);
+          if (!alcada.ok) {
+            throw new XbzError(403, alcada.motivo);
+          }
         }
         // Deduplicação: evita que double-click / retry de rede gere o pedido
         // duas vezes na XBZ (operação sem idempotency key do lado deles).
