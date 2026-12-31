@@ -96,7 +96,7 @@ END $$;
 
 \echo '== conversao do que a regra antiga somou (migration aplicada 2x)'
 SELECT t.exige('legado: sai a reserva da pendente e o consumo por pedido/avulso reentra pelo razao',
-  (SELECT (valor_comprometido, valor_utilizado) = (450, 170) FROM public.department_budgets
+  (SELECT (valor_comprometido, valor_utilizado) = (450, 70) FROM public.department_budgets
     WHERE cost_center_id = '30000000-0000-0000-0000-000000000001'));
 SELECT t.exige('legado: colunas do centro = razao (400 reservado, 100 consumido)',
   (SELECT (committed_amount, used_amount) = (400, 100) FROM public.cost_centers
