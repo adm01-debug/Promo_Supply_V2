@@ -58,7 +58,8 @@ export function SolicitarPagamentoDialog({ open, onOpenChange, pedido }: Props) 
   const [tipo, setTipo] = useState<TipoCompra>("fabricado");
   const [parcelas, setParcelas] = useState<ParcelaPedida[]>(PRESETS_PARCELAS.fabricado.parcelas);
   const [prioridade, setPrioridade] = useState<PrioridadePagamento>("diaria");
-  const [costCenterId, setCostCenterId] = useState<string>(SEM_VALOR);
+  // null = o comprador nao mexeu: vale o centro da solicitacao do pedido.
+  const [costCenterId, setCostCenterId] = useState<string | null>(null);
   const [forma, setForma] = useState<string>(SEM_VALOR);
   const [bancoPagador, setBancoPagador] = useState("");
 
@@ -67,7 +68,7 @@ export function SolicitarPagamentoDialog({ open, onOpenChange, pedido }: Props) 
       setTipo("fabricado");
       setParcelas(PRESETS_PARCELAS.fabricado.parcelas.map((p) => ({ ...p })));
       setPrioridade("diaria");
-      setCostCenterId(SEM_VALOR);
+      setCostCenterId(null);
       setForma(SEM_VALOR);
       setBancoPagador("");
     }
@@ -89,6 +90,21 @@ export function SolicitarPagamentoDialog({ open, onOpenChange, pedido }: Props) 
     staleTime: 300_000,
   });
 
+  const { data: centroDaSolicitacao } = useQuery({
+    queryKey: ["pedido-centro-custo", pedido.id],
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("pedidos")
+        .select("solicitacoes(cost_center_id)")
+        .eq("id", pedido.id)
+        .maybeSingle();
+      if (error) throw error;
+      return data?.solicitacoes?.cost_center_id ?? null;
+    },
+    enabled: open,
+  });
+  const centroEscolhido = costCenterId ?? centros.find((c) => c.id === centroDaSolicitacao)?.id ?? SEM_VALOR;
+
   const erro = useMemo(() => validarParcelas(parcelas), [parcelas]);
   const valores = useMemo(() => valoresDasParcelas(Number(pedido.valor_total) || 0, parcelas), [pedido.valor_total, parcelas]);
 
@@ -104,7 +120,7 @@ export function SolicitarPagamentoDialog({ open, onOpenChange, pedido }: Props) 
       pedidoId: pedido.id,
       parcelas,
       prioridade,
-      costCenterId: costCenterId === SEM_VALOR ? null : costCenterId,
+      costCenterId: centroEscolhido === SEM_VALOR ? null : centroEscolhido,
       formaPagamento: forma === SEM_VALOR ? null : (forma as FormaPagamento),
       bancoPagador,
     });
@@ -206,7 +222,7 @@ export function SolicitarPagamentoDialog({ open, onOpenChange, pedido }: Props) 
             </div>
             <div className="space-y-1">
               <Label htmlFor="rb008-cc">Centro de custo</Label>
-              <Select value={costCenterId} onValueChange={setCostCenterId} disabled={carregandoCentros}>
+              <Select value={centroEscolhido} onValueChange={setCostCenterId} disabled={carregandoCentros}>
                 <SelectTrigger id="rb008-cc" aria-label="Centro de custo">
                   <SelectValue placeholder={carregandoCentros ? "Carregando..." : undefined} />
                 </SelectTrigger>

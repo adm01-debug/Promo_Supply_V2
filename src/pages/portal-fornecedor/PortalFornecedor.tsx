@@ -4,7 +4,7 @@ import { formatDateBR, parseLocalDate } from "@/lib/dateUtils";
 import {
   Building2, Package, FileText, TrendingUp, Clock,
   CheckCircle, AlertTriangle, DollarSign, Eye, Search,
-  Star, Truck, BarChart3, ShieldCheck, Gavel, Loader2, Mail
+  Star, Truck, BarChart3, ShieldCheck, Gavel
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -18,30 +18,17 @@ import { PageHeader } from '@/components/ui/page-header';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/features/auth';
 import { cn, formatCurrency, formatDate } from '@/lib/utils';
-import { toast } from '@/lib/feedbackToast';
 import {
   usePortalFornecedorData,
   statusPedido,
   statusCotacao,
 } from './portalFornecedorData';
-
-// SEC-06 / etapa 039: o convite por magic link cadastrava o e-mail informado
-// como usuario do app (shouldCreateUser vem true por padrao no GoTrue) sem
-// papel em user_roles nem vinculo em user_tenants, e o gate de rota libera tudo
-// que nao exige papel. O papel de fornecedor ainda nao existe no enum app_role
-// do banco (producao: admin, coordinator, buyer, finance, viewer), entao nao ha
-// como provisionar o convidado: o botao fica desabilitado ate o provisionamento
-// controlado (scim-v2 / SSOConfig) definir papel e empresa. Ligar o convite e
-// trocar esta constante, depois do papel existir no banco.
-const CONVITE_FORNECEDOR_HABILITADO = false;
-const AVISO_CONVITE_INDISPONIVEL =
-  'Convite desabilitado: o acesso do fornecedor depende de papel e vinculo de empresa aprovados, e o papel de fornecedor ainda nao existe no banco. Fale com o administrador.';
+import { ConvitesDeSourcing } from './ConvitesDeSourcing';
 
 export default function PortalFornecedor() {
   const { user } = useAuth();
   const [selectedFornecedorId, setSelectedFornecedorId] = useState<string | null>(null);
   const [search, setSearch] = useState('');
-  const [sendingMagicLink, setSendingMagicLink] = useState(false);
 
   // First, load the list of fornecedores for selection
   const { data: fornecedoresList = [], isLoading: loadingList } = useQuery({
@@ -83,34 +70,6 @@ export default function PortalFornecedor() {
     const q = search.toLowerCase();
     return fornecedoresList.filter(f => f.razao_social.toLowerCase().includes(q) || (f.cnpj || '').includes(q));
   }, [fornecedoresList, search]);
-
-  // Sends a login link (OTP) to the supplier email so they can access the portal
-  const handleSendMagicLink = async () => {
-    if (!fornecedor?.email) {
-      toast.warning('Este fornecedor nao possui e-mail cadastrado. Adicione o e-mail antes de enviar o link.');
-      return;
-    }
-    setSendingMagicLink(true);
-    try {
-      const { error } = await supabase.auth.signInWithOtp({
-        email: fornecedor.email,
-        // SEC-06 / etapa 039: sem shouldCreateUser o GoTrue cadastra o e-mail
-        // informado como usuario do app, sem papel em user_roles nem vinculo em
-        // user_tenants, e o gate de rota libera tudo que nao exige papel.
-        options: { shouldCreateUser: false },
-      });
-      if (error) throw error;
-      toast.success('Link de acesso enviado por e-mail', {
-        description: `Enviado para ${fornecedor.email}`,
-      });
-    } catch (err) {
-      toast.error('Falha ao enviar o link de acesso', {
-        description: err instanceof Error ? err.message : 'Tente novamente',
-      });
-    } finally {
-      setSendingMagicLink(false);
-    }
-  };
 
   // If no supplier selected, show selector
   if (!selectedFornecedorId) {
@@ -416,32 +375,7 @@ export default function PortalFornecedor() {
               </TabsContent>
 
               <TabsContent value="sourcing">
-                <Card>
-                  <CardContent className="p-12 text-center text-muted-foreground">
-                    <Gavel className="w-12 h-12 mx-auto mb-3 opacity-30" />
-                    <h3 className="font-semibold text-lg text-foreground mb-1">Convites de Sourcing</h3>
-                    <p className="max-w-xs mx-auto">Visualize RFPs, RFQs e Leilões Reversos para os quais este fornecedor foi convidado.</p>
-                    <Button
-                      variant="outline"
-                      className="mt-4"
-                      onClick={() => void handleSendMagicLink()}
-                      disabled={sendingMagicLink || !CONVITE_FORNECEDOR_HABILITADO}
-                      title={AVISO_CONVITE_INDISPONIVEL}
-                    >
-                      {sendingMagicLink ? (
-                        <>
-                          <Loader2 className="w-4 h-4 animate-spin" />
-                          Enviando...
-                        </>
-                      ) : (
-                        <>
-                          <Mail className="w-4 h-4" />
-                          Ver via Magic Link
-                        </>
-                      )}
-                    </Button>
-                  </CardContent>
-                </Card>
+                <ConvitesDeSourcing fornecedorId={selectedFornecedorId} />
               </TabsContent>
             </Tabs>
           </>
