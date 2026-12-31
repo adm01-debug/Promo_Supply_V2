@@ -634,6 +634,31 @@ DROP TRIGGER IF EXISTS trg_update_budget_on_solicitacao ON public.solicitacoes;
 DROP TRIGGER IF EXISTS trg_pedido_budget_sync ON public.pedidos;
 DROP TRIGGER IF EXISTS sync_budget_payment_trigger ON public.pagamentos;
 
+-- As 3 funcoes da regra antiga continuam existindo com o mesmo nome e assinatura,
+-- mas de corpo vazio: nenhum gatilho as chama (foram trocadas pelos trg_orcamento_*)
+-- e, se alguma rotina de outro sistema chamar por engano, nao soma nada em dobro.
+-- Nao sao apagadas: apagar funcao e irreversivel e quebra quem ainda aponta para ela.
+CREATE OR REPLACE FUNCTION public.update_budget_on_solicitacao_change()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $noop$
+BEGIN
+  RETURN COALESCE(NEW, OLD);
+END
+$noop$;
+
+CREATE OR REPLACE FUNCTION public.handle_pedido_budget_realization()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $noop$
+BEGIN
+  RETURN COALESCE(NEW, OLD);
+END
+$noop$;
+
+CREATE OR REPLACE FUNCTION public.sync_budget_on_payment()
+RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $noop$
+BEGIN
+  RETURN COALESCE(NEW, OLD);
+END
+$noop$;
+
 -- 8. ACL, inventario SECURITY DEFINER e prova ---------------------------------
 REVOKE ALL ON FUNCTION
   public.orcamento_sincronizar(text, uuid),
@@ -680,12 +705,21 @@ BEGIN
     RAISE EXCEPTION 'orcamento: gatilho ausente: %', v_faltando;
   END IF;
 
+  -- A regra antiga nao pode estar ATIVA: nenhum gatilho das 3 antigas pode existir
+  -- (aqui estava a dupla contagem) e nenhuma das 3 pode ter corpo que altera saldo.
   IF EXISTS (SELECT 1 FROM pg_trigger
-              WHERE tgname IN ('trg_update_budget_on_solicitacao', 'trg_pedido_budget_sync', 'trg_sync_budget_payment'))
-     OR to_regprocedure('public.update_budget_on_solicitacao_change()') IS NOT NULL
-     OR to_regprocedure('public.handle_pedido_budget_realization()') IS NOT NULL
-     OR to_regprocedure('public.sync_budget_on_payment()') IS NOT NULL THEN
-    RAISE EXCEPTION 'orcamento: a regra antiga ainda esta no banco (contaria em dobro)';
+              WHERE tgname IN ('trg_update_budget_on_solicitacao', 'trg_pedido_budget_sync',
+                               'trg_sync_budget_payment', 'sync_budget_payment_trigger')) THEN
+    RAISE EXCEPTION 'orcamento: ainda ha gatilho da regra antiga (contaria em dobro)';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_proc p
+              WHERE p.pronamespace = 'public'::regnamespace
+                AND p.proname IN ('update_budget_on_solicitacao_change',
+                                  'handle_pedido_budget_realization',
+                                  'sync_budget_on_payment')
+                AND p.prosrc !~ 'RETURN COALESCE\(NEW, OLD\)') THEN
+    RAISE EXCEPTION 'orcamento: funcao da regra antiga ainda mexe no saldo (contaria em dobro)';
   END IF;
 
   IF has_function_privilege('authenticated', 'public.orcamento_sincronizar(text,uuid)', 'EXECUTE') THEN

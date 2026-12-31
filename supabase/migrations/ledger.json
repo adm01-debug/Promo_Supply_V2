@@ -2946,7 +2946,7 @@
     {
       "arquivo": "20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
       "aplicada_em": null,
-      "sha256": "cd232ac6af15efc54d9d09c7bf66af6f0f0872caf3f4cad24591e8cb88f2ccc1"
+      "sha256": "0b497737a58479e1c02c497ce0247353c04be03d9b7d90c40ba5921fba31ddf4"
     },
     {
       "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",
