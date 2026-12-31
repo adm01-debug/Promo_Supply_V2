@@ -1562,6 +1562,21 @@
         "manual"
       ],
       "reason": "Conferencia de perda de trabalho guardado nas tags arquivo/*: compara cada arquivo da ref contra a main e separa presente, removido de proposito e a resgatar. Rodado sob demanda ao auditar refs de backup; nunca apaga nada e sai com exit 0. O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "varrer-orfaos",
+      "kind": "legacy",
+      "files": [
+        "scripts/varrer-orfaos.cjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/varrer-orfaos.cjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Varredura de arquivos de src/ sem importador, pelo grafo real de imports (typescript.preProcessFile). Prova mecanica repetivel para nao confundir trabalho parcial de outro agente com codigo morto. Sob demanda; nunca apaga nada e sai com exit 0."
     }
   ],
   "ci": [
