@@ -46,7 +46,7 @@ vi.mock('@/integrations/supabase/client', () => {
   return { supabase: { from } };
 });
 
-import { decidirSolicitacao } from '../decidirSolicitacao';
+import { decidirSolicitacao, MENSAGEM_AUTOAPROVACAO } from '../decidirSolicitacao';
 
 const ctx = (extra: Record<string, unknown> = {}) => ({
   solicitacaoId: 'sol-1',
@@ -117,6 +117,16 @@ describe('decidirSolicitacao (QA J3-24)', () => {
     h.erroNoUpdate = { message: 'permission denied', code: '42501' };
 
     expect(await decidirSolicitacao(ctx())).toEqual({ situacao: 'sem_permissao' });
+  });
+
+  it('autoaprovacao recusada pelo banco diz o motivo e nao grava trilha', async () => {
+    h.erroNoUpdate = {
+      message: 'autoaprovacao: quem criou a solicitação não pode aprová-la nem rejeitá-la',
+      code: '42501',
+    };
+
+    expect(await decidirSolicitacao(ctx())).toEqual({ situacao: 'erro', mensagem: MENSAGEM_AUTOAPROVACAO });
+    expect(h.trilhas).toHaveLength(0);
   });
 
   // Fluxo escalado continua ESPERANDO decisao: o escalonamento cria uma etapa

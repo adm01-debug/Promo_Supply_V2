@@ -5185,7 +5185,6 @@ export type Database = {
       pedidos: {
         Row: {
           aprovador_id: string | null
-          arquivado_em: string | null
           codigo_rastreamento: string | null
           coleta_autorizada_em: string | null
           coleta_autorizada_por: string | null
@@ -5223,7 +5222,6 @@ export type Database = {
         ComputedFields: never
         Insert: {
           aprovador_id?: string | null
-          arquivado_em?: string | null
           codigo_rastreamento?: string | null
           coleta_autorizada_em?: string | null
           coleta_autorizada_por?: string | null
@@ -5260,7 +5258,6 @@ export type Database = {
         }
         Update: {
           aprovador_id?: string | null
-          arquivado_em?: string | null
           codigo_rastreamento?: string | null
           coleta_autorizada_em?: string | null
           coleta_autorizada_por?: string | null
@@ -5350,6 +5347,87 @@ export type Database = {
             columns: ["tenant_id"]
             isOneToOne: false
             referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pedidos_de_cotacao: {
+        Row: {
+          cotacao_id: string | null
+          criado_em: string
+          descricao: string
+          foto_ref: string | null
+          gifts_item_id: string
+          gifts_orcamento_id: string
+          gravacao: Json | null
+          id: string
+          motivo: string | null
+          observacao: string | null
+          orcamento_numero: string
+          quantidade: number
+          responder_ate: string | null
+          respondido_em: string | null
+          respondido_por: string | null
+          resposta: Json | null
+          revisao: number
+          singu_fornecedor_sugerido_id: string | null
+          status: string
+          tenant_id: string
+          vendedor_dp_colaborador_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          cotacao_id?: string | null
+          criado_em?: string
+          descricao: string
+          foto_ref?: string | null
+          gifts_item_id: string
+          gifts_orcamento_id: string
+          gravacao?: Json | null
+          id?: string
+          motivo?: string | null
+          observacao?: string | null
+          orcamento_numero: string
+          quantidade: number
+          responder_ate?: string | null
+          respondido_em?: string | null
+          respondido_por?: string | null
+          resposta?: Json | null
+          revisao: number
+          singu_fornecedor_sugerido_id?: string | null
+          status?: string
+          tenant_id: string
+          vendedor_dp_colaborador_id?: string | null
+        }
+        Update: {
+          cotacao_id?: string | null
+          criado_em?: string
+          descricao?: string
+          foto_ref?: string | null
+          gifts_item_id?: string
+          gifts_orcamento_id?: string
+          gravacao?: Json | null
+          id?: string
+          motivo?: string | null
+          observacao?: string | null
+          orcamento_numero?: string
+          quantidade?: number
+          responder_ate?: string | null
+          respondido_em?: string | null
+          respondido_por?: string | null
+          resposta?: Json | null
+          revisao?: number
+          singu_fornecedor_sugerido_id?: string | null
+          status?: string
+          tenant_id?: string
+          vendedor_dp_colaborador_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pedidos_de_cotacao_cotacao_id_fkey"
+            columns: ["cotacao_id"]
+            isOneToOne: false
+            referencedRelation: "cotacoes"
             referencedColumns: ["id"]
           },
         ]
@@ -6935,11 +7013,43 @@ export type Database = {
           },
         ]
       }
+      sla_config: {
+        Row: {
+          created_at: string
+          critical_days: number
+          tenant_id: string
+          updated_at: string
+          warning_days: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          critical_days?: number
+          tenant_id: string
+          updated_at?: string
+          warning_days?: number
+        }
+        Update: {
+          created_at?: string
+          critical_days?: number
+          tenant_id?: string
+          updated_at?: string
+          warning_days?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "sla_config_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: true
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       solicitacoes: {
         Row: {
           anexos: Json | null
           aprovador_id: string | null
-          arquivado_em: string | null
           categoria_id: string | null
           centro_custo: string | null
           champions_item_id: string | null
@@ -6988,7 +7098,6 @@ export type Database = {
         Insert: {
           anexos?: Json | null
           aprovador_id?: string | null
-          arquivado_em?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
           champions_item_id?: string | null
@@ -7036,7 +7145,6 @@ export type Database = {
         Update: {
           anexos?: Json | null
           aprovador_id?: string | null
-          arquivado_em?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
           champions_item_id?: string | null
@@ -11737,6 +11845,16 @@ export type Database = {
         Args: { p_pedido_id: string }
         Returns: number
       }
+      pedido_de_cotacao_fechar_tarefa: {
+        Args: {
+          p: Omit<
+            Database["public"]["Tables"]["pedidos_de_cotacao"]["Row"],
+            Database["public"]["Tables"]["pedidos_de_cotacao"]["ComputedFields"]
+          >
+          p_desfecho: string
+        }
+        Returns: undefined
+      }
       perfil_no_meu_grupo: {
         Args: { _org_id: string; _tenant_id: string }
         Returns: boolean
@@ -11798,6 +11916,26 @@ export type Database = {
           p_valor_total?: number
         }
         Returns: string
+      }
+      registrar_cotacao_cancelada: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+        }
+        Returns: Json
+      }
+      registrar_cotacao_solicitada: {
+        Args: {
+          p_dados: Json
+          p_evento_id: string
+          p_ids: Json
+          p_ocorrido_em: string
+          p_origem: string
+        }
+        Returns: Json
       }
       registrar_falha_arquivo_comprovante: {
         Args: { p_comprovante_id: string; p_erro: string }
@@ -11886,10 +12024,19 @@ export type Database = {
         Args: Record<PropertyKey, never>
         Returns: number
       }
+      responder_pedido_de_cotacao: {
+        Args: { p_pedido_id: string; p_resposta: Json }
+        Returns: Json
+      }
       run_all_health_scans: {
         Args: Record<PropertyKey, never>
         Returns: string
       }
+      saldo_do_fabricado_atualizar: {
+        Args: { p_aprovar: boolean; p_pedido_id: string }
+        Returns: number
+      }
+      saldo_retido_por: { Args: { p_pedido_id: string }; Returns: string }
       scan_autovacuum_starvation: {
         Args: {
           crit_dead_pct?: number
@@ -12535,6 +12682,15 @@ export type Database = {
       tarefas_varrer_atrasos: { Args: { p_agora?: string }; Returns: number }
       tarefas_varrer_prazos: { Args: { p_agora?: string }; Returns: number }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
+      triagem_somada: {
+        Args: { p_pedido_id: string }
+        Returns: {
+          aprovada: number
+          avisos: number
+          repetida: boolean
+          teve_reprovada: boolean
+        }[]
+      }
       upsert_cron_heartbeat: {
         Args: { p_error?: string; p_job_name: string; p_status: string }
         Returns: undefined
