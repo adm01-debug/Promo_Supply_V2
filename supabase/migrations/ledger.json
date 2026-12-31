@@ -2940,7 +2940,7 @@
     },
     {
       "arquivo": "20270111100000_cron_repara_comando_estatico.sql",
-      "sha256": "463a0a3373f6db72e7d16817343b34789124cbe98aa9c67eb96382421e03d893"
+      "sha256": "ab300f8e587687e01e7130911c5e1ac1c1de687aa50973b57eeb83ba3fbaf893"
     },
     {
       "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",

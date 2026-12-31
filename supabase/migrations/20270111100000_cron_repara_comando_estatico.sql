@@ -40,10 +40,13 @@ BEGIN
     RETURN;
   END IF;
 
-  SELECT command INTO v_antigo_169 FROM cron.job WHERE jobid = 169;
+  -- Por NOME, nunca por jobid: cron.schedule gera id novo e o 169 fixo
+  -- duplicava o job a cada execucao (o id antigo deixava de existir).
+  SELECT command INTO v_antigo_169 FROM cron.job
+   WHERE jobname = 'sincronizar-fornecedores-singu' ORDER BY jobid LIMIT 1;
 
-  PERFORM cron.unschedule(169)
-   WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobid = 169);
+  PERFORM cron.unschedule(jobid) FROM cron.job
+   WHERE jobname = 'sincronizar-fornecedores-singu';
 
   PERFORM cron.schedule(
     'sincronizar-fornecedores-singu',
@@ -58,10 +61,11 @@ BEGIN
     RETURN;
   END IF;
 
-  SELECT command INTO v_antigo_170 FROM cron.job WHERE jobid = 170;
+  SELECT command INTO v_antigo_170 FROM cron.job
+   WHERE jobname = 'sincronizar-produtos-gifts' ORDER BY jobid LIMIT 1;
 
-  PERFORM cron.unschedule(170)
-   WHERE EXISTS (SELECT 1 FROM cron.job WHERE jobid = 170);
+  PERFORM cron.unschedule(jobid) FROM cron.job
+   WHERE jobname = 'sincronizar-produtos-gifts';
 
   PERFORM cron.schedule(
     'sincronizar-produtos-gifts',
@@ -75,4 +79,4 @@ $do$;
 
 -- Verificacao (deve devolver 2 linhas, ambas `active`, comando SEM uuid literal):
 --   SELECT jobid, jobname, schedule, active, command FROM cron.job
---    WHERE jobid IN (169, 170);
+--    WHERE jobname IN ('sincronizar-fornecedores-singu', 'sincronizar-produtos-gifts');
