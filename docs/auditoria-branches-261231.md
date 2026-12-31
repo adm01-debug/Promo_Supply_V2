@@ -216,11 +216,17 @@ Pergunta: o que foi descartado (81 branches excluídas e 7 PRs repetidas fechada
 
 | O que sumiu | Entregue em | Apagado por | Situação |
 |---|---|---|---|
-| Cartões do topo de Solicitações com o total do banco (E051) | #1440 `345416db` | #1449 `707835a7` | falta: hoje somam só a página carregada. `Solicitacoes.tsx` também é alterado pela #1564 aberta |
-| Abertura, itens e aprovações no histórico do pedido | #789 `ef612b53` | #819 `eeb20ff5` | falta: a aba lê só `audit_logs`, que não tem nenhum registro de pedido. `PedidoDetailsDialog.tsx` também é alterado por #1532, #1533, #1534, #1558 e #1568 abertas |
+| Cartões do topo de Solicitações com o total do banco (E051) | #1440 `345416db` | #1449 `707835a7` | falta na `main`; pronta em `claude/fix-e051-indicadores-total-real-261231-1550` (`e8ef1c34`), sem PR porque a #1564 aberta altera `Solicitacoes.tsx` |
+| Abertura, itens e aprovações no histórico do pedido | #789 `ef612b53` | #819 `eeb20ff5` | falta na `main`; pronta em `claude/fix-historico-do-pedido-261231-1550` (`77728c2f`), sem PR porque #1532, #1533, #1534, #1558 e #1568 abertas alteram `PedidoDetailsDialog.tsx` |
 | Mês clicado no gráfico do histórico | #790 `9d094671` | #819 | voltou na #857 |
 | Aviso de que a assinatura não era gravada | `1bf5c1b1` | #819 | resolvido na #901: a assinatura passou a ser gravada |
 | Aviso de que o ERP não sincronizava | #654 `d391dd76` | #819 | resolvido: a tela descreve o comportamento atual (#1488) |
+
+As duas branches prontas foram testadas e não criam conflito novo com essas PRs. Não apagar.
+
+**Banco.** As 218 funções com mais de uma versão nas migrations foram comparadas por script. Em dez uma versão desfez outra; nove foram troca intencional (corpo relido em produção ou motivo escrito na migration). Uma foi perda: a subida do kit (`20270110100000`) tirou `tarefas-varrer-prazos` de `promo_tarefas_agenda_saude`, e o robô ficou sem vigilância. Correção em `20270113100000`.
+
+**Remoções.** Nenhuma rota sumiu desde 15/11. Os 19 arquivos removidos de `src/` e das edges saíram em commits cujo título diz a remoção ou a troca.
 
 **Entregue pela metade.** `src/pages/cotacao/PedidosDoOrcamento.tsx` está na `main`, com teste, mas nenhuma tela o usa. A ligação em `CotacoesComerciais.tsx` está na #1526, aberta.
 

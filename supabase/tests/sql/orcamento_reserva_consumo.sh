@@ -4,6 +4,8 @@ AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAIZ="$(cd "$AQUI/../../.." && pwd)"
 MIG="$RAIZ/supabase/migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql"
 VOLTA="$RAIZ/supabase/rollbacks/20270111110000_revert_orcamento_reserva_na_aprovacao.sql"
+MIG_CE="$RAIZ/supabase/migrations/20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql"
+VOLTA_CE="$RAIZ/supabase/rollbacks/20270113090000_revert_orcamento_devolve_sobra_da_compra_encerrada.sql"
 if [ -z "${PGBIN:-}" ]; then
   for d in $(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -rV); do
     [ -x "$d/initdb" ] && { PGBIN="$d"; break; }
@@ -30,6 +32,18 @@ echo "--- reaplicando (idempotencia)"
 psql_ -f "$MIG"
 echo "--- testes"
 psql_ -o /dev/null -f "$AQUI/orcamento_reserva_consumo.test.sql"
+
+echo "--- compra encerrada devolve a sobra (20270113090000)"
+# as colunas do encerramento entraram em producao depois da foto do stub (20270111180000)
+psql_ -c "ALTER TABLE public.pedidos ADD COLUMN IF NOT EXISTS valor_devido numeric"
+CORPO="SELECT md5(pg_get_functiondef('public.orcamento_sincronizar(text,uuid)'::regprocedure))"
+ANTES_CE="$(psql_ -At -c "$CORPO")"
+psql_ -f "$MIG_CE"
+psql_ -f "$MIG_CE"
+psql_ -o /dev/null -f "$AQUI/orcamento_compra_encerrada.test.sql"
+psql_ -f "$VOLTA_CE"
+[ "$(psql_ -At -c "$CORPO")" = "$ANTES_CE" ] || { echo "FALHOU: o desfazer da compra encerrada nao devolveu o corpo"; exit 1; }
+psql_ -f "$MIG_CE"
 
 echo "--- duas aprovacoes ao mesmo tempo, saldo para uma so"
 psql_ -o /dev/null <<'SQL'
