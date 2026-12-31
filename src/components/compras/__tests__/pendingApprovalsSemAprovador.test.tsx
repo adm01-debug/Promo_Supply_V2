@@ -93,7 +93,7 @@ describe("PendingApprovalsList - workflow sem aprovador (critico #2)", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /Reprocessar/i }));
 
-    await waitFor(() => expect(reprocessarSemAprovador).toHaveBeenCalledWith("org-1", "org-1"));
+    await waitFor(() => expect(reprocessarSemAprovador).toHaveBeenCalled());
     await waitFor(() => expect(fetchPendingWorkflows).toHaveBeenCalled());
   });
 });

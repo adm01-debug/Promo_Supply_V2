@@ -6,10 +6,13 @@ export interface ApprovalRule {
   valor_max: number;
   categoria_id?: string;
   cost_center_id?: string;
-  aprovadores: Array<{ user_id: string; ordem: number; nome?: string }>;
+  /** `papel` diz quem decide; `user_id` e a pessoa interina, enquanto ninguem tem o papel. */
+  aprovadores: Array<{ user_id: string; ordem: number; nome?: string; papel?: string }>;
   tempo_limite_horas: number;
   escalacao_automatica: boolean;
   escalacao_para?: string;
+  /** Papel para quem a etapa sobe quando o prazo vence. */
+  escalacao_papel?: string | null;
   niveis_aprovacao: number;
   requer_unanimidade: boolean;
   ativo: boolean;

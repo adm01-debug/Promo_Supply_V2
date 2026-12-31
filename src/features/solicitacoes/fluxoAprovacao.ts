@@ -18,6 +18,8 @@ export interface WorkflowAprovacaoRow {
 export interface EtapaAprovacaoRow {
   workflow_id: string;
   etapa: number;
+  /** Papel que decide a etapa; vazio no fluxo antigo, em que a etapa é de uma pessoa. */
+  papel?: string | null;
   aprovador_id?: string | null;
   aprovador_efetivo_id?: string | null;
   status?: string | null;
@@ -66,6 +68,7 @@ const ROTULOS_ACAO: Record<string, string> = {
   rejected: 'Etapa rejeitada',
   escalated: 'Escalado',
   delegation: 'Delegado',
+  reminder_sent: 'Lembrete de prazo',
   cancelled: 'Fluxo cancelado',
 };
 
@@ -75,6 +78,17 @@ export const nomeDaPessoaDoQuadro = (row: PessoaDoQuadro | undefined, fallback =
   const nome = (row?.full_name ?? '').trim() || (row?.display_name ?? '').trim() || (row?.email ?? '').trim();
   return nome || fallback;
 };
+
+export const PAPEIS_DA_ALCADA = {
+  coordinator: 'Coordenador de Compras',
+  diretor: 'Diretor',
+  diretora_financeira: 'Diretora Financeira',
+} as const;
+
+export type PapelDaAlcada = keyof typeof PAPEIS_DA_ALCADA;
+
+export const rotuloDoPapel = (papel: string | null | undefined): string | null =>
+  PAPEIS_DA_ALCADA[papel as PapelDaAlcada] ?? null;
 
 export const statusDaEtapa = (row: EtapaAprovacaoRow, etapaAtual: number): StatusEtapaAprovacao => {
   const status = (row.status ?? '').trim().toLowerCase();
@@ -119,10 +133,12 @@ export function montarPainelAprovacao(
       totalEtapas: Number(workflow.total_etapas ?? doWorkflow.length) || doWorkflow.length,
       etapas: doWorkflow.map((etapa) => {
         const responsavelId = (etapa.aprovador_efetivo_id ?? etapa.aprovador_id ?? '').trim();
+        const nome = nomePorId.get(responsavelId) ?? 'Aprovador';
+        const papel = rotuloDoPapel(etapa.papel);
         return {
           ordem: etapa.etapa,
           status: statusDaEtapa(etapa, etapaAtual),
-          responsavel: nomePorId.get(responsavelId) ?? 'Aprovador',
+          responsavel: papel ? `${papel}: ${nome}` : nome,
           decididoEm: etapa.decidido_em ?? null,
           comentario: (etapa.comentario ?? '').trim() || null,
         };

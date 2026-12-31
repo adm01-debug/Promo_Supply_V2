@@ -11,7 +11,6 @@ import { cn } from "@/lib/utils";
 import { useApprovalWorkflow, ApprovalRule, ApprovalDelegation } from "@/hooks/useApprovalWorkflow";
 import { useCallbackSemAlcada } from "@/hooks/useAlcadaSemRegra";
 import { useAuth } from "@/features/auth";
-import { resolverTenantId } from "@/lib/tenant";
 import { toast } from "@/lib/feedbackToast";
 import { ApprovalRuleModal } from "./approval/ApprovalRuleModal";
 import { ApprovalDelegationModal } from "./approval/ApprovalDelegationModal";
@@ -23,7 +22,7 @@ export const DynamicApprovalMatrix = () => {
   const { rules, delegations, loading, saveRule, deleteRule, saveDelegation, deleteDelegation } = useApprovalWorkflow();
   // Solicitacoes que entraram na fila de aprovacao sem regra (regra criada depois,
   // ou regra gravada por SQL sem `user_id`) ficam sem etapa e ninguem aprova.
-  const { organizationId, tenantId } = useAuth();
+  const { organizationId } = useAuth();
   const { reprocessarSemAprovador } = useCallbackSemAlcada();
   const [reprocessando, setReprocessando] = useState(false);
   const [editingRule, setEditingRule] = useState<Partial<ApprovalRule> | null>(null);
@@ -111,7 +110,7 @@ export const DynamicApprovalMatrix = () => {
               if (!organizationId) return;
               setReprocessando(true);
               try {
-                const criadas = await reprocessarSemAprovador(organizationId, resolverTenantId(tenantId, organizationId));
+                const criadas = await reprocessarSemAprovador();
                 toast.success(criadas > 0
                   ? `${criadas} solicitacao(oes) agora tem aprovador designado`
                   : 'Nenhuma solicitacao sem aprovador');
