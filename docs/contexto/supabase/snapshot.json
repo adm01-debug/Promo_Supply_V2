@@ -371,9 +371,9 @@
         "name": "check-approval-escalations",
         "slug": "check-approval-escalations",
         "status": "ACTIVE",
-        "updated_at": 1798383608111,
+        "updated_at": 1798677952324,
         "verify_jwt": true,
-        "version": 79
+        "version": 80
       },
       {
         "created_at": 1785935872814,
@@ -485,15 +485,15 @@
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798674982628,
+        "updated_at": 1798677885583,
         "verify_jwt": false,
-        "version": 95
+        "version": 96
       },
       {
         "created_at": 1785935927495,

@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 01:13 UTC
+
+- **edge functions** alterado (2): `check-approval-escalations`, `eventos-inbox`
+
 ## 2026-12-31 00:29 UTC
 
 - **colunas** adicionado (21): `public.pedidos_de_cotacao.cotacao_id`, `public.pedidos_de_cotacao.criado_em`, `public.pedidos_de_cotacao.descricao`, `public.pedidos_de_cotacao.foto_ref`, `public.pedidos_de_cotacao.gifts_item_id`, `public.pedidos_de_cotacao.gifts_orcamento_id`, `public.pedidos_de_cotacao.gravacao`, `public.pedidos_de_cotacao.id`, `public.pedidos_de_cotacao.motivo`, `public.pedidos_de_cotacao.observacao`, `public.pedidos_de_cotacao.orcamento_numero`, `public.pedidos_de_cotacao.quantidade`, `public.pedidos_de_cotacao.responder_ate`, `public.pedidos_de_cotacao.respondido_em`, `public.pedidos_de_cotacao.respondido_por`, `public.pedidos_de_cotacao.resposta`, `public.pedidos_de_cotacao.revisao`, `public.pedidos_de_cotacao.singu_fornecedor_sugerido_id`, `public.pedidos_de_cotacao.status`, `public.pedidos_de_cotacao.tenant_id`, `public.pedidos_de_cotacao.vendedor_dp_colaborador_id`
