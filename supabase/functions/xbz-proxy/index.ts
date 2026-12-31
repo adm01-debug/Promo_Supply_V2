@@ -26,6 +26,14 @@ import {
 import { encryptSecret } from "../_shared/xbz_crypto.ts";
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import { mascararPortador, montarPortador } from "../_shared/xbz_portador.ts";
+import { recusaDaChave } from "../_shared/xbz_travas.ts";
+import {
+  algumPedidoGerado,
+  bloqueioGerarPedidos,
+  DEDUP_INCERTO_SEGUNDOS,
+  itemConfirmado,
+  listaDoCarrinho,
+} from "../_shared/xbz_carrinho.ts";
 import { ehErroDeContrato, erroCorpoNaoEJson, respostaDeContrato } from "../_shared/contrato_erro.ts";
 import { headersDeContrato, validarContratoVersionado } from "../_shared/contrato_versao.ts";
 import { XbzProxyContratoVersionado } from "../_shared/contracts.ts";
@@ -96,16 +104,6 @@ const DEFAULT_LIMIT = { maxRequests: 60, windowSeconds: 60 };
 
 /** Janela de deduplicação para geração de pedidos (double-submit / retry). */
 const GERAR_PEDIDOS_DEDUP_SECONDS = 30;
-
-/**
- * Chave geral da escrita de pedido na XBZ. `GerarPedidos` e compra de verdade no
- * fornecedor: fica **desligada por padrao** e so liga quando o dono marcar a
- * data de uso (valor exato `habilitado` em `XBZ_GERAR_PEDIDOS`). Qualquer outro
- * valor, inclusive vazio, mantem desligado.
- */
-function gerarPedidosLiberado(): boolean {
-  return (Deno.env.get("XBZ_GERAR_PEDIDOS") ?? "").trim().toLowerCase() === "habilitado";
-}
 
 /**
  * Compra so vai ao fornecedor com aprovacao de alcada registrada. A verdade e a
@@ -324,7 +322,9 @@ async function handleAction(
   if (cartReads[action]) {
     requireRole(caller, READ_ROLES);
     if (action.startsWith("carrinho")) requirePortalPermission(creds, "WebCarrinhoVisualizar");
-    return ok(await xbzCarrinhoGet(cartReads[action], portal), requestId, cors);
+    const result = await xbzCarrinhoGet(cartReads[action], portal);
+    if (action === "carrinhoListar") result.data = listaDoCarrinho(result.data);
+    return ok(result, requestId, cors);
   }
 
   // --- Escritas ---
@@ -349,7 +349,12 @@ async function handleAction(
         result = await xbzCarrinhoWrite("CarrinhoItemLancar", "POST", portal, {
           ProdutoId: produtoId,
           Quantidade: quantidade,
+          // Entra sem marca de envio: `GerarPedidos` só emite item marcado.
+          GerarPedido: 0,
         });
+        if (!itemConfirmado(result.data)) {
+          throw new XbzError(502, "A XBZ não confirmou o item. Confira o carrinho antes de repetir.");
+        }
         break;
       }
       case "itemAlterar":
@@ -369,18 +374,27 @@ async function handleAction(
         break;
       }
       case "cancelarPedido": {
+        // Compra de verdade / irreversivel no fornecedor: mesma chave geral do gerarPedidos.
+        const recusa = recusaDaChave(action, Deno.env);
+        if (recusa) throw new XbzError(403, recusa);
         const numero = String(body.numeroPedido ?? "").trim().slice(0, 30);
         if (!numero) throw new XbzError(400, "numeroPedido é obrigatório");
         result = await xbzCancelarPedido(portal, numero);
         break;
       }
       case "portadorAutorizar": {
+        // Compra de verdade / irreversivel no fornecedor: mesma chave geral do gerarPedidos.
+        const recusa = recusaDaChave(action, Deno.env);
+        if (recusa) throw new XbzError(403, recusa);
         const montado = montarPortador(body);
         if (!montado.ok) throw new XbzError(400, montado.erro);
         result = await xbzPortadorAutorizar(portal, montado.portador);
         break;
       }
       case "portadorRevogar": {
+        // Compra de verdade / irreversivel no fornecedor: mesma chave geral do gerarPedidos.
+        const recusa = recusaDaChave(action, Deno.env);
+        if (recusa) throw new XbzError(403, recusa);
         result = await xbzPortadorRevogar(portal);
         break;
       }
@@ -389,14 +403,10 @@ async function handleAction(
         if (body.confirm !== true) {
           throw new XbzError(400, "Confirmação explícita obrigatória para gerar pedidos na XBZ");
         }
-        // Chave geral: compra de verdade no fornecedor so sai com o dono ligando.
-        if (!gerarPedidosLiberado()) {
-          throw new XbzError(
-            403,
-            "Gerar pedidos na XBZ esta desligado. O dono habilita na data de uso (chave geral XBZ_GERAR_PEDIDOS).",
-          );
-        }
-        // Alçada: com a compra identificada, o pedido so sai com aprovacao registrada.
+        // Compra de verdade / irreversivel no fornecedor: mesma chave geral do gerarPedidos.
+        const recusa = recusaDaChave(action, Deno.env);
+        if (recusa) throw new XbzError(403, recusa);
+        // Al?ada: com a compra identificada, o pedido so sai com aprovacao registrada.
         // Sem `solicitacaoId` a tela do catalogo nao tem como conferir; a chave geral
         // acima continua sendo a trava obrigatoria para qualquer pedido.
         const solicitacaoId = String(body.solicitacaoId ?? "").trim();
@@ -408,22 +418,22 @@ async function handleAction(
         }
         // Deduplicação: evita que double-click / retry de rede gere o pedido
         // duas vezes na XBZ (operação sem idempotency key do lado deles).
-        const since = new Date(Date.now() - GERAR_PEDIDOS_DEDUP_SECONDS * 1000).toISOString();
+        const since = new Date(Date.now() - DEDUP_INCERTO_SEGUNDOS * 1000).toISOString();
         const { data: recent } = await admin
           .from("xbz_carrinho_log")
-          .select("id")
+          .select("success, response_status, created_at")
           .eq("tenant_id", caller.tenantId)
           .eq("action", "gerarPedidos")
-          .eq("success", true)
-          .gte("created_at", since)
-          .limit(1);
-        if (recent && recent.length > 0) {
+          .gte("created_at", since);
+        const bloqueio = bloqueioGerarPedidos(recent ?? [], Date.now());
+        if (bloqueio) throw new XbzError(409, bloqueio);
+        result = await xbzCarrinhoWrite("GerarPedidos", "PUT", portal);
+        if (!algumPedidoGerado(result.data)) {
           throw new XbzError(
-            409,
-            "Um pedido já foi gerado há poucos segundos. Confira a aba Pedidos antes de tentar novamente.",
+            502,
+            "A XBZ não confirmou nenhum pedido gerado. Confira a aba Pedidos e o carrinho antes de repetir.",
           );
         }
-        result = await xbzCarrinhoWrite("GerarPedidos", "PUT", portal);
         break;
       }
 
