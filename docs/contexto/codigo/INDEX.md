@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `8131c0f9ebb2aa2d0f1a6105dca8763d332af9db` (2026-12-31T02:14:58-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dcd0ed262b2d3e052b332f24e03d1fc0c5afa5a8` (2026-12-31T03:34:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -373,7 +373,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/migrations/ledger.json (43)
 - src/integrations/supabase/types.ts (19)
-- docs/pendencias/_indice.md (17)
+- docs/pendencias/_indice.md (16)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - package-lock.json (11)
@@ -463,6 +463,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `dcd0ed2` fix(rollbacks): 18 desfazers abrem transacao para a recusa parar de verdade (#1594)
 - 2026-12-31 `8131c0f` docs(garimpo): prova dos 256 apagados por simbolo vivo, nao por texto de commit (#1593)
 - 2026-12-31 `966494b` refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)
 - 2026-12-30 `6d42cfc` chore(db): sincronizar types.ts com o banco [auto] (#1544)
@@ -477,7 +478,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `176c430` chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)
 - 2026-12-30 `45d95e3` chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)
 - 2026-12-30 `e7c7325` test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)
-- 2026-12-30 `481458e` test: prova E384 do fluxo solicitacao -> aprovacao -> compra em banco descartavel (#1563)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
