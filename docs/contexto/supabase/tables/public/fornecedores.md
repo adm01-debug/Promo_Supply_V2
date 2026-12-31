@@ -85,6 +85,7 @@
 | public.fornecedor_categorias | fornecedor_categorias_fornecedor_id_fkey | fornecedor_id | CASCADE |
 | public.fornecedor_homologacao | fornecedor_homologacao_fornecedor_id_fkey | fornecedor_id | CASCADE |
 | public.fornecedor_homologacao_checklist | fornecedor_homologacao_checklist_fornecedor_id_fkey | fornecedor_id | CASCADE |
+| public.fornecedor_usuarios | fornecedor_usuarios_fornecedor_id_fkey | fornecedor_id | CASCADE |
 | public.licitacao_lances | licitacao_lances_fornecedor_id_fkey | fornecedor_id | CASCADE |
 | public.licitacao_propostas | licitacao_propostas_fornecedor_id_fkey | fornecedor_id | RESTRICT |
 | public.licitacoes | licitacoes_fornecedor_vencedor_id_fkey | fornecedor_vencedor_id | RESTRICT |

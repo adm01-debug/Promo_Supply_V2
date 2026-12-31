@@ -129,6 +129,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.fornecedor_homologacao | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.fornecedor_homologacao_checklist | authenticated | DELETE, INSERT, SELECT, UPDATE |
 | public.fornecedor_homologacao_checklist | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.fornecedor_usuarios | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.fornecedores | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE |
 | public.fornecedores | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.geo_access_logs | authenticated | SELECT |
@@ -402,6 +403,16 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.comprovantes_fornecedor.enviado_por | authenticated | UPDATE |
 | public.comprovantes_fornecedor.envio_canal | authenticated | UPDATE |
 | public.comprovantes_fornecedor.envio_status | authenticated | UPDATE |
+| public.fornecedor_usuarios.aceito_em | authenticated | SELECT |
+| public.fornecedor_usuarios.ativo | authenticated | SELECT |
+| public.fornecedor_usuarios.convidado_por | authenticated | SELECT |
+| public.fornecedor_usuarios.convite_expira_em | authenticated | SELECT |
+| public.fornecedor_usuarios.created_at | authenticated | SELECT |
+| public.fornecedor_usuarios.email | authenticated | SELECT |
+| public.fornecedor_usuarios.fornecedor_id | authenticated | SELECT |
+| public.fornecedor_usuarios.id | authenticated | SELECT |
+| public.fornecedor_usuarios.tenant_id | authenticated | SELECT |
+| public.fornecedor_usuarios.user_id | authenticated | SELECT |
 | public.signature_requests.contract_id | authenticated | UPDATE |
 | public.signature_requests.expires_at | authenticated | UPDATE |
 | public.signature_requests.message | authenticated | UPDATE |

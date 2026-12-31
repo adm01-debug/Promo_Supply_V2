@@ -29,6 +29,7 @@
 | 11 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 12 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 13 | `tenant_id` | `uuid` | não |  |  | rollback:default_tenant_zero:20261128195000 |
+| 14 | `respostas` | `jsonb` | não | `'{}'::jsonb` |  |  |
 
 
 ## Constraints

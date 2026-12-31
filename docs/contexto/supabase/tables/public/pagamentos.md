@@ -47,6 +47,7 @@
 | 29 | `banco_pagador` | `text` | sim |  |  |  |
 | 30 | `idempotency_key` | `text` | sim |  |  | RB-008: <pedido_id>:<parcela>. Preenchida = parcela ja pedida ao Finance; so o Finance (service_role) altera. |
 | 31 | `parcela_retida_em` | `timestamp with time zone` | sim |  |  | Quando a parcela foi retida por ocorrencia de fornecedor aberta na OC (RN-34). NULL = sem retencao. O status da parcela nao muda. |
+| 32 | `valor_antes_do_encerramento` | `numeric` | sim |  |  |  |
 
 
 ## Constraints

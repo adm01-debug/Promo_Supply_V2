@@ -25,6 +25,7 @@ DECLARE
   v_motivo text;
   v_ocorrencias_abertas integer := 0;
   v_aprovada_somada numeric := 0;
+  v_encerrada boolean := false;
   c_ja_aprovada text[] := ARRAY['aprovado', 'enviado', 'em_transito', 'entregue', 'parcial'];
 BEGIN
   IF p_origem IS DISTINCT FROM 'estoki' THEN
@@ -96,10 +97,11 @@ BEGIN
       USING ERRCODE = 'P0002';
   END IF;
 
-  SELECT count(*), coalesce(sum(i.quantidade), 0)
-    INTO v_itens, v_total_pedido
-    FROM public.pedido_itens i
-   WHERE i.pedido_id = v_ped.id;
+  SELECT count(*) INTO v_itens FROM public.pedido_itens i WHERE i.pedido_id = v_ped.id;
+  -- Ordem encerrada por Compras: vale a quantidade com que ela fechou.
+  SELECT coalesce(p.quantidade_final, public.quantidade_da_compra(p.id)), p.encerrada_em IS NOT NULL
+    INTO v_total_pedido, v_encerrada
+    FROM public.pedidos p WHERE p.id = v_ped.id;
 
   -- Achado 2: item divergente nao segue. A OC tem um item so (quando ha mais de um
   -- a comparacao por item nao se aplica) e o `champions_item_id` do evento e' outro
@@ -123,15 +125,14 @@ BEGIN
     UPDATE public.pedido_itens
        SET quantidade_recebida = greatest(coalesce(quantidade_recebida, 0), v_qtd_recebida::integer)
      WHERE pedido_id = v_ped.id;
-  ELSIF v_itens > 1 THEN
+  ELSIF v_itens > 1 AND NOT v_encerrada THEN
     v_conferencia := true;
   END IF;
 
-  -- So e' consistente numa OC de 1 item, com a soma das triagens (a original e as
-  -- reposicoes, que trazem so as pecas novas) cobrindo o total da OC. Multi-item
-  -- (v_conferencia=true) nunca e' consistente aqui porque o evento traz so um total
-  -- agregado, sem a quebra por item.
-  SELECT s.aprovada, v_itens = 1 AND NOT s.repetida AND s.aprovada >= v_total_pedido
+  -- Soma das triagens (a original e as reposicoes, que trazem so as pecas novas) cobrindo o
+  -- total da OC. Com mais de um item o aviso traz so um total, sem a quebra por item: nao da
+  -- para dizer que esta completa, ate Compras encerrar a ordem.
+  SELECT s.aprovada, NOT v_conferencia AND NOT s.repetida AND coalesce(s.aprovada >= v_total_pedido, false)
     INTO v_aprovada_somada, v_total_consistente
     FROM public.triagem_somada(v_ped.id) s;
 
@@ -171,6 +172,7 @@ BEGIN
 
   -- Achado 5: o que ficou retido/ambiguo vira alerta na tela de Compras.
   v_motivo := CASE
+    WHEN v_encerrada AND v_aprovada_somada > v_total_pedido THEN 'triagem_depois_de_encerrada'
     WHEN v_liberacao <> 'total' AND NOT v_total_consistente THEN 'triagem_parcial'
     WHEN v_status NOT IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial') THEN 'triagem_retenida'
     WHEN v_conferencia THEN 'triagem_conferir_quantidade'
@@ -195,7 +197,10 @@ BEGIN
         CASE v_motivo
           WHEN 'triagem_parcial' THEN 'A triagem veio parcial: o saldo do fabricado segue retido (RN-34). Confira a repescagem com o fornecedor.'
           WHEN 'triagem_retenida' THEN 'A triagem chegou, mas a OC ainda nao esta aprovada: o saldo do fabricado segue retido ate a aprovacao.'
-          WHEN 'triagem_total_inconsistente' THEN 'A triagem veio como total, mas a quantidade recebida/aprovada nao cobre o total da OC ou ha item reprovado: o saldo do fabricado segue retido ate a conferencia.'
+          WHEN 'triagem_depois_de_encerrada' THEN 'Chegaram pecas aprovadas depois de Compras encerrar a ordem: ' || v_aprovada_somada || ' aprovadas, ordem encerrada com ' || v_total_pedido || '. O valor nao muda sozinho: combine com o fornecedor.'
+          WHEN 'triagem_total_inconsistente' THEN CASE public.saldo_retido_por(v_ped.id)
+            WHEN 'triagem_repetida' THEN 'A soma das triagens de um lote passa do que chegou nele: alguma peca foi contada duas vezes. O saldo segue retido; confira com o Estoque.'
+            ELSE 'Ha ' || v_aprovada_somada || ' pecas aprovadas de ' || coalesce(v_total_pedido::text, 'quantidade nao informada') || ': o saldo do fabricado segue retido.' END
           ELSE 'A OC tem mais de um item e a triagem traz uma quantidade so: informe a quantidade recebida por item no Recebimento.'
         END,
         'triagem.ok recebida em ' || coalesce(p_ocorrido_em::text, now()::text) || ' (liberacao ' || v_liberacao || ').',

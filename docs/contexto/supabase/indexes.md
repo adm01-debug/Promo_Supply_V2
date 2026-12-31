@@ -212,6 +212,7 @@ Uso e tamanho em `stats.md`.
 | public.estoque_movimentacoes | idx_movimentacoes_org | btree | organization_id | não | sim |  |
 | public.evento_destinos | evento_destinos_pkey | btree | nome | sim | sim |  |
 | public.evento_inbox | evento_inbox_motivo_idx | btree | motivo, tipo, recebido_em | não | sim | `(motivo IS NOT NULL)` |
+| public.evento_inbox | evento_inbox_ocorrencia_por_pedido | btree |  | não | sim | `(tipo = 'ocorrencia.aberta'::text)` |
 | public.evento_inbox | evento_inbox_pkey | btree | evento_id | sim | sim |  |
 | public.evento_inbox | evento_inbox_tipo_idx | btree | tipo, recebido_em | não | sim |  |
 | public.evento_inbox | evento_inbox_triagem_por_pedido | btree |  | não | sim | `(tipo = 'triagem.ok'::text)` |
@@ -247,6 +248,12 @@ Uso e tamanho em `stats.md`.
 | public.fornecedor_homologacao_checklist | fornecedor_homologacao_checklist_pkey | btree | id | sim | sim |  |
 | public.fornecedor_homologacao_checklist | fornecedor_homologacao_checklist_um_por_item | btree | fornecedor_id, item | sim | sim |  |
 | public.fornecedor_homologacao_checklist | idx_fornecedor_homologacao_checklist_fornecedor | btree | fornecedor_id | não | sim |  |
+| public.fornecedor_usuarios | fornecedor_usuarios_convite_hash_key | btree | convite_hash | sim | sim |  |
+| public.fornecedor_usuarios | fornecedor_usuarios_fornecedor_id_email_key | btree | fornecedor_id, email | sim | sim |  |
+| public.fornecedor_usuarios | fornecedor_usuarios_pkey | btree | id | sim | sim |  |
+| public.fornecedor_usuarios | idx_fornecedor_usuarios_email | btree | email | não | sim |  |
+| public.fornecedor_usuarios | idx_fornecedor_usuarios_tenant_id | btree | tenant_id | não | sim |  |
+| public.fornecedor_usuarios | idx_fornecedor_usuarios_user_id | btree | user_id | não | sim |  |
 | public.fornecedores | fornecedores_pkey | btree | id | sim | sim |  |
 | public.fornecedores | idx_fornecedores_created_by | btree | created_by | não | sim |  |
 | public.fornecedores | idx_fornecedores_email_lower | btree |  | não | sim | `(email IS NOT NULL)` |

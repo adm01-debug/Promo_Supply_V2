@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dcd0ed262b2d3e052b332f24e03d1fc0c5afa5a8` (2026-12-31T03:34:23-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3e02a13eb84de2de0aa5cdc9d8df6b110d557630` (2026-12-31T09:44:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1541), SQL (835), Markdown (163), JavaScript (89), Shell (34), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1541), SQL (835), Markdown (164), JavaScript (89), Shell (34), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2746 |
+| arquivos_total | 2747 |
 | arquivos_codigo | 1633 |
 | linhas_codigo | 301558 |
 | rotas | 65 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 797 |
 | workflows | 21 |
 | scripts | 62 |
-| docs_md | 163 |
+| docs_md | 164 |
 
 ## Onde ficam as coisas
 - telas: src/pages (28), src/components (1), src/routes (1)
@@ -62,7 +62,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
-- docs: (raiz) (4), docs (4)
+- docs: docs (5), (raiz) (4)
 - nomenclatura: {"componentes":"PascalCase (87%)","hooks":"use + PascalCase","servicos":"camelCase (96%)","edge_functions":"kebab-case (98%)","tabelas":"snake_case (88%)"}
 - instruções para agentes no repo: AGENTS.md, CLAUDE.md
 
@@ -373,8 +373,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/migrations/ledger.json (43)
 - src/integrations/supabase/types.ts (19)
-- docs/pendencias/_indice.md (16)
-- docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
+- docs/plano-execucao-2026-12-25/plano_200_etapas.csv (15)
+- docs/pendencias/_indice.md (14)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - package-lock.json (11)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (11)
@@ -456,6 +456,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Supply V2 (270 linhas)
 - `README.md` — Welcome to your Lovable project (77 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (125 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches remotas, 31/12/2026 (206 linhas)
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
@@ -463,6 +464,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `3e02a13` docs(auditoria): registra a prova de cada branch remota excluida ou mantida (#1598)
+- 2026-12-31 `19922ed` fix(plano): devolve o status de 18 etapas que a #1424 apagou por base antiga (#1597)
 - 2026-12-31 `dcd0ed2` fix(rollbacks): 18 desfazers abrem transacao para a recusa parar de verdade (#1594)
 - 2026-12-31 `8131c0f` docs(garimpo): prova dos 256 apagados por simbolo vivo, nao por texto de commit (#1593)
 - 2026-12-31 `966494b` refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)
@@ -476,8 +479,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `ce90a10` docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)
 - 2026-12-30 `64ce6c8` security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)
 - 2026-12-30 `176c430` chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)
-- 2026-12-30 `45d95e3` chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)
-- 2026-12-30 `e7c7325` test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

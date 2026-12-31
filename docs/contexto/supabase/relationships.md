@@ -124,6 +124,9 @@
 | public.fornecedor_homologacao | tenant_id | public.tenants | id | RESTRICT | CASCADE |
 | public.fornecedor_homologacao_checklist | fornecedor_id | public.fornecedores | id | CASCADE | CASCADE |
 | public.fornecedor_homologacao_checklist | tenant_id | public.tenants | id | RESTRICT | CASCADE |
+| public.fornecedor_usuarios | fornecedor_id | public.fornecedores | id | CASCADE | NO ACTION |
+| public.fornecedor_usuarios | tenant_id | public.tenants | id | NO ACTION | NO ACTION |
+| public.fornecedor_usuarios | user_id | auth.users | id | CASCADE | NO ACTION |
 | public.fornecedores | created_by | auth.users | id | RESTRICT | CASCADE |
 | public.fornecedores | organization_id | public.organizations | id | RESTRICT | CASCADE |
 | public.fornecedores | tenant_id | public.tenants | id | RESTRICT | CASCADE |

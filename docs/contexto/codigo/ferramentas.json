@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (1541)",
    "SQL (835)",
-   "Markdown (163)",
+   "Markdown (164)",
    "JavaScript (89)",
    "Shell (34)",
    "JSON (28)",
@@ -805,6 +805,11 @@
    "arquivo": "docs/AUTOMACAO_LOCAL.md",
    "titulo": "Automação local — Promo_Supply_V2",
    "linhas": 125
+  },
+  {
+   "arquivo": "docs/auditoria-branches-261231.md",
+   "titulo": "Auditoria de branches remotas, 31/12/2026",
+   "linhas": 206
   },
   {
    "arquivo": "docs/auditoria-implementacao-261120.md",

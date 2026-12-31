@@ -38,17 +38,25 @@
 | 18 | `situacao_prazo` | `text` | sim |  |  | no_prazo = a ocorrencia foi aberta dentro do prazo de reclamar do fornecedor; prazo_vencido = depois da data-limite (R-22 nao gera tarefa). |
 | 19 | `data_limite_reclamacao` | `date` | sim |  |  | Ultimo dia para reclamar com o fornecedor (prazo_reclamacao: LTP 30 corridos da retirada; SPOT 7 uteis do recebimento). |
 | 20 | `responsavel_custo` | `text` | sim |  |  | Quem paga a ocorrencia quando houver acordo: promo, fornecedor, transportadora ou cliente. Nulo = ainda em discussao. |
+| 21 | `desfecho` | `text` | sim |  |  |  |
+| 22 | `valor_abatimento` | `numeric` | sim |  |  | Desconto que vale: o combinado, na proporcao das pecas da ocorrencia que sao pagas. Calculado. |
+| 23 | `atualizada_em` | `timestamp with time zone` | sim |  |  |  |
+| 24 | `ja_reprovadas` | `boolean` | sim |  |  |  |
+| 25 | `desconto_combinado` | `numeric` | sim |  |  | Desconto que Compras digitou para as pecas desta ocorrencia. Uma resolucao nova substitui. |
+| 26 | `resolucao_automatica` | `boolean` | não | `false` |  |  |
+| 27 | `historico` | `jsonb` | não | `'[]'::jsonb` |  |  |
 
 
 ## Constraints
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
+| pedido_ocorrencias_desfecho_check | CHECK | `CHECK ((desfecho IS NULL OR (desfecho = ANY (ARRAY['reposicao'::text, 'abatimento'::text, 'conserto_cobrado'::text, 'devolucao'::text, 'aceito_sem_ajuste'::text]))) AND (valor_abatimento IS NULL OR valor_abatimento > 0::numeric))` |  |  | sim |
 | pedido_ocorrencias_idempotente | UNIQUE | `UNIQUE (tenant_id, origem, ocorrencia_id)` |  |  | sim |
 | pedido_ocorrencias_motivo_nao_vazio | CHECK | `CHECK (btrim(motivo) <> ''::text)` |  |  | sim |
 | pedido_ocorrencias_pedido_id_fkey | FOREIGN KEY | `FOREIGN KEY (pedido_id) REFERENCES pedidos(id) ON UPDATE CASCADE ON DELETE RESTRICT` | RESTRICT | CASCADE | sim |
 | pedido_ocorrencias_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| pedido_ocorrencias_quantidade_positiva | CHECK | `CHECK (quantidade_divergente IS NULL OR quantidade_divergente > 0::numeric)` |  |  | sim |
+| pedido_ocorrencias_quantidade_positiva | CHECK | `CHECK (quantidade_divergente IS NULL OR quantidade_divergente >= 0::numeric)` |  |  | sim |
 | pedido_ocorrencias_resolucao_coerente | CHECK | `CHECK (resolvida_em IS NOT NULL OR resolucao IS NULL)` |  |  | sim |
 | pedido_ocorrencias_responsavel_custo_check | CHECK | `CHECK (responsavel_custo IS NULL OR (responsavel_custo = ANY (ARRAY['promo'::text, 'fornecedor'::text, 'transportadora'::text, 'cliente'::text])))` |  |  | sim |
 | pedido_ocorrencias_situacao_prazo_check | CHECK | `CHECK (situacao_prazo IS NULL OR (situacao_prazo = ANY (ARRAY['no_prazo'::text, 'prazo_vencido'::text])))` |  |  | sim |

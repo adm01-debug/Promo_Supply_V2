@@ -51,6 +51,16 @@
 | 32 | `coleta_autorizada_em` | `timestamp with time zone` | sim |  |  | Quando Compras liberou a coleta no fornecedor (compra.coleta_autorizada). Gravada por autorizar_coleta_pedido. |
 | 33 | `coleta_autorizada_por` | `uuid` | sim |  |  |  |
 | 34 | `coleta_tipo` | `text` | sim |  |  |  |
+| 35 | `encerrada_em` | `timestamp with time zone` | sim |  |  |  |
+| 36 | `encerrada_por` | `uuid` | sim |  |  |  |
+| 37 | `encerramento_motivo` | `text` | sim |  |  |  |
+| 38 | `quantidade_final` | `numeric` | sim |  |  |  |
+| 39 | `valor_devido` | `numeric` | sim |  |  |  |
+| 40 | `compra_retrato` | `jsonb` | sim |  |  |  |
+| 41 | `quantidade_base` | `numeric` | sim |  |  | Pecas aprovadas pelo Estoque no encerramento, antes de tirar as devolvidas. |
+| 42 | `devolvidas_descontadas` | `numeric` | sim |  |  | Pecas aprovadas que voltaram ao fornecedor e ja sairam da conta no encerramento. |
+| 43 | `valor_encerramento` | `numeric` | sim |  |  | Devido pelas pecas no encerramento, antes dos descontos das ocorrencias; valor_devido e o liquido. |
+| 44 | `encerramento_triagens` | `jsonb` | sim |  |  | As triagens que valiam no encerramento. Aprovacao que chega depois nao muda a conta. |
 
 
 ## Constraints
@@ -151,6 +161,7 @@
 | a1_guard_pedido_exige_solicitacao_aprovada | BEFORE | INSERT | ROW | enabled | public.guard_pedido_exige_solicitacao_aprovada |
 | a1_guard_pedido_triagem_do_estoki | BEFORE | INSERT OR UPDATE | ROW | enabled | public.guard_pedido_triagem_do_estoki |
 | a2_publica_compra_emitida | AFTER | INSERT OR UPDATE | ROW | enabled | public.publicar_compra_emitida |
+| a3_compra_cancelada_encerra | AFTER | UPDATE | ROW | enabled | public.compra_cancelada_encerra |
 | a_fill_tenant_id | BEFORE | INSERT | ROW | enabled | public.fill_tenant_id_from_profile |
 | trg_assign_numero_sequencial | BEFORE | INSERT | ROW | enabled | public.assign_numero_sequencial |
 | trg_auto_create_pagamento_on_delivery | AFTER | UPDATE | ROW | enabled | public.auto_create_pagamento_on_delivery |

@@ -35,8 +35,8 @@
    "scripts/inventario (5)"
   ],
   "docs": [
-   "(raiz) (4)",
-   "docs (4)"
+   "docs (5)",
+   "(raiz) (4)"
   ]
  },
  "nomenclatura": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "docs(auditoria): registra a prova de cada branch remota excluida ou mantida (#1598)",
+   "fix(plano): devolve o status de 18 etapas que a #1424 apagou por base antiga (#1597)",
    "fix(rollbacks): 18 desfazers abrem transacao para a recusa parar de verdade (#1594)",
    "docs(garimpo): prova dos 256 apagados por simbolo vivo, nao por texto de commit (#1593)",
-   "refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)",
-   "chore(db): sincronizar types.ts com o banco [auto] (#1544)",
-   "fix(aprovacoes): criador nao rejeita a propria solicitacao, escalacao grava e avisa o substituto (resgate #1498) (#1587)"
+   "refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)"
   ]
  },
  "pr_template": null,

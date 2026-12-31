@@ -68,6 +68,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.fornecedor_categorias](tables/public/fornecedor_categorias.md) | table | sim | 3 | 5 | não |  |
 | [public.fornecedor_homologacao](tables/public/fornecedor_homologacao.md) | table | sim | 3 | 12 | não | RB-020: desfecho da homologacao do fornecedor (homologado, nao homologado ou provisorio RN-22), com aprovador e validade. |
 | [public.fornecedor_homologacao_checklist](tables/public/fornecedor_homologacao_checklist.md) | table | sim | 3 | 12 | não | RB-020: um item do checklist de homologacao de fornecedor (Receita, Escavador, financeiro, Street View, Google, Reclame Aqui, visita) com resultado e evidencia. |
+| [public.fornecedor_usuarios](tables/public/fornecedor_usuarios.md) | table | sim | 2 | 11 | não |  |
 | [public.fornecedores](tables/public/fornecedores.md) | table | sim | 3 | 35 | sim |  |
 | [public.geo_access_logs](tables/public/geo_access_logs.md) | table | sim | 1 | 8 | não | Log de acesso por IP/pais para a guarda de geolocalizacao. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. |
 | [public.geo_settings](tables/public/geo_settings.md) | table | sim | 2 | 5 | não |  |
@@ -86,12 +87,12 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.organizations](tables/public/organizations.md) | table | sim | 1 | 9 | não |  |
 | [public.outbox](tables/public/outbox.md) | table | sim | 0 | 8 | não | Evento publicado pelo barramento promo-tarefas, por evento_id, com chave_unica para a publicacao ser idempotente. RLS sem policy de proposito: so service_role (edge eventos-publicador e eventos-despachante); o admin ve a fila pelas RPCs admin_fila_eventos_*. |
 | [public.outbox_entregas](tables/public/outbox_entregas.md) | table | sim | 0 | 8 | não | Uma linha por (evento, destino) com status, tentativas e ultimo erro: e a fila que a edge eventos-despachante drena. RLS sem policy de proposito: so service_role; admin ve e reenfileira pelas RPCs admin_fila_eventos_*. |
-| [public.pagamentos](tables/public/pagamentos.md) | table | sim | 4 | 31 | sim |  |
+| [public.pagamentos](tables/public/pagamentos.md) | table | sim | 4 | 32 | sim |  |
 | [public.password_reset_requests](tables/public/password_reset_requests.md) | table | sim | 4 | 14 | não |  |
 | [public.payment_history](tables/public/payment_history.md) | table | sim | 2 | 9 | não |  |
 | [public.pedido_itens](tables/public/pedido_itens.md) | table | sim | 3 | 19 | não |  |
-| [public.pedido_ocorrencias](tables/public/pedido_ocorrencias.md) | table | sim | 2 | 20 | não | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). |
-| [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 34 | sim |  |
+| [public.pedido_ocorrencias](tables/public/pedido_ocorrencias.md) | table | sim | 2 | 27 | não | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). |
+| [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 44 | sim |  |
 | [public.pedidos_de_cotacao](tables/public/pedidos_de_cotacao.md) | table | sim | 1 | 21 | não | Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709). |
 | [public.penalty_escalation_config](tables/public/penalty_escalation_config.md) | table | sim | 3 | 13 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
@@ -128,7 +129,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.sourcing_invitations](tables/public/sourcing_invitations.md) | table | sim | 3 | 14 | não |  |
 | [public.sourcing_projects](tables/public/sourcing_projects.md) | table | sim | 3 | 13 | não |  |
 | [public.sourcing_response_items](tables/public/sourcing_response_items.md) | table | sim | 3 | 11 | não |  |
-| [public.sourcing_responses](tables/public/sourcing_responses.md) | table | sim | 3 | 13 | não |  |
+| [public.sourcing_responses](tables/public/sourcing_responses.md) | table | sim | 3 | 14 | não |  |
 | [public.spot_api_sync_log](tables/public/spot_api_sync_log.md) | table | sim | 1 | 10 | não |  |
 | [public.spot_pedidos](tables/public/spot_pedidos.md) | table | sim | 3 | 18 | não |  |
 | [public.spot_sessions](tables/public/spot_sessions.md) | table | sim | 1 | 6 | não |  |

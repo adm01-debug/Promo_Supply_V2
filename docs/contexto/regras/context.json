@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "dcd0ed262b2d3e052b332f24e03d1fc0c5afa5a8",
+  "sha": "3e02a13eb84de2de0aa5cdc9d8df6b110d557630",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-31 06:38 UTC",
-  "files_total": 2748,
+  "generated_at": "2026-12-31 14:00 UTC",
+  "files_total": 2749,
   "code_files": 2469,
   "code_lines": 414806,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
@@ -210073,10 +210073,28 @@
   }
  },
  "git": {
-  "sha": "dcd0ed262b2d3e052b332f24e03d1fc0c5afa5a8",
+  "sha": "3e02a13eb84de2de0aa5cdc9d8df6b110d557630",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "3e02a13",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registra a prova de cada branch remota excluida ou mantida (#1598)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
+   {
+    "sha": "19922ed",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "fix(plano): devolve o status de 18 etapas que a #1424 apagou por base antiga (#1597)",
+    "files": [
+     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv"
+    ]
+   },
    {
     "sha": "dcd0ed2",
     "date": "2026-12-31",
@@ -210483,24 +210501,6 @@
      "supabase/functions/receive-os-sync/mapping.test.ts",
      "supabase/functions/receive-os-sync/mapping.ts"
     ]
-   },
-   {
-    "sha": "73e9dad",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "fix(provas): e076 destrava o caso adiado da R-17 sem tocar migration (#1543)",
-    "files": [
-     "supabase/tests/sql/e076_tarefas_compras.test.sql"
-    ]
-   },
-   {
-    "sha": "237d8d5",
-    "date": "2026-12-28",
-    "author": "adm01-debug",
-    "subject": "test(solicitacoes): resgata o teste do filtro avancado que ficou fora da #1491 (E052) (#1541)",
-    "files": [
-     "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -210549,14 +210549,6 @@
     2
    ],
    [
-    "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-    2
-   ],
-   [
-    "supabase/tests/sql/e076_tarefas_compras.test.sql",
-    2
-   ],
-   [
     "supabase/functions/receive-os-sync/entrega.test.ts",
     2
    ],
@@ -210571,6 +210563,14 @@
    [
     "supabase/functions/receive-os-sync/mapping.ts",
     2
+   ],
+   [
+    "docs/auditoria-branches-261231.md",
+    1
+   ],
+   [
+    "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    1
    ],
    [
     "supabase/rollbacks/20261201220000_revert_kpis_recortam_por_empresa.sql",

@@ -6,12 +6,12 @@
 |---|---|---|---|---|---|---|---|---|
 | anon | não | não | não | não | não | -1 | statement_timeout=3s |  |
 | authenticated | não | não | não | não | não | -1 | statement_timeout=8s |  |
-| authenticator | não | sim | não | não | não | -1 | session_preload_libraries=supautils, safeupdate, statement_timeout=8s, lock_timeout=8s | anon, authenticated, service_role |
+| authenticator | não | sim | não | não | não | -1 | session_preload_libraries=supautils, safeupdate, statement_timeout=8s, lock_timeout=8s | anon, authenticated, service_role, supplier |
 | ci_snapshot | não | sim | sim | não | não | -1 |  | pg_monitor, pg_read_all_data |
 | cli_login_postgres | não | sim | não | não | não | -1 |  | postgres |
 | dashboard_user | não | não | não | sim | sim | -1 |  |  |
 | pgbouncer | não | sim | não | não | não | -1 |  |  |
-| postgres | não | sim | sim | sim | sim | -1 | search_path="\$user", public, extensions | anon, authenticated, authenticator, ci_snapshot, pg_create_subscription, pg_monitor, pg_read_all_data, pg_signal_backend, service_role, supabase_privileged_role |
+| postgres | não | sim | sim | sim | sim | -1 | search_path="\$user", public, extensions | anon, authenticated, authenticator, ci_snapshot, pg_create_subscription, pg_monitor, pg_read_all_data, pg_signal_backend, service_role, supabase_privileged_role, supplier |
 | service_role | não | não | sim | não | não | -1 |  |  |
 | supabase_admin | sim | sim | sim | sim | sim | -1 | search_path="$user", public, auth, extensions, log_statement=none |  |
 | supabase_auth_admin | não | sim | não | sim | não | -1 | search_path=auth, idle_in_transaction_session_timeout=60000, log_statement=none |  |
@@ -22,3 +22,4 @@
 | supabase_realtime_admin | não | não | não | não | não | -1 | search_path=public, extensions, realtime | anon, authenticated, service_role |
 | supabase_replication_admin | não | sim | não | não | não | -1 |  |  |
 | supabase_storage_admin | não | sim | não | sim | não | -1 | search_path=storage, log_statement=none | authenticator |
+| supplier | não | não | não | não | não | -1 |  |  |

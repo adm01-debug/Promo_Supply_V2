@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dcd0ed262b2d3e052b332f24e03d1fc0c5afa5a8",
+  "commit": "3e02a13eb84de2de0aa5cdc9d8df6b110d557630",
   "branch": "main",
-  "data_commit": "2026-12-31T03:34:23-03:00",
+  "data_commit": "2026-12-31T09:44:41-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "3e02a13",
+    "data": "2026-12-31",
+    "assunto": "docs(auditoria): registra a prova de cada branch remota excluida ou mantida (#1598)"
+   },
+   {
+    "sha": "19922ed",
+    "data": "2026-12-31",
+    "assunto": "fix(plano): devolve o status de 18 etapas que a #1424 apagou por base antiga (#1597)"
+   },
    {
     "sha": "dcd0ed2",
     "data": "2026-12-31",
@@ -121,23 +131,13 @@
     "sha": "58b3afb",
     "data": "2026-12-29",
     "assunto": "chore(docs): versiona a varredura de orfaos e classifica os 21 achados (#1555)"
-   },
-   {
-    "sha": "27d562d",
-    "data": "2026-12-29",
-    "assunto": "fix(auth): declara no config que o cadastro de passkey exige login (#1551)"
-   },
-   {
-    "sha": "13dc49d",
-    "data": "2026-12-29",
-    "assunto": "fix(compras): ações em massa, kanban e aprovações (pedidos cancelam com motivo) (#1519)"
    }
   ],
-  "arquivos_mudados_7d": 560,
+  "arquivos_mudados_7d": 561,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 301
+    "mudancas": 298
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -206,11 +206,11 @@
     "mudancas": 19
    },
    {
-    "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 16
+    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "mudancas": 15
    },
    {
-    "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
+    "arquivo": "docs/pendencias/_indice.md",
     "mudancas": 14
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2746,
+  "arquivos_total": 2747,
   "arquivos_codigo": 1633,
   "linhas_codigo": 301558,
   "rotas": 65,
@@ -331,7 +331,7 @@
   "testes": 797,
   "workflows": 21,
   "scripts": 62,
-  "docs_md": 163
+  "docs_md": 164
  },
  "por_pasta": {
   "eslint.config.js": {

@@ -30,7 +30,7 @@ DECLARE
 BEGIN
   SELECT * INTO v_ped FROM public.pedidos WHERE id = p_pedido_id FOR UPDATE;
   IF NOT FOUND THEN
-    RAISE EXCEPTION 'Pedido de compra % nÃ£o encontrado.', p_pedido_id USING ERRCODE = 'P0002';
+    RAISE EXCEPTION 'Pedido de compra % não encontrado.', p_pedido_id USING ERRCODE = 'P0002';
   END IF;
 
   -- Idempotente por OC: pedir de novo devolve o que ja foi pedido.
@@ -73,14 +73,14 @@ BEGIN
   END IF;
 
   IF v_ped.status = 'cancelado' THEN
-    RAISE EXCEPTION 'Pedido % estÃ¡ cancelado: nÃ£o gera pedido de pagamento.', v_ped.numero USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Pedido % está cancelado: não gera pedido de pagamento.', v_ped.numero USING ERRCODE = '22023';
   END IF;
   IF COALESCE(v_ped.valor_total, 0) <= 0 THEN
-    RAISE EXCEPTION 'Pedido % sem valor total: nÃ£o hÃ¡ o que pagar.', v_ped.numero USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Pedido % sem valor total: não há o que pagar.', v_ped.numero USING ERRCODE = '22023';
   END IF;
   IF EXISTS (SELECT 1 FROM public.pagamentos p
               WHERE p.pedido_id = v_ped.id AND p.status <> 'cancelado') THEN
-    RAISE EXCEPTION 'Pedido % jÃ¡ tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.', v_ped.numero
+    RAISE EXCEPTION 'Pedido % já tem pagamento registrado fora do pedido de pagamento: confira com o Financeiro.', v_ped.numero
       USING ERRCODE = '23505';
   END IF;
 
@@ -89,7 +89,7 @@ BEGIN
   END IF;
   IF p_forma_pagamento IS NOT NULL
      AND p_forma_pagamento NOT IN ('boleto', 'pix', 'transferencia', 'cartao', 'cheque') THEN
-    RAISE EXCEPTION 'Forma de pagamento invÃ¡lida: %.', p_forma_pagamento USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Forma de pagamento inválida: %.', p_forma_pagamento USING ERRCODE = '22023';
   END IF;
 
   IF p_parcelas IS NULL OR jsonb_typeof(p_parcelas) <> 'array' THEN
@@ -105,10 +105,10 @@ BEGIN
     v_pct := (v_item ->> 'percentual')::numeric;
     v_gatilho := v_item ->> 'gatilho';
     IF v_pct IS NULL OR v_pct <= 0 OR v_pct > 100 THEN
-      RAISE EXCEPTION 'Percentual de parcela invÃ¡lido: %.', v_item ->> 'percentual' USING ERRCODE = '22023';
+      RAISE EXCEPTION 'Percentual de parcela inválido: %.', v_item ->> 'percentual' USING ERRCODE = '22023';
     END IF;
     IF COALESCE(v_gatilho, '') NOT IN ('entrada', 'triagem_aprovada', 'recebimento_conferido', 'coleta_liberada') THEN
-      RAISE EXCEPTION 'Gatilho de parcela invÃ¡lido: %.', COALESCE(v_gatilho, '(vazio)') USING ERRCODE = '22023';
+      RAISE EXCEPTION 'Gatilho de parcela inválido: %.', COALESCE(v_gatilho, '(vazio)') USING ERRCODE = '22023';
     END IF;
     v_soma := v_soma + v_pct;
     IF v_gatilho = 'entrada' THEN v_entrada := v_entrada + v_pct; END IF;
@@ -120,13 +120,13 @@ BEGIN
   END IF;
   -- RN-21/A3: fabricado paga ate 50% de sinal; o saldo so depois da triagem.
   IF v_tem_triagem AND v_entrada > 50 THEN
-    RAISE EXCEPTION 'Fabricado: o sinal vai atÃ© 50%%; o saldo sÃ³ apÃ³s a triagem aprovada (DD-48).' USING ERRCODE = '22023';
+    RAISE EXCEPTION 'Fabricado: o sinal vai até 50%%; o saldo só após a triagem aprovada (DD-48).' USING ERRCODE = '22023';
   END IF;
 
   SELECT f.id, f.razao_social, f.cnpj INTO v_forn
     FROM public.fornecedores f WHERE f.id = v_ped.fornecedor_id;
   IF NOT FOUND THEN
-    RAISE EXCEPTION 'Fornecedor do pedido % nÃ£o encontrado no cadastro.', v_ped.numero USING ERRCODE = 'P0002';
+    RAISE EXCEPTION 'Fornecedor do pedido % não encontrado no cadastro.', v_ped.numero USING ERRCODE = 'P0002';
   END IF;
 
   SELECT t.id, t.razao_social, t.nome_fantasia, t.cnpj, t.empresa_codigo INTO v_emp
@@ -137,7 +137,7 @@ BEGIN
       FROM public.cost_centers c
      WHERE c.id = p_cost_center_id AND c.tenant_id = v_ped.tenant_id;
     IF NOT FOUND THEN
-      RAISE EXCEPTION 'Centro de custo nÃ£o pertence Ã  empresa do pedido.' USING ERRCODE = '22023';
+      RAISE EXCEPTION 'Centro de custo não pertence à empresa do pedido.' USING ERRCODE = '22023';
     END IF;
   END IF;
 
@@ -204,6 +204,7 @@ BEGIN
   -- ativo assina `pagamento.solicitado`; nesse caso o rastro fica em
   -- `evento_publicacao_falha` e este RPC responde `evento_id: null` -- nao
   -- bloqueia a OC entregue, que e' quem chama pelo gatilho.
+  PERFORM public.compra_guardar_retrato(v_ped.id);
   v_evento_id := public.eventos_publicar(
     p_tipo        => 'pagamento.solicitado',
     p_origem      => 'supply',
@@ -213,6 +214,7 @@ BEGIN
       'compra', jsonb_build_object(
         'id', v_ped.id, 'numero', v_ped.numero,
         'valor_total', v_ped.valor_total,
+        'quantidade_total', public.quantidade_da_compra(v_ped.id),
         'moeda', COALESCE(v_ped.moeda, v_ped.currency)
       ),
       -- Favorecido por referencia ao cadastro: chave PIX/conta saem do
