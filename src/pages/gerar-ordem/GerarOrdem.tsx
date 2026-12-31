@@ -34,7 +34,7 @@ import { useCotacoes } from "@/features/cotacoes";
 import { Loader2 } from "lucide-react";
 import { buscarProdutoPorIdEstrito, camposFiscaisAusentes } from "@/hooks/useCatalogoPim";
 
-import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal, ocsQueImpedemNovaOrdem, resolverCotacaoVencedora } from './gerarOrdemHelpers';
+import { getTipoLabel, buildWhatsAppMessage, buildEmailMessage, formatarEnderecoEntrega, descontoSuperaSubtotal, pedidoSemSolicitacao, ocsQueImpedemNovaOrdem, resolverCotacaoVencedora } from './gerarOrdemHelpers';
 import { formatCurrency } from "@/lib/utils";
 import { buildZappConversaUrl } from "@/lib/zappWeb";
 import { formatDateBR } from "@/lib/dateUtils";
@@ -364,6 +364,17 @@ const GerarOrdem = () => {
   };
 
   const finalizarOrdem = async () => {
+    // Mural 9997: `pedidos.solicitacao_id` e NOT NULL. Sem `?solicitacao=` o insert
+    // ia com nulo e o banco recusava depois da ordem toda preenchida.
+    if (pedidoSemSolicitacao(solicitacaoId)) {
+      toast({
+        title: "Ordem sem solicitacao",
+        description: "Abra a ordem a partir de uma solicitacao aprovada: todo pedido precisa da solicitacao de origem.",
+        variant: "destructive"
+      });
+      return;
+    }
+
     if (!solicitacaoData || !fornecedor.id) {
       toast({
         title: "Erro",
@@ -428,7 +439,7 @@ const GerarOrdem = () => {
     setIsSubmitting(true);
     try {
       const pedido = await createPedido({
-        solicitacao_id: solicitacaoId || undefined,
+        solicitacao_id: solicitacaoId!,
         cotacao_id: selectedCotacao?.id || undefined,
         fornecedor_id: fornecedor.id,
         valor_total: total,
@@ -864,6 +875,8 @@ const GerarOrdem = () => {
                                       ? 'Catalogo PIM indisponivel ou produto sem vinculo: sem NCM, IPI e codigo do fornecedor a OC nao e emitida'
                                       : solicitacaoData && solicitacaoData.status !== 'aprovada'
                                       ? 'A solicitacao precisa estar aprovada para gerar a ordem de compra'
+                                      : pedidoSemSolicitacao(solicitacaoId)
+                                        ? 'Abra a ordem a partir de uma solicitacao aprovada (solicitacao de origem): todo pedido precisa dela'
                                       : !fornecedor.id || !selectedCotacao || !(solicitacao.valorUnitario > 0)
                                         ? 'Selecione uma cotacao com fornecedor e preco definidos para gerar a OC'
                                         : undefined}
