@@ -48,26 +48,22 @@ export function normalizarPrioridade(valor: string | null | undefined): PendingA
 export interface DadosAlcadaDD135 {
   /** Fornecedor homologado? Ainda nao ha coluna de homologacao em `fornecedores`. */
   fornecedorHomologado?: boolean;
-  /** Cotacoes realmente anexadas (contadas em `cotacoes` por `solicitacao_id`). */
-  cotacoesAnexadas?: number;
 }
 
 /**
  * Rotulo informativo da alcada DD-135 (docs/pendencias/_indice.md:259-273)
  * para o valor da solicitacao. Quando `dados` nao vem, assume
- * `fornecedorHomologado: true` e `cotacoesAnexadas: 0` — no instante em que o
- * workflow nasce, a solicitacao normalmente ainda nao tem fornecedor (8 de 296
- * linhas em producao). Quem tem a contagem real passa `cotacoesAnexadas`
- * (o certo para "faltam N cotacoes") mas `fornecedorHomologado` continua
- * suposto: nao existe coluna de homologacao em `fornecedores`, a regra DD-43
- * decide isso por fora. SO LEITURA: nunca controla botao de aprovacao.
+ * `fornecedorHomologado: true` ? no instante em que o workflow nasce, a
+ * solicitacao normalmente ainda nao tem fornecedor (8 de 296 linhas em
+ * producao). `fornecedorHomologado` continua suposto: nao existe coluna de
+ * homologacao em `fornecedores`, a regra DD-43 decide isso por fora.
+ * SO LEITURA: nunca controla botao de aprovacao.
  */
 export function calcularRotuloAlcadaDD135(valor: number, dados?: DadosAlcadaDD135): string {
   return rotuloInformativoAlcada(
     decidirAlcadaSolicitacao({
       valorTotal: valor,
       fornecedorHomologado: dados?.fornecedorHomologado ?? true,
-      cotacoesAnexadas: dados?.cotacoesAnexadas ?? 0,
     })
   );
 }

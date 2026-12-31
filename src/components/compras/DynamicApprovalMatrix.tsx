@@ -111,7 +111,7 @@ export const DynamicApprovalMatrix = () => {
               if (!organizationId) return;
               setReprocessando(true);
               try {
-                const criadas = await reprocessarSemAprovador(organizationId, resolverTenantId(tenantId, organizationId));
+                const criadas = await reprocessarSemAprovador();
                 toast.success(criadas > 0
                   ? `${criadas} solicitacao(oes) agora tem aprovador designado`
                   : 'Nenhuma solicitacao sem aprovador');
