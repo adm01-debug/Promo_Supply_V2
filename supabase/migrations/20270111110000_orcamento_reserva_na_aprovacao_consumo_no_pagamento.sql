@@ -677,39 +677,8 @@ BEGIN
   -- Saldo sem origem no razao: commitment com a reserva+consumo, actual com o
   -- consumo. O gatilho soma commitment e, do actual, soma o consumo e tira da
   -- reserva: sobra res/con, sobra 0 = 0/0, sem lancamento se res e con forem 0.
-  INSERT INTO public.budget_transactions
-    (cost_center_id, type, amount, reference_type, reference_id, description, created_by, tenant_id, competencia)
-  SELECT s.cc, v.tipo, v.valor, 'saldo_sem_origem', NULL, 'Sobra', auth.uid(), c.tenant_id,
-         make_date(EXTRACT(year FROM CURRENT_DATE)::int, 1, 1)
-    FROM pg_temp.conv_sobra s
-    JOIN public.cost_centers c ON c.id = s.cc
-    CROSS JOIN LATERAL (VALUES (1, 'commitment', s.res + s.con), (2, 'actual', s.con)) v(ord, tipo, valor)
-   WHERE v.valor <> 0;
-
-  -- Ano e centro de custo sao SOMA do razao (ele e a fonte de verdade). O
-  -- gatilho do INSERT acima ja atualizou o centro e as linhas mensais com o
-  -- saldo_sem_origem; aqui as duas colunas sao recalculadas do zero para a foto
-  -- antiga nao sobrar em linha nenhuma que o gatilho nao alcancou.
-  -- Ano = razao inteiro (inclui a sobra): 400+50=450, 100+70=170.
-  -- Centro = razao sem a sobra: 400/100.
-  -- As duas somas SAO lancadas no razao como `ajuste` (sem valor: valor_total nao
-  -- muda): a base de todo lancamento grava no dono a soma nova do razao, nunca no
-  -- que estava antes. Sem isso a reserva do pedido ficava no razao e sumia da
-  -- linha anual e do centro, que o gatilho antigo ja nao atualiza.
-  INSERT INTO public.budget_transactions
-    (cost_center_id, type, amount, reference_type, reference_id, description, created_by, tenant_id, competencia)
-  SELECT x.cc, 'adjustment', 0, 'conversao_saldo', x.id, 'Saldo convertido', auth.uid(), x.tenant_id,
-         make_date(x.ano, COALESCE(x.mes, 1), 1)
-    FROM (SELECT c.id AS cc, c.id, c.tenant_id, EXTRACT(year FROM CURRENT_DATE)::int AS ano, NULL::int AS mes,
-                 SUM(CASE WHEN v.tipo THEN v.valor ELSE 0 END) AS reservado,
-                 SUM(CASE WHEN NOT v.tipo THEN v.valor ELSE 0 END) AS consumido
-            FROM public.cost_centers c
-            CROSS JOIN LATERAL (VALUES (1, true,  c.committed_amount), (2, false, c.used_amount)) v(ord, tipo, valor)
-           GROUP BY c.id, c.tenant_id
-          UNION ALL
-          SELECT b.cost_center_id, b.id, b.tenant_id, b.ano, b.mes, b.valor_comprometido, b.valor_utilizado
-            FROM public.department_budgets b) x
-   WHERE x.reservado = x.reservado AND x.consumido = x.consumido;
+  -- Depois do INSERT, com a soma exata do razao do ano no ano corrente (a
+  -- competencia volta a ser jan/ano corrente so para nascer no ano).
 END;
 $conv$;
 
@@ -768,43 +737,49 @@ $noop$;
 -- Continua SECURITY DEFINER com o nome no security_definer_baseline: esse gatilho
 -- pode estar ligado em banco cujo inventario ja o aprovava, e a reescrita nao pode
 -- mudar a assinatura do inventario (REVOKE/grants ficam como estao).
--- A soma NAO e ignorada: o dono do razao grava na coluna a soma nova do razao. Sem
--- isso, `adjustment` gravado pela conversao nao chegava na linha anual e nao havia
--- quem recalculasse a linha anual depois (o recalculo por gatilho saiu).
+-- O corpo antigo ainda escreve em cost_centers e na linha MENSAL; ele roda depois
+-- (z_*). A conciliacao roda em a_* e grava a soma nova do razao na linha anual.
 CREATE OR REPLACE FUNCTION public.update_cost_center_budget_totals()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $noop$
-DECLARE
-  v_res numeric;
-  v_con numeric;
 BEGIN
   IF NEW.type = 'adjustment' THEN
     UPDATE public.cost_centers SET total_budget = COALESCE(total_budget, 0) + NEW.amount
      WHERE id = NEW.cost_center_id;
+    RETURN NEW;
   END IF;
-
-  SELECT r.reservado, r.consumido INTO v_res, v_con
-    FROM public.orcamento_saldo_do_razao(NEW.cost_center_id, NULL, NULL) r;
-
-  UPDATE public.cost_centers
-     SET committed_amount = v_res,
-         used_amount = COALESCE((SELECT SUM(x.amount) FROM public.budget_transactions x
-                                  WHERE x.cost_center_id = NEW.cost_center_id
-                                    AND x.type = 'actual'
-                                    AND x.reference_type IS DISTINCT FROM 'saldo_sem_origem'), 0)
-   WHERE id = NEW.cost_center_id;
+  -- O razao e a fonte: centro e linha anual passam a ser a soma do razao no ano
+  -- do lancamento (inclui a propria linha). O corpo antigo somava +-amount em
+  -- cima do valor guardado e a conversao ja deixava esses valores reconciliados.
+  UPDATE public.cost_centers c
+     SET committed_amount = COALESCE(r.res, 0),
+         used_amount = COALESCE(r.con, 0)
+    FROM (SELECT COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
+                                        WHEN 'actual' THEN -amount ELSE 0 END), 0) AS res,
+                 COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS con
+            FROM public.budget_transactions
+           WHERE cost_center_id = NEW.cost_center_id
+             AND EXTRACT(YEAR FROM competencia) = EXTRACT(YEAR FROM COALESCE(NEW.competencia, CURRENT_DATE))) r
+   WHERE c.id = NEW.cost_center_id;
 
   UPDATE public.department_budgets b
-     SET valor_comprometido = r.reservado, valor_utilizado = r.consumido, updated_at = now()
-    FROM (SELECT COALESCE(SUM(CASE x.type WHEN 'commitment' THEN x.amount WHEN 'release' THEN -x.amount
-                                          WHEN 'actual' THEN -x.amount ELSE 0 END), 0) AS reservado,
-                 COALESCE(SUM(CASE WHEN x.type = 'actual' THEN x.amount ELSE 0 END), 0) AS consumido
-            FROM public.budget_transactions x
-           WHERE x.cost_center_id = b.cost_center_id
-             AND EXTRACT(YEAR FROM x.competencia) = b.ano) r
-   WHERE b.cost_center_id = NEW.cost_center_id;
+     SET valor_comprometido = COALESCE(r.res, 0),
+         valor_utilizado = COALESCE(r.con, 0),
+         updated_at = now()
+    FROM (SELECT COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
+                                        WHEN 'actual' THEN -amount ELSE 0 END), 0) AS res,
+                 COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS con
+            FROM public.budget_transactions
+           WHERE cost_center_id = NEW.cost_center_id
+             AND EXTRACT(YEAR FROM competencia) = EXTRACT(YEAR FROM COALESCE(NEW.competencia, CURRENT_DATE))) r
+   WHERE b.cost_center_id = NEW.cost_center_id AND b.mes IS NULL;
   RETURN NEW;
 END
 $noop$;
+
+-- O gatilho antigo do razao escreve na coluna antiga do centro e na linha mensal;
+-- os dois numeros saem do razao na conciliacao. Fora do gatilho (escrita direta no
+-- razao) a conciliacao teria de rodar de novo por lancamento e o saldo dobraria.
+
 
 -- 8. ACL, inventario SECURITY DEFINER e prova ---------------------------------
 REVOKE ALL ON FUNCTION
