@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b9b61b57174d7784cd144f17d5e6b7eebff7ec7",
+  "commit": "6d42cfcb6b7dcc433abdae3e7f8de45e68b0e75f",
   "branch": "main",
-  "data_commit": "2026-12-30T21:44:07-03:00",
+  "data_commit": "2026-12-30T21:57:31-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "6d42cfc",
+    "data": "2026-12-30",
+    "assunto": "chore(db): sincronizar types.ts com o banco [auto] (#1544)"
+   },
    {
     "sha": "6b9b61b",
     "data": "2026-12-30",
@@ -126,11 +131,6 @@
     "sha": "9e009a6",
     "data": "2026-12-28",
     "assunto": "fix(tarefas): só o fabricado com gravação espera a O.S., e a falha do motor aparece na lista (#1545)"
-   },
-   {
-    "sha": "73e9dad",
-    "data": "2026-12-28",
-    "assunto": "fix(provas): e076 destrava o caso adiado da R-17 sem tocar migration (#1543)"
    }
   ],
   "arquivos_mudados_7d": 565,
@@ -203,11 +203,11 @@
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 20
+    "mudancas": 19
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -301,11 +301,11 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 276
+    "commits": 275
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 18
+    "commits": 19
    },
    {
     "autor": "dependabot[bot]",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2746,
   "arquivos_codigo": 1633,
-  "linhas_codigo": 301404,
+  "linhas_codigo": 301560,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -460,7 +460,7 @@
   },
   "src/integrations": {
    "arquivos": 4,
-   "linhas": 13057
+   "linhas": 13213
   },
   "src/lib": {
    "arquivos": 119,
@@ -570,7 +570,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 12911
+   "linhas": 13067
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

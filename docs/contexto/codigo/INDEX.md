@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6b9b61b57174d7784cd144f17d5e6b7eebff7ec7` (2026-12-30T21:44:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6d42cfcb6b7dcc433abdae3e7f8de45e68b0e75f` (2026-12-30T21:57:31-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2746 |
 | arquivos_codigo | 1633 |
-| linhas_codigo | 301404 |
+| linhas_codigo | 301560 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -372,8 +372,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/migrations/ledger.json (43)
-- docs/pendencias/_indice.md (20)
-- src/integrations/supabase/types.ts (18)
+- docs/pendencias/_indice.md (19)
+- src/integrations/supabase/types.ts (19)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - package-lock.json (11)
@@ -463,6 +463,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-30 `6d42cfc` chore(db): sincronizar types.ts com o banco [auto] (#1544)
 - 2026-12-30 `6b9b61b` fix(aprovacoes): criador nao rejeita a propria solicitacao, escalacao grava e avisa o substituto (resgate #1498) (#1587)
 - 2026-12-30 `332176e` feat(cotacao): cota item que nao esta no catalogo (resgate #1526) (#1577)
 - 2026-12-30 `22088af` fix(aprovacoes): quem criou a solicitacao nao aprova nem aumenta depois (#1585)
@@ -477,7 +478,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `481458e` test: prova E384 do fluxo solicitacao -> aprovacao -> compra em banco descartavel (#1563)
 - 2026-12-29 `3ae2680` fix(datas): prazo conta por dia do calendário em pagamentos, contratos, pedidos e entregas (#1553)
 - 2026-12-29 `20a2f60` feat(tarefas): O.S. fechada no fim do expediente vence na manhã seguinte (#1528)
-- 2026-12-29 `d1a4b7b` fix(compras): uma compra por item do pedido, venha do vendedor ou do Design (#1559)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `6b9b61b571` · branch `main` · 2026-12-31 00:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `6d42cfcb6b` · branch `main` · 2026-12-31 01:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -718,7 +718,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `contact_notes` | `fornecedor_id` | FK → fornecedores.id ON DELETE CASCADE |
 | `contact_notes` | `author_id` | FK → users.id |
 | `contact_notes` | `content` | obrigatório |
-| … +1372 linhas — lista completa em `context.json` | | |
+| … +1377 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 

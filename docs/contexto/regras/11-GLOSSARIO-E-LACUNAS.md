@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `6b9b61b571` · branch `main` · 2026-12-31 00:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `6d42cfcb6b` · branch `main` · 2026-12-31 01:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -113,7 +113,7 @@
 | `payment_history` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `pedido_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `pedido_ocorrencias` | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). | 20 colunas | migration |
-| `pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 35 colunas | migration |
+| `pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 34 colunas | migration |
 | `pedidos_de_cotacao` | Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709). | 21 colunas | migration |
 | `penalty_escalation_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -142,7 +142,8 @@
 | `sessoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `signature_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `signature_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
-| `solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 47 colunas | migration |
+| `sla_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | types.ts |
+| `solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 46 colunas | migration |
 | `sourcing_awards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `sourcing_event_criteria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sourcing_event_lots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -306,8 +307,7 @@
 | `Nivel` (TS) | ok \| atencao \| critico |  | `src/pages/admin/historicoSaudeBanco.ts` |
 | `SituacaoParticao` (TS) | ok \| ignorada \| erro |  | `src/pages/admin/manutencaoParticoes.ts` |
 | `SeveridadeSessao` (TS) | ok \| falha \| aberta \| neutra |  | `src/pages/admin/punchoutSessions.ts` |
-| `PAPEIS_ATRIBUIVEIS` (TS) | 'admin', 'diretor', 'coordinator', 'assistente', 'buyer', 'finance', 'viewer' |  | `src/pages/admin/usuariosAdmin.ts` |
-| … +62 linhas — lista completa em `context.json` | | | |
+| … +63 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -430,7 +430,6 @@
 | coluna | coluna `actor_id` usada no código não existe no schema de `audit_logs` |  |
 | coluna | coluna `resource_id` usada no código não existe no schema de `audit_logs` |  |
 | coluna | coluna `resource_type` usada no código não existe no schema de `audit_logs` |  |
-| tabela | tabela `sla_config` usada no código não existe nas migrations/types do repo | `src/hooks/useSlaConfig.ts`<br>`supabase/functions/check-sla-alerts/limitesSla.ts` |
 | rls | `blocked_countries`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/security/BlockedCountriesPanel.tsx` |
 | rls | `comprovantes_fornecedor`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useComprovantesFornecedor.ts` |
 | rls | `evento_inbox_erros`: RLS ligado sem nenhuma política → só service_role acessa |  |
@@ -442,9 +441,9 @@
 | rls | `integration_outbox`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/pages/admin/FilaEventosPanel.tsx` |
 | rls | `qualification_history`: acessada do front (2 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/QualificationHistoryTimeline.tsx`<br>`src/hooks/useFornecedores.ts` |
 | rls | `qualification_requirements`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useSupplierQualification.ts` |
+| rls | `sla_config`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useSlaConfig.ts` |
 | rls | `supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useFornecedores.ts`<br>`src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_qualification_scores`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/hooks/useSupplierQualification.ts`<br>`src/pages/portal-fornecedor/portalFornecedorData.ts` |
-| rpc | RPC `responder_pedido_de_cotacao` chamada mas não definida nas migrations/types | `src/features/cotacoes/hooks/usePedidosDeCotacao.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useOfflineSync.ts` |
 | dinâmico | 7 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useWorkflowDLQ.ts` |
 | dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/spot_api.ts` |
@@ -553,8 +552,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 207/227 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
-- Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
+- 208/228 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

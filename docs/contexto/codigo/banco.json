@@ -15374,7 +15374,6 @@
    "criada_em": "20251220181110_c3da115e-7cad-4dc4-b147-3b888d4c332e.sql",
    "colunas_types": {
     "aprovador_id": "string | null",
-    "arquivado_em": "string | null",
     "codigo_rastreamento": "string | null",
     "coleta_autorizada_em": "string | null",
     "coleta_autorizada_por": "string | null",
@@ -15412,7 +15411,6 @@
    "drift": {
     "so_na_migration": [],
     "so_no_types": [
-     "arquivado_em",
      "motivo_cancelamento"
     ]
    },
@@ -15616,6 +15614,33 @@
     "cotacao_id->cotacoes"
    ],
    "criada_em": "20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+   "colunas_types": {
+    "cotacao_id": "string | null",
+    "criado_em": "string",
+    "descricao": "string",
+    "foto_ref": "string | null",
+    "gifts_item_id": "string",
+    "gifts_orcamento_id": "string",
+    "gravacao": "Json | null",
+    "id": "string",
+    "motivo": "string | null",
+    "observacao": "string | null",
+    "orcamento_numero": "string",
+    "quantidade": "number",
+    "responder_ate": "string | null",
+    "respondido_em": "string | null",
+    "respondido_por": "string | null",
+    "resposta": "Json | null",
+    "revisao": "number",
+    "singu_fornecedor_sugerido_id": "string | null",
+    "status": "string",
+    "tenant_id": "string",
+    "vendedor_dp_colaborador_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
@@ -19570,6 +19595,17 @@
     "tenant_id->tenants"
    ],
    "criada_em": "20270112110000_sla_config_por_empresa.sql",
+   "colunas_types": {
+    "created_at": "string",
+    "critical_days": "number",
+    "tenant_id": "string",
+    "updated_at": "string",
+    "warning_days": "number"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [
     "check-sla-alerts"
@@ -20110,7 +20146,6 @@
    "colunas_types": {
     "anexos": "Json | null",
     "aprovador_id": "string | null",
-    "arquivado_em": "string | null",
     "categoria_id": "string | null",
     "centro_custo": "string | null",
     "champions_item_id": "string | null",
@@ -20167,9 +20202,7 @@
      "valor_unitario",
      "valor_total"
     ],
-    "so_no_types": [
-     "arquivado_em"
-    ]
+    "so_no_types": []
    },
    "usada_no_front": 25,
    "usada_em_edges": [

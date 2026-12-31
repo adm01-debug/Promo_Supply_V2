@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "6b9b61b57174d7784cd144f17d5e6b7eebff7ec7",
+  "sha": "6d42cfcb6b7dcc433abdae3e7f8de45e68b0e75f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-31 00:52 UTC",
+  "generated_at": "2026-12-31 01:05 UTC",
   "files_total": 2748,
   "code_files": 2469,
-  "code_lines": 414487,
+  "code_lines": 414643,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "81a0c70389645eff",
+ "facts_hash": "0b42208672dfa6c7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -525,13 +525,6 @@
      },
      {
       "name": "aprovador_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "arquivado_em",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -2676,13 +2669,6 @@
      },
      {
       "name": "aprovador_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "arquivado_em",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -19289,6 +19275,49 @@
     "comment": "",
     "origin": "types.ts"
    },
+   "sla_config": {
+    "columns": [
+     {
+      "name": "created_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "critical_days",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "tenant_id",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "updated_at",
+      "type": "string not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "warning_days",
+      "type": "number not null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     }
+    ],
+    "constraints": [],
+    "src": "src/integrations/supabase/types.ts",
+    "comment": "",
+    "origin": "types.ts"
+   },
    "stale_alert_tolerancia": {
     "columns": [
      {
@@ -30449,6 +30478,17 @@
     "raises": [],
     "tables": []
    },
+   "pedido_de_cotacao_fechar_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "perfil_no_meu_grupo": {
     "args": "",
     "returns": "?",
@@ -30471,6 +30511,28 @@
     "raises": [],
     "tables": []
    },
+   "registrar_cotacao_cancelada": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_cotacao_solicitada": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "registrar_falha_arquivo_comprovante": {
     "args": "",
     "returns": "?",
@@ -30483,6 +30545,39 @@
     "tables": []
    },
    "registrar_prazo_prometido": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "responder_pedido_de_cotacao": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "saldo_do_fabricado_atualizar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "saldo_retido_por": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -30571,6 +30666,17 @@
     "tables": []
    },
    "tarefas_regras_semente": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "triagem_somada": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -57327,7 +57433,7 @@
   {
    "module": "src/integrations",
    "files": 4,
-   "lines": 13057,
+   "lines": 13213,
    "tables": [],
    "exports": [
     "index.ts: lovable",
@@ -62970,7 +63076,6 @@
    "real",
    "runtime_table",
    "shared_nao_conta",
-   "sla_config",
    "so_no_banco",
    "so_no_spec",
    "so_no_teste_deno",
@@ -79762,6 +79867,31 @@
    {
     "table": "qualification_history",
     "column": "id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sla_config",
+    "column": "created_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sla_config",
+    "column": "critical_days",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sla_config",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sla_config",
+    "column": "updated_at",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "sla_config",
+    "column": "warning_days",
     "rule": "obrigatório"
    },
    {
@@ -132245,6 +132375,17 @@
     "raises": [],
     "tables": []
    },
+   "pedido_de_cotacao_fechar_tarefa": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "perfil_no_meu_grupo": {
     "args": "",
     "returns": "?",
@@ -132267,6 +132408,28 @@
     "raises": [],
     "tables": []
    },
+   "registrar_cotacao_cancelada": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "registrar_cotacao_solicitada": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "registrar_falha_arquivo_comprovante": {
     "args": "",
     "returns": "?",
@@ -132279,6 +132442,39 @@
     "tables": []
    },
    "registrar_prazo_prometido": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "responder_pedido_de_cotacao": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "saldo_do_fabricado_atualizar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "saldo_retido_por": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -132367,6 +132563,17 @@
     "tables": []
    },
    "tarefas_regras_semente": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "triagem_somada": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -138276,6 +138483,13 @@
      "public: tenant_in_my_group(tenant_id)"
     ]
    },
+   "sla_config": {
+    "rls": "não encontrado",
+    "SELECT": [],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
+   },
    "solicitacoes": {
     "rls": "enabled",
     "SELECT": [
@@ -139405,6 +139619,13 @@
     "issue": "acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
     "files": [
      "src/hooks/useSupplierQualification.ts"
+    ]
+   },
+   {
+    "table": "sla_config",
+    "issue": "acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "files": [
+     "src/hooks/useSlaConfig.ts"
     ]
    },
    {
@@ -153842,6 +154063,7 @@
    "acesso_auditoria",
    "fornecedor_homologacao",
    "fornecedor_homologacao_checklist",
+   "sla_config",
    "workflow_dlq"
   ],
   "tenant_missing": [],
@@ -154617,6 +154839,10 @@
    ],
    "qualification_history": [
     "created_at"
+   ],
+   "sla_config": [
+    "created_at",
+    "updated_at"
    ],
    "stale_alert_tolerancia": [
     "updated_at"
@@ -155883,14 +156109,6 @@
     "where": []
    },
    {
-    "kind": "tabela",
-    "msg": "tabela `sla_config` usada no código não existe nas migrations/types do repo",
-    "where": [
-     "src/hooks/useSlaConfig.ts",
-     "supabase/functions/check-sla-alerts/limitesSla.ts"
-    ]
-   },
-   {
     "kind": "rls",
     "msg": "`blocked_countries`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
     "where": [
@@ -155969,6 +156187,13 @@
    },
    {
     "kind": "rls",
+    "msg": "`sla_config`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
+    "where": [
+     "src/hooks/useSlaConfig.ts"
+    ]
+   },
+   {
+    "kind": "rls",
     "msg": "`supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real",
     "where": [
      "src/components/compras/DashboardInsights.tsx",
@@ -155983,13 +156208,6 @@
      "src/components/compras/scorecard/supplierScorecardData.ts",
      "src/hooks/useSupplierQualification.ts",
      "src/pages/portal-fornecedor/portalFornecedorData.ts"
-    ]
-   },
-   {
-    "kind": "rpc",
-    "msg": "RPC `responder_pedido_de_cotacao` chamada mas não definida nas migrations/types",
-    "where": [
-     "src/features/cotacoes/hooks/usePedidosDeCotacao.ts"
     ]
    },
    {
@@ -156441,8 +156659,7 @@
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "207/227 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …",
-   "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
+   "208/228 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …"
   ]
  },
  "manual": [],
@@ -178899,7 +179116,7 @@
   },
   "src/integrations/supabase/types.ts": {
    "path": "src/integrations/supabase/types.ts",
-   "lines": 12911,
+   "lines": 13067,
    "exports": [
     "type Json",
     "type Database",
@@ -209856,10 +210073,19 @@
   }
  },
  "git": {
-  "sha": "6b9b61b57174d7784cd144f17d5e6b7eebff7ec7",
+  "sha": "6d42cfcb6b7dcc433abdae3e7f8de45e68b0e75f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "6d42cfc",
+    "date": "2026-12-30",
+    "author": "github-actions[bot]",
+    "subject": "chore(db): sincronizar types.ts com o banco [auto] (#1544)",
+    "files": [
+     "src/integrations/supabase/types.ts"
+    ]
+   },
    {
     "sha": "6b9b61b",
     "date": "2026-12-30",
@@ -210278,23 +210504,16 @@
      "src/lib/__tests__/statusTransitionsBanco.test.ts",
      "src/lib/statusTransitionsBanco.ts"
     ]
-   },
-   {
-    "sha": "e041623",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(scim): aplica filter, startIndex e count na listagem de usuários (#1513)",
-    "files": [
-     "supabase/functions/scim-v2/contrato.ts",
-     "supabase/functions/scim-v2/escopo_test.ts",
-     "supabase/functions/scim-v2/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
     8
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
@@ -210322,10 +210541,6 @@
    ],
    [
     "package-lock.json",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
     2
    ],
    [
