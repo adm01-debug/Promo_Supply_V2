@@ -1,0 +1,73 @@
+-- Rollback de 20270111120000_portal_fornecedor_isolamento.sql
+--
+-- Retira o isolamento do fornecedor externo: os 2 gatilhos e as 2 funcoes que
+-- protegem fornecedor_usuarios saem, e handle_new_user volta ao corpo de
+-- 20261126122905 (sem o ramo 'supplier'). Esse ramo so liga conta nova aos
+-- convites pendentes; sem ele nenhuma conta de portal nasce, que e exatamente
+-- o efeito desejado ao desfazer.
+--
+-- fornecedor_usuarios NAO e apagada: as linhas sao convites ja enviados e
+-- aceitos, dado de negocio. Se houver linha aceita, o rollback aborta.
+begin;
+
+do $guarda$
+declare
+  v_linhas bigint;
+begin
+  if to_regclass('public.fornecedor_usuarios') is not null then
+    execute 'select count(*) from public.fornecedor_usuarios' into v_linhas;
+    if v_linhas > 0 then
+      raise exception 'fornecedor_usuarios tem % convite(s): desfazer deixaria acesso de fornecedor ativo sem o isolamento. Decida antes.', v_linhas;
+    end if;
+  end if;
+end
+$guarda$;
+
+drop trigger if exists forcar_papel_fornecedor on auth.users;
+drop trigger if exists guard_fornecedor_usuario_conta on public.fornecedor_usuarios;
+
+CREATE OR REPLACE FUNCTION public.handle_new_user()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public'
+AS $fn$
+DECLARE
+  v_tenant uuid;
+  v_org    uuid;
+BEGIN
+  SELECT id INTO v_tenant FROM public.tenants LIMIT 2;
+  IF (SELECT count(*) FROM public.tenants) <> 1 THEN
+    v_tenant := NULL;
+  END IF;
+
+  SELECT id INTO v_org FROM public.organizations LIMIT 2;
+  IF (SELECT count(*) FROM public.organizations) <> 1 THEN
+    v_org := NULL;
+  END IF;
+
+  INSERT INTO public.profiles (user_id, full_name, email, tenant_id, current_organization_id)
+  VALUES (
+    NEW.id,
+    COALESCE(NEW.raw_user_meta_data ->> 'full_name', NEW.email),
+    NEW.email,
+    v_tenant,
+    v_org
+  )
+  ON CONFLICT (user_id) DO NOTHING;
+
+  INSERT INTO public.user_roles (user_id, role)
+  VALUES (NEW.id, 'viewer')
+  ON CONFLICT DO NOTHING;
+
+  RETURN NEW;
+END;
+$fn$;
+
+drop function if exists public.guard_fornecedor_usuario_conta();
+drop function if exists public.forcar_papel_fornecedor();
+
+drop policy if exists fornecedor_usuarios_select_compras on public.fornecedor_usuarios;
+drop policy if exists fornecedor_usuarios_select_grupo on public.fornecedor_usuarios;
+
+commit;

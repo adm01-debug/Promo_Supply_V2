@@ -23,6 +23,15 @@ import { aceitarConvite, criarConvite, ehCompras, revogarAcesso, type Resposta }
 
 const CONTRATO = { name: "portal-fornecedor-convite", version: "v1" };
 
+/**
+ * Chave geral do convite ao fornecedor. Nasce DESLIGADA: hoje ninguem fala com
+ * fornecedor externo sem o dono liberar. Ligar exige a variavel de ambiente do
+ * servico (nada no corpo do pedido liga isto), como a XBZ_GERAR_PEDIDOS.
+ */
+function conviteLiberado(): boolean {
+  return (Deno.env.get("PORTAL_FORNECEDOR_CONVITE") ?? "").trim().toLowerCase() === "habilitado";
+}
+
 function json(body: unknown, cors: Record<string, string>, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: buildResponseHeaders(cors) });
 }
@@ -57,6 +66,12 @@ Deno.serve(async (req: Request) => {
   const responder = (r: Resposta) => json(r.body, cors, r.status);
 
   try {
+    if (!conviteLiberado() && pedido.acao !== "revogar") {
+      return json({
+        error: "O portal do fornecedor esta desligado. O dono habilita na data de uso (chave geral PORTAL_FORNECEDOR_CONVITE).",
+      }, cors, 503);
+    }
+
     if (pedido.acao === "aceitar") {
       const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "desconhecido";
       const limite = await checkRateLimit({
