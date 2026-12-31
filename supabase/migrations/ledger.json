@@ -2940,6 +2940,7 @@
     },
     {
       "arquivo": "20270111100500_bloqueia_autoaprovacao.sql",
+      "aplicada_em": null,
       "sha256": "cb3b4eecd4e441f8f3d83400c310b39caad2a8da9a918590f9d2b3d22088fa28"
     },
     {
@@ -2949,6 +2950,7 @@
     },
     {
       "arquivo": "20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
+      "aplicada_em": null,
       "sha256": "b3cae2d4a7a08fe35be470adacb6722a8527adc415ee54f892df205bea62088f"
     },
     {
@@ -2958,10 +2960,22 @@
     },
     {
       "arquivo": "20270111172000_uma_compra_por_item.sql",
+      "aplicada_em": null,
       "sha256": "3ee06712cf35ed8e74c2a089c13ba8aad1f8cbb9728aea56a2b8421edecf2266"
     },
     {
+      "arquivo": "20270111180000_compra_encerrada_e_quantidade.sql",
+      "aplicada_em": null,
+      "sha256": "7aaa865c9fbf52f90325ec24fcc872bddcd2cfb73206bddf018e4c55384f5023"
+    },
+    {
+      "arquivo": "20270111190000_ocorrencia_resolvida.sql",
+      "aplicada_em": null,
+      "sha256": "d40608d9865013313008f94244f660e2ed935dee99007f7da5e69833ecf9adf4"
+    },
+    {
       "arquivo": "20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+      "aplicada_em": null,
       "sha256": "91893f08b373a68c441f0dea8a14fa4187ddf3e8edd0e8b7cc563ccc36ea1364"
     },
     {

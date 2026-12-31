@@ -4,6 +4,7 @@ import { parseISO } from "date-fns/parseISO";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { MOTIVO_DO_SALDO_RETIDO } from "@/hooks/usePedidoOcorrencias";
 import { cn } from "@/lib/utils";
 
 /**
@@ -40,7 +41,9 @@ function lerResumo(resumo: unknown): TriagemResumo {
 
 type Situacao = "liberado" | "retido" | "divergente";
 
-function situacaoDe(resumo: TriagemResumo): Situacao {
+function situacaoDe(resumo: TriagemResumo, retidoPor?: string | null): Situacao {
+  if (retidoPor === null) return "liberado";
+  if (retidoPor) return retidoPor === "peca_reprovada" || retidoPor === "triagem_repetida" ? "divergente" : "retido";
   const reprovada = numero(resumo.quantidade_reprovada) ?? 0;
   const resultado = (resumo.resultado ?? "").toLowerCase();
   if (reprovada > 0 || resultado.includes("reprov") || resultado.includes("diverg")) return "divergente";
@@ -82,10 +85,13 @@ export function TriagemRecebimentoCard({
   triagemOkEm,
   resumo,
   carregando = false,
+  retidoPor,
 }: {
   triagemOkEm: string | null | undefined;
   resumo: unknown;
   carregando?: boolean;
+  /** `saldo_retido_por` do banco, que soma todas as triagens. Sem ele, vale so o ultimo aviso. */
+  retidoPor?: string | null;
 }) {
   if (carregando) {
     return <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" aria-label="Carregando triagem do fabricante" />;
@@ -93,7 +99,8 @@ export function TriagemRecebimentoCard({
   if (!triagemOkEm) return null;
 
   const dados = lerResumo(resumo);
-  const situacao = situacaoDe(dados);
+  const situacao = situacaoDe(dados, retidoPor);
+  const motivo = retidoPor ? MOTIVO_DO_SALDO_RETIDO[retidoPor] : undefined;
   const aparencia = APARENCIA[situacao];
   const Icone = aparencia.icone;
 
@@ -125,7 +132,7 @@ export function TriagemRecebimentoCard({
         <Icone className="w-4 h-4 shrink-0 mt-0.5" />
         <div className="space-y-1">
           <p className="text-[11px] font-black uppercase tracking-widest">{aparencia.titulo}</p>
-          <p className="text-xs text-zinc-400 leading-relaxed">{aparencia.explicacao}</p>
+          <p className="text-xs text-zinc-400 leading-relaxed">{motivo ? `O saldo não sai porque ${motivo}.` : aparencia.explicacao}</p>
         </div>
       </div>
 
