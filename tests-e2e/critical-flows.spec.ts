@@ -10,7 +10,11 @@ test.describe('Freight Quest - Fluxos de Negócio', () => {
     
     // Se redirecionado para auth, valida que a tela de login está íntegra
     if (page.url().includes('/auth')) {
-      await expect(page.locator('form')).toBeVisible();
+      // Sem sessao o gate manda para /auth. Afirmar a URL e a tela e o que impede
+      // este teste de passar sem testar nada (achado do Design, mural 9339).
+      await expect(page).toHaveURL(/\/auth/);
+      await expect(page.locator('form').first()).toBeVisible();
+      await expect(page.getByRole('button', { name: /Entrar|Login|Acessar/i }).first()).toBeVisible();
       return;
     }
 
@@ -21,7 +25,11 @@ test.describe('Freight Quest - Fluxos de Negócio', () => {
   test('Validação de Contratos e Compliance', async ({ page }) => {
     await page.goto('/contratos');
     if (page.url().includes('/auth')) {
+      // Sem sessao o gate manda para /auth. Afirmar a URL e a tela e o que impede
+      // este teste de passar sem testar nada (achado do Design, mural 9339).
+      await expect(page).toHaveURL(/\/auth/);
       await expect(page.locator('form').first()).toBeVisible();
+      await expect(page.getByRole('button', { name: /Entrar|Login|Acessar/i }).first()).toBeVisible();
       return;
     }
 
@@ -35,7 +43,11 @@ test.describe('Freight Quest - Fluxos de Negócio', () => {
     
     await page.goto('/pedidos');
     if (page.url().includes('/auth')) {
+      // Sem sessao o gate manda para /auth. Afirmar a URL e a tela e o que impede
+      // este teste de passar sem testar nada (achado do Design, mural 9339).
+      await expect(page).toHaveURL(/\/auth/);
       await expect(page.locator('form').first()).toBeVisible();
+      await expect(page.getByRole('button', { name: /Entrar|Login|Acessar/i }).first()).toBeVisible();
       return;
     }
     // Deve mostrar um estado de erro amigável ou tentar reconectar. O invariante é o
