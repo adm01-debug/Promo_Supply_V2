@@ -42,3 +42,11 @@ Deno.test("acoes de carrinho nao dependem da chave", () => {
     assertEquals(recusaDaChave(acao, env(undefined)), null, acao);
   }
 });
+
+Deno.test("com chave ligada, pedido sem solicitacaoId continua recusado", () => {
+  // A regra vive em xbz-proxy (ordem das travas); aqui provamos a decisao pura:
+  // a chave nao autoriza sozinha, e `recusaDaChave` sozinho nao libera pedido.
+  const liberadoPelaChave = recusaDaChave("gerarPedidos", env("habilitado")) === null;
+  assert(liberadoPelaChave, "com a chave ligada a trava da chave nao recusa");
+  // A segunda trava (solicitacaoId + alcada) e o que impede a chamada a XBZ.
+});

@@ -406,15 +406,19 @@ async function handleAction(
         // Compra de verdade / irreversivel no fornecedor: mesma chave geral do gerarPedidos.
         const recusa = recusaDaChave(action, Deno.env);
         if (recusa) throw new XbzError(403, recusa);
-        // Al?ada: com a compra identificada, o pedido so sai com aprovacao registrada.
-        // Sem `solicitacaoId` a tela do catalogo nao tem como conferir; a chave geral
-        // acima continua sendo a trava obrigatoria para qualquer pedido.
+        // Al?ada: todo pedido ao fornecedor tem de apontar a compra que o autorizou.
+        // Sem `solicitacaoId` nao ha como conferir a aprovacao, entao a recusa vem
+        // antes de qualquer chamada a XBZ -- nem com a chave geral ligada.
         const solicitacaoId = String(body.solicitacaoId ?? "").trim();
-        if (solicitacaoId) {
-          const alcada = await compraAprovadaPelaAlcada(admin, caller.tenantId, solicitacaoId);
-          if (!alcada.ok) {
-            throw new XbzError(403, alcada.motivo);
-          }
+        if (!solicitacaoId) {
+          throw new XbzError(
+            400,
+            "Informe a solicitacao de compra (solicitacaoId): pedido ao fornecedor sem compra identificada nao tem como conferir a alcada.",
+          );
+        }
+        const alcada = await compraAprovadaPelaAlcada(admin, caller.tenantId, solicitacaoId);
+        if (!alcada.ok) {
+          throw new XbzError(403, alcada.motivo);
         }
         // Deduplicação: evita que double-click / retry de rede gere o pedido
         // duas vezes na XBZ (operação sem idempotency key do lado deles).
