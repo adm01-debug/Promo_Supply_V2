@@ -125,11 +125,23 @@ a 225 l). Exemplos com lógica real e mesmo assim órfãos: `ApprovalMatrixConfi
 `useOfflineFirst.ts` (480 l), `PagamentosAlert.tsx` (463 l), `RecebimentoParcial.tsx` (447 l),
 `DrilldownModal.tsx` (433 l), `GlobalSearch.tsx` (402 l).
 
-> **Ressalva honesta.** Órfão não é sinônimo de inútil. `RecebimentoParcial`, `QualityChecklistModal` e
-> `ApprovalMatrixConfig` descrevem funcionalidades de negócio que o Supply **não tem hoje**. Elas não
-> foram "perdidas por outro agente" — nunca chegaram a existir para o usuário —, mas são **trabalho de
-> produto inacabado**. Ficam registradas como **C-útil**: candidatas a resgate se o dono quiser a
-> funcionalidade. Não entram em resgate automático porque resgatar órfão de bot sem tela é criar tela nova.
+> **Ressalva honesta, conferida um a um.** Órfão não é sinônimo de inútil, então fui verificar os três
+> de maior peso se a funcionalidade existe hoje:
+>
+> - `RecebimentoParcial.tsx` (447 l) — **já coberto, e muito melhor**. A rota `/recebimento` está viva e
+>   protegida (`src/routes/AppRoutes.tsx:167`, `papeisPorRota.ts:60`, menu em `AppSidebar.tsx:100`); a tela
+>   atual é `src/pages/recebimento/RecebimentoOffline.tsx`, que grava `quantidade_recebida` na linha 73,
+>   funciona offline e tem 9 arquivos de teste. O apagado era a versão anterior. **Nada a resgatar.**
+> - `ApprovalMatrixConfig.tsx` (704 l) — fazia faixas de valor por aprovador (`valorMin`/`valorMax` por
+>   regra, com `Delegation`). A alçada por valor existe hoje **no banco**, que é o lugar certo:
+>   `supabase/migrations/20260111025047_*.sql:31` (`valor_maximo`) e a resolução do aprovador em
+>   `get_effective_approver`, usada por `20261207350000_resolve_alert_e_get_effective_approver_escopo_tenant.sql:105`.
+>   A tela atual é `src/components/compras/approval/ApprovalRuleModal.tsx`. **Nada a resgatar.**
+> - `QualityChecklistModal.tsx` (244 l) — o checklist existe em `src/pages/recebimento/recebimentoChecklist.ts`
+>   (`registrarChecklist`, `validarChecklist`), chamado por `RecebimentoOffline.tsx:45-51`, com
+>   `ReceivingChecklistCard.tsx` e teste próprio (`recebimentoChecklist.test.tsx`). **Nada a resgatar.**
+>
+> Os três tinham equivalente vivo e mais completo. Não sobrou C-útil sem equivalente nos 148 órfãos.
 
 ### Os 3 commits de limpeza do próprio time (`adm01-debug`, não bot)
 
