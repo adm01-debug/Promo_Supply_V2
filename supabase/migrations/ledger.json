@@ -3002,6 +3002,11 @@
       "arquivo": "20270112110000_sla_config_por_empresa.sql",
       "aplicada_em": null,
       "sha256": "23361672b39037ede1aab4cd90c0d851016ef5e1e96c3597a5b445307783dd2f"
+    },
+    {
+      "arquivo": "20270113100000_vigia_o_robo_de_prazos_das_tarefas.sql",
+      "aplicada_em": null,
+      "sha256": "9c77e2425add7ddb8db8b6c3c073cf3053eaeff162ebc194842d32a18262beee"
     }
   ]
 }
