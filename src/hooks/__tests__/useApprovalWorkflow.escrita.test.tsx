@@ -86,6 +86,7 @@ vi.mock('@/integrations/supabase/client', () => {
   };
 });
 
+import { supabase } from '@/integrations/supabase/client';
 import { useApprovalWorkflow } from '../useApprovalWorkflow';
 
 // Client criado uma vez por teste: um client novo a cada render derruba o cache e
@@ -201,6 +202,27 @@ describe('useApprovalWorkflow - escrita negada pelo RLS nao vira sucesso', () =>
     expect(ok).toBe(false);
     expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Segregação de funções'));
     expect(h.toast.success).not.toHaveBeenCalled();
+  });
+
+  it('quem criou a solicitacao nao rejeita: nada e gravado nem vai para a DLQ', async () => {
+    h.estado.single['solicitacoes'] = { data: { solicitante_id: 'u1' }, error: null };
+    const { result } = renderHook(() => useApprovalWorkflow(), { wrapper: criarWrapper() });
+    vi.mocked(supabase.from).mockClear();
+
+    let ok = true;
+    await act(async () => { ok = await result.current.rejectStep('step-1', 'sem verba'); });
+
+    expect(ok).toBe(false);
+    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Segregação de funções'));
+    expect(h.toast.success).not.toHaveBeenCalled();
+    expect(h.dlq.pushToDLQ).not.toHaveBeenCalled();
+    const gravadas = vi.mocked(supabase.from).mock.results.flatMap((chamada, i) => {
+      const chain = chamada.value as unknown as Record<'update' | 'insert', ReturnType<typeof vi.fn>>;
+      return chain.update.mock.calls.length || chain.insert.mock.calls.length
+        ? [vi.mocked(supabase.from).mock.calls[i][0]]
+        : [];
+    });
+    expect(gravadas).toEqual(['audit_logs']);
   });
 
   it('a ultima etapa nao fecha o workflow enquanto houver etapa anterior pendente', async () => {
