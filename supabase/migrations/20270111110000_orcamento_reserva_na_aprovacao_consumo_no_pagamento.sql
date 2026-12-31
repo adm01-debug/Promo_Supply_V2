@@ -171,6 +171,20 @@ BEGIN
         v_res := v_aberto;
       END IF;
     END IF;
+  ELSIF p_tipo = 'pedido' THEN
+    -- O pedido nao reserva: a reserva e a da solicitacao dele, que ja cobre o
+    -- valor. Aqui entra so o consumo, que e a soma das parcelas pagas.
+    SELECT so.cost_center_id, pe.created_at::date, pe.numero,
+           COALESCE((SELECT SUM(COALESCE(NULLIF(a.valor_pago, 0), a.valor))
+                       FROM public.pagamentos a
+                      WHERE a.pedido_id = pe.id AND a.status = 'pago'), 0)
+      INTO v_cc, v_comp, v_doc, v_con
+      FROM public.pedidos pe
+      JOIN public.solicitacoes so ON so.id = pe.solicitacao_id
+     WHERE pe.id = p_id
+       AND so.cost_center_id IS NOT NULL
+       AND pe.status <> 'cancelado';
+    v_con := COALESCE(v_con, 0);
   ELSE
     -- Pagamento sem solicitacao com centro de custo: consome no centro dele.
     SELECT a.cost_center_id, a.created_at::date, a.numero,
@@ -615,6 +629,11 @@ BEGIN
 
   PERFORM public.orcamento_sincronizar('solicitacao', id)
      FROM public.solicitacoes WHERE cost_center_id IS NOT NULL;
+  -- A conversao sincronizava solicitacao e pagamento, mas nunca o pedido: o
+  -- consumo por pedido ficava fora do razao e o saldo nao fechava.
+  PERFORM public.orcamento_sincronizar('pedido', pe.id)
+     FROM public.pedidos pe JOIN public.solicitacoes so ON so.id = pe.solicitacao_id
+    WHERE so.cost_center_id IS NOT NULL;
   PERFORM public.orcamento_sincronizar('pagamento', id)
      FROM public.pagamentos WHERE cost_center_id IS NOT NULL;
 END
