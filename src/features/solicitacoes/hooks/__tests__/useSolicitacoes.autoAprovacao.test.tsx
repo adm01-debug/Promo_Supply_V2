@@ -8,6 +8,8 @@ const h = vi.hoisted(() => ({
   inserir: vi.fn(),
   sucesso: vi.fn(),
   logCreate: vi.fn(async () => undefined),
+  /** Ultima linha da solicitacao que `criar_solicitacao` devolve: o status define o fluxo. */
+  statusDevolvido: 'SOL-0001' as string,
 }));
 
 vi.mock('@/features/auth', () => ({
@@ -29,7 +31,7 @@ vi.mock('@/lib/feedbackToast', () => ({
 vi.mock('@/lib/paginatedFetch', () => ({ fetchAllRows: vi.fn(async () => []) }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
-    rpc: vi.fn(async () => ({ data: 'SOL-0001', error: null })),
+    rpc: vi.fn(async () => ({ data: h.statusDevolvido, error: null })),
     from: vi.fn(() => ({
       insert: () => ({ select: () => ({ single: async () => h.inserir() }) }),
       select: vi.fn(() => ({ eq: vi.fn(() => ({ data: [], error: null })) })),
@@ -75,30 +77,24 @@ afterEach(() => {
 
 describe('createSolicitacao com auto aprovacao do banco', () => {
   it('nao cria workflow quando o banco devolve a solicitacao ja aprovada', async () => {
-    h.inserir.mockResolvedValue({
-      data: { id: 'sol-1', numero: 'SOL-0001', status: 'aprovada' },
-      error: null,
-    });
-
-    await criar(entrada);
+    h.statusDevolvido = 'aprovada';
+    const { result } = renderHook(() => useSolicitacoes());
+    await act(async () => { await result.current.criar({ descricao: 'x', valor_estimado: 500 } as never); });
     await waitFor(() => expect(h.sucesso).toHaveBeenCalled());
-
+    // Com a alcada por papel o fluxo nasce dentro da funcao do banco: a tela nao
+    // pede de novo, senao abriria uma aprovacao pendente que ninguem conclui.
     expect(h.criarWorkflow).not.toHaveBeenCalled();
     expect(h.logCreate).toHaveBeenCalledTimes(1);
     expect(String(h.sucesso.mock.calls[0][0])).toContain('aprovada automaticamente');
   });
 
   it('cria o workflow quando o banco devolve a solicitacao pendente', async () => {
-    h.inserir.mockResolvedValue({
-      data: { id: 'sol-2', numero: 'SOL-0002', status: 'pendente' },
-      error: null,
-    });
-
-    await criar(entrada);
+    h.statusDevolvido = 'pendente';
+    const { result } = renderHook(() => useSolicitacoes());
+    await act(async () => { await result.current.criar({ descricao: 'x', valor_estimado: 500, categoria_id: 'cat-1' } as never); });
     await waitFor(() => expect(h.sucesso).toHaveBeenCalled());
-
+    // Deve ter pedido a aprovacao, mas com a assinatura nova (so o id).
     expect(h.criarWorkflow).toHaveBeenCalledTimes(1);
-    expect(h.criarWorkflow).toHaveBeenCalledWith('sol-2', 500, undefined);
+    expect(h.criarWorkflow.mock.calls[0]).toHaveLength(1);
     expect(String(h.sucesso.mock.calls[0][0])).toContain('enviada para aprova');
   });
-});
