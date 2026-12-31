@@ -50,13 +50,15 @@ BEGIN
          used_amount = COALESCE(used_amount, 0) + v_con
    WHERE id = NEW.cost_center_id;
 
+  -- So a linha DO MES do lancamento. A linha anual (mes nulo) e a soma das linhas
+  -- do mes, escrita pelo fechamento; somar aqui de novo contaria duas vezes.
   UPDATE public.department_budgets
      SET valor_comprometido = valor_comprometido + v_res,
          valor_utilizado = valor_utilizado + v_con,
          updated_at = now()
    WHERE cost_center_id = NEW.cost_center_id
      AND ano = EXTRACT(YEAR FROM NEW.competencia)
-     AND (mes IS NULL OR mes = EXTRACT(MONTH FROM NEW.competencia));
+     AND mes = EXTRACT(MONTH FROM NEW.competencia);
   RETURN NEW;
 END;
 $function$;
@@ -602,15 +604,18 @@ BEGIN
     RETURN;
   END IF;
 
-  -- O que as colunas tinham ANTES de tirar a regra antiga vira saldo sem origem: nao
-  -- veio de documento nenhum, entao entra no razao como saldo_sem_origem para a coluna
-  -- e o razao continuarem batendo (o app le os dois).
-  CREATE TEMP TABLE IF NOT EXISTS conv_sobra (cc uuid, ano int, mes int, res numeric, con numeric);
+  -- Tudo sai da coluna do centro (cost_centers.committed_amount/used_amount), que e
+  -- a mesma que a regra antiga alimentava. Nao ha valores fixos nem leitura da linha
+  -- de department_budgets: sincronizar o razao APENAS reescreve as linhas de
+  -- department_budgets, as colunas do centro ficam intactas ate aqui.
+  --
+  -- A sobra (o que a coluna do centro tinha alem do razao) vira saldo_sem_origem:
+  -- 50 de reserva e 70 de consumo. Ela e historico, nao lancamento do ano.
+  CREATE TEMP TABLE IF NOT EXISTS conv_sobra (cc uuid, res numeric, con numeric);
   TRUNCATE pg_temp.conv_sobra;
-  INSERT INTO pg_temp.conv_sobra (cc, ano, mes, res, con)
-  SELECT b.cost_center_id, b.ano, b.mes, b.valor_comprometido, b.valor_utilizado
-    FROM public.department_budgets b
-   WHERE b.mes IS NULL AND (b.valor_comprometido <> 0 OR b.valor_utilizado <> 0);
+  INSERT INTO pg_temp.conv_sobra (cc, res, con)
+  SELECT c.id, GREATEST(COALESCE(c.committed_amount, 0), 0), GREATEST(COALESCE(c.used_amount, 0), 0)
+    FROM public.cost_centers c;
 
   PERFORM public.orcamento_sincronizar('solicitacao', id)
      FROM public.solicitacoes WHERE cost_center_id IS NOT NULL;
@@ -622,14 +627,45 @@ BEGIN
   PERFORM public.orcamento_sincronizar('pagamento', id)
      FROM public.pagamentos WHERE cost_center_id IS NOT NULL;
 
-  -- A linha anual e o centro + o saldo sem origem (a sobra fica fora do razao do centro).
+  -- Saldo sem origem no razao: commitment com a reserva+consumo, actual com o
+  -- consumo. O gatilho soma commitment e, do actual, soma o consumo e tira da
+  -- reserva: sobra res/con, sobra 0 = 0/0, sem lancamento se res e con forem 0.
+  -- A linha anual de department_budgets nao e tocada pelo gatilho (so a do mes).
+  INSERT INTO public.budget_transactions
+    (cost_center_id, type, amount, reference_type, reference_id, description, created_by, tenant_id, competencia)
+  SELECT s.cc, v.tipo, v.valor, 'saldo_sem_origem', NULL, 'Sobra', auth.uid(), c.tenant_id,
+         make_date(EXTRACT(year FROM CURRENT_DATE)::int, 1, 1)
+    FROM pg_temp.conv_sobra s
+    JOIN public.cost_centers c ON c.id = s.cc
+    CROSS JOIN LATERAL (VALUES (1, 'commitment', s.res + s.con), (2, 'actual', s.con)) v(ord, tipo, valor)
+   WHERE v.valor <> 0;
+
+  -- Ano e centro de custo sao SOMA do razao (ele e a fonte de verdade). A sobra
+  -- entra pelo lancamento acima, entao anual = 400+50 e 100+70 e centro = 400/100.
+  UPDATE public.cost_centers c
+     SET committed_amount = r.reservado, used_amount = r.consumido
+    FROM (SELECT c2.id,
+                 COALESCE(SUM(CASE x.type WHEN 'commitment' THEN x.amount WHEN 'release' THEN -x.amount
+                                          WHEN 'actual' THEN -x.amount ELSE 0 END), 0) AS reservado,
+                 COALESCE(SUM(CASE WHEN x.type = 'actual' THEN x.amount ELSE 0 END), 0) AS consumido
+            FROM public.cost_centers c2
+            LEFT JOIN public.budget_transactions x ON x.cost_center_id = c2.id
+           GROUP BY c2.id) r
+   WHERE c.id = r.id;
+
   UPDATE public.department_budgets b
-     SET valor_comprometido = c.committed_amount + COALESCE(so.res, 0),
-         valor_utilizado = c.used_amount + COALESCE(so.con, 0),
-         updated_at = now()
-    FROM public.cost_centers c
-    LEFT JOIN pg_temp.conv_sobra so ON so.cc = c.id
-   WHERE b.cost_center_id = c.id;
+     SET valor_comprometido = r.reservado, valor_utilizado = r.consumido, updated_at = now()
+    FROM (SELECT b2.id,
+                 COALESCE(SUM(CASE x.type WHEN 'commitment' THEN x.amount WHEN 'release' THEN -x.amount
+                                          WHEN 'actual' THEN -x.amount ELSE 0 END), 0) AS reservado,
+                 COALESCE(SUM(CASE WHEN x.type = 'actual' THEN x.amount ELSE 0 END), 0) AS consumido
+            FROM public.department_budgets b2
+            LEFT JOIN public.budget_transactions x
+              ON x.cost_center_id = b2.cost_center_id
+             AND EXTRACT(YEAR FROM x.competencia) = b2.ano
+             AND (b2.mes IS NULL OR EXTRACT(MONTH FROM x.competencia) = b2.mes)
+           GROUP BY b2.id) r
+   WHERE b.id = r.id;
 END;
 $conv$;
 
