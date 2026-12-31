@@ -4,14 +4,14 @@
 // `ocorrencia.aberta` do Estoki e retém o saldo enquanto a divergência estiver aberta (RN-34);
 // `pedido.formalizado` v2 (e `pedido.criado`, de reserva) do Champions e `os.fechada` do Promo Design
 // viram tarefa em Compras; `compra.aviso_recusado` do Finance mostra a Compras o que ele recusou, e
-// `cotacao.solicitada` e `cotacao.cancelada` do Gifts sao pedido de custo. Deploy
-// com verify_jwt = false (supabase/config.toml): quem chama e o despachante de cada sistema, sem
-// JWT do Supply; a autenticacao e a assinatura HMAC-SHA256 do kit promo-tarefas
+// `cotacao.solicitada` e `cotacao.cancelada` do Gifts, pedido de custo. Deploy
+// com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem
+// JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas
 // (`x-webhook-signature` + `x-timestamp`, janela de 5 min). Cada emissor tem o seu segredo:
 // PROMO_EVENTOS_SUPPLY (Finance, `pagamento.efetuado` e `compra.aviso_recusado`, e Promo Champions,
 // `pedido.prazo_iniciado`), PROMO_EVENTOS_SUPPLY_ESTOKI (Estoki, `triagem.ok`),
 // PROMO_EVENTOS_SUPPLY_DESIGN (Promo Design, `os.fechada`) e PROMO_EVENTOS_SUPPLY_GIFTS (Gifts,
-// `cotacao.*`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
+// `cotacao.*`); vários separados por vírgula = rotação. Segredo ausente = aquele tipo recusa
 // tudo (500). Compartilhar um segredo so deixava o Finance assinar triagem e vice-versa.
 // `kit.rota.teste` (teste de rota do kit) entra com o segredo de qualquer emissor e so fica registrado.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
