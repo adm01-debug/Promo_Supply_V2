@@ -198,8 +198,8 @@ const Orcamentos = () => {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { label: 'Orçamento Total', value: formatCurrency(summary.totalBudget), icon: PiggyBank, color: 'text-primary' },
-            { label: 'Comprometido', value: formatCurrency(summary.totalCommitted), icon: TrendingUp, color: 'text-warning' },
-            { label: 'Utilizado', value: formatCurrency(summary.totalUsed), icon: BarChart3, color: 'text-info' },
+            { label: 'Reservado', value: formatCurrency(summary.totalCommitted), icon: TrendingUp, color: 'text-warning' },
+            { label: 'Consumido', value: formatCurrency(summary.totalUsed), icon: BarChart3, color: 'text-info' },
             { label: 'Disponível', value: formatCurrency(summary.available), icon: CheckCircle2, color: summary.available < 0 ? 'text-destructive' : 'text-success' },
           ].map((kpi, i) => (
             <motion.div key={i} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.1 }}>
@@ -308,8 +308,8 @@ const Orcamentos = () => {
                       </div>
                       <div className="flex items-center gap-4 text-sm text-muted-foreground">
                         <span>Total: {formatCurrency(Number(budget.valor_total))}</span>
-                        <span>Comprometido: {formatCurrency(Number(budget.valor_comprometido))}</span>
-                        <span>Utilizado: {formatCurrency(Number(budget.valor_utilizado))}</span>
+                        <span>Reservado: {formatCurrency(Number(budget.valor_comprometido))}</span>
+                        <span>Consumido: {formatCurrency(Number(budget.valor_utilizado))}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-4">

@@ -96,7 +96,21 @@ describe('ConfiguracoesCentroCusto · extrato e exclusao', () => {
     fireEvent.click(screen.getByRole('button', { name: /Extrato do orçamento/i }));
 
     expect(await screen.findByText('Pedido 42')).toBeTruthy();
-    expect(screen.getByText('commitment')).toBeTruthy();
+    expect(screen.getByText('Reserva')).toBeTruthy();
+  });
+
+  it('extrato mostra liberacao com sinal negativo e pagamento em portugues', async () => {
+    h.lancamentos = [
+      { id: 't2', type: 'release', amount: 200, description: 'Liberação SOL-1', reference_type: 'solicitacao', created_at: '2026-12-02T10:00:00Z' },
+      { id: 't3', type: 'actual', amount: 300, description: 'Pagamento SOL-1', reference_type: 'solicitacao', created_at: '2026-12-03T10:00:00Z' },
+    ];
+    montar();
+    fireEvent.click(screen.getByRole('button', { name: /Extrato do orçamento/i }));
+
+    expect(await screen.findByText(/^-R\$\s200,00$/)).toBeTruthy();
+    expect(screen.getByText(/^\+R\$\s300,00$/)).toBeTruthy();
+    expect(screen.getByText('Liberação')).toBeTruthy();
+    expect(screen.getByText('Pagamento')).toBeTruthy();
   });
 
   it('extrato mostra erro quando a consulta falha', async () => {
