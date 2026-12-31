@@ -14,6 +14,7 @@ import {
   textoParaGrupo,
   type PedidoEmRisco,
 } from "./prazoFornecedor.ts";
+import { limitesPorEmpresa } from "./limitesSla.ts";
 
 /** Todo destino possivel do canal, para os fakes aceitarem a uniao real. */
 type DestinoDoTeste = { telefone?: string; email?: string; grupoKey?: string };
@@ -269,6 +270,24 @@ Deno.test("cobranca: erro ao ler os pedidos nao derruba a edge", async () => {
 
   assertEquals(resultado.prazo_pedidos_em_risco, 0);
   assertEquals(resultado.prazo_cobrancas, 0);
+});
+
+Deno.test("cobranca: a janela de risco segue o configurado pela empresa do pedido", async () => {
+  const cobrar = (atencao: number | null) =>
+    cobrarPrazoDosFornecedores({
+      supabase: dbFalso([pedido({ data_previsao: "2026-12-20" })]),
+      logger: loggerMudo,
+      agora: AGORA,
+      limites: limitesPorEmpresa(
+        atencao === null ? [] : [{ tenant_id: pedido().tenant_id!, warning_days: atencao, critical_days: 1 }],
+      ),
+      enviarGrupo: () => Promise.resolve({ ok: true, entregues: 1, duplicado: false }),
+      enviarZapp: () => Promise.resolve({ ok: true, entregues: 1, duplicado: false }),
+      registrarAviso: () => Promise.resolve({ ok: true }),
+    });
+
+  assertEquals((await cobrar(null)).prazo_cobrancas, 0);
+  assertEquals((await cobrar(5)).prazo_cobrancas, 1);
 });
 
 // --- Janela e "vencido" do bloco de SLA da edge (index.ts) ---------------

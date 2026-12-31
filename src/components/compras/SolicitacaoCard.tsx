@@ -15,7 +15,7 @@ import { getTipoLabel, getStatusColor } from "@/types/legacyTypes";
 import { rotuloCurtoDaOrigem, veioDeFora } from "@/pages/solicitacoes/origemDaSolicitacao";
 import { SwipeableListItem, type SwipeAction } from "@/components/mobile/SwipeableListItem";
 import { useHapticFeedback } from "@/hooks/useMobileGestures";
-import { differenceInDays } from "date-fns/differenceInDays";
+import { differenceInCalendarDays } from "date-fns/differenceInCalendarDays";
 import {
   Popover,
   PopoverContent,
@@ -129,7 +129,7 @@ export const SolicitacaoCard = ({
   const haptic = useHapticFeedback();
 
   const deadline = parseLocalDate(solicitacao.prazoEntrega);
-  const daysRemaining = deadline ? differenceInDays(deadline, new Date()) : 0;
+  const daysRemaining = deadline ? differenceInCalendarDays(deadline, new Date()) : 0;
   // Prazo e data, nao instante: so atrasa depois que o dia do prazo termina.
   const isOverdue = isPastDay(solicitacao.prazoEntrega) && solicitacao.status !== 'ENTREGUE';
   
