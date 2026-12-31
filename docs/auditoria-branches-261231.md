@@ -216,11 +216,15 @@ Pergunta: o que foi descartado (81 branches excluídas e 7 PRs repetidas fechada
 
 | O que sumiu | Entregue em | Apagado por | Situação |
 |---|---|---|---|
-| Cartões do topo de Solicitações com o total do banco (E051) | #1440 `345416db` | #1449 `707835a7` | falta: hoje somam só a página carregada. `Solicitacoes.tsx` também é alterado pela #1564 aberta |
-| Abertura, itens e aprovações no histórico do pedido | #789 `ef612b53` | #819 `eeb20ff5` | falta: a aba lê só `audit_logs`, que não tem nenhum registro de pedido. `PedidoDetailsDialog.tsx` também é alterado por #1532, #1533, #1534, #1558 e #1568 abertas |
+| Cartões do topo de Solicitações com o total do banco (E051) | #1440 `345416db` | #1449 `707835a7` | falta na `main`; pronta em `claude/fix-e051-indicadores-total-real-261231-1550` (`e8ef1c34`), sem PR porque a #1564 aberta altera `Solicitacoes.tsx` |
+| Abertura, itens e aprovações no histórico do pedido | #789 `ef612b53` | #819 `eeb20ff5` | falta na `main`; pronta em `claude/fix-historico-do-pedido-261231-1550` (`77728c2f`), sem PR porque #1532, #1533, #1534, #1558 e #1568 abertas alteram `PedidoDetailsDialog.tsx` |
 | Mês clicado no gráfico do histórico | #790 `9d094671` | #819 | voltou na #857 |
 | Aviso de que a assinatura não era gravada | `1bf5c1b1` | #819 | resolvido na #901: a assinatura passou a ser gravada |
 | Aviso de que o ERP não sincronizava | #654 `d391dd76` | #819 | resolvido: a tela descreve o comportamento atual (#1488) |
+
+As duas branches prontas foram testadas e não criam conflito novo com essas PRs. Não apagar.
+
+**Banco e remoções.** As 218 funções com mais de uma versão nas migrations foram comparadas versão a versão. Os casos em que uma versão desfez outra foram troca intencional; `tarefas_pode`, `tarefas_pode_configurar` e as duas de contrato por fornecedor foram relidas em produção. Nenhuma rota sumiu desde 15/11, e os 19 arquivos removidos de `src/` e das edges saíram em commits de remoção deliberada.
 
 **Entregue pela metade.** `src/pages/cotacao/PedidosDoOrcamento.tsx` está na `main`, com teste, mas nenhuma tela o usa. A ligação em `CotacoesComerciais.tsx` está na #1526, aberta.
 
