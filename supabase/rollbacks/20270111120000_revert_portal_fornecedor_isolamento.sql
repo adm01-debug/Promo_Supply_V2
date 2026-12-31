@@ -10,6 +10,12 @@
 -- aceitos, dado de negocio. Se houver linha aceita, o rollback aborta.
 begin;
 
+-- `on_auth_user_created` NAO e' tocado por este desfazer: ele existe em producao desde o
+-- cadastro original, dono `supabase_auth_admin`, e nenhuma migration o recria. Derrubá-lo
+-- como `postgres` para em "must be owner of relation users" e o desfazer fica pela metade.
+-- Quem devolve o comportamento de antes e' o `handle_new_user` restaurado no fim do arquivo.
+-- O gatilho novo (`forcar_papel_fornecedor`, dono `postgres`) e' quem sai.
+
 do $guarda$
 declare
   v_linhas bigint;
@@ -25,7 +31,6 @@ $guarda$;
 
 drop trigger if exists forcar_papel_fornecedor on auth.users;
 drop trigger if exists guard_fornecedor_usuario_conta on public.fornecedor_usuarios;
-
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS trigger
 LANGUAGE plpgsql
