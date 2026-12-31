@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-31 21:11 UTC
+
+- **extensions** adicionado (1): `http`
+- **functions** adicionado (1): `public.xbz_api_write(_metodo text, _url text, _corpo text)`
+- **migrations** adicionado (1): `20270111090000_xbz_api_write`
+
 ## 2026-12-31 19:14 UTC
 
 - **functions** alterado (4): `public.has_role(_user_id uuid, _role app_role)`, `public.orcamento_sincronizar(p_tipo text, p_id uuid)`, `public.set_savings_goal(p_tenant_id uuid, p_meta_mensal numeric, p_alerta_percentual integer)`, `public.user_belongs_to_tenant(_user_id uuid, _tenant_id uuid)`

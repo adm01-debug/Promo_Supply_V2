@@ -591,6 +591,7 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270110110000 | [fiscal_events_somente_servidor](migrations/20270110110000_fiscal_events_somente_servidor.sql) | 3 |
 | 20270110120000 | [evento_entra_carimbado](migrations/20270110120000_evento_entra_carimbado.sql) | 2 |
 | 20270110130000 | [prazo_os_fechada_no_fim_do_dia](migrations/20270110130000_prazo_os_fechada_no_fim_do_dia.sql) | 1 |
+| 20270111090000 | [xbz_api_write](migrations/20270111090000_xbz_api_write.sql) | 7 |
 | 20270111100500 | [bloqueia_autoaprovacao](migrations/20270111100500_bloqueia_autoaprovacao.sql) | 13 |
 | 20270111110000 | [orcamento_reserva_na_aprovacao_consumo_no_pagamento](migrations/20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql) | 36 |
 | 20270111120000 | [portal_fornecedor_isolamento](migrations/20270111120000_portal_fornecedor_isolamento.sql) | 26 |
