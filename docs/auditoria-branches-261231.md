@@ -184,7 +184,7 @@ O número é o da branch na tabela acima.
 | `copilot/fix-1534-311231` | `fc3bca9bf` | - |
 | `copilot/fix-1552-contrato-301230-2235` | `8758d7da5` | #1583 mergeada |
 | `copilot/fix-1558-aviso-recusado-310100-0040` | `bc1b24fc1` | - |
-| `copilot/fix-1564-arquivar-310100-0100` | `06ea36536` | - |
+| `copilot/fix-e181-arquivamento-26` | `aa9d2d2e` | versão mais nova da #1564: autor do arquivamento sempre do usuário logado, sem execução anônima, e desfazer que recusa havendo registro arquivado. Mergear a #1564 sem isso perde a correção |
 | `copilot/fix-1569-ordem-301230-2340` | `fd75a8812` | - |
 | `copilot/fix-1571-autoaprovacao-301230-2255` | `0c6008290` | #1585 mergeada |
 | `copilot/fix-autoaprovacao-1498-301230-1258` | `a2a601e79` | #1571 fechada |
@@ -203,3 +203,32 @@ O número é o da branch na tabela acima.
 - `46b1df16` (#1424) também voltou E045, E046, E047 e E048 para `liberada` em `docs/plano-execucao-2026-12-25/plano_200_etapas.csv`; a #1425 as tinha concluído.
 - As mesmas entregas (ocorrência, portal, orçamento) estão repetidas em várias PRs abertas, com DDL aguardando o dono.
 - O remoto tem 591 `refs/autosave/*` e 1.213 `refs/arquivo/*`. Não são branches e não foram tocadas.
+
+## Segunda conferência, 31/12/2026
+
+Pergunta: o que foi descartado (81 branches excluídas e 7 PRs repetidas fechadas) levou junto trabalho de outro agente, mesmo parcial? Base: `22a619f5`.
+
+**Como foi feita.** Cada linha acrescentada pelas branches excluídas foi procurada na `main` inteira. Depois, o histórico da `main` foi varrido atrás de PR que apagou o que outra tinha acabado de entregar.
+
+**Excluídas e fechadas.** Os commits das 81 continuam recuperáveis pelos SHAs acima. Nenhuma funcionalidade se perdeu nelas: o que não está igual na `main` foi trocado por versão posterior.
+
+**Trabalho perdido por PR que passou por cima de outra** (anterior à limpeza):
+
+| O que sumiu | Entregue em | Apagado por | Situação |
+|---|---|---|---|
+| Cartões do topo de Solicitações com o total do banco (E051) | #1440 `345416db` | #1449 `707835a7` | falta: hoje somam só a página carregada. `Solicitacoes.tsx` também é alterado pela #1564 aberta |
+| Abertura, itens e aprovações no histórico do pedido | #789 `ef612b53` | #819 `eeb20ff5` | falta: a aba lê só `audit_logs`, que não tem nenhum registro de pedido. `PedidoDetailsDialog.tsx` também é alterado por #1532, #1533, #1534, #1558 e #1568 abertas |
+| Mês clicado no gráfico do histórico | #790 `9d094671` | #819 | voltou na #857 |
+| Aviso de que a assinatura não era gravada | `1bf5c1b1` | #819 | resolvido na #901: a assinatura passou a ser gravada |
+| Aviso de que o ERP não sincronizava | #654 `d391dd76` | #819 | resolvido: a tela descreve o comportamento atual (#1488) |
+
+**Entregue pela metade.** `src/pages/cotacao/PedidosDoOrcamento.tsx` está na `main`, com teste, mas nenhuma tela o usa. A ligação em `CotacoesComerciais.tsx` está na #1526, aberta.
+
+**Branches sem PR com trabalho próprio: não apagar.**
+
+| Branch | SHA | O que só existe nela |
+|---|---|---|
+| `copilot/fix-ci-1595-311231` | `e3710101` | recusa gerar ordem sem solicitação antes de enviar ao banco, com teste de tela |
+| `copilot/fix-1564-arquivar-310100-0100` | `06ea3653` | arquivo de desfazer do arquivamento, que a #1564 não tem |
+| `copilot/fix-destino-finance-ocorrencia-1564-301230-0945` | `6c5d99f3` | `workflowSemRegraVaiParaDLQ.test.ts` adaptado à alçada por papel |
+| `copilot/fix-ci-1589-311231` | `806aec12` | registro no razão do saldo antigo sem documento |
