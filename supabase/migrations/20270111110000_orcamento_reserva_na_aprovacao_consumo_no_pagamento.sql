@@ -595,10 +595,53 @@ DROP TRIGGER IF EXISTS trg_sync_budget_payment ON public.pagamentos;
 -- regra antiga somou nos orcamentos de centro com fonte e reconcilia pelo razao.
 DO $conv$
 BEGIN
-  IF to_regprocedure('public.update_budget_on_solicitacao_change()') IS NULL THEN
+  -- A migration roda mais de uma vez (idempotencia). A conversao so faz sentido
+  -- na primeira: na segunda o razao ja existe e reler o legado daria alvo errado
+  -- (o valor do pedido voltaria a ser reserva). O razao e o sinal de "ja converti".
+  IF to_regprocedure('public.update_budget_on_solicitacao_change()') IS NULL
+     OR EXISTS (SELECT 1 FROM public.budget_transactions) THEN
     RETURN;
   END IF;
 
+  -- Troca de chaves antes de mexer no saldo, para o stub/ambientes de prova nao
+  -- somarem em dobro enquanto o recorte ainda nao aconteceu.
+  CREATE TEMP TABLE IF NOT EXISTS pg_temp.conv_sobra (
+    cost_center_id uuid PRIMARY KEY, tenant_id uuid, ano int, res numeric, con numeric) ON COMMIT DROP;
+  TRUNCATE pg_temp.conv_sobra;
+
+  -- Sobra = o saldo que a coluna tem depois de tirar TUDO o que a regra antiga
+  -- somou (pendente, pedidos aprovados, menos avulsos pagos). Esse resto nao tem
+  -- lancamento nenhum: e o saldo do cadastro antigo e nao pode sumir.
+  INSERT INTO pg_temp.conv_sobra (cost_center_id, tenant_id, ano, res, con)
+  SELECT b.cost_center_id, b.tenant_id, b.ano,
+         GREATEST(b.valor_comprometido - COALESCE((
+           SELECT SUM(s.valor_estimado) FROM public.solicitacoes s
+            WHERE s.cost_center_id = b.cost_center_id
+              AND s.status NOT IN ('cancelada', 'rejeitada', 'concluida')
+              AND NOT EXISTS (SELECT 1 FROM public.pedidos p
+                               WHERE p.solicitacao_id = s.id
+                                 AND p.status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial'))
+              AND EXTRACT(YEAR FROM s.created_at) = b.ano
+              AND (b.mes IS NULL OR EXTRACT(MONTH FROM s.created_at) = b.mes)), 0), 0),
+         GREATEST(b.valor_utilizado - COALESCE((
+           SELECT SUM(p.valor_total) FROM public.pedidos p
+             JOIN public.solicitacoes s ON s.id = p.solicitacao_id
+            WHERE s.cost_center_id = b.cost_center_id
+              AND p.status IN ('aprovado', 'enviado', 'em_transito', 'entregue', 'parcial')
+              AND EXTRACT(YEAR FROM s.created_at) = b.ano
+              AND (b.mes IS NULL OR EXTRACT(MONTH FROM s.created_at) = b.mes)), 0) - COALESCE((
+           SELECT SUM(pg.valor) FROM public.pagamentos pg
+            WHERE pg.cost_center_id = b.cost_center_id
+              AND pg.pedido_id IS NULL
+              AND pg.status = 'pago'
+              AND EXTRACT(YEAR FROM pg.created_at) = b.ano
+              AND (b.mes IS NULL OR EXTRACT(MONTH FROM pg.created_at) = b.mes)), 0), 0)
+    FROM public.department_budgets b
+   WHERE b.mes IS NULL
+     AND (EXISTS (SELECT 1 FROM public.solicitacoes s WHERE s.cost_center_id = b.cost_center_id)
+       OR EXISTS (SELECT 1 FROM public.pagamentos pg WHERE pg.cost_center_id = b.cost_center_id));
+
+  -- Sai o que a regra antiga somou das colunas de centro e de linha.
   UPDATE public.department_budgets b
      SET valor_comprometido = GREATEST(0, b.valor_comprometido - COALESCE((
            SELECT SUM(s.valor_estimado)
@@ -630,9 +673,9 @@ BEGIN
 
   PERFORM public.orcamento_sincronizar('solicitacao', id)
      FROM public.solicitacoes WHERE cost_center_id IS NOT NULL;
-  PERFORM public.orcamento_sincronizar('pedido', p.id)
-     FROM public.pedidos p JOIN public.solicitacoes s ON s.id = p.solicitacao_id
-    WHERE s.cost_center_id IS NOT NULL;
+  PERFORM public.orcamento_sincronizar('pedido', pe.id)
+     FROM public.pedidos pe JOIN public.solicitacoes so ON so.id = pe.solicitacao_id
+    WHERE so.cost_center_id IS NOT NULL;
   PERFORM public.orcamento_sincronizar('pagamento', id)
      FROM public.pagamentos WHERE cost_center_id IS NOT NULL;
 
@@ -650,6 +693,50 @@ BEGIN
    WHERE b.mes IS NULL
      AND b.cost_center_id = r.cost_center_id
      AND b.ano = r.ano;
+
+  UPDATE public.cost_centers c
+     SET committed_amount = r.reservado, used_amount = r.consumido
+    FROM (SELECT cost_center_id,
+                 COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
+                                       WHEN 'actual' THEN -amount ELSE 0 END), 0) AS reservado,
+                 COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS consumido
+            FROM public.budget_transactions GROUP BY 1) r
+   WHERE c.id = r.cost_center_id;
+
+  -- O saldo sem origem nao tem lancamento: entra no razao como ajuste proprio,
+  -- uma vez por centro e ano, porque o recorte abaixo zera quem nao tem razao.
+  INSERT INTO public.budget_transactions
+    (cost_center_id, type, amount, reference_type, reference_id, description, tenant_id, competencia)
+  SELECT v.cc, v.tipo, v.valor, 'saldo_sem_origem', NULL, v.rotulo,
+         (SELECT c.tenant_id FROM public.cost_centers c WHERE c.id = v.cc),
+         make_date(v.ano, 12, 31)
+    FROM (SELECT s.cost_center_id AS cc, s.ano, 1 AS ord, 'commitment' AS tipo, s.res AS valor,
+                 'Saldo sem origem: reservado do cadastro' AS rotulo FROM pg_temp.conv_sobra s
+           UNION ALL
+          SELECT s.cost_center_id, s.ano, 2, 'actual', s.con,
+                 'Saldo sem origem: utilizado do cadastro' FROM pg_temp.conv_sobra s) v
+   WHERE v.valor <> 0
+     AND NOT EXISTS (SELECT 1 FROM public.budget_transactions t
+                      WHERE t.cost_center_id = v.cc
+                        AND t.type = 'adjustment'
+                        AND t.reference_type = 'saldo_sem_origem')
+   ORDER BY v.cc, v.ord;
+
+  -- O ajuste nao passa por reserva/consumo: devolve a sobra nas colunas.
+  UPDATE public.cost_centers c
+     SET committed_amount = COALESCE(c.committed_amount, 0) + s.res,
+         used_amount = COALESCE(c.used_amount, 0) + s.con
+    FROM pg_temp.conv_sobra s
+   WHERE c.id = s.cost_center_id;
+
+  UPDATE public.department_budgets b
+     SET valor_comprometido = b.valor_comprometido + s.res,
+         valor_utilizado = b.valor_utilizado + s.con,
+         updated_at = now()
+    FROM pg_temp.conv_sobra s
+   WHERE b.cost_center_id = s.cost_center_id AND b.mes IS NULL;
+
+
 END
 $conv$;
 
