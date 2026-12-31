@@ -198,6 +198,10 @@ BEGIN
                          JOIN public.solicitacoes so ON so.id = p.solicitacao_id
                         WHERE p.id = a.pedido_id AND so.cost_center_id IS NOT NULL);
     v_con := COALESCE(v_con, 0);
+    -- O pagamento avulso ja nasce reservado no proprio centro: sem reserva, o
+    -- lancamento de consumo deixaria a reserva negativa. A solicitacao/pedido
+    -- reservam; aqui entra a reserva do proprio pagamento.
+    v_res := v_con;
   END IF;
 
   -- Alvo x o que o razao ja tem, por centro e competencia (centro trocado zera o antigo).
@@ -219,7 +223,10 @@ BEGIN
   LOOP
     v_du := r.alvo_con - r.tem_con;
     -- o lancamento 'actual' ja tira v_du da reserva
-    v_dr := r.alvo_res - (r.tem_res - v_du);
+    v_dr := r.alvo_res - r.tem_res;
+    IF p_tipo <> 'pagamento' THEN
+      v_dr := r.alvo_res - (r.tem_res - v_du);
+    END IF;
     INSERT INTO public.budget_transactions
       (cost_center_id, type, amount, reference_type, reference_id, description, created_by, tenant_id, competencia)
     SELECT r.cc, v.tipo, v.valor, p_tipo, p_id, rtrim(v.rotulo || ' ' || COALESCE(v_doc, '')),
@@ -677,19 +684,38 @@ BEGIN
      FROM public.pedidos pe JOIN public.solicitacoes so ON so.id = pe.solicitacao_id
     WHERE so.cost_center_id IS NOT NULL;
   PERFORM public.orcamento_sincronizar('pagamento', id)
-     FROM public.pagamentos WHERE cost_center_id IS NOT NULL;
+     FROM public.pagamentos WHERE cost_center_id IS NOT NULL
+      AND NOT EXISTS (SELECT 1 FROM pg_temp.conv_sobra s WHERE s.cost_center_id = public.pagamentos.cost_center_id);
+
+  -- O saldo sem origem nao tem lancamento: entra no razao como lancamento proprio,
+  -- uma vez por centro, porque o recorte abaixo zera quem nao tem razao.
+  INSERT INTO public.budget_transactions
+    (cost_center_id, type, amount, reference_type, reference_id, description, tenant_id, competencia)
+  SELECT v.cc, v.tipo, v.valor, 'saldo_sem_origem', NULL, v.rotulo,
+         (SELECT c.tenant_id FROM public.cost_centers c WHERE c.id = v.cc),
+         make_date(v.ano, 12, 31)
+    FROM (SELECT s.cost_center_id AS cc, s.ano, 1 AS ord, 'commitment' AS tipo, s.res AS valor,
+                 'Saldo sem origem: reservado do cadastro' AS rotulo FROM pg_temp.conv_sobra s) v
+   WHERE v.valor <> 0
+     AND NOT EXISTS (SELECT 1 FROM public.budget_transactions t
+                      WHERE t.cost_center_id = v.cc
+                        AND t.reference_type = 'saldo_sem_origem')
+   ORDER BY v.cc, v.ord;
 
   -- O gatilho do razao atualiza as colunas do centro e da linha do mes, mas nao a
   -- linha ANUAL (mes IS NULL): quem somou pela regra antiga ficaria zerado nela.
   -- Depois da conversao o razao e a fonte de verdade, entao a linha anual passa a
   -- refletir a soma de todas as competencias do ano, que e o que ela representa.
   UPDATE public.department_budgets b
-     SET valor_comprometido = r.reservado, valor_utilizado = r.consumido
+     SET valor_comprometido = r.reservado + COALESCE(s.res, 0),
+         valor_utilizado = r.consumido + COALESCE(s.con, 0)
     FROM (SELECT cost_center_id, EXTRACT(YEAR FROM competencia)::int AS ano,
-                 COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
-                                       WHEN 'actual' THEN -amount ELSE 0 END), 0) AS reservado,
+                 COALESCE(SUM(CASE WHEN type = 'commitment' THEN amount
+                                   WHEN type = 'release' THEN -amount ELSE 0 END), 0) AS reservado,
                  COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS consumido
-            FROM public.budget_transactions GROUP BY 1, 2) r
+            FROM public.budget_transactions
+           WHERE reference_type <> 'saldo_sem_origem' GROUP BY 1, 2) r
+     LEFT JOIN pg_temp.conv_sobra s ON s.cost_center_id = r.cost_center_id AND s.ano = r.ano
    WHERE b.mes IS NULL
      AND b.cost_center_id = r.cost_center_id
      AND b.ano = r.ano;
@@ -697,45 +723,12 @@ BEGIN
   UPDATE public.cost_centers c
      SET committed_amount = r.reservado, used_amount = r.consumido
     FROM (SELECT cost_center_id,
-                 COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
-                                       WHEN 'actual' THEN -amount ELSE 0 END), 0) AS reservado,
+                 COALESCE(SUM(CASE WHEN type = 'commitment' THEN amount
+                                   WHEN type = 'release' THEN -amount ELSE 0 END), 0) AS reservado,
                  COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS consumido
-            FROM public.budget_transactions GROUP BY 1) r
+            FROM public.budget_transactions
+           WHERE reference_type <> 'saldo_sem_origem' GROUP BY 1) r
    WHERE c.id = r.cost_center_id;
-
-  -- O saldo sem origem nao tem lancamento: entra no razao como ajuste proprio,
-  -- uma vez por centro e ano, porque o recorte abaixo zera quem nao tem razao.
-  INSERT INTO public.budget_transactions
-    (cost_center_id, type, amount, reference_type, reference_id, description, tenant_id, competencia)
-  SELECT v.cc, v.tipo, v.valor, 'saldo_sem_origem', NULL, v.rotulo,
-         (SELECT c.tenant_id FROM public.cost_centers c WHERE c.id = v.cc),
-         make_date(v.ano, 12, 31)
-    FROM (SELECT s.cost_center_id AS cc, s.ano, 1 AS ord, 'commitment' AS tipo, s.res AS valor,
-                 'Saldo sem origem: reservado do cadastro' AS rotulo FROM pg_temp.conv_sobra s
-           UNION ALL
-          SELECT s.cost_center_id, s.ano, 2, 'actual', s.con,
-                 'Saldo sem origem: utilizado do cadastro' FROM pg_temp.conv_sobra s) v
-   WHERE v.valor <> 0
-     AND NOT EXISTS (SELECT 1 FROM public.budget_transactions t
-                      WHERE t.cost_center_id = v.cc
-                        AND t.type = 'adjustment'
-                        AND t.reference_type = 'saldo_sem_origem')
-   ORDER BY v.cc, v.ord;
-
-  -- O ajuste nao passa por reserva/consumo: devolve a sobra nas colunas.
-  UPDATE public.cost_centers c
-     SET committed_amount = COALESCE(c.committed_amount, 0) + s.res,
-         used_amount = COALESCE(c.used_amount, 0) + s.con
-    FROM pg_temp.conv_sobra s
-   WHERE c.id = s.cost_center_id;
-
-  UPDATE public.department_budgets b
-     SET valor_comprometido = b.valor_comprometido + s.res,
-         valor_utilizado = b.valor_utilizado + s.con,
-         updated_at = now()
-    FROM pg_temp.conv_sobra s
-   WHERE b.cost_center_id = s.cost_center_id AND b.mes IS NULL;
-
 
 END
 $conv$;
