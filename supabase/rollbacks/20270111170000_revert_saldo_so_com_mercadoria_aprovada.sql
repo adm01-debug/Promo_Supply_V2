@@ -1,5 +1,12 @@
 -- Volta: corpos que estavam em producao em 27/12/2026.
 
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 CREATE OR REPLACE FUNCTION public.fechar_ocorrencia_fornecedor(p_ocorrencia_id uuid, p_resolucao text DEFAULT NULL::text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -399,3 +406,5 @@ drop function if exists public.saldo_do_fabricado_atualizar(uuid, boolean);
 drop function if exists public.saldo_retido_por(uuid);
 drop function if exists public.triagem_somada(uuid);
 drop index if exists public.evento_inbox_triagem_por_pedido;
+
+commit;

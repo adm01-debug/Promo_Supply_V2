@@ -13,6 +13,13 @@
 -- (valor novo menos o antigo), justamente para nao recusar aumento legitimo.
 -- ============================================================================
 
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 CREATE OR REPLACE FUNCTION public.guard_solicitacao_exige_orcamento()
  RETURNS trigger
  LANGUAGE plpgsql
@@ -71,3 +78,5 @@ DROP TRIGGER IF EXISTS guard_solicitacao_exige_orcamento ON public.solicitacoes;
 CREATE TRIGGER guard_solicitacao_exige_orcamento
   BEFORE INSERT ON public.solicitacoes
   FOR EACH ROW EXECUTE FUNCTION public.guard_solicitacao_exige_orcamento();
+
+commit;

@@ -18,6 +18,13 @@
 --     nao do rastro -- evita SQL montado a mao divergir do real.
 -- ============================================================================
 
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 do $reverte$
 declare
   r            record;
@@ -79,3 +86,5 @@ begin
     v_revertidas, v_ausentes;
 end
 $reverte$;
+
+commit;
