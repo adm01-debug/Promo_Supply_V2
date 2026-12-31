@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "total": 383,
- "orfaos": 4,
+ "orfaos": 3,
  "nomes_duplicados": {
   "AnimatedCounter": [
    "src/components/animations/MotionComponents.tsx",
@@ -1522,7 +1522,7 @@
     "PurchaseClimateWidget"
    ],
    "export_default": null,
-   "linhas": 344,
+   "linhas": 342,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -3405,8 +3405,8 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/ui/indicators/StatusIndicator.tsx",

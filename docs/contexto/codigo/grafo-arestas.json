@@ -756,6 +756,7 @@
    "src/components/compras/sla-analysis/slaAnalysisData.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/indicators/ProgressAndTrend.tsx",
    "src/components/ui/progress.tsx",
    "src/components/ui/tooltip.tsx",
    "src/features/auth/index.ts",

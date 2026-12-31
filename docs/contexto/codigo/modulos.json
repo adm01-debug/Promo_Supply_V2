@@ -485,7 +485,7 @@
    "modulo": "components/compras",
    "arquivos": 123,
    "testes": 92,
-   "linhas": 32142,
+   "linhas": 32140,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"

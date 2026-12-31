@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)",
    "chore(db): sincronizar types.ts com o banco [auto] (#1544)",
    "fix(aprovacoes): criador nao rejeita a propria solicitacao, escalacao grava e avisa o substituto (resgate #1498) (#1587)",
    "feat(cotacao): cota item que nao esta no catalogo (resgate #1526) (#1577)",
-   "fix(aprovacoes): quem criou a solicitacao nao aprova nem aumenta depois (#1585)",
-   "fix(eventos): Finance assina so ocorrencia.resolvida (tira compra.encerrada) (#1583)"
+   "fix(aprovacoes): quem criou a solicitacao nao aprova nem aumenta depois (#1585)"
   ]
  },
  "pr_template": null,

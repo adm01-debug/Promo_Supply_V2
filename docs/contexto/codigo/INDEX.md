@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6d42cfcb6b7dcc433abdae3e7f8de45e68b0e75f` (2026-12-30T21:57:31-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `966494bf7cbaa7795305c4a455fdf92442c95970` (2026-12-31T02:08:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2746 |
 | arquivos_codigo | 1633 |
-| linhas_codigo | 301560 |
+| linhas_codigo | 301558 |
 | rotas | 65 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -359,7 +359,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - tabelas_usadas_sem_definicao: 0
 - tabelas_com_drift_migration_vs_types: 49 — ex.: active_sessions, approval_delegations, approval_history
 - rpcs_sem_definicao: 0
-- componentes_orfaos: 4 — ex.: src/components/animations/MotionComponents.tsx, src/components/molecules/EliteFormField.tsx, src/components/ui/chart.tsx
+- componentes_orfaos: 3 — ex.: src/components/animations/MotionComponents.tsx, src/components/molecules/EliteFormField.tsx, src/components/ui/chart.tsx
 - componentes_com_nome_duplicado: 9 — ex.: AnimatedCounter, COLORS, Confetti
 - scripts_orfaos: 1 — ex.: scripts/ci/sonda-edges-negocio.sql
 - arquivos_nao_lidos_por_tamanho: 0
@@ -372,8 +372,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - supabase/migrations/ledger.json (43)
-- docs/pendencias/_indice.md (19)
 - src/integrations/supabase/types.ts (19)
+- docs/pendencias/_indice.md (18)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (14)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (12)
 - package-lock.json (11)
@@ -463,6 +463,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `966494b` refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)
 - 2026-12-30 `6d42cfc` chore(db): sincronizar types.ts com o banco [auto] (#1544)
 - 2026-12-30 `6b9b61b` fix(aprovacoes): criador nao rejeita a propria solicitacao, escalacao grava e avisa o substituto (resgate #1498) (#1587)
 - 2026-12-30 `332176e` feat(cotacao): cota item que nao esta no catalogo (resgate #1526) (#1577)
@@ -477,7 +478,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-30 `e7c7325` test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)
 - 2026-12-30 `481458e` test: prova E384 do fluxo solicitacao -> aprovacao -> compra em banco descartavel (#1563)
 - 2026-12-29 `3ae2680` fix(datas): prazo conta por dia do calendário em pagamentos, contratos, pedidos e entregas (#1553)
-- 2026-12-29 `20a2f60` feat(tarefas): O.S. fechada no fim do expediente vence na manhã seguinte (#1528)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
