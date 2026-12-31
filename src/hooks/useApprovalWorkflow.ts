@@ -9,7 +9,6 @@ import { useApprovalRules } from './useApprovalRules';
 import { useApprovalHistory } from './useApprovalHistory';
 import { LIMITE_ETAPAS_APROVACAO } from '@/pages/aprovacoes/aprovacoesData';
 import type {
-  ApprovalWorkflow,
   ApprovalWorkflowWithRelations,
   ApprovalStep,
 } from './approvalWorkflowTypes';
