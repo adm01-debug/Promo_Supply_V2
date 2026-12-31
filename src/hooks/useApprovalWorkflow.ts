@@ -495,8 +495,29 @@ async function anexarSolicitantes(
     try {
       setLoading(true);
       const { data: step, error: stepError } = await supabase.from('approval_steps')
-        .select('*').eq('id', stepId).single();
+        .select('*, approval_workflows(solicitacao_id)').eq('id', stepId).single();
       if (stepError) throw stepError;
+
+      // Segregacao de funcao, como em approveStep: quem criou tambem nao rejeita.
+      const solicitacaoId = step.approval_workflows?.solicitacao_id;
+      if (solicitacaoId) {
+        const { data: solicitacao } = await supabase.from('solicitacoes')
+          .select('solicitante_id').eq('id', solicitacaoId).single();
+        if (solicitacao?.solicitante_id && solicitacao.solicitante_id === user?.id) {
+          logger.error('Rejeicao recusada por segregacao de funcao', { stepId });
+          toast.error('Segregação de funções: a solicitação não pode ser rejeitada por quem a criou.');
+          // `await`: o builder do PostgREST so envia a requisicao quando alguem o aguarda.
+          await supabase.from('audit_logs').insert({
+            action_type: 'block',
+            entity_type: 'configuracao',
+            entity_description: 'SoD Violation: tentativa de rejeitar a propria solicitacao',
+            entity_id: stepId,
+            metadata: { origem: 'useApprovalWorkflow', workflow_id: step.workflow_id, solicitacao_id: solicitacaoId },
+            tenant_id: resolverTenantId(tenantId, organizationId),
+          });
+          return false;
+        }
+      }
 
       const { data: stepRejeitado, error: rejectUpdateError } = await supabase.from('approval_steps').update({
         status: 'rejected', aprovador_efetivo_id: user?.id, comentario,
