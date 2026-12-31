@@ -2968,6 +2968,10 @@
       "arquivo": "20270112110000_sla_config_por_empresa.sql",
       "aplicada_em": null,
       "sha256": "23361672b39037ede1aab4cd90c0d851016ef5e1e96c3597a5b445307783dd2f"
+    },
+    {
+      "arquivo": "20270112120000_alcada_escalacao_por_papel_dd135.sql",
+      "sha256": "8d1005085ca8877cbf3debf05690c672fc27172fe72a08e22e440132942e68f8"
     }
   ]
 }
