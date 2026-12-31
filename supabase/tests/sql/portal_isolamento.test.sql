@@ -144,13 +144,21 @@ END $$;
 -- NAO e conta de portal tem de sair da funcao com profile, empresa, organizacao e viewer,
 -- mesmo quando o e-mail colide com um convite, quando o usuario e do SCIM e quando
 -- o INSERT nao traz role nenhuma (o GoTrue grava depois).
-SET SESSION AUTHORIZATION supabase_auth_admin;
-SET search_path = auth;
+-- O convite quem cria em producao e' a edge (service_role): supabase_auth_admin nao tem
+-- INSERT em `fornecedor_usuarios`, nem deve ter -- o GoTrue so' precisa disso para nao
+-- trancar ninguem a partir de `auth.users`. Preparar o convite com o papel errado
+-- reprovava a prova antes de ela chegar no `INSERT INTO auth.users`, que e' o que importa.
+SET SESSION AUTHORIZATION authenticator;
+SET ROLE service_role;
 -- convite ATIVO e pendente para o mesmo e-mail de um usuario INTERNO do SCIM
 INSERT INTO public.fornecedor_usuarios (tenant_id, fornecedor_id, email, convite_hash, convite_expira_em)
-  SELECT id, (SELECT id FROM public.fornecedores LIMIT 1), 'bia@interno.com',
-         'hash-interno', now() + interval '1 day'
-    FROM public.tenants LIMIT 1;
+  VALUES ('00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000f1',
+          'bia@interno.com', 'hash-interno', now() + interval '1 day');
+RESET ROLE;
+RESET SESSION AUTHORIZATION;
+
+SET SESSION AUTHORIZATION supabase_auth_admin;
+SET search_path = auth;
 UPDATE auth.users SET raw_user_meta_data = '{"full_name":"Bia Colide"}' WHERE id = '00000000-0000-0000-0000-000000000002';
 RESET SESSION AUTHORIZATION;
 RESET search_path;
@@ -173,15 +181,25 @@ BEGIN
   IF EXISTS (SELECT 1 FROM public.fornecedor_usuarios WHERE email = 'bia@interno.com' AND user_id IS NOT NULL) THEN
     RAISE EXCEPTION 'handle_new_user: convite de fornecedor ligou a conta de um usuario interno';
   END IF;
-  -- 3) quem nasceu sem role no INSERT nao ficou sem profile
+  -- 3) quem nasceu sem role no INSERT e nao e' conta de portal nao ficou sem profile.
+  --    A conta `forn@ext.com` do bloco 3 nasce `supplier` de proposito (convite pendente):
+  --    ela nao ganha profile, entao a regra olha o papel, nao o endereco.
   IF (SELECT count(*) FROM auth.users u
-       WHERE u.aud = 'authenticated'
+       WHERE u.aud = 'authenticated' AND u.role <> 'supplier'
          AND NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.user_id = u.id)
          AND u.email NOT LIKE '%@x.com') > 0 THEN
     RAISE EXCEPTION 'handle_new_user: conta interna nasceu sem profile';
   END IF;
   RAISE NOTICE 'ok 3b - handle_new_user: o ramo do fornecedor nao tranca usuario interno';
 END $$;
+
+-- O convite do bloco 3b e' so' para provar que ele nao tranca o interno daquele e-mail: sai
+-- daqui para o bloco 7 continuar contando exatamente os 8 vinculos que ele mesmo cria.
+SET ROLE service_role;
+DELETE FROM public.fornecedor_usuarios
+ WHERE tenant_id = '00000000-0000-0000-0000-0000000000b1'
+   AND email = 'bia@interno.com' AND convite_hash = 'hash-interno';
+RESET ROLE;
 
 -- ============================ 4. Conta supplier que ja existe ========================
 SET SESSION AUTHORIZATION authenticator;
