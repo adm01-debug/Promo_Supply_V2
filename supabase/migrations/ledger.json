@@ -2971,7 +2971,7 @@
     {
       "arquivo": "20270112100000_arquivar_em_vez_de_apagar.sql",
       "aplicada_em": null,
-      "sha256": "8be79f52e4f272ae77666c5d0f835f7b7a02c6d96f8097288fae5237dc61a01b"
+      "sha256": "e0a893fa5fe90b744e25b7f460341d4082bbb7918f762e39dec2482a6a6e15ce"
     },
     {
       "arquivo": "20270112110000_sla_config_por_empresa.sql",
