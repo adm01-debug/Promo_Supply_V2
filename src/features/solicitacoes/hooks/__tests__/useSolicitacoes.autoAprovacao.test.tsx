@@ -88,7 +88,7 @@ describe('createSolicitacao com auto aprovacao do banco', () => {
     expect(String(h.sucesso.mock.calls[0][0])).toContain('aprovada automaticamente');
   });
 
-  it('cria o workflow quando o banco devolve a solicitacao pendente', async () => {
+  it('nao duplica o fluxo quando a solicitacao nasce pendente', async () => {
     h.inserir.mockResolvedValue({
       data: { id: 'sol-2', numero: 'SOL-0002', status: 'pendente' },
       error: null,
@@ -97,8 +97,9 @@ describe('createSolicitacao com auto aprovacao do banco', () => {
     await criar(entrada);
     await waitFor(() => expect(h.sucesso).toHaveBeenCalled());
 
-    expect(h.criarWorkflow).toHaveBeenCalledTimes(1);
-    expect(h.criarWorkflow).toHaveBeenCalledWith('sol-2', 500, undefined);
+    // Alcada por papel: `criar_solicitacao` ja abriu o fluxo para quem decide esse
+    // valor. A tela nao cria outro, senao a mesma compra passaria por duas cadeias.
+    expect(h.criarWorkflow).not.toHaveBeenCalled();
     expect(String(h.sucesso.mock.calls[0][0])).toContain('enviada para aprova');
   });
 });

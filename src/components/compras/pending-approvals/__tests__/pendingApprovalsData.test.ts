@@ -171,32 +171,20 @@ describe('calcularRotuloAlcadaDD135', () => {
     expect(calcularRotuloAlcadaDD135(100)).toBe('Alçada DD-135: auto-aprovável');
   });
 
-  it('valor alto: Coordenador + Diretor, com a suposicao de 0 cotacoes acusando a falta', () => {
-    expect(calcularRotuloAlcadaDD135(60000)).toBe('Alçada DD-135: Coordenador de Compras + Diretor · faltam 3 cotação(ões)');
+  it('valor alto (R$ 60.000): so a Diretora Financeira decide', () => {
+    expect(calcularRotuloAlcadaDD135(60000)).toBe('Alçada DD-135: Diretora Financeira');
   });
 
-  it('valor alto com 3 cotacoes reais: nao acusa falta', () => {
-    expect(calcularRotuloAlcadaDD135(60000, { cotacoesAnexadas: 3 }))
-      .toBe('Alçada DD-135: Coordenador de Compras + Diretor');
+  it('faixa do coordenador (R$ 7.000): aprova sozinho', () => {
+    expect(calcularRotuloAlcadaDD135(7000)).toBe('Alçada DD-135: Coordenador de Compras');
   });
 
-  it('valor alto com 1 cotacao real: acusa que faltam 2', () => {
-    expect(calcularRotuloAlcadaDD135(60000, { cotacoesAnexadas: 1 }))
-      .toBe('Alçada DD-135: Coordenador de Compras + Diretor · faltam 2 cotação(ões)');
-  });
-
-  it('faixa do coordenador nao exige cotacao, contagem real nao muda o rotulo', () => {
-    expect(calcularRotuloAlcadaDD135(7000, { cotacoesAnexadas: 0 }))
-      .toBe('Alçada DD-135: Coordenador de Compras');
-  });
-
-  it('faixa assistente+coordenador (ate R$ 5.000) nao exige cotacao', () => {
-    expect(calcularRotuloAlcadaDD135(5000, { cotacoesAnexadas: 0 }))
-      .toBe('Alçada DD-135: Assistente + Coordenador de Compras');
+  it('o assistente nao aparece em nenhuma faixa', () => {
+    expect(calcularRotuloAlcadaDD135(5000)).toBe('Alçada DD-135: Coordenador de Compras');
   });
 
   it('fornecedor nao homologado passa a ser representavel', () => {
-    expect(calcularRotuloAlcadaDD135(5000, { fornecedorHomologado: false }))
+    expect(calcularRotuloAlcadaDD135(7000, { fornecedorHomologado: false }))
       .toBe('Alçada DD-135: fornecedor não homologado (regra DD-43)');
   });
 });
