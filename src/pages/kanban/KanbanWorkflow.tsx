@@ -41,7 +41,7 @@ const KanbanWorkflow = () => {
   const navigate = useNavigate();
   const { user, tenantId, organizationId } = useAuth();
 
-  const { data: solicitacoes } = useQuery({
+  const { data: solicitacoes, error: erroDaLista } = useQuery({
     queryKey: ["kanban-solicitacoes"],
     queryFn: async () => {
       // `.limit(200)` cortava a carteira em silencio: passada a 201a solicitacao os
@@ -169,6 +169,12 @@ const KanbanWorkflow = () => {
             </Button>
           </div>
         </div>
+
+        {erroDaLista && (
+          <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">
+            Não foi possível carregar as solicitações: {erroDaLista.message}. Coluna vazia aqui não quer dizer que não há solicitação.
+          </p>
+        )}
 
         <div className="flex gap-3 overflow-x-auto pb-4" style={{ minHeight: "70vh" }}>
           {STATUS_COLUMNS.map(col => {

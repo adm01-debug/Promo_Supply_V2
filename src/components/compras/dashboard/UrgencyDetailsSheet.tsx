@@ -37,6 +37,7 @@ import { ptBR } from "date-fns/locale";
 import { toast } from "@/lib/feedbackToast";
 import { useAuth } from "@/features/auth";
 import { resolverTenantId } from "@/lib/tenant";
+import { MENSAGEM_AUTOAPROVACAO } from "@/features/aprovacoes/decidirSolicitacao";
 
 interface UrgencyDetailsSheetProps {
   itemId: string | null;
@@ -105,7 +106,11 @@ export const UrgencyDetailsSheet = ({
         .single();
         
       if (error) throw error;
-      return data;
+      if (!data.solicitante_id) return data;
+      // Sem FK para `profiles`: o nome vem numa segunda consulta, por `user_id`.
+      const { data: solicitante } = await supabase
+        .from('profiles').select('full_name').eq('user_id', data.solicitante_id).maybeSingle();
+      return { ...data, solicitante };
     },
     enabled: !!itemId && isOpen
   });
@@ -165,6 +170,10 @@ export const UrgencyDetailsSheet = ({
         .eq('id', itemId)
         .select('id');
 
+      if (error?.message?.startsWith('autoaprovacao')) {
+        toast.error(MENSAGEM_AUTOAPROVACAO);
+        return;
+      }
       // `guard_solicitacao_escrita` recusa com 42501 quem não pode alterar a linha.
       if (error && (error as { code?: string }).code === '42501') {
         toast.error("Sem permissão para alterar esta solicitação.");

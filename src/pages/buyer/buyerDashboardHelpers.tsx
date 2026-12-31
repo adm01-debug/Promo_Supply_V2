@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Users, CheckCircle2, AlertTriangle, AlertCircle } from "lucide-react";
 import { formatCurrency } from "@/lib/utils";
+import { escapeCSV } from "@/lib/exportData";
 
 export const COLORS = ['hsl(var(--primary))', 'hsl(142, 76%, 36%)', 'hsl(221, 83%, 53%)', 'hsl(262, 83%, 58%)'];
 
@@ -70,7 +71,7 @@ export function exportBuyerCSV(buyer: BuyerData) {
     ...buyer.historico.map(h => [h.mes, formatCurrency(Number(h.economia)), String(h.cotacoes), `${h.desconto}%`]),
   ];
   const bom = '\uFEFF';
-  const csv = bom + rows.map(r => r.join(';')).join('\n');
+  const csv = bom + rows.map(r => r.map(c => escapeCSV(c, ';')).join(';')).join('\n');
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
