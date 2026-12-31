@@ -3,6 +3,13 @@
 -- Volta as duas funcoes ao corpo anterior (sem validar o tenant do chamador), o que
 -- reabre RLS-06 (resolver alerta de outro grupo) e RLS-07 (ler delegacao de outro grupo).
 
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 CREATE OR REPLACE FUNCTION public.resolve_alert(_alert_id uuid, _note text DEFAULT NULL::text)
  RETURNS public.system_alerts
  LANGUAGE plpgsql
@@ -84,3 +91,5 @@ BEGIN
   LIMIT 1;
 END;
 $function$;
+
+commit;

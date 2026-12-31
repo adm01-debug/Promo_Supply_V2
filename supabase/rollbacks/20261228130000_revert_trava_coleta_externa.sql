@@ -2,6 +2,13 @@
 -- Reversao de 20261228130000_trava_coleta_externa.sql
 -- Devolve autorizar_coleta_pedido a versao da 20261221224500, sem a trava.
 -- ============================================================================
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 CREATE OR REPLACE FUNCTION public.autorizar_coleta_pedido(
   p_pedido_id uuid,
   p_tipo_compra text,
@@ -123,3 +130,5 @@ $fn$;
 
 REVOKE ALL ON FUNCTION public.autorizar_coleta_pedido(uuid, text, text, integer, numeric, date) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.autorizar_coleta_pedido(uuid, text, text, integer, numeric, date) TO authenticated, service_role;
+
+commit;

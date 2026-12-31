@@ -2,6 +2,13 @@
 -- volta a poder apagar e cancelar o fluxo, apagar, pular e delegar etapas, mudar o prazo delas,
 -- apagar o valor estimado e aumentar valor ou quantidade já aprovados.
 -- Etapas já passadas a um substituto continuam com ele.
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 DROP TRIGGER IF EXISTS b_guard_autoaprovacao_etapa ON public.approval_steps;
 DROP TRIGGER IF EXISTS b_guard_autoaprovacao_fluxo ON public.approval_workflows;
 DROP FUNCTION IF EXISTS public.guard_autoaprovacao_etapa();
@@ -87,3 +94,5 @@ BEGIN
   RETURN NEW;
 END;
 $$;
+
+commit;
