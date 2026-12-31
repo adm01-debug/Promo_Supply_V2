@@ -623,6 +623,19 @@ $conv$;
 -- As 4 funcoes abaixo deixaram de ser chamadas (os gatilhos que as usavam foram
 -- trocados pelos trg_orcamento_* acima), mas NAO sao apagadas: rotina de outro
 -- sistema pode chamar e apagar funcao e irreversivel. Ficam sem uso e sem permissao.
+-- `orcamento_saldo_do_razao` e `orcamento_saldo_inicial` sao internas: o saldo do
+-- orcamento nao vai para quem nao esta logado. `CREATE OR REPLACE` devolve
+-- EXECUTE a PUBLIC, entao o corte tem de vir depois da criacao.
+REVOKE ALL ON FUNCTION
+  public.orcamento_saldo_do_razao(uuid, int, int),
+  public.orcamento_saldo_inicial()
+FROM PUBLIC, anon;
+
+GRANT EXECUTE ON FUNCTION
+  public.orcamento_saldo_do_razao(uuid, int, int),
+  public.orcamento_saldo_inicial()
+TO authenticated, service_role;
+
 REVOKE ALL ON FUNCTION
   public.update_budget_on_solicitacao_change(),
   public.handle_pedido_budget_realization(),
