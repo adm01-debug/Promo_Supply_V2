@@ -5,25 +5,25 @@
   "vitest",
   "playwright"
  ],
- "total": 797,
+ "total": 819,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 723
+  "unit": 733
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 558
+   "arquivos": 564
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 88
+   "arquivos": 90
   },
   {
    "padrao": "outro",
-   "arquivos": 85
+   "arquivos": 87
   },
   {
    "padrao": "tests-e2e/",
@@ -315,7 +315,7 @@
   {
    "arquivo": "scripts/ci/scripts-operacionais.unit.mjs",
    "tipo": "unit",
-   "linhas": 914,
+   "linhas": 927,
    "testa": [
     "scripts/db-explain-analyze.ts",
     "scripts/realtime-audit.ts",
@@ -323,7 +323,7 @@
     "scripts/stress-test.ts",
     "scripts/validate-bridge.ts"
    ],
-   "casos": 42
+   "casos": 43
   },
   {
    "arquivo": "scripts/ci/sla-code-scanning.unit.mjs",
@@ -1564,11 +1564,11 @@
   {
    "arquivo": "src/components/pedidos/__tests__/ocorrenciasFornecedorPedido.test.tsx",
    "tipo": "unit",
-   "linhas": 123,
+   "linhas": 231,
    "testa": [
     "src/components/pedidos/OcorrenciasFornecedorPedido.tsx"
    ],
-   "casos": 6
+   "casos": 18
   },
   {
    "arquivo": "src/components/pedidos/__tests__/pedidoMobileCardA11y.test.tsx",
@@ -1583,11 +1583,20 @@
   {
    "arquivo": "src/components/pedidos/__tests__/pedirPagamentoBotao.test.tsx",
    "tipo": "unit",
-   "linhas": 53,
+   "linhas": 72,
    "testa": [
     "src/components/pedidos/SolicitarPagamentoDialog.tsx"
    ],
-   "casos": 3
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/pedidos/__tests__/situacaoDaCompra.test.tsx",
+   "tipo": "unit",
+   "linhas": 86,
+   "testa": [
+    "src/components/pedidos/SituacaoDaCompra.tsx"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/components/pedidos/__tests__/triagemRecebimentoCard.test.tsx",
@@ -1700,6 +1709,15 @@
    "casos": 1
   },
   {
+   "arquivo": "src/components/ui/__tests__/card.cliques.test.tsx",
+   "tipo": "unit",
+   "linhas": 17,
+   "testa": [
+    "src/components/ui/card.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/components/ui/__tests__/celebrationConfigs.test.ts",
    "tipo": "unit",
    "linhas": 130,
@@ -1765,11 +1783,11 @@
   {
    "arquivo": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 157,
    "testa": [
     "src/features/aprovacoes/decidirSolicitacao.ts"
    ],
-   "casos": 8
+   "casos": 9
   },
   {
    "arquivo": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
@@ -1817,12 +1835,12 @@
   {
    "arquivo": "src/features/auth/__tests__/ProtectedRoute.test.tsx",
    "tipo": "unit",
-   "linhas": 224,
+   "linhas": 242,
    "testa": [
     "src/features/auth/components/ProtectedRoute.tsx",
     "src/features/auth/index.ts"
    ],
-   "casos": 13
+   "casos": 14
   },
   {
    "arquivo": "src/features/auth/__tests__/useAuth.escopoFalhaDeLeitura.test.tsx",
@@ -1842,6 +1860,16 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/features/auth/__tests__/useAuth.portal.test.tsx",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/features/auth/index.ts",
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/features/auth/__tests__/useAuth.test.tsx",
@@ -1874,11 +1902,11 @@
   {
    "arquivo": "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
    "tipo": "unit",
-   "linhas": 276,
+   "linhas": 293,
    "testa": [
     "src/features/cotacoes/hooks/useCotacoes.ts"
    ],
-   "casos": 10
+   "casos": 11
   },
   {
    "arquivo": "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
@@ -2458,12 +2486,12 @@
   {
    "arquivo": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
    "tipo": "unit",
-   "linhas": 305,
+   "linhas": 334,
    "testa": [
     "src/hooks/useApprovalWorkflow.ts",
     "src/integrations/supabase/client.ts"
    ],
-   "casos": 12
+   "casos": 14
   },
   {
    "arquivo": "src/hooks/__tests__/useApprovalWorkflow.solicitante.test.tsx",
@@ -2804,11 +2832,11 @@
   {
    "arquivo": "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
    "tipo": "unit",
-   "linhas": 140,
+   "linhas": 173,
    "testa": [
     "src/hooks/usePedidoOcorrencias.ts"
    ],
-   "casos": 8
+   "casos": 10
   },
   {
    "arquivo": "src/hooks/__tests__/usePermissions.test.tsx",
@@ -2950,6 +2978,15 @@
     "src/hooks/useSourcingWorkflow.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useSourcingWorkflow.reabrirConvite.test.tsx",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "src/hooks/useSourcingWorkflow.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/hooks/__tests__/useSourcingWorkflow.registrarProposta.test.tsx",
@@ -3362,7 +3399,7 @@
   {
    "arquivo": "src/lib/__tests__/orcamentoLiberaComprometido.test.ts",
    "tipo": "unit",
-   "linhas": 188,
+   "linhas": 201,
    "testa": [],
    "casos": 5
   },
@@ -4386,12 +4423,12 @@
   {
    "arquivo": "src/pages/configuracoes/__tests__/centroCustoExtratoExclusao.test.tsx",
    "tipo": "unit",
-   "linhas": 133,
+   "linhas": 147,
    "testa": [
     "src/lib/feedbackToast.ts",
     "src/pages/configuracoes/ConfiguracoesCentroCusto.tsx"
    ],
-   "casos": 5
+   "casos": 6
   },
   {
    "arquivo": "src/pages/configuracoes/__tests__/centroCustoUnicidade.test.tsx",
@@ -5152,11 +5189,11 @@
   {
    "arquivo": "src/pages/portal-fornecedor/__tests__/PortalFornecedor.convite.test.tsx",
    "tipo": "unit",
-   "linhas": 126,
+   "linhas": 136,
    "testa": [
     "src/pages/portal-fornecedor/PortalFornecedor.tsx"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/pages/portal-fornecedor/__tests__/portalFornecedorData.test.ts",
@@ -5166,6 +5203,18 @@
     "src/pages/portal-fornecedor/portalFornecedorData.ts"
    ],
    "casos": 22
+  },
+  {
+   "arquivo": "src/pages/portal/__tests__/portal.test.tsx",
+   "tipo": "unit",
+   "linhas": 470,
+   "testa": [
+    "src/pages/portal/PortalConvite.tsx",
+    "src/pages/portal/PortalConvites.tsx",
+    "src/pages/portal/PortalEntrar.tsx",
+    "src/pages/portal/PortalShell.tsx"
+   ],
+   "casos": 19
   },
   {
    "arquivo": "src/pages/qualificacao/__tests__/bloqueioFornecedor.test.tsx",
@@ -5382,6 +5431,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/pages/sourcing/__tests__/AcessoPortalCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [
+    "src/lib/feedbackToast.ts",
+    "src/pages/sourcing/AcessoPortalCard.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/pages/sourcing/__tests__/AuctionRoom.lances.test.tsx",
    "tipo": "unit",
    "linhas": 219,
@@ -5420,7 +5479,7 @@
   {
    "arquivo": "src/pages/sourcing/__tests__/RFxDetails.comparativoLotes.test.tsx",
    "tipo": "unit",
-   "linhas": 141,
+   "linhas": 145,
    "testa": [
     "src/hooks/useSourcingWorkflow.ts",
     "src/pages/sourcing/RFxDetails.tsx"
@@ -5430,7 +5489,7 @@
   {
    "arquivo": "src/pages/sourcing/__tests__/RFxDetails.editarEvento.test.tsx",
    "tipo": "unit",
-   "linhas": 253,
+   "linhas": 257,
    "testa": [
     "src/hooks/useSourcingWorkflow.ts",
     "src/pages/sourcing/RFxDetails.tsx"
@@ -5440,12 +5499,12 @@
   {
    "arquivo": "src/pages/sourcing/__tests__/RFxDetails.workflow.test.tsx",
    "tipo": "unit",
-   "linhas": 395,
+   "linhas": 527,
    "testa": [
     "src/hooks/useSourcingWorkflow.ts",
     "src/pages/sourcing/RFxDetails.tsx"
    ],
-   "casos": 21
+   "casos": 27
   },
   {
    "arquivo": "src/pages/sourcing/__tests__/sourcingListaKpiAbas.test.tsx",
@@ -5684,7 +5743,7 @@
   {
    "arquivo": "supabase/functions/_shared/contratos_edges.test.ts",
    "tipo": "unit",
-   "linhas": 309,
+   "linhas": 313,
    "testa": [
     "supabase/functions/_shared/contracts.ts",
     "supabase/functions/_shared/contrato_erro.ts"
@@ -6002,6 +6061,15 @@
     "supabase/functions/_shared/security.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "supabase/functions/_shared/sessao_interna.test.ts",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "supabase/functions/_shared/sessao_interna.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/_shared/spot_retry.test.ts",
@@ -6390,6 +6458,24 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/portal-fornecedor-convite/acoes_test.ts",
+   "tipo": "unit",
+   "linhas": 367,
+   "testa": [
+    "supabase/functions/portal-fornecedor-convite/acoes.ts"
+   ],
+   "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/portal-fornecedor-convite/chave_test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "supabase/functions/portal-fornecedor-convite/chave.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/process-invoice-idp/extraction.test.ts",
    "tipo": "unit",
    "linhas": 67,
@@ -6602,6 +6688,15 @@
     "supabase/functions/scim-v2/index.ts"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "supabase/functions/scim-v2/portal.test.ts",
+   "tipo": "unit",
+   "linhas": 14,
+   "testa": [
+    "supabase/functions/scim-v2/portal.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/security-event/index.test.ts",
@@ -6819,6 +6914,8 @@
   "supabase/tests/sql/compra_emitida.test.sql",
   "supabase/tests/sql/compra_emitida_malha.stub.sql",
   "supabase/tests/sql/compra_emitida_malha.test.sql",
+  "supabase/tests/sql/compra_encerrada.stub.sql",
+  "supabase/tests/sql/compra_encerrada.test.sql",
   "supabase/tests/sql/comprovante_fornecedor.stub.sql",
   "supabase/tests/sql/comprovante_fornecedor.test.sql",
   "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
@@ -6838,10 +6935,20 @@
   "supabase/tests/sql/fx_convert_execute.test.sql",
   "supabase/tests/sql/nota_qualificacao_requisito_valido.stub.sql",
   "supabase/tests/sql/nota_qualificacao_requisito_valido.test.sql",
+  "supabase/tests/sql/ocorrencia_ao_mesmo_tempo.sql",
   "supabase/tests/sql/ocorrencia_fornecedor.test.sql",
   "supabase/tests/sql/ocorrencia_ids_nao_uuid.test.sql",
+  "supabase/tests/sql/ocorrencia_qualquer_ordem.test.sql",
+  "supabase/tests/sql/ocorrencia_resolvida.stub.sql",
+  "supabase/tests/sql/ocorrencia_resolvida.test.sql",
+  "supabase/tests/sql/orcamento_reserva_consumo.stub.sql",
+  "supabase/tests/sql/orcamento_reserva_consumo.test.sql",
   "supabase/tests/sql/outbox_do_kit.stub.sql",
   "supabase/tests/sql/outbox_do_kit.test.sql",
+  "supabase/tests/sql/portal_isolamento.stub.sql",
+  "supabase/tests/sql/portal_isolamento.test.sql",
+  "supabase/tests/sql/portal_leitura.test.sql",
+  "supabase/tests/sql/portal_proposta.test.sql",
   "supabase/tests/sql/prazo_aceite_por_fornecedor.stub.sql",
   "supabase/tests/sql/prazo_aceite_por_fornecedor.test.sql",
   "supabase/tests/sql/prazo_prometido.stub.sql",
@@ -6986,6 +7093,7 @@
   "src/components/pedidos/LiberarColetaDialog.tsx": 1,
   "src/components/pedidos/OcorrenciasFornecedorPedido.tsx": 1,
   "src/components/pedidos/PedidoMobileCard.tsx": 1,
+  "src/components/pedidos/SituacaoDaCompra.tsx": 1,
   "src/components/pedidos/SolicitarPagamentoDialog.tsx": 1,
   "src/components/pedidos/TriagemRecebimentoCard.tsx": 1,
   "src/components/pedidos/detalhesDaOcorrencia.ts": 1,
@@ -6999,7 +7107,7 @@
   "src/components/security/permissionChanges.ts": 1,
   "src/components/security/secretRotation.ts": 1,
   "src/components/ui/calendar.tsx": 1,
-  "src/components/ui/card.tsx": 1,
+  "src/components/ui/card.tsx": 2,
   "src/components/ui/celebration-particles.tsx": 2,
   "src/components/ui/chart.tsx": 1,
   "src/components/ui/enhanced-search-helpers.ts": 1,
@@ -7012,7 +7120,7 @@
   "src/features/aprovacoes/pedidoProprio.ts": 1,
   "src/features/auth/components/ProtectedRoute.tsx": 1,
   "src/features/auth/hooks/useAuth.tsx": 2,
-  "src/features/auth/index.ts": 6,
+  "src/features/auth/index.ts": 7,
   "src/features/auth/limparCachesPrivados.ts": 1,
   "src/features/auth/schemas/auth.schemas.ts": 1,
   "src/features/auth/types/authRoles.ts": 2,
@@ -7090,14 +7198,14 @@
   "src/hooks/useSidebarBadges.ts": 2,
   "src/hooks/useSolicitarPagamento.ts": 1,
   "src/hooks/useSourcingPipeline.ts": 1,
-  "src/hooks/useSourcingWorkflow.ts": 8,
+  "src/hooks/useSourcingWorkflow.ts": 9,
   "src/hooks/useSpotIntegration.ts": 1,
   "src/hooks/useWebAuthn.ts": 1,
   "src/hooks/useWorkflowDLQ.ts": 3,
   "src/hooks/useXbzAuditoria.ts": 1,
   "src/hooks/useXbzIntegration.ts": 2,
   "src/i18n/config.ts": 2,
-  "src/integrations/supabase/client.ts": 9,
+  "src/integrations/supabase/client.ts": 10,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/categoriasCadastro.ts": 1,
   "src/lib/clearFiltersShortcut.ts": 1,
@@ -7109,7 +7217,7 @@
   "src/lib/devolucaoFotos.ts": 1,
   "src/lib/devolucaoRastreio.ts": 1,
   "src/lib/exportData.ts": 4,
-  "src/lib/feedbackToast.ts": 16,
+  "src/lib/feedbackToast.ts": 17,
   "src/lib/filterClearReporter.ts": 1,
   "src/lib/haptics.ts": 1,
   "src/lib/helloWeb.ts": 1,
@@ -7262,6 +7370,10 @@
   "src/pages/perfil/MeuPerfil.tsx": 1,
   "src/pages/portal-fornecedor/PortalFornecedor.tsx": 1,
   "src/pages/portal-fornecedor/portalFornecedorData.ts": 1,
+  "src/pages/portal/PortalConvite.tsx": 1,
+  "src/pages/portal/PortalConvites.tsx": 1,
+  "src/pages/portal/PortalEntrar.tsx": 1,
+  "src/pages/portal/PortalShell.tsx": 1,
   "src/pages/qualificacao/QualificacaoFornecedores.tsx": 3,
   "src/pages/qualificacao/documentoQualificacao.ts": 1,
   "src/pages/qualificacao/homologacao.ts": 1,
@@ -7278,6 +7390,7 @@
   "src/pages/seguranca/Seguranca.tsx": 1,
   "src/pages/solicitacoes/Solicitacoes.tsx": 4,
   "src/pages/solicitacoes/origemDaSolicitacao.ts": 2,
+  "src/pages/sourcing/AcessoPortalCard.tsx": 1,
   "src/pages/sourcing/AuctionRoom.tsx": 1,
   "src/pages/sourcing/QuestionarioRFxTab.tsx": 1,
   "src/pages/sourcing/RFxCreate.tsx": 2,
@@ -7326,6 +7439,7 @@
   "supabase/functions/_shared/request_id.ts": 1,
   "supabase/functions/_shared/retry.ts": 1,
   "supabase/functions/_shared/security.ts": 2,
+  "supabase/functions/_shared/sessao_interna.ts": 1,
   "supabase/functions/_shared/spot_api.ts": 2,
   "supabase/functions/_shared/tarefasDeCompras.ts": 2,
   "supabase/functions/_shared/validation.ts": 3,
@@ -7360,6 +7474,8 @@
   "supabase/functions/fiscal-orchestrator/regras.ts": 1,
   "supabase/functions/guided-buying-ai/contexto_fornecedores.ts": 1,
   "supabase/functions/maintain-partitions/acesso.ts": 1,
+  "supabase/functions/portal-fornecedor-convite/acoes.ts": 1,
+  "supabase/functions/portal-fornecedor-convite/chave.ts": 1,
   "supabase/functions/process-invoice-idp/extraction.ts": 1,
   "supabase/functions/process-invoice-idp/filePath.ts": 1,
   "supabase/functions/process-outbox/destino.ts": 1,
@@ -7375,6 +7491,7 @@
   "supabase/functions/scim-v2/contrato.ts": 1,
   "supabase/functions/scim-v2/index.ts": 2,
   "supabase/functions/scim-v2/log.ts": 1,
+  "supabase/functions/scim-v2/portal.ts": 1,
   "supabase/functions/security-event/eventos.ts": 1,
   "supabase/functions/send-push-notification/webpush.ts": 1,
   "supabase/functions/sincronizar-cadastros-singu/contatos.ts": 1,
@@ -7432,6 +7549,7 @@
    "src/hooks/useOfflineSync.ts",
    "src/hooks/usePerformanceMonitor.ts",
    "src/hooks/usePersonalizacoesDoProduto.ts",
+   "src/hooks/usePortalConvites.ts",
    "src/hooks/useProdutoFornecedores.ts",
    "src/hooks/useProdutoPersonalizacoes.ts",
    "src/hooks/useProdutos.ts",
@@ -7440,6 +7558,7 @@
    "src/hooks/useSavedFilters.ts",
    "src/hooks/useScrollRestoration.ts",
    "src/hooks/useSessionIdleTimeout.ts",
+   "src/hooks/useSituacaoDaCompra.ts",
    "src/hooks/useSlaConfig.ts",
    "src/hooks/useSupplierQualification.ts",
    "src/hooks/useSupplierSlaConfig.ts",

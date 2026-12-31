@@ -87,6 +87,7 @@
     "useSalvarEstrategia",
     "useSalvarFornecedorCategorias",
     "useSavedFilters",
+    "useSituacaoDaCompra",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSolicitarPagamento",
@@ -216,7 +217,8 @@
    "papeis": [
     "admin",
     "button",
-    "buyer"
+    "buyer",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -317,7 +319,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -485,7 +488,7 @@
    "modulo": "components/compras",
    "arquivos": 123,
    "testes": 92,
-   "linhas": 32140,
+   "linhas": 32133,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -587,6 +590,7 @@
     "useScrollRestoration",
     "useSessionIdleTimeout",
     "useSidebarBadges",
+    "useSituacaoDaCompra",
     "useSlaConfig",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
@@ -744,6 +748,7 @@
     "assistant",
     "button",
     "buyer",
+    "supplier",
     "user"
    ],
    "diretos": {
@@ -937,7 +942,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -1003,7 +1009,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -1113,7 +1120,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -1322,7 +1330,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [
@@ -1389,7 +1398,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -1511,7 +1521,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -1546,13 +1557,13 @@
   },
   {
    "modulo": "components/pedidos",
-   "arquivos": 8,
-   "testes": 8,
-   "linhas": 1292,
+   "arquivos": 9,
+   "testes": 9,
+   "linhas": 1534,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 6,
+   "componentes": 7,
    "hooks_locais": [
     "useAuth",
     "useComprovantesFornecedor",
@@ -1568,6 +1579,7 @@
     "usePedidosKPIs",
     "usePullToRefresh",
     "useRealtimeSubscription",
+    "useSituacaoDaCompra",
     "useSolicitarPagamento",
     "useSwipeGesture"
    ],
@@ -1607,7 +1619,8 @@
    ],
    "papeis": [
     "admin",
-    "buyer"
+    "buyer",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -1757,7 +1770,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -1830,7 +1844,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -1853,7 +1868,7 @@
   {
    "modulo": "components/ui",
    "arquivos": 57,
-   "testes": 8,
+   "testes": 9,
    "linhas": 6726,
    "itens_menu": [],
    "telas": [],
@@ -1950,6 +1965,7 @@
     "pages/pagamentos",
     "pages/pedidos",
     "pages/perfil",
+    "pages/portal",
     "pages/portal-fornecedor",
     "pages/qualificacao",
     "pages/recebimento",
@@ -2003,7 +2019,7 @@
    "modulo": "features/aprovacoes",
    "arquivos": 7,
    "testes": 4,
-   "linhas": 715,
+   "linhas": 716,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2059,8 +2075,8 @@
   {
    "modulo": "features/auth",
    "arquivos": 8,
-   "testes": 8,
-   "linhas": 856,
+   "testes": 9,
+   "linhas": 878,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2098,7 +2114,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -2140,6 +2157,7 @@
     "pages/pagamentos",
     "pages/pedidos",
     "pages/perfil",
+    "pages/portal",
     "pages/portal-fornecedor",
     "pages/qualificacao",
     "pages/recebimento",
@@ -2167,7 +2185,7 @@
    "modulo": "features/cotacoes",
    "arquivos": 5,
    "testes": 3,
-   "linhas": 757,
+   "linhas": 760,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2219,7 +2237,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -2430,6 +2449,7 @@
     "useScrollRestoration",
     "useSessionIdleTimeout",
     "useSidebarBadges",
+    "useSituacaoDaCompra",
     "useSlaConfig",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
@@ -2577,6 +2597,7 @@
     "assistant",
     "button",
     "buyer",
+    "supplier",
     "user"
    ],
    "diretos": {
@@ -2602,6 +2623,7 @@
     "pages/orcamentos",
     "pages/pagamentos",
     "pages/pedidos",
+    "pages/portal",
     "pages/qualificacao",
     "pages/relatorios",
     "pages/solicitacoes",
@@ -2690,7 +2712,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -2795,7 +2818,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -2908,7 +2932,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -2930,9 +2955,9 @@
   },
   {
    "modulo": "hooks",
-   "arquivos": 89,
+   "arquivos": 91,
    "testes": 0,
-   "linhas": 16757,
+   "linhas": 17106,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3015,6 +3040,7 @@
     "useSavingsTracker",
     "useSessionIdleTimeout",
     "useSidebarBadges",
+    "useSituacaoDaCompra",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSolicitarPagamento",
@@ -3114,6 +3140,10 @@
     "usePerformanceMonitor",
     "usePermissions",
     "usePersonalizacoesDoProduto",
+    "useEnviarProposta",
+    "usePortalConvite",
+    "usePortalConvites",
+    "useRecusarConvite",
     "usePrefetch",
     "usePriceVariance",
     "useProdutoFornecedores",
@@ -3131,6 +3161,7 @@
     "useSecurityLogs",
     "useSessionIdleTimeout",
     "useSidebarBadges",
+    "useSituacaoDaCompra",
     "useSlaConfig",
     "useSolicitarPagamento",
     "useAlterarStatusProjeto",
@@ -3288,6 +3319,7 @@
    "papeis": [
     "admin",
     "assistant",
+    "supplier",
     "user"
    ],
    "diretos": {
@@ -3436,6 +3468,7 @@
     "pages/orcamentos",
     "pages/pagamentos",
     "pages/pedidos",
+    "pages/portal",
     "pages/qualificacao",
     "pages/recompra",
     "pages/seguranca",
@@ -3472,7 +3505,7 @@
   {
    "modulo": "hooks/__tests__",
    "arquivos": 0,
-   "testes": 81,
+   "testes": 82,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -3663,6 +3696,7 @@
     "pages/pagamentos",
     "pages/pedidos",
     "pages/perfil",
+    "pages/portal",
     "pages/portal-fornecedor",
     "pages/recebimento",
     "pages/recompra",
@@ -3681,9 +3715,9 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 58,
+   "arquivos": 59,
    "testes": 0,
-   "linhas": 5167,
+   "linhas": 5181,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3762,6 +3796,7 @@
     "useSalvarEstrategia",
     "useSalvarFornecedorCategorias",
     "useSavedFilters",
+    "useSituacaoDaCompra",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
     "useSolicitarPagamento",
@@ -3902,7 +3937,8 @@
    "papeis": [
     "admin",
     "button",
-    "buyer"
+    "buyer",
+    "supplier"
    ],
    "diretos": {
     "edges": [
@@ -3995,6 +4031,7 @@
     "pages/pagamentos",
     "pages/pedidos",
     "pages/perfil",
+    "pages/portal",
     "pages/portal-fornecedor",
     "pages/qualificacao",
     "pages/recebimento",
@@ -4168,7 +4205,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -4352,6 +4390,7 @@
    "papeis": [
     "admin",
     "sem_papel",
+    "supplier",
     "todos"
    ],
    "diretos": {
@@ -4576,7 +4615,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -4644,7 +4684,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -4735,7 +4776,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -4812,7 +4854,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -4883,7 +4926,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -5030,7 +5074,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -5100,7 +5145,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -5130,7 +5176,7 @@
    "modulo": "pages/configuracoes",
    "arquivos": 2,
    "testes": 3,
-   "linhas": 538,
+   "linhas": 550,
    "itens_menu": [
     "Centros de Custo"
    ],
@@ -5193,7 +5239,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -5278,7 +5325,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -5397,7 +5445,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [
@@ -5563,7 +5612,8 @@
    ],
    "papeis": [
     "admin",
-    "button"
+    "button",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -5714,7 +5764,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -5791,7 +5842,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [
@@ -5872,7 +5924,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -5972,7 +6025,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -6064,7 +6118,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -6153,7 +6208,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -6224,7 +6280,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -6355,7 +6412,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -6431,7 +6489,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [
@@ -6529,7 +6588,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -6609,7 +6669,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -6675,6 +6736,7 @@
     "usePedidosKPIs",
     "usePullToRefresh",
     "useRealtimeSubscription",
+    "useSituacaoDaCompra",
     "useSolicitarPagamento",
     "useSuppressFloatingFabs",
     "useSwipeGesture"
@@ -6731,7 +6793,8 @@
    ],
    "papeis": [
     "admin",
-    "buyer"
+    "buyer",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -6817,6 +6880,7 @@
    "papeis": [
     "admin",
     "sem_papel",
+    "supplier",
     "todos"
    ],
    "diretos": {
@@ -6843,10 +6907,84 @@
    ]
   },
   {
+   "modulo": "pages/portal",
+   "arquivos": 6,
+   "testes": 1,
+   "linhas": 847,
+   "itens_menu": [],
+   "telas": [
+    "/portal",
+    "/portal/convites/:id",
+    "/portal/entrar"
+   ],
+   "rotas_http": [],
+   "componentes": 5,
+   "hooks_locais": [
+    "useAuth",
+    "useEnviarProposta",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePortalConvite",
+    "usePortalConvites",
+    "useRecusarConvite"
+   ],
+   "hooks_definidos": [],
+   "edges": [
+    "portal-fornecedor-convite",
+    "security-event",
+    "telemetry"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
+   "papeis": [
+    "admin",
+    "supplier"
+   ],
+   "diretos": {
+    "edges": [
+     "portal-fornecedor-convite"
+    ],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "routes"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "features/auth",
+    "features/layout",
+    "hooks",
+    "integrations/supabase",
+    "lib"
+   ],
+   "pacotes_externos": [
+    "lucide-react",
+    "react-router-dom"
+   ]
+  },
+  {
    "modulo": "pages/portal-fornecedor",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 2,
-   "linhas": 579,
+   "linhas": 651,
    "itens_menu": [
     "Portal do Fornecedor"
    ],
@@ -6854,7 +6992,7 @@
     "/portal-fornecedor"
    ],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [
     "useAuth",
     "useFeedback",
@@ -6865,6 +7003,7 @@
     "usePortalFornecedorData"
    ],
    "edges": [
+    "portal-fornecedor-convite",
     "security-event",
     "telemetry"
    ],
@@ -6875,6 +7014,7 @@
     "fornecedores",
     "pedidos",
     "profiles",
+    "sourcing_invitations",
     "supplier_qualification_scores",
     "user_roles",
     "user_tenants"
@@ -6893,7 +7033,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -6902,6 +7043,7 @@
      "cotacoes",
      "fornecedores",
      "pedidos",
+     "sourcing_invitations",
      "supplier_qualification_scores"
     ],
     "rpcs": []
@@ -6913,11 +7055,13 @@
     "components/ui",
     "features/auth",
     "integrations/supabase",
-    "lib"
+    "lib",
+    "pages/sourcing"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
-    "lucide-react"
+    "lucide-react",
+    "react-router-dom"
    ]
   },
   {
@@ -6972,7 +7116,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -7044,7 +7189,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -7118,7 +7264,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -7195,7 +7342,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -7284,7 +7432,8 @@
    ],
    "papeis": [
     "admin",
-    "button"
+    "button",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -7413,7 +7562,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -7533,7 +7683,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -7568,13 +7719,13 @@
   },
   {
    "modulo": "pages/sourcing",
-   "arquivos": 8,
-   "testes": 8,
-   "linhas": 3200,
+   "arquivos": 10,
+   "testes": 9,
+   "linhas": 3611,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 8,
+   "componentes": 10,
    "hooks_locais": [
     "useAuctionBids",
     "useAuth",
@@ -7594,6 +7745,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "portal-fornecedor-convite",
     "security-event",
     "telemetry"
    ],
@@ -7633,10 +7785,13 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
-    "edges": [],
+    "edges": [
+     "portal-fornecedor-convite"
+    ],
     "tabelas": [
      "categorias",
      "fornecedor_categorias",
@@ -7649,6 +7804,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "pages/portal-fornecedor",
     "routes"
    ],
    "depende_de_modulos": [
@@ -7706,7 +7862,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "diretos": {
     "edges": [],
@@ -7725,7 +7882,7 @@
    "modulo": "routes",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 283,
+   "linhas": 300,
    "itens_menu": [
     "Fornec.",
     "Aprovações",
@@ -7836,6 +7993,7 @@
     "useDevolucoesKPIs",
     "useEditarEventoSourcing",
     "useEmpresaFilter",
+    "useEnviarProposta",
     "useEstoque",
     "useExcluirEstrategia",
     "useExcluirSaving",
@@ -7885,6 +8043,8 @@
     "usePessoasDaEmpresa",
     "usePodeEditarEstrategias",
     "usePodeGerirPipeline",
+    "usePortalConvite",
+    "usePortalConvites",
     "usePortalFornecedorData",
     "usePrefetch",
     "usePriceHistoryAnalysis",
@@ -7898,6 +8058,7 @@
     "useRealPushNotifications",
     "useRealtimeSubscription",
     "useRecentlyViewed",
+    "useRecusarConvite",
     "useRelatorioNegociacoes",
     "useRenderProfiler",
     "useSLASettings",
@@ -7911,6 +8072,7 @@
     "useSecurityLogs",
     "useSessionIdleTimeout",
     "useSidebarBadges",
+    "useSituacaoDaCompra",
     "useSlaConfig",
     "useSolicitacoes",
     "useSolicitacoesKPIs",
@@ -7967,6 +8129,7 @@
     "health-dashboard",
     "maintain-partitions",
     "migrate-storage-paths",
+    "portal-fornecedor-convite",
     "process-invoice-idp",
     "process-solicitacao-neural",
     "punchout-encrypt",
@@ -8175,6 +8338,7 @@
     "button",
     "buyer",
     "sem_papel",
+    "supplier",
     "todos",
     "user"
    ],
@@ -8222,6 +8386,7 @@
     "pages/pagamentos",
     "pages/pedidos",
     "pages/perfil",
+    "pages/portal",
     "pages/portal-fornecedor",
     "pages/qualificacao",
     "pages/recebimento",

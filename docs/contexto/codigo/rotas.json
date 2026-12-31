@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 65,
+  "urls": 68,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
-  "lazy": 86
+  "lazy": 90
  },
  "urls": [
   {
@@ -264,7 +264,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 35
   },
@@ -370,7 +371,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 36
   },
@@ -476,7 +478,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 50
   },
@@ -585,7 +588,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 43
   },
@@ -638,7 +642,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 28
   },
@@ -725,7 +730,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 36
   },
@@ -785,7 +791,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 29
   },
@@ -936,6 +943,7 @@
    "papeis": [
     "admin",
     "sem_papel",
+    "supplier",
     "todos"
    ],
    "arquivos_puxados": 36
@@ -1001,7 +1009,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 35
   },
@@ -1145,7 +1154,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 35
   },
@@ -1235,7 +1245,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 35
   },
@@ -1327,7 +1338,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 39
   },
@@ -1528,9 +1540,10 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
-   "arquivos_puxados": 94
+   "arquivos_puxados": 95
   },
   {
    "protegida": true,
@@ -1619,9 +1632,10 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
-   "arquivos_puxados": 65
+   "arquivos_puxados": 66
   },
   {
    "protegida": true,
@@ -1878,7 +1892,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 37
   },
@@ -2020,9 +2035,10 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
-   "arquivos_puxados": 27
+   "arquivos_puxados": 28
   },
   {
    "protegida": true,
@@ -2213,9 +2229,51 @@
    "papeis": [
     "admin",
     "sem_papel",
+    "supplier",
     "todos"
    ],
    "arquivos_puxados": 27
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/portal",
+   "componente": "PortalConvites",
+   "arquivo": "src/pages/portal/PortalConvites.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAcaoNoConvite",
+    "useCallback",
+    "useEffect",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMutation",
+    "usePortalConvites",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "hooks_locais": [
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePortalConvites"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 15
   },
   {
    "protegida": true,
@@ -2242,9 +2300,11 @@
     "useFeedbackPreferences",
     "useMemo",
     "useMotionValue",
+    "useMutation",
     "useNavigate",
     "usePortalFornecedorData",
     "useQuery",
+    "useQueryClient",
     "useRef",
     "useState",
     "useTransform"
@@ -2262,6 +2322,7 @@
     "fornecedores",
     "pedidos",
     "profiles",
+    "sourcing_invitations",
     "supplier_qualification_scores",
     "user_roles",
     "user_tenants"
@@ -2270,6 +2331,7 @@
     "current_tenant_id"
    ],
    "edges": [
+    "portal-fornecedor-convite",
     "security-event",
     "telemetry"
    ],
@@ -2279,9 +2341,110 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
-   "arquivos_puxados": 34
+   "arquivos_puxados": 38
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/portal/convites/:id",
+   "componente": "PortalConvite",
+   "arquivo": "src/pages/portal/PortalConvite.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAcaoNoConvite",
+    "useCallback",
+    "useEffect",
+    "useEnviarProposta",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "useMutation",
+    "useParams",
+    "usePortalConvite",
+    "useQuery",
+    "useQueryClient",
+    "useRecusarConvite",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useEnviarProposta",
+    "useFeedback",
+    "useFeedbackPreferences",
+    "usePortalConvite",
+    "useRecusarConvite"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
+   "papeis": [],
+   "arquivos_puxados": 21
+  },
+  {
+   "protegida": false,
+   "wrappers": [
+    "Suspense"
+   ],
+   "pai": null,
+   "indice": false,
+   "lazy": true,
+   "tipo": "tela",
+   "caminho": "/portal/entrar",
+   "componente": "PortalEntrar",
+   "arquivo": "src/pages/portal/PortalEntrar.tsx",
+   "definida_em": "src/routes/AppRoutes.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useAuth",
+    "useCallback",
+    "useContext",
+    "useEffect",
+    "useLocation",
+    "useMemo",
+    "useNavigate",
+    "useRef",
+    "useState"
+   ],
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "active_sessions",
+    "profiles",
+    "user_roles",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "edges": [
+    "portal-fornecedor-convite",
+    "security-event",
+    "telemetry"
+   ],
+   "canais_realtime": [],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
+   "papeis": [
+    "admin",
+    "supplier"
+   ],
+   "arquivos_puxados": 24
   },
   {
    "protegida": false,
@@ -2562,7 +2725,8 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
    "arquivos_puxados": 70
   },
@@ -2710,9 +2874,10 @@
     "ENABLE_DEBUG"
    ],
    "papeis": [
-    "admin"
+    "admin",
+    "supplier"
    ],
-   "arquivos_puxados": 146
+   "arquivos_puxados": 147
   },
   {
    "protegida": true,
@@ -3433,7 +3598,11 @@
   "Orcamentos": "src/pages/orcamentos/Orcamentos.tsx",
   "Pagamentos": "src/pages/pagamentos/Pagamentos.tsx",
   "Pedidos": "src/pages/pedidos/Pedidos.tsx",
+  "PortalConvite": "src/pages/portal/PortalConvite.tsx",
+  "PortalConvites": "src/pages/portal/PortalConvites.tsx",
+  "PortalEntrar": "src/pages/portal/PortalEntrar.tsx",
   "PortalFornecedor": "src/pages/portal-fornecedor/PortalFornecedor.tsx",
+  "PortalShell": "src/pages/portal/PortalShell.tsx",
   "PunchOutCatalogs": "src/pages/admin/PunchOutCatalogs.tsx",
   "QualificacaoFornecedores": "src/pages/qualificacao/QualificacaoFornecedores.tsx",
   "RFxCreate": "src/pages/sourcing/RFxCreate.tsx",

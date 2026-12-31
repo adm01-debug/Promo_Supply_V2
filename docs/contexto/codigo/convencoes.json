@@ -3,29 +3,29 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (28)",
+   "src/pages (31)",
    "src/components (1)",
    "src/routes (1)"
   ],
   "componentes": [
-   "src/components (230)",
-   "src/pages (117)",
+   "src/components (231)",
+   "src/pages (125)",
    "src/features (33)"
   ],
   "hooks": [
-   "src/hooks (84)",
+   "src/hooks (86)",
    "src/features (18)",
    "src/components (9)"
   ],
   "servicos_logica": [
-   "src/lib (58)",
+   "src/lib (59)",
    "src/stores (5)",
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (558)",
-   "co-localizado (*.test) (88)",
-   "outro (85)"
+   "co-localizado (__tests__) (564)",
+   "co-localizado (*.test) (90)",
+   "outro (87)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -40,7 +40,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (87%)",
+  "componentes": "PascalCase (88%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (96%)",
   "edge_functions": "kebab-case (98%)",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (383)"
+  ".tsx (392)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
-   "docs(auditoria): registra a prova de cada branch remota excluida ou mantida (#1598)",
-   "fix(plano): devolve o status de 18 etapas que a #1424 apagou por base antiga (#1597)",
-   "fix(rollbacks): 18 desfazers abrem transacao para a recusa parar de verdade (#1594)",
-   "docs(garimpo): prova dos 256 apagados por simbolo vivo, nao por texto de commit (#1593)",
-   "refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)"
+   "feat(orcamento): reserva na aprovação, consumo no pagamento e as telas que faltavam (#1600)",
+   "fix(plano): registra E032 e E055 como concluídas (#1601)",
+   "fix(plano): devolve o status concluida de E045 a E048, apagado pela PR 1424 (#1599)",
+   "feat(portal): portal do fornecedor isolado por empresa, com convite desligado (#1596)",
+   "feat(ocorrencias): encerrar pede o desfecho, e o valor devido sai dos fatos (#1550)"
   ]
  },
  "pr_template": null,

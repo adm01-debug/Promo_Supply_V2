@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 383,
+ "total": 392,
  "orfaos": 3,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -743,7 +743,7 @@
     "UrgencyDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 416,
+   "linhas": 417,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"
@@ -1298,7 +1298,7 @@
     "NovaSolicitacaoModal"
    ],
    "export_default": null,
-   "linhas": 788,
+   "linhas": 780,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth",
@@ -2555,11 +2555,12 @@
     "OcorrenciasFornecedorPedido"
    ],
    "export_default": null,
-   "linhas": 143,
+   "linhas": 246,
    "dominio": "components/pedidos",
    "hooks_locais": [
     "useAuth",
-    "usePedidoOcorrencias"
+    "usePedidoOcorrencias",
+    "useSituacaoDaCompra"
    ],
    "tabelas": [],
    "edges": [],
@@ -2581,20 +2582,37 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/pedidos/SituacaoDaCompra.tsx",
+   "exports": [
+    "SituacaoDaCompra"
+   ],
+   "export_default": null,
+   "linhas": 116,
+   "dominio": "components/pedidos",
+   "hooks_locais": [
+    "useSituacaoDaCompra"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/pedidos/SolicitarPagamentoDialog.tsx",
    "exports": [
     "PedirPagamentoBotao",
     "SolicitarPagamentoDialog"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 261,
    "dominio": "components/pedidos",
    "hooks_locais": [
     "useAuth",
     "useSolicitarPagamento"
    ],
    "tabelas": [
-    "cost_centers"
+    "cost_centers",
+    "pedidos"
    ],
    "edges": [],
    "usado_por": 1,
@@ -2607,7 +2625,7 @@
     "TriagemResumo"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 148,
    "dominio": "components/pedidos",
    "hooks_locais": [],
    "tabelas": [],
@@ -2984,7 +3002,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -3000,7 +3018,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 44,
    "orfao": false
   },
   {
@@ -3031,7 +3049,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 213,
+   "usado_por": 217,
    "orfao": false
   },
   {
@@ -3066,7 +3084,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 220,
+   "usado_por": 228,
    "orfao": false
   },
   {
@@ -3100,7 +3118,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 199,
+   "usado_por": 206,
    "orfao": false
   },
   {
@@ -3173,7 +3191,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -3218,7 +3236,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 85,
+   "usado_por": 87,
    "orfao": false
   },
   {
@@ -3467,7 +3485,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 106,
+   "usado_por": 110,
    "orfao": false
   },
   {
@@ -3495,7 +3513,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 83,
+   "usado_por": 85,
    "orfao": false
   },
   {
@@ -3647,7 +3665,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 66,
+   "usado_por": 70,
    "orfao": false
   },
   {
@@ -3823,7 +3841,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 43,
+   "usado_por": 45,
    "orfao": false
   },
   {
@@ -3932,7 +3950,7 @@
     "ProtectedRoute"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 137,
    "dominio": "features/auth",
    "hooks_locais": [
     "useAuth"
@@ -3949,7 +3967,7 @@
     "AuthProvider"
    ],
    "export_default": null,
-   "linhas": 520,
+   "linhas": 537,
    "dominio": "features/auth",
    "hooks_locais": [],
    "tabelas": [
@@ -4229,7 +4247,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -5402,7 +5420,7 @@
     "SaldoDoCentroCusto"
    ],
    "export_default": "ConfiguracoesCentroCusto",
-   "linhas": 438,
+   "linhas": 437,
    "dominio": "pages/configuracoes",
    "hooks_locais": [
     "useAuth",
@@ -5422,7 +5440,7 @@
     "ExtratoCentroCustoDialog"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 113,
    "dominio": "pages/configuracoes",
    "hooks_locais": [],
    "tabelas": [
@@ -6119,12 +6137,28 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/portal-fornecedor/ConvitesDeSourcing.tsx",
+   "exports": [
+    "ConvitesDeSourcing"
+   ],
+   "export_default": null,
+   "linhas": 138,
+   "dominio": "pages/portal-fornecedor",
+   "hooks_locais": [],
+   "tabelas": [
+    "sourcing_invitations"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/portal-fornecedor/PortalFornecedor.tsx",
    "exports": [
     "PortalFornecedor"
    ],
    "export_default": "PortalFornecedor",
-   "linhas": 453,
+   "linhas": 387,
    "dominio": "pages/portal-fornecedor",
    "hooks_locais": [
     "useAuth",
@@ -6133,6 +6167,89 @@
    "tabelas": [
     "fornecedores"
    ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/portal/FormularioProposta.tsx",
+   "exports": [
+    "FormularioProposta"
+   ],
+   "export_default": null,
+   "linhas": 387,
+   "dominio": "pages/portal",
+   "hooks_locais": [
+    "useEnviarProposta",
+    "useRecusarConvite"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/portal/PortalConvite.tsx",
+   "exports": [
+    "PortalConvite"
+   ],
+   "export_default": "PortalConvite",
+   "linhas": 171,
+   "dominio": "pages/portal",
+   "hooks_locais": [
+    "usePortalConvite"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/portal/PortalConvites.tsx",
+   "exports": [
+    "PortalConvites"
+   ],
+   "export_default": "PortalConvites",
+   "linhas": 68,
+   "dominio": "pages/portal",
+   "hooks_locais": [
+    "usePortalConvites"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/portal/PortalEntrar.tsx",
+   "exports": [
+    "PortalEntrar"
+   ],
+   "export_default": "PortalEntrar",
+   "linhas": 148,
+   "dominio": "pages/portal",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [
+    "portal-fornecedor-convite"
+   ],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/portal/PortalShell.tsx",
+   "exports": [
+    "PortalShell"
+   ],
+   "export_default": "PortalShell",
+   "linhas": 52,
+   "dominio": "pages/portal",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -6318,6 +6435,25 @@
    "orfao": false
   },
   {
+   "arquivo": "src/pages/sourcing/AcessoPortalCard.tsx",
+   "exports": [
+    "AcessoPortalCard",
+    "ConviteDoPortal"
+   ],
+   "export_default": null,
+   "linhas": 259,
+   "dominio": "pages/sourcing",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [
+    "portal-fornecedor-convite"
+   ],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/pages/sourcing/AuctionRoom.tsx",
    "exports": [
     "AuctionRoom"
@@ -6340,7 +6476,7 @@
     "ComparativoLotes"
    ],
    "export_default": null,
-   "linhas": 124,
+   "linhas": 127,
    "dominio": "pages/sourcing",
    "hooks_locais": [
     "useSourcingResponseItems"
@@ -6372,7 +6508,7 @@
     "QuestionarioRFxTab"
    ],
    "export_default": "QuestionarioRFxTab",
-   "linhas": 277,
+   "linhas": 278,
    "dominio": "pages/sourcing",
    "hooks_locais": [
     "useQuestionarioRFx"
@@ -6389,6 +6525,20 @@
    ],
    "export_default": null,
    "linhas": 178,
+   "dominio": "pages/sourcing",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/sourcing/RespostasDaProposta.tsx",
+   "exports": [
+    "RespostasDaProposta"
+   ],
+   "export_default": null,
+   "linhas": 54,
    "dominio": "pages/sourcing",
    "hooks_locais": [],
    "tabelas": [],
@@ -6431,7 +6581,7 @@
     "RFxDetails"
    ],
    "export_default": "RFxDetails",
-   "linhas": 806,
+   "linhas": 900,
    "dominio": "pages/sourcing",
    "hooks_locais": [
     "useFornecedoresParaConvite",
@@ -6479,7 +6629,7 @@
     "AnimatedRoutes"
    ],
    "export_default": null,
-   "linhas": 215,
+   "linhas": 232,
    "dominio": "routes",
    "hooks_locais": [],
    "tabelas": [],

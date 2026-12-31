@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 594,
+ "migrations": 600,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -177,6 +177,7 @@
   "_invoke_sincronizar_singu",
   "_invoke_spot_sync",
   "_invoke_xbz_sync",
+  "aceitas_sem_aprovacao",
   "acesso_auditar",
   "acesso_chefe_id",
   "acesso_colegas_do_time",
@@ -201,6 +202,7 @@
   "aplicar_espelho_singu_fornecedores",
   "apply_lgpd_retention",
   "apply_penalty_escalation",
+  "approval_steps_fecha_fluxo",
   "aprovador_pode_decidir_etapa",
   "assign_numero_sequencial",
   "assign_numero_solicitacao",
@@ -252,12 +254,19 @@
   "cleanup_old_wal_rate_snapshots",
   "cleanup_old_webhook_events",
   "clear_login_lockout",
+  "compra_cancelada_encerra",
+  "compra_fechar",
+  "compra_guardar_retrato",
+  "compra_recalcular",
   "count_legacy_storage_urls",
   "criar_funcao_trava_acl",
   "cron_intervalo_minutos",
   "cron_watchdog",
   "current_tenant_id",
+  "dados_da_compra",
+  "descontos_da_compra",
   "edge_sync_check_respostas",
+  "encerrar_compra",
   "enforce_audit_integrity",
   "ensure_single_default_filter",
   "evento_inbox_ao_receber",
@@ -283,6 +292,7 @@
   "fill_tenant_id_from_profile",
   "fill_tenant_id_from_supplier",
   "find_approval_rule",
+  "forcar_papel_fornecedor",
   "fornecedores_recusa_cadastro_manual",
   "fx_convert",
   "generate_sequential_number",
@@ -306,6 +316,7 @@
   "guard_autoaprovacao_etapa",
   "guard_autoaprovacao_fluxo",
   "guard_comprovante_fornecedor_envio",
+  "guard_fornecedor_usuario_conta",
   "guard_licitacao_lance",
   "guard_pagamento_supply_so_pede",
   "guard_pedido_exclusao_por_status",
@@ -327,6 +338,7 @@
   "is_valid_cnpj",
   "ler_segredos_gifts",
   "ler_segredos_singu",
+  "linhas_da_compra",
   "log_audit_event",
   "log_budget_changes",
   "log_cotacao_action",
@@ -338,15 +350,29 @@
   "normalize_cnpj_digits",
   "normalize_email_lowercase",
   "normalize_phone_br",
+  "numero_do_aviso",
+  "ocorrencia_hora_da_resolucao",
+  "ocorrencia_publicar_resolvida",
+  "ocorrencia_resolucao_atual",
   "ocorrencias_abertas_do_pedido",
+  "orcamento_ao_mudar",
+  "orcamento_saldo_do_razao",
+  "orcamento_saldo_inicial",
+  "orcamento_sincronizar",
+  "pecas_devolvidas",
   "pedido_de_cotacao_fechar_tarefa",
   "pedido_ocorrencias_segura_parcela",
   "perfil_no_meu_grupo",
   "pg_activity_watchdog",
+  "portal_convite",
+  "portal_convites",
+  "portal_enviar_proposta",
+  "portal_recusar",
   "prazo_reclamacao",
   "promo_tarefas_agenda_saude",
   "publicar_compra_emitida",
   "quantidade_a_comprar",
+  "quantidade_da_compra",
   "recalcular_solicitacao_ao_informar_valor",
   "recalculate_all_solicitacao_cotacoes",
   "recalculate_department_budgets",
@@ -400,6 +426,7 @@
   "set_savings_goal",
   "signature_requests_touch",
   "simulate_scan_sla_loop",
+  "situacao_da_compra",
   "sla_minutos_do_job",
   "solicitacao_anexos",
   "solicitacao_retem_orcamento",
@@ -493,9 +520,11 @@
   "tg_secret_rotation_maintain",
   "tg_solicitacao_quantidade_compra",
   "tg_system_alerts_preenche_message",
+  "tirar_desconto_da_ocorrencia",
   "trg_cotacao_approved_transition",
   "trg_pedido_entregue_transition",
   "triagem_somada",
+  "triagens_da_compra",
   "trigger_update_saldo_on_pagamento",
   "trigger_update_saldo_on_pedido",
   "update_approval_updated_at",
@@ -587,6 +616,13 @@
    "evento": "update",
    "tabela": "approval_steps",
    "funcao": "validar_decisao_approval_step"
+  },
+  {
+   "nome": "trg_approval_steps_fecha_fluxo",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "approval_steps",
+   "funcao": "approval_steps_fecha_fluxo"
   },
   {
    "nome": "a1_guard_workflow_status_legitimo",
@@ -783,6 +819,13 @@
    "evento": "update",
    "tabela": "dashboard_layouts",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_orcamento_saldo_inicial",
+   "quando": "before",
+   "evento": "insert",
+   "tabela": "department_budgets",
+   "funcao": "orcamento_saldo_inicial"
   },
   {
    "nome": "trigger_log_budget_changes",
@@ -1016,6 +1059,13 @@
    "funcao": "guard_pagamento_supply_so_pede"
   },
   {
+   "nome": "trg_orcamento_pagamentos",
+   "quando": "after",
+   "evento": "insert or update or delete",
+   "tabela": "pagamentos",
+   "funcao": "orcamento_ao_mudar"
+  },
+  {
    "nome": "trg_update_pagamentos_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1086,6 +1136,13 @@
    "funcao": "publicar_compra_emitida"
   },
   {
+   "nome": "a3_compra_cancelada_encerra",
+   "quando": "after",
+   "evento": "update of status",
+   "tabela": "pedidos",
+   "funcao": "compra_cancelada_encerra"
+  },
+  {
    "nome": "trg_auto_create_pagamento_on_delivery",
    "quando": "after",
    "evento": "update",
@@ -1107,11 +1164,11 @@
    "funcao": "auto_update_supplier_score_on_delivery"
   },
   {
-   "nome": "trg_pedido_budget_sync",
+   "nome": "trg_orcamento_pedidos",
    "quando": "after",
-   "evento": "insert or update",
+   "evento": "insert or update or delete",
    "tabela": "pedidos",
-   "funcao": "handle_pedido_budget_realization"
+   "funcao": "orcamento_ao_mudar"
   },
   {
    "nome": "trg_pedido_created_status",
@@ -1331,11 +1388,11 @@
    "funcao": "auto_approve_low_value_solicitacao"
   },
   {
-   "nome": "trg_update_budget_on_solicitacao",
+   "nome": "trg_orcamento_solicitacoes",
    "quando": "after",
    "evento": "insert or update or delete",
    "tabela": "solicitacoes",
-   "funcao": "update_budget_on_solicitacao_change"
+   "funcao": "orcamento_ao_mudar"
   },
   {
    "nome": "trg_update_solicitacoes_updated_at",
@@ -4021,7 +4078,8 @@
    ],
    "triggers": [
     "b_guard_autoaprovacao_etapa",
-    "trg_approval_steps_decisao"
+    "trg_approval_steps_decisao",
+    "trg_approval_steps_fecha_fluxo"
    ],
    "sem_rls": false,
    "nao_usada": false
@@ -4646,6 +4704,7 @@
     "admin-usuarios",
     "dependency-health",
     "health-dashboard",
+    "portal-fornecedor-convite",
     "sincronizar-cadastros-singu"
    ],
    "triggers": [
@@ -5010,6 +5069,13 @@
      "default": null,
      "ref": null
     },
+    "competencia": {
+     "tipo": "date",
+     "nn": true,
+     "pk": false,
+     "default": "CURRENT_DATE",
+     "ref": null
+    },
     "cost_center_id": {
      "tipo": "uuid",
      "nn": false,
@@ -5092,6 +5158,11 @@
      "nome": "idx_budget_transactions_created_by",
      "colunas": "created_by",
      "unico": false
+    },
+    {
+     "nome": "idx_budget_transactions_ref",
+     "colunas": "reference_type, reference_id",
+     "unico": false
     }
    ],
    "fks": [
@@ -5112,7 +5183,9 @@
     "type": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "competencia"
+    ],
     "so_no_types": [
      "tenant_id"
     ]
@@ -8457,6 +8530,7 @@
    "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
+    "trg_orcamento_saldo_inicial",
     "trigger_log_budget_changes",
     "update_department_budgets_updated_at"
    ],
@@ -9896,6 +9970,11 @@
      "unico": false
     },
     {
+     "nome": "evento_inbox_ocorrencia_por_pedido",
+     "colunas": "lower(ids ->> 'supply_pedido_compra_id'",
+     "unico": false
+    },
+    {
      "nome": "evento_inbox_tipo_idx",
      "colunas": "tipo, recebido_em",
      "unico": false
@@ -11270,6 +11349,133 @@
     "trg_fill_tenant_id_from_fornecedor_homologacao_checklist",
     "trg_fornecedor_homologacao_checklist_set_updated_at"
    ],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "fornecedor_usuarios": {
+   "colunas": {
+    "aceito_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ativo": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "true",
+     "ref": null
+    },
+    "convidado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "convite_expira_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "convite_hash": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "created_at": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "email": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "fornecedor_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "fornecedores"
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": "tenants"
+    },
+    "user_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "auth"
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "fornecedor_usuarios_select_compras",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    },
+    {
+     "nome": "fornecedor_usuarios_select_grupo",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "restrictive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "idx_fornecedor_usuarios_email",
+     "colunas": "email",
+     "unico": false
+    },
+    {
+     "nome": "idx_fornecedor_usuarios_tenant_id",
+     "colunas": "tenant_id",
+     "unico": false
+    },
+    {
+     "nome": "idx_fornecedor_usuarios_user_id",
+     "colunas": "user_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "fornecedor_id->fornecedores",
+    "tenant_id->tenants",
+    "user_id->auth"
+   ],
+   "criada_em": "20270111120000_portal_fornecedor_isolamento.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [
+    "portal-fornecedor-convite",
+    "scim-v2"
+   ],
+   "triggers": [],
    "sem_rls": false,
    "nao_usada": false
   },
@@ -14176,6 +14382,13 @@
      "default": null,
      "ref": null
     },
+    "valor_antes_do_encerramento": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "valor_pago": {
      "tipo": "numeric(12,2)",
      "nn": false,
@@ -14306,7 +14519,9 @@
     "valor_pago": "number | null"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "valor_antes_do_encerramento"
+    ],
     "so_no_types": [
      "tenant_id"
     ]
@@ -14319,6 +14534,7 @@
    ],
    "triggers": [
     "a0_guard_pagamento_supply_so_pede",
+    "trg_orcamento_pagamentos",
     "trg_update_pagamentos_updated_at",
     "trg_update_saldo_on_pagamento",
     "trg_validate_pagamento_status"
@@ -14850,6 +15066,13 @@
      "default": null,
      "ref": null
     },
+    "atualizada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "champions_item_id": {
      "tipo": "text",
      "nn": false,
@@ -14871,6 +15094,20 @@
      "default": null,
      "ref": null
     },
+    "desconto_combinado": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "desfecho": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "detalhes": {
      "tipo": "jsonb",
      "nn": true,
@@ -14885,11 +15122,25 @@
      "default": null,
      "ref": null
     },
+    "historico": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'[]'::jsonb",
+     "ref": null
+    },
     "id": {
      "tipo": "uuid",
      "nn": false,
      "pk": true,
      "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "ja_reprovadas": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "motivo": {
@@ -14941,6 +15192,13 @@
      "default": null,
      "ref": null
     },
+    "resolucao_automatica": {
+     "tipo": "boolean",
+     "nn": true,
+     "pk": false,
+     "default": "false",
+     "ref": null
+    },
     "resolvida_em": {
      "tipo": "timestamptz",
      "nn": false,
@@ -14979,6 +15237,13 @@
     "tenant_id": {
      "tipo": "uuid",
      "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_abatimento": {
+     "tipo": "numeric",
+     "nn": false,
      "pk": false,
      "default": null,
      "ref": null
@@ -15043,7 +15308,15 @@
     "tenant_id": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "desfecho",
+     "valor_abatimento",
+     "atualizada_em",
+     "ja_reprovadas",
+     "desconto_combinado",
+     "resolucao_automatica",
+     "historico"
+    ],
     "so_no_types": []
    },
    "usada_no_front": 1,
@@ -15086,6 +15359,13 @@
     },
     "coleta_tipo": {
      "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "compra_retrato": {
+     "tipo": "jsonb",
      "nn": false,
      "pk": false,
      "default": null,
@@ -15154,6 +15434,41 @@
      "default": "0",
      "ref": null
     },
+    "devolvidas_descontadas": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerrada_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerrada_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerramento_motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "encerramento_triagens": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "endereco_entrega": {
      "tipo": "text",
      "nn": false,
@@ -15217,6 +15532,20 @@
      "default": null,
      "ref": null
     },
+    "quantidade_base": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "quantidade_final": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "solicitacao_id": {
      "tipo": "uuid",
      "nn": false,
@@ -15271,6 +15600,20 @@
      "nn": true,
      "pk": false,
      "default": "now()",
+     "ref": null
+    },
+    "valor_devido": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "valor_encerramento": {
+     "tipo": "numeric",
+     "nn": false,
+     "pk": false,
+     "default": null,
      "ref": null
     },
     "valor_frete": {
@@ -15409,12 +15752,23 @@
     "valor_total": "number"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "encerrada_em",
+     "encerrada_por",
+     "encerramento_motivo",
+     "quantidade_final",
+     "valor_devido",
+     "compra_retrato",
+     "quantidade_base",
+     "devolvidas_descontadas",
+     "valor_encerramento",
+     "encerramento_triagens"
+    ],
     "so_no_types": [
      "motivo_cancelamento"
     ]
    },
-   "usada_no_front": 29,
+   "usada_no_front": 30,
    "usada_em_edges": [
     "check-sla-alerts",
     "escalate-solicitacao",
@@ -15426,10 +15780,11 @@
     "a1_guard_pedido_exige_solicitacao_aprovada",
     "a1_guard_pedido_triagem_do_estoki",
     "a2_publica_compra_emitida",
+    "a3_compra_cancelada_encerra",
     "trg_auto_create_pagamento_on_delivery",
     "trg_auto_penalty_on_late_delivery",
     "trg_auto_update_supplier_score",
-    "trg_pedido_budget_sync",
+    "trg_orcamento_pedidos",
     "trg_pedido_created_status",
     "trg_pedido_entregue_status",
     "trg_update_pedidos_updated_at",
@@ -20220,7 +20575,7 @@
     "guard_solicitacao_exige_orcamento",
     "solicitacoes_updated_at",
     "trg_auto_approve_low_value",
-    "trg_update_budget_on_solicitacao",
+    "trg_orcamento_solicitacoes",
     "trg_update_solicitacoes_updated_at",
     "validate_solicitacao_status"
    ],
@@ -21002,7 +21357,9 @@
     ]
    },
    "usada_no_front": 4,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "portal-fornecedor-convite"
+   ],
    "triggers": [
     "trg_sourcing_events_set_updated_at"
    ],
@@ -21158,8 +21515,10 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 3,
-   "usada_em_edges": [],
+   "usada_no_front": 4,
+   "usada_em_edges": [
+    "portal-fornecedor-convite"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -21511,6 +21870,13 @@
      "default": null,
      "ref": null
     },
+    "respostas": {
+     "tipo": "jsonb",
+     "nn": true,
+     "pk": false,
+     "default": "'{}'::jsonb",
+     "ref": null
+    },
     "submitted_at": {
      "tipo": "timestamptz",
      "nn": false,
@@ -21602,7 +21968,9 @@
     "updated_at": "string"
    },
    "drift": {
-    "so_na_migration": [],
+    "so_na_migration": [
+     "respostas"
+    ],
     "so_no_types": [
      "tenant_id"
     ]
@@ -26570,6 +26938,7 @@
    "usada_em_edges": [
     "_shared",
     "erp-credential-encrypt",
+    "portal-fornecedor-convite",
     "punchout-encrypt",
     "punchout-setup",
     "receive-os-sync",
@@ -29337,7 +29706,7 @@
   {
    "nome": "has_role",
    "definida": true,
-   "usada_em": 8
+   "usada_em": 9
   },
   {
    "nome": "homologar_fornecedor",

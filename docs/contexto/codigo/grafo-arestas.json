@@ -627,6 +627,7 @@
    "src/lib/imageCompression.ts",
    "src/lib/invokeEdge.ts",
    "src/lib/logger.ts",
+   "src/lib/motivoOrcamento.ts",
    "src/lib/storageFiles.ts",
    "src/lib/utils.ts",
    "src/schemas/solicitacao.schema.ts"
@@ -1119,6 +1120,7 @@
    "src/lib/feedbackToast.ts",
    "src/lib/invokeEdge.ts",
    "src/lib/logger.ts",
+   "src/lib/motivoOrcamento.ts",
    "src/lib/tenant.ts",
    "src/lib/utils.ts"
   ],
@@ -1496,9 +1498,11 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
    "src/components/ui/textarea.tsx",
    "src/features/auth/index.ts",
-   "src/hooks/usePedidoOcorrencias.ts"
+   "src/hooks/usePedidoOcorrencias.ts",
+   "src/hooks/useSituacaoDaCompra.ts"
   ],
   "src/components/pedidos/PedidoMobileCard.tsx": [
    "src/components/mobile/SwipeableListItem.tsx",
@@ -1509,6 +1513,15 @@
    "src/lib/dateUtils.ts",
    "src/lib/utils.ts",
    "src/pages/pedidos/pedidosHelpers.ts"
+  ],
+  "src/components/pedidos/SituacaoDaCompra.tsx": [
+   "src/components/pedidos/TriagemRecebimentoCard.tsx",
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/usePedidoOcorrencias.ts",
+   "src/hooks/useSituacaoDaCompra.ts"
   ],
   "src/components/pedidos/SolicitarPagamentoDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -1525,6 +1538,7 @@
   "src/components/pedidos/TriagemRecebimentoCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/hooks/usePedidoOcorrencias.ts",
    "src/lib/utils.ts"
   ],
   "src/components/pedidos/diferencaDoComprovante.ts": [
@@ -1928,7 +1942,8 @@
   ],
   "src/features/aprovacoes/decidirSolicitacao.ts": [
    "src/integrations/supabase/client.ts",
-   "src/lib/logger.ts"
+   "src/lib/logger.ts",
+   "src/lib/motivoOrcamento.ts"
   ],
   "src/features/aprovacoes/index.ts": [
    "src/features/aprovacoes/components/ApprovalCharts.tsx",
@@ -1972,6 +1987,7 @@
    "src/integrations/supabase/types.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
+   "src/lib/motivoOrcamento.ts",
    "src/services/auditService.ts"
   ],
   "src/features/cotacoes/hooks/useCotacoesComPedido.ts": [
@@ -2392,6 +2408,7 @@
    "src/integrations/supabase/types.ts",
    "src/lib/feedbackToast.ts",
    "src/lib/logger.ts",
+   "src/lib/motivoOrcamento.ts",
    "src/lib/tenant.ts",
    "src/pages/aprovacoes/aprovacoesData.ts"
   ],
@@ -2614,6 +2631,10 @@
   "src/hooks/usePersonalizacoesDoProduto.ts": [
    "src/hooks/useCatalogoPim.ts"
   ],
+  "src/hooks/usePortalConvites.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/feedbackToast.ts"
+  ],
   "src/hooks/usePrefetch.ts": [
    "src/features/auth/index.ts",
    "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -2687,6 +2708,11 @@
    "src/features/auth/index.ts",
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useSituacaoDaCompra.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/lib/feedbackToast.ts",
+   "src/lib/logger.ts"
   ],
   "src/hooks/useSlaConfig.ts": [
    "src/features/auth/index.ts",
@@ -4202,8 +4228,8 @@
    "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
    "src/components/pedidos/LiberarColetaDialog.tsx",
    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
+   "src/components/pedidos/SituacaoDaCompra.tsx",
    "src/components/pedidos/SolicitarPagamentoDialog.tsx",
-   "src/components/pedidos/TriagemRecebimentoCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -4279,6 +4305,15 @@
    "src/lib/utils.ts",
    "src/pages/admin/usuariosAdmin.ts"
   ],
+  "src/pages/portal-fornecedor/ConvitesDeSourcing.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts",
+   "src/pages/sourcing/AcessoPortalCard.tsx"
+  ],
   "src/pages/portal-fornecedor/PortalFornecedor.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4292,14 +4327,61 @@
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/dateUtils.ts",
-   "src/lib/feedbackToast.ts",
    "src/lib/utils.ts",
+   "src/pages/portal-fornecedor/ConvitesDeSourcing.tsx",
    "src/pages/portal-fornecedor/portalFornecedorData.ts"
   ],
   "src/pages/portal-fornecedor/portalFornecedorData.ts": [
    "src/features/auth/index.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/pages/portal/FormularioProposta.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/hooks/usePortalConvites.ts"
+  ],
+  "src/pages/portal/PortalConvite.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/usePortalConvites.ts",
+   "src/lib/utils.ts",
+   "src/pages/portal/FormularioProposta.tsx",
+   "src/pages/portal/rotulos.ts"
+  ],
+  "src/pages/portal/PortalConvites.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/usePortalConvites.ts",
+   "src/lib/utils.ts",
+   "src/pages/portal/rotulos.ts"
+  ],
+  "src/pages/portal/PortalEntrar.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/features/auth/index.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/invokeEdge.ts"
+  ],
+  "src/pages/portal/PortalShell.tsx": [
+   "src/components/ui/button.tsx",
+   "src/features/auth/index.ts",
+   "src/features/layout/components/PageLoader.tsx"
+  ],
+  "src/pages/portal/rotulos.ts": [
+   "src/hooks/usePortalConvites.ts"
   ],
   "src/pages/qualificacao/QualificacaoFornecedores.tsx": [
    "src/components/compras/EditarRequisitoQualificacao.tsx",
@@ -4510,6 +4592,19 @@
    "src/lib/solicitacoesHelpers.ts",
    "src/lib/utils.ts"
   ],
+  "src/pages/sourcing/AcessoPortalCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/features/auth/index.ts",
+   "src/integrations/supabase/client.ts",
+   "src/lib/feedbackToast.ts",
+   "src/lib/invokeEdge.ts",
+   "src/lib/utils.ts"
+  ],
   "src/pages/sourcing/AuctionRoom.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4586,10 +4681,12 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useLicitacoes.ts",
    "src/hooks/useSourcingWorkflow.ts",
+   "src/pages/sourcing/AcessoPortalCard.tsx",
    "src/pages/sourcing/ComparativoLotes.tsx",
    "src/pages/sourcing/EditarEventoDialog.tsx",
    "src/pages/sourcing/QuestionarioRFxTab.tsx",
-   "src/pages/sourcing/RegistrarPropostaDialog.tsx"
+   "src/pages/sourcing/RegistrarPropostaDialog.tsx",
+   "src/pages/sourcing/RespostasDaProposta.tsx"
   ],
   "src/pages/sourcing/RegistrarPropostaDialog.tsx": [
    "src/components/ui/button.tsx",
@@ -4665,6 +4762,10 @@
    "src/pages/pedidos/Pedidos.tsx",
    "src/pages/perfil/MeuPerfil.tsx",
    "src/pages/portal-fornecedor/PortalFornecedor.tsx",
+   "src/pages/portal/PortalConvite.tsx",
+   "src/pages/portal/PortalConvites.tsx",
+   "src/pages/portal/PortalEntrar.tsx",
+   "src/pages/portal/PortalShell.tsx",
    "src/pages/qualificacao/QualificacaoFornecedores.tsx",
    "src/pages/recebimento/RecebimentoOffline.tsx",
    "src/pages/recompra/RecompraInteligente.tsx",
@@ -4784,6 +4885,9 @@
   "supabase/functions/_shared/security.ts": [
    "supabase/functions/_shared/allowed_origins.ts"
   ],
+  "supabase/functions/_shared/sessao_interna.ts": [
+   "supabase/functions/_shared/http.ts"
+  ],
   "supabase/functions/_shared/validation.ts": [
    "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/logger.ts",
@@ -4816,6 +4920,7 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/ai-negotiation/index.ts": [
@@ -4825,6 +4930,7 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/ai-supplier-risk/index.ts": [
@@ -4834,7 +4940,8 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
-   "supabase/functions/_shared/security.ts"
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts"
   ],
   "supabase/functions/ai-supplier-suggestion/index.ts": [
    "supabase/functions/_shared/ai_gateway.ts",
@@ -4843,6 +4950,7 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/alert-dispatcher/index.ts": [
@@ -4887,6 +4995,7 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/notifications.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts",
    "supabase/functions/check-sla-alerts/failures.ts",
    "supabase/functions/check-sla-alerts/prazoFornecedor.ts"
   ],
@@ -4911,6 +5020,7 @@
   "supabase/functions/dependency-health/index.ts": [
    "supabase/functions/_shared/logLevel.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts",
    "supabase/functions/dependency-health/audit.ts"
   ],
   "supabase/functions/erp-credential-encrypt/index.ts": [
@@ -4936,6 +5046,7 @@
    "supabase/functions/_shared/notifications.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts",
    "supabase/functions/_shared/zappMensagens.ts",
    "supabase/functions/escalate-solicitacao/recipients.ts"
   ],
@@ -5016,7 +5127,8 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
-   "supabase/functions/_shared/security.ts"
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts"
   ],
   "supabase/functions/fiscal-orchestrator/index.ts": [
    "supabase/functions/_shared/contracts.ts",
@@ -5065,6 +5177,16 @@
    "supabase/functions/_shared/contrato_erro.ts",
    "supabase/functions/_shared/security.ts"
   ],
+  "supabase/functions/portal-fornecedor-convite/index.ts": [
+   "supabase/functions/_shared/contracts.ts",
+   "supabase/functions/_shared/contrato_erro.ts",
+   "supabase/functions/_shared/http.ts",
+   "supabase/functions/_shared/rate_limit.ts",
+   "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts",
+   "supabase/functions/portal-fornecedor-convite/acoes.ts",
+   "supabase/functions/portal-fornecedor-convite/chave.ts"
+  ],
   "supabase/functions/process-invoice-idp/index.ts": [
    "supabase/functions/_shared/ai_gateway.ts",
    "supabase/functions/_shared/contracts.ts",
@@ -5072,6 +5194,7 @@
    "supabase/functions/_shared/http.ts",
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts",
    "supabase/functions/process-invoice-idp/extraction.ts",
    "supabase/functions/process-invoice-idp/filePath.ts"
   ],
@@ -5091,6 +5214,7 @@
    "supabase/functions/_shared/logger.ts",
    "supabase/functions/_shared/rate_limit.ts",
    "supabase/functions/_shared/security.ts",
+   "supabase/functions/_shared/sessao_interna.ts",
    "supabase/functions/_shared/validation.ts"
   ],
   "supabase/functions/punchout-encrypt/index.ts": [
@@ -5165,7 +5289,8 @@
    "supabase/functions/scim-v2/active.ts",
    "supabase/functions/scim-v2/auth.ts",
    "supabase/functions/scim-v2/contrato.ts",
-   "supabase/functions/scim-v2/log.ts"
+   "supabase/functions/scim-v2/log.ts",
+   "supabase/functions/scim-v2/portal.ts"
   ],
   "supabase/functions/scim-v2/log.ts": [
    "supabase/functions/_shared/security.ts"

@@ -584,7 +584,7 @@
   {
    "arquivo": "scripts/rls-audit.ts",
    "descricao": "* TEST-01 — Auditoria de RLS do schema `public`.",
-   "linhas": 334,
+   "linhas": 380,
    "env": [],
    "npm_scripts": [],
    "workflows": [

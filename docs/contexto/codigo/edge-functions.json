@@ -2,11 +2,12 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 50,
+ "total": 51,
  "verify_jwt_false": [
   "dependency-health",
   "eventos-despachante",
   "eventos-inbox",
+  "portal-fornecedor-convite",
   "punchout-receive",
   "receive-os-sync",
   "scim-v2",
@@ -92,6 +93,8 @@
   "supabase/functions/_shared/retry.ts",
   "supabase/functions/_shared/security.timing.test.ts",
   "supabase/functions/_shared/security.ts",
+  "supabase/functions/_shared/sessao_interna.test.ts",
+  "supabase/functions/_shared/sessao_interna.ts",
   "supabase/functions/_shared/simulation-engine.ts",
   "supabase/functions/_shared/spot_api.ts",
   "supabase/functions/_shared/spot_retry.test.ts",
@@ -163,7 +166,7 @@
    "nome": "ai-demand-prediction",
    "entrada": "supabase/functions/ai-demand-prediction/index.ts",
    "arquivos": 1,
-   "linhas": 171,
+   "linhas": 173,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -185,6 +188,7 @@
     "logger.ts",
     "rate_limit.ts",
     "security.ts",
+    "sessao_interna.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [
@@ -199,7 +203,7 @@
    "nome": "ai-negotiation",
    "entrada": "supabase/functions/ai-negotiation/index.ts",
    "arquivos": 1,
-   "linhas": 171,
+   "linhas": 173,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -221,6 +225,7 @@
     "logger.ts",
     "rate_limit.ts",
     "security.ts",
+    "sessao_interna.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [
@@ -235,7 +240,7 @@
    "nome": "ai-supplier-risk",
    "entrada": "supabase/functions/ai-supplier-risk/index.ts",
    "arquivos": 1,
-   "linhas": 187,
+   "linhas": 190,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -257,7 +262,8 @@
     "http.ts",
     "logger.ts",
     "rate_limit.ts",
-    "security.ts"
+    "security.ts",
+    "sessao_interna.ts"
    ],
    "chamada_pelo_front": [
     "src/components/compras/SupplierRiskAnalysis.tsx"
@@ -271,7 +277,7 @@
    "nome": "ai-supplier-suggestion",
    "entrada": "supabase/functions/ai-supplier-suggestion/index.ts",
    "arquivos": 1,
-   "linhas": 162,
+   "linhas": 164,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -293,6 +299,7 @@
     "logger.ts",
     "rate_limit.ts",
     "security.ts",
+    "sessao_interna.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [
@@ -463,7 +470,7 @@
    "nome": "check-sla-alerts",
    "entrada": "supabase/functions/check-sla-alerts/index.ts",
    "arquivos": 4,
-   "linhas": 849,
+   "linhas": 850,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -489,6 +496,7 @@
     "logger.ts",
     "notifications.ts",
     "security.ts",
+    "sessao_interna.ts",
     "zappMensagens.ts"
    ],
    "chamada_pelo_front": [
@@ -543,7 +551,7 @@
    "nome": "dependency-health",
    "entrada": "supabase/functions/dependency-health/index.ts",
    "arquivos": 2,
-   "linhas": 912,
+   "linhas": 914,
    "verify_jwt": false,
    "metodos": [
     "GET",
@@ -570,7 +578,8 @@
    "hosts_externos": [],
    "usa_shared": [
     "logLevel.ts",
-    "security.ts"
+    "security.ts",
+    "sessao_interna.ts"
    ],
    "chamada_pelo_front": [
     "src/pages/admin/DependencyHealth.tsx"
@@ -660,7 +669,7 @@
    "nome": "escalate-solicitacao",
    "entrada": "supabase/functions/escalate-solicitacao/index.ts",
    "arquivos": 2,
-   "linhas": 404,
+   "linhas": 406,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -690,6 +699,7 @@
     "notifications.ts",
     "rate_limit.ts",
     "security.ts",
+    "sessao_interna.ts",
     "zappMensagens.ts"
    ],
    "chamada_pelo_front": [
@@ -781,7 +791,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 1,
-   "linhas": 332,
+   "linhas": 334,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -808,7 +818,8 @@
     "http.ts",
     "logger.ts",
     "rate_limit.ts",
-    "security.ts"
+    "security.ts",
+    "sessao_interna.ts"
    ],
    "chamada_pelo_front": [
     "src/hooks/useCatalogoPim.ts",
@@ -1055,10 +1066,55 @@
    "testes": 0
   },
   {
+   "nome": "portal-fornecedor-convite",
+   "entrada": "supabase/functions/portal-fornecedor-convite/index.ts",
+   "arquivos": 3,
+   "linhas": 455,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "audit_logs",
+    "fornecedor_usuarios",
+    "sourcing_events",
+    "sourcing_invitations",
+    "user_tenants"
+   ],
+   "rpcs": [
+    "has_role"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contracts.ts",
+    "contrato_erro.ts",
+    "http.ts",
+    "rate_limit.ts",
+    "security.ts",
+    "sessao_interna.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/pages/portal/PortalEntrar.tsx",
+    "src/pages/sourcing/AcessoPortalCard.tsx"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 2
+  },
+  {
    "nome": "process-invoice-idp",
    "entrada": "supabase/functions/process-invoice-idp/index.ts",
    "arquivos": 3,
-   "linhas": 433,
+   "linhas": 435,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1081,7 +1137,8 @@
     "contrato_erro.ts",
     "http.ts",
     "logger.ts",
-    "security.ts"
+    "security.ts",
+    "sessao_interna.ts"
    ],
    "chamada_pelo_front": [
     "src/pages/documentos/DocumentosFiscais.tsx"
@@ -1130,7 +1187,7 @@
    "nome": "process-solicitacao-neural",
    "entrada": "supabase/functions/process-solicitacao-neural/index.ts",
    "arquivos": 1,
-   "linhas": 134,
+   "linhas": 136,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1151,6 +1208,7 @@
     "logger.ts",
     "rate_limit.ts",
     "security.ts",
+    "sessao_interna.ts",
     "validation.ts"
    ],
    "chamada_pelo_front": [
@@ -1373,8 +1431,8 @@
   {
    "nome": "scim-v2",
    "entrada": "supabase/functions/scim-v2/index.ts",
-   "arquivos": 5,
-   "linhas": 682,
+   "arquivos": 6,
+   "linhas": 708,
    "verify_jwt": false,
    "metodos": [
     "DELETE",
@@ -1384,6 +1442,7 @@
     "POST"
    ],
    "tabelas": [
+    "fornecedor_usuarios",
     "profiles",
     "scim_provisioning_log",
     "sso_configurations",
@@ -1409,7 +1468,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 7
+   "testes": 8
   },
   {
    "nome": "security-event",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `3e02a13eb8` · branch `main` · 2026-12-31 14:00 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `22a619f513` · branch `main` · 2026-12-31 14:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -33,13 +33,14 @@
 | `audit_logs_202609` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `audit_logs_ancora` | Linha unica (id = true) com a ponta da cadeia de hash de public.audit_logs: ultima sequencia e seu registro_hash (migration 20261126170000). RLS sem policy de proposito: so o trigger audit_logs_encadear_hash(), que e SECURITY DEFINER, a mantem; nenhum papel da API escreve aqui. | 4 colunas | migration |
 | `audit_logs_legacy_20260712` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
-| `auth.users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
+| `auth.users` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `blocked_countries` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | types.ts |
 | `blocked_ips` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `budget_audit_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `budget_transactions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 10 colunas | migration |
 | `category_strategies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `cenario` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `chave_mestra_alvo` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | types.ts |
 | `chave_mestra_registro` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | types.ts |
 | `checkpoint_snapshots` | SEM PRODUTOR desde 10/12/2026: scan_checkpoint_health() foi dropada na migration 20261210020500 (abria alerta a cada chamada, sem dedupe). Tabela em 0 linhas; o cron cleanup-checkpoint-snapshots roda sobre tabela vazia. Nao recrie o scanner sem guarda de repeticao. | 12 colunas | migration |
@@ -87,6 +88,7 @@
 | `fornecedor_categorias` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `fornecedor_homologacao` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
 | `fornecedor_homologacao_checklist` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | types.ts |
+| `fornecedor_usuarios` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 35 colunas | migration |
 | `geo_access_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | types.ts |
 | `geo_settings` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
@@ -143,7 +145,7 @@
 | `signature_records` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `signature_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 14 colunas | migration |
 | `sla_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | types.ts |
-| `solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 46 colunas | migration |
+| `solicitacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 45 colunas | migration |
 | `sourcing_awards` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `sourcing_event_criteria` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `sourcing_event_lots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -165,7 +167,7 @@
 | `spot_skus` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `sso_configurations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 11 colunas | migration |
 | `stale_alert_tolerancia` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | types.ts |
-| `storage.objects` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `storage.objects` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `supabase_migrations.schema_migrations` | _(sem COMMENT ON TABLE — significado não documentado)_ | 4 colunas | migration |
 | `supplier_bonifications` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `supplier_documents` | Documentos de qualificacao enviados pelo fornecedor. Criada no painel; este arquivo e o CREATE TABLE que faltava no repositorio. | 17 colunas | migration |
@@ -201,7 +203,7 @@
 | `telemetry_logs_202609` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `telemetry_logs_legacy_20260712` | _(sem COMMENT ON TABLE — significado não documentado)_ | 0 colunas | migration |
 | `temp_file_snapshots` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
-| `tenants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 22 colunas | migration |
+| `tenants` | _(sem COMMENT ON TABLE — significado não documentado)_ | 21 colunas | migration |
 | `travas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `unspsc_codes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `user_filter_preferences` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
@@ -235,7 +237,7 @@
 | `xbz_produto_fiscal` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `xbz_produtos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 20 colunas | migration |
 | `zz_prova_sem_pk_20261206` | _(sem COMMENT ON TABLE — significado não documentado)_ | 1 colunas | migration |
-| `audit_action_type` (enum) | create, update, delete, view, export, login, logout, approve, reject, cancel, block |  | banco |
+| `audit_action_type` (enum) | create, update, delete |  | banco |
 | `audit_entity_type` (enum) | solicitacao, cotacao, pedido, pagamento, fornecedor, usuario, configuracao, relatorio |  | banco |
 | `app_role` (enum) | admin, coordinator, buyer, finance, viewer |  | banco |
 | `sourcing_type` (enum) | rfi, rfp, rfq, auction |  | banco |
@@ -280,6 +282,7 @@
 | `EnvioComprovante` (TS) | aguardando_arquivo \| pendente_envio \| enviado |  | `src/hooks/useComprovantesFornecedor.ts` |
 | `FeedbackType` (TS) | success \| error \| warning \| info \| notification \| click \| approval \| rejection |  | `src/hooks/useFeedback.ts` |
 | `TipoColeta` (TS) | interna \| externa |  | `src/hooks/useLiberarColeta.ts` |
+| `DESFECHOS` (TS) | { valor: 'reposicao', rotulo: 'Fornecedor vai repor' }, { valor: 'abatimento', rotulo: 'Ficamos com desconto', desconta: true }, { valor: 'conserto_cobrado', rotulo: 'Consertamos e cobramos', desconta: true }, { valor: 'devolucao', rotulo: 'Peça devolvida' }, { valor: 'aceito_sem_ajuste', rotulo: 'A … |  | `src/hooks/usePedidoOcorrencias.ts` |
 | `STATUS_COTACAO_PENDENTE` (TS) | 'pendente', 'analisando' |  | `src/hooks/useSidebarBadges.ts` |
 | `SOURCING_PROJECTS_KEY` (TS) | 'sourcing-projects' |  | `src/hooks/useSourcingPipeline.ts` |
 | `SAVINGS_TRACKER_KEY` (TS) | 'savings-tracker' |  | `src/hooks/useSourcingPipeline.ts` |
@@ -304,10 +307,7 @@
 | `Nivel` (TS) | ok \| atencao \| critico |  | `src/pages/admin/dbHealthSnapshot.ts` |
 | `StatusSaudeConexao` (TS) | healthy \| degraded \| down \| checking |  | `src/pages/admin/erpSaudeConexoes.ts` |
 | `EstadoDestino` (TS) | ok \| atencao \| alerta |  | `src/pages/admin/filaEventos.ts` |
-| `Nivel` (TS) | ok \| atencao \| critico |  | `src/pages/admin/historicoSaudeBanco.ts` |
-| `SituacaoParticao` (TS) | ok \| ignorada \| erro |  | `src/pages/admin/manutencaoParticoes.ts` |
-| `SeveridadeSessao` (TS) | ok \| falha \| aberta \| neutra |  | `src/pages/admin/punchoutSessions.ts` |
-| … +63 linhas — lista completa em `context.json` | | | |
+| … +67 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -403,9 +403,13 @@
 | status | valor `publicada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`escreve:src/pages/licitacoes/LicitacaoDetailDialog.tsx` |
 | status | valor `rascunho` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/licitacoes/LicitacaoDetailDialog.tsx`<br>`escreve:supabase/functions/punchout-receive/solicitation.ts` |
 | status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/pagamentos/trilhaFinanceira.ts` |
+| status | valor `ja_tem_senha` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/portal/PortalEntrar.tsx`<br>`escreve:supabase/functions/portal-fornecedor-convite/acoes.ts` |
 | status | valor `sugerido` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx`<br>`filtra:src/pages/recompra/RecompraInteligente.tsx` |
 | status | valor `descartado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/recompra/RecompraInteligente.tsx` |
+| status | valor `link` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/sourcing/AcessoPortalCard.tsx`<br>`escreve:supabase/functions/portal-fornecedor-convite/acoes.ts`<br>`escreve:supabase/functions/portal-fornecedor-convite/index.ts` |
+| status | valor `ja_tem_acesso` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/sourcing/AcessoPortalCard.tsx`<br>`escreve:supabase/functions/portal-fornecedor-convite/acoes.ts`<br>`escreve:supabase/functions/portal-fornecedor-convite/index.ts` |
 | status | valor `PENDENTE` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/types/legacyTypes.ts` |
+| status | valor `revogado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/portal-fornecedor-convite/acoes.ts`<br>`escreve:supabase/functions/portal-fornecedor-convite/index.ts` |
 | status | valor `attempt` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts` |
 | status | valor `quota_blocked` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/spot-api/index.ts`<br>`filtra:supabase/functions/spot-api/index.ts` |
 | status | valor `finalizada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
@@ -437,6 +441,7 @@
 | rls | `exchange_rates`: front faz UPDATE mas nenhuma política RLS permite UPDATE → vai falhar/retornar vazio para usuários | `src/pages/admin/CambioCotacoes.tsx` |
 | rls | `fornecedor_homologacao`: acessada do front (2 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useHomologacaoFornecedor.ts`<br>`src/pages/gerar-ordem/GerarOrdem.tsx` |
 | rls | `fornecedor_homologacao_checklist`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useHomologacaoFornecedor.ts` |
+| rls | `fornecedor_usuarios`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `geo_access_logs`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/security/GeoAccessLogsPanel.tsx` |
 | rls | `integration_outbox`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/pages/admin/FilaEventosPanel.tsx` |
 | rls | `qualification_history`: acessada do front (2 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/QualificationHistoryTimeline.tsx`<br>`src/hooks/useFornecedores.ts` |
@@ -499,7 +504,6 @@
 | ddl dinâmico | 2 comando(s) de schema cujo efeito depende do banco em runtime (EXECUTE montado a partir do catálogo, ou IF que só o banco responde) — políticas/RLS/tabelas tocadas por eles podem estar diferentes do que este contexto mostra. Ex.: `execute format( 'ALTER TABLE public.%I DROP CONSTRAINT %I, ADD CONSTRAINT %I FOREIGN KEY (%s) REFERENCES %s.%I (%s) ON DELETE NO ACTION ON UPDATE NO ACTION NOT VALID', r.tabela, r.conname, r.conname, r.filho_cols, r.pai_ …` · `execute format('ALTER TABLE public.%I VALIDATE CONSTRAINT %I', r.tabela, r.conname);` | `supabase/rollbacks/20261221201000_revert_fk_politica_tarefas_e_ocorrencias.sql` |
 | segurança | função `log_budget_changes` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função | `supabase/migrations/20260512141452_3be6aedb-f8fa-4312-b1be-610e86b46974.sql` |
 | segurança | função `audit_pagamento_changes` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função | `supabase/migrations/20260512143218_6a3c9f90-f3f0-47c5-acb6-3aa5ab4de6cd.sql` |
-| segurança | função `update_cost_center_budget_totals` é SECURITY DEFINER sem `set search_path` na definição; `supabase/migrations/20261231170000_fecha_acl_espelhos_e_recusa_exposicao.sql` aplica `ALTER FUNCTION … SET search_path` em runtime depois dela — NÃO VERIFICADO se cobre esta função | `supabase/migrations/20260512143450_5e734e19-0c49-4b8b-ba15-dfc0d412b863.sql` |
 | segurança | função `update_estoque_saldo` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rollbacks/20261126154500_revert_rls_estoque_movimentacoes_papel_e_organizacao.sql` |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
@@ -552,7 +556,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 208/228 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 210/230 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 
 ## Regras manuais presentes
 

@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1541)",
-   "SQL (835)",
+   "TypeScript (1569)",
+   "SQL (859)",
    "Markdown (164)",
    "JavaScript (89)",
-   "Shell (34)",
+   "Shell (36)",
    "JSON (28)",
    "YAML (24)",
    "CSS (6)"
@@ -1131,6 +1131,7 @@
    "dependency-health",
    "eventos-despachante",
    "eventos-inbox",
+   "portal-fornecedor-convite",
    "punchout-receive",
    "receive-os-sync",
    "scim-v2",
@@ -1147,7 +1148,7 @@
   "papeis_no_codigo": [
    {
     "papel": "admin",
-    "ocorrencias": 18
+    "ocorrencias": 19
    },
    {
     "papel": "user",
@@ -1156,6 +1157,10 @@
    {
     "papel": "system",
     "ocorrencias": 7
+   },
+   {
+    "papel": "supplier",
+    "ocorrencias": 5
    },
    {
     "papel": "buyer",
@@ -1167,6 +1172,10 @@
    },
    {
     "papel": "assistant",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "authenticated",
     "ocorrencias": 1
    },
    {
@@ -1219,6 +1228,9 @@
    "/*",
    "/auth",
    "/auth/nova-senha",
+   "/portal",
+   "/portal/convites/:id",
+   "/portal/entrar",
    "/privacidade",
    "/termos"
   ],

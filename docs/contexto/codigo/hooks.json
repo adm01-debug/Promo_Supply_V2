@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 120,
+ "total": 122,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -224,7 +224,7 @@
   {
    "arquivo": "src/features/auth/hooks/useAuth.tsx",
    "hooks_exportados": [],
-   "linhas": 520,
+   "linhas": 537,
    "dominio": "features/auth",
    "tabelas": [
     "active_sessions",
@@ -290,7 +290,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 123,
+   "usado_por": 126,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -323,14 +323,14 @@
     "src/components/pedidos/ComprovantesPagamentoPedido.tsx",
     "src/components/pedidos/LiberarColetaDialog.tsx"
    ],
-   "coberto_por_testes": 6
+   "coberto_por_testes": 7
   },
   {
    "arquivo": "src/features/cotacoes/hooks/useCotacoes.ts",
    "hooks_exportados": [
     "useCotacoes"
    ],
-   "linhas": 419,
+   "linhas": 422,
    "dominio": "features/cotacoes",
    "tabelas": [
     "cotacoes",
@@ -966,7 +966,7 @@
    "hooks_exportados": [
     "useApprovalWorkflow"
    ],
-   "linhas": 712,
+   "linhas": 720,
    "dominio": "hooks",
    "tabelas": [
     "approval_history",
@@ -2119,7 +2119,7 @@
    "hooks_exportados": [
     "usePedidoOcorrencias"
    ],
-   "linhas": 103,
+   "linhas": 159,
    "dominio": "hooks",
    "tabelas": [
     "pedido_ocorrencias"
@@ -2132,9 +2132,11 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_arquivos": [
-    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx"
+    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
+    "src/components/pedidos/SituacaoDaCompra.tsx",
+    "src/components/pedidos/TriagemRecebimentoCard.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -2203,6 +2205,35 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/components/compras/solicitacao/SolicitacaoFormSteps.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/usePortalConvites.ts",
+   "hooks_exportados": [
+    "useEnviarProposta",
+    "usePortalConvite",
+    "usePortalConvites",
+    "useRecusarConvite"
+   ],
+   "linhas": 156,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAcaoNoConvite",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/pages/portal/FormularioProposta.tsx",
+    "src/pages/portal/PortalConvite.tsx",
+    "src/pages/portal/PortalConvites.tsx",
+    "src/pages/portal/rotulos.ts"
    ],
    "coberto_por_testes": 0
   },
@@ -2636,6 +2667,30 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useSituacaoDaCompra.ts",
+   "hooks_exportados": [
+    "useSituacaoDaCompra"
+   ],
+   "linhas": 76,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useQuery",
+    "useQueryClient",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/pedidos/OcorrenciasFornecedorPedido.tsx",
+    "src/components/pedidos/SituacaoDaCompra.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useSlaConfig.ts",
    "hooks_exportados": [
     "useSlaConfig"
@@ -2723,7 +2778,7 @@
     "useSourcingResponseItems",
     "useSourcingWorkflow"
    ],
-   "linhas": 480,
+   "linhas": 533,
    "dominio": "hooks",
    "tabelas": [
     "auction_bids",
@@ -2751,7 +2806,7 @@
     "src/pages/sourcing/RFxDetails.tsx",
     "src/pages/sourcing/RegistrarPropostaDialog.tsx"
    ],
-   "coberto_por_testes": 8
+   "coberto_por_testes": 9
   },
   {
    "arquivo": "src/hooks/useSpotIntegration.ts",
