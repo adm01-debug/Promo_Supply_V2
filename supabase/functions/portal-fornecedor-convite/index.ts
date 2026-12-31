@@ -20,8 +20,10 @@ import { checkRateLimit } from "../_shared/rate_limit.ts";
 import { buildCorsHeaders } from "../_shared/security.ts";
 import { ehSessaoInterna, recusarSessaoExterna } from "../_shared/sessao_interna.ts";
 import { aceitarConvite, criarConvite, ehCompras, revogarAcesso, type Resposta } from "./acoes.ts";
+import { recusaDaChave } from "./chave.ts";
 
 const CONTRATO = { name: "portal-fornecedor-convite", version: "v1" };
+
 
 function json(body: unknown, cors: Record<string, string>, status = 200): Response {
   return new Response(JSON.stringify(body), { status, headers: buildResponseHeaders(cors) });
@@ -57,6 +59,9 @@ Deno.serve(async (req: Request) => {
   const responder = (r: Resposta) => json(r.body, cors, r.status);
 
   try {
+    const recusa = recusaDaChave(pedido.acao);
+    if (recusa) return json({ error: recusa }, cors, 503);
+
     if (pedido.acao === "aceitar") {
       const ip = req.headers.get("x-forwarded-for")?.split(",")[0].trim() || "desconhecido";
       const limite = await checkRateLimit({

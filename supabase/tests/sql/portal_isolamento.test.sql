@@ -139,6 +139,50 @@ BEGIN
   RAISE NOTICE 'ok 3 - so convite pendente e ativo faz a conta nascer supplier, sem profile nem viewer';
 END $$;
 
+-- ============ 3b. handle_new_user: o ramo do fornecedor nao tranca ninguem ============
+-- O segundo teste que o ramo 'supplier' de handle_new_user precisa passar: tudo que
+-- NAO e conta de portal tem de sair da funcao com profile, empresa, organizacao e viewer,
+-- mesmo quando o e-mail colide com um convite, quando o usuario e do SCIM e quando
+-- o INSERT nao traz role nenhuma (o GoTrue grava depois).
+SET SESSION AUTHORIZATION supabase_auth_admin;
+SET search_path = auth;
+-- convite ATIVO e pendente para o mesmo e-mail de um usuario INTERNO do SCIM
+INSERT INTO public.fornecedor_usuarios (tenant_id, fornecedor_id, email, convite_hash, convite_expira_em)
+  SELECT id, (SELECT id FROM public.fornecedores LIMIT 1), 'bia@interno.com',
+         'hash-interno', now() + interval '1 day'
+    FROM public.tenants LIMIT 1;
+UPDATE auth.users SET raw_user_meta_data = '{"full_name":"Bia Colide"}' WHERE id = '00000000-0000-0000-0000-000000000002';
+RESET SESSION AUTHORIZATION;
+RESET search_path;
+
+DO $$
+DECLARE
+  v_interno uuid := '00000000-0000-0000-0000-000000000002';
+BEGIN
+  -- 1) interno com convite no mesmo e-mail continua interno, com tudo que tinha
+  IF (SELECT role FROM auth.users WHERE id = v_interno) <> 'authenticated' THEN
+    RAISE EXCEPTION 'handle_new_user: interno do SCIM com convite no e-mail virou supplier';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.profiles WHERE user_id = v_interno) THEN
+    RAISE EXCEPTION 'handle_new_user: interno do SCIM ficou sem profile';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.user_roles WHERE user_id = v_interno AND role = 'viewer') THEN
+    RAISE EXCEPTION 'handle_new_user: interno do SCIM ficou sem viewer';
+  END IF;
+  -- 2) o convite do interno NAO foi ligado a ele (so conta supplier liga convite)
+  IF EXISTS (SELECT 1 FROM public.fornecedor_usuarios WHERE email = 'bia@interno.com' AND user_id IS NOT NULL) THEN
+    RAISE EXCEPTION 'handle_new_user: convite de fornecedor ligou a conta de um usuario interno';
+  END IF;
+  -- 3) quem nasceu sem role no INSERT nao ficou sem profile
+  IF (SELECT count(*) FROM auth.users u
+       WHERE u.aud = 'authenticated'
+         AND NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.user_id = u.id)
+         AND u.email NOT LIKE '%@x.com') > 0 THEN
+    RAISE EXCEPTION 'handle_new_user: conta interna nasceu sem profile';
+  END IF;
+  RAISE NOTICE 'ok 3b - handle_new_user: o ramo do fornecedor nao tranca usuario interno';
+END $$;
+
 -- ============================ 4. Conta supplier que ja existe ========================
 SET SESSION AUTHORIZATION authenticator;
 SET ROLE service_role;
