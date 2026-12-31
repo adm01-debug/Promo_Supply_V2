@@ -56,13 +56,16 @@ function fakeAdmin(roteiro: {
         }),
       }),
       select: (_cols: string) => ({
-        eq: (col: string, _valor: unknown) => ({
+        eq: (_col: string, _valor: unknown) => ({
           maybeSingle: () => {
             chamadas.existente += 1;
-            const data = col === "champions_item_id"
-              ? roteiro.existentePorItem ?? null
-              : roteiro.existente ?? null;
-            return Promise.resolve({ data, error: null });
+            return Promise.resolve({ data: roteiro.existente ?? null, error: null });
+          },
+        }),
+        or: (_filtro: string) => ({
+          order: () => {
+            chamadas.existente += 1;
+            return Promise.resolve({ data: roteiro.existentePorItem ? [roteiro.existentePorItem] : [], error: null });
           },
         }),
       }),
@@ -86,7 +89,7 @@ Deno.test("a entrega nao manda numero: quem gera e o trigger do banco", async ()
 
   const r = await createSolicitacao(client, payload(), TENANT);
 
-  assertEquals(r, { id: "sol-nova", numero: "SOL-000124" });
+  assertEquals({ id: r.id, numero: r.numero }, { id: "sol-nova", numero: "SOL-000124" });
   assertEquals(chamadas.insert, 1);
   assertEquals(linhas[0].numero, null);
   assertEquals(linhas[0].external_ref, OS_ID);
@@ -100,7 +103,7 @@ Deno.test("numero em colisao e retentado: a entrega nao morre em 500", async () 
 
   const r = await createSolicitacao(client, payload(), TENANT);
 
-  assertEquals(r, { id: "sol-nova", numero: "SOL-000125" });
+  assertEquals({ id: r.id, numero: r.numero }, { id: "sol-nova", numero: "SOL-000125" });
   assertEquals(chamadas.insert, 2);
 });
 
@@ -112,7 +115,7 @@ Deno.test("reenvio idempotente devolve a solicitacao existente sem inserir de no
 
   const r = await createSolicitacao(client, payload(), TENANT);
 
-  assertEquals(r, { id: "sol-existente", numero: "SOL-000123" });
+  assertEquals({ id: r.id, numero: r.numero }, { id: "sol-existente", numero: "SOL-000123" });
   assertEquals(chamadas.insert, 1);
   assertEquals(chamadas.existente, 1);
 });
@@ -159,7 +162,7 @@ Deno.test("banco sem o trigger: cai no RPC e entrega mesmo com a migration pende
 
   const r = await createSolicitacao(client, payload(), TENANT);
 
-  assertEquals(r, { id: "sol-fallback", numero: "SOL-000777" });
+  assertEquals({ id: r.id, numero: r.numero }, { id: "sol-fallback", numero: "SOL-000777" });
   assertEquals(chamadas.rpc, 1);
   assertEquals(chamadas.insert, 2);
   assertEquals(linhas[0].numero, null);
@@ -231,7 +234,7 @@ Deno.test("PGRST204 de cache atrasado: espera e reenvia com os campos do RB-071"
   p.tecnica = "Laser";
   const r = await createSolicitacao(client, p, TENANT);
 
-  assertEquals(r, { id: "sol-com-rb071", numero: "SOL-000300" });
+  assertEquals({ id: r.id, numero: r.numero }, { id: "sol-com-rb071", numero: "SOL-000300" });
   assertEquals(chamadas.insert, 2);
   assertEquals(linhas[0].vendedor_nome, "Ana Souza");
   assertEquals(linhas[1].vendedor_nome, "Ana Souza");
@@ -256,7 +259,7 @@ Deno.test("PGRST204 persistente: depois das esperas grava sem os campos para a e
   p.tecnica = "Laser";
   const r = await createSolicitacao(client, p, TENANT);
 
-  assertEquals(r, { id: "sol-sem-rb071", numero: "SOL-000303" });
+  assertEquals({ id: r.id, numero: r.numero }, { id: "sol-sem-rb071", numero: "SOL-000303" });
   assertEquals(chamadas.insert, 5);
   assertEquals(linhas[0].vendedor_nome, "Ana Souza");
   for (const coluna of ["vendedor_nome", "vendedor_email", "personalizacao"]) {
@@ -303,7 +306,7 @@ Deno.test("reenvio do contrato antigo do Champions reaproveita a solicitacao do 
 
   const r = await createSolicitacao(client, p, TENANT);
 
-  assertEquals(r, { id: "sol-antiga", numero: "SOL-000100" });
+  assertEquals({ id: r.id, numero: r.numero }, { id: "sol-antiga", numero: "SOL-000100" });
   assertEquals(chamadas.insert, 0);
   assertEquals(chamadas.existente, 1);
 });
@@ -322,7 +325,7 @@ Deno.test("item novo do pedido antigo do Champions desmembra e cria a solicitaca
 
   const r = await createSolicitacao(client, p, TENANT);
 
-  assertEquals(r, { id: "sol-nova", numero: "SOL-000401" });
+  assertEquals({ id: r.id, numero: r.numero }, { id: "sol-nova", numero: "SOL-000401" });
   assertEquals(chamadas.insert, 1);
   assertEquals(linhas[0].external_ref, `${PEDIDO_CHAMPIONS}:${ITEM_CHAMPIONS}`);
 });

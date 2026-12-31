@@ -76,7 +76,8 @@ begin
   begin
     delete from public.cotacoes where tipo = 'comercial';
     raise exception 'cotacao respondida foi apagada';
-  exception when foreign_key_violation then null; end;
+  -- ON DELETE RESTRICT levanta restrict_violation; foreign_key_violation seria NO ACTION.
+  exception when restrict_violation or foreign_key_violation then null; end;
 
   -- Cancelamento: antes do pedido o Gifts repete; depois fecha a tarefa; ja respondido fica.
   if pg_temp.cancelar('I1', 2) ->> 'status' <> 'cotado' then raise exception 'cancelou o que ja estava respondido'; end if;
