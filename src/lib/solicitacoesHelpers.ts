@@ -300,6 +300,25 @@ export function indicadoresDaLista(
 }
 
 /**
+ * E051: os cartoes do topo mostram o total do banco (`get_solicitacoes_kpis`), nao a
+ * soma da pagina. Enquanto a RPC carrega, ou se ela falha (devolve tudo zero com a
+ * lista cheia), ficam os numeros da pagina, rotulados como tal.
+ */
+export function indicadoresDoTopo(
+  daLista: ReturnType<typeof indicadoresDaLista>,
+  doBanco: { total: number; pendentes: number; emCotacao: number; valorTotal: number },
+  carregando: boolean,
+): ReturnType<typeof indicadoresDaLista> {
+  if (carregando || (doBanco.total === 0 && daLista.total > 0)) return daLista;
+  return {
+    total: doBanco.total,
+    pending: doBanco.pendentes + doBanco.emCotacao,
+    value: doBanco.valorTotal,
+    escopoDaPagina: undefined,
+  };
+}
+
+/**
  * E052/E051: a acao individual e a acao em lote passam a recusar a mesma coisa.
  * Antes o lote gravava qualquer status em qualquer linha, inclusive reabrir uma
  * solicitacao cancelada ou "concluir" uma que nunca foi aprovada.

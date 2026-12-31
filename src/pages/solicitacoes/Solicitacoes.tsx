@@ -34,7 +34,7 @@ import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { EnhancedSearch } from "@/components/ui/enhanced-search";
 import { KanbanSkeleton } from "@/components/ui/contextual-skeletons";
 import { useAuth } from "@/features/auth";
-import { useSolicitacoes } from "@/features/solicitacoes";
+import { useSolicitacoes, useSolicitacoesKPIs } from "@/features/solicitacoes";
 import { ehPedidoProprio } from "@/features/aprovacoes/pedidoProprio";
 import { toast } from "@/lib/feedbackToast";
 import { useFluxosAprovacao } from "@/features/solicitacoes/hooks/useFluxosAprovacao";
@@ -50,7 +50,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { useRealtimeSubscription } from "@/hooks/useRealtimeSubscription";
-import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds, indicadoresDaLista, SEM_GESTOR, GESTOR_SEM_NOME } from "@/lib/solicitacoesHelpers";
+import { mapLegacyStatusToDb, adaptToLegacyFormat, posicoesDaMatriz, resolverEmpresaIds, indicadoresDaLista, indicadoresDoTopo, SEM_GESTOR, GESTOR_SEM_NOME } from "@/lib/solicitacoesHelpers";
 import { useNomesDeGestor } from "@/features/solicitacoes/hooks/useNomesDeGestor";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
@@ -350,7 +350,12 @@ const Solicitacoes = () => {
 
   // QA J1-24: a regra de escopo vive em `indicadoresDaLista` (solicitacoesHelpers),
   // com teste proprio -- a tela so a consome.
-  const stats = useMemo(() => indicadoresDaLista(filteredSolicitacoes, totalCount), [filteredSolicitacoes, totalCount]);
+  // E051: o numero do topo vem do banco (perdido na #1449, que partiu de antes da #1440).
+  const { kpis, loading: kpisCarregando } = useSolicitacoesKPIs();
+  const stats = useMemo(
+    () => indicadoresDoTopo(indicadoresDaLista(filteredSolicitacoes, totalCount), kpis, kpisCarregando),
+    [filteredSolicitacoes, totalCount, kpis, kpisCarregando],
+  );
   const escopoDaPagina = stats.escopoDaPagina;
 
   const handleStatusChange = useCallback(async (id: string, newLegacyStatus: string) => {
