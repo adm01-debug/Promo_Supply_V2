@@ -29,7 +29,18 @@ begin
 end
 $guarda$;
 
-drop trigger if exists forcar_papel_fornecedor on auth.users;
+-- `forcar_papel_fornecedor` fica na tabela mas DESLIGADO: derrubar o gatilho ou a funcao exige
+-- ser dono de `auth.users` (do `supabase_auth_admin`, nao do `postgres` que roda o desfazer) ou
+-- deixa o gatilho apontando para funcao inexistente. Desligado nao roda em cadastro nenhum,
+-- que e' o efeito esperado; o desfazer pode ser aplicado de novo sem erro.
+do $desliga$
+begin
+  if exists (select 1 from pg_catalog.pg_trigger
+              where tgname = 'forcar_papel_fornecedor' and not tgisinternal) then
+    alter table auth.users disable trigger forcar_papel_fornecedor;
+  end if;
+end
+$desliga$;
 drop trigger if exists guard_fornecedor_usuario_conta on public.fornecedor_usuarios;
 CREATE OR REPLACE FUNCTION public.handle_new_user()
 RETURNS trigger
@@ -70,7 +81,6 @@ END;
 $fn$;
 
 drop function if exists public.guard_fornecedor_usuario_conta();
-drop function if exists public.forcar_papel_fornecedor();
 
 drop policy if exists fornecedor_usuarios_select_compras on public.fornecedor_usuarios;
 drop policy if exists fornecedor_usuarios_select_grupo on public.fornecedor_usuarios;
