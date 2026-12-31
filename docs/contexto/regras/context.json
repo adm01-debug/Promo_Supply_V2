@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "d784fcf769a1937b19bf916f076e8f567986c028",
+  "sha": "e15f862478c8c9a49967fce3f4fd611446b7b883",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-31 16:36 UTC",
+  "generated_at": "2026-12-31 17:21 UTC",
   "files_total": 2803,
   "code_files": 2521,
   "code_lines": 428390,
@@ -214540,10 +214540,19 @@
   }
  },
  "git": {
-  "sha": "d784fcf769a1937b19bf916f076e8f567986c028",
+  "sha": "e15f862478c8c9a49967fce3f4fd611446b7b883",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "e15f862",
+    "date": "2026-12-31",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): registra as restaurações prontas e a varredura do banco (#1607)",
+    "files": [
+     "docs/auditoria-branches-261231.md"
+    ]
+   },
    {
     "sha": "d784fcf",
     "date": "2026-12-31",
@@ -215021,26 +215030,16 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "2762ca4",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix: bloquear injeção de fórmula nos 4 exportadores de CSV (E098) (#1556)",
-    "files": [
-     "src/components/pagamentos/PagamentoExportPanel.tsx",
-     "src/lib/__tests__/exportData.injecao.test.ts",
-     "src/lib/exportData.ts",
-     "src/pages/admin-telemetria/telemetriaHelpers.ts",
-     "src/pages/admin/HealthDashboard.tsx",
-     "src/pages/buyer/buyerDashboardHelpers.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
     10
+   ],
+   [
+    "docs/auditoria-branches-261231.md",
+    3
    ],
    [
     "docs/plano-execucao-2026-12-25/plano_200_etapas.csv",
@@ -215053,10 +215052,6 @@
    [
     "src/integrations/supabase/types.ts",
     3
-   ],
-   [
-    "docs/auditoria-branches-261231.md",
-    2
    ],
    [
     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",

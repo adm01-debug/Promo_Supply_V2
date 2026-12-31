@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d784fcf769a1937b19bf916f076e8f567986c028` (2026-12-31T12:53:25-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e15f862478c8c9a49967fce3f4fd611446b7b883` (2026-12-31T13:35:10-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -381,9 +381,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (17)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (13)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (12)
-- package-lock.json (11)
 - docs/ci/README.md (10)
 - docs/pendencias/_indice.md (10)
+- package-lock.json (10)
 - supabase/functions/eventos-inbox/index.ts (10)
 - bun.lock (9)
 - package.json (9)
@@ -461,7 +461,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ESTADO_ATUAL.md` — ESTADO ATUAL DO SISTEMA — Promo Supply V2 (270 linhas)
 - `README.md` — Welcome to your Lovable project (77 linhas)
 - `docs/AUTOMACAO_LOCAL.md` — Automação local — Promo_Supply_V2 (125 linhas)
-- `docs/auditoria-branches-261231.md` — Auditoria de branches remotas, 31/12/2026 (235 linhas)
+- `docs/auditoria-branches-261231.md` — Auditoria de branches remotas, 31/12/2026 (241 linhas)
 - `docs/auditoria-implementacao-261120.md` — Auditoria: o que foi planejado × o que está implementado — Promo Supply V2 (1286 linhas)
 - `docs/auditoria-revalidacao-2026-11-29.md` — Revalidação da auditoria "planejado × implementado" — 2026-11-29 (1313 linhas)
 - `docs/prod-readiness.md` — Prontidão para produção — Promo Supply V2 (551 linhas)
@@ -469,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2026-12-31 `e15f862` docs(auditoria): registra as restaurações prontas e a varredura do banco (#1607)
 - 2026-12-31 `d784fcf` chore: inventario do estado real [auto] (#1539)
 - 2026-12-31 `b2d3922` docs(auditoria): segunda conferência do que foi descartado em 31/12 (#1605)
 - 2026-12-31 `22a619f` feat(orcamento): reserva na aprovação, consumo no pagamento e as telas que faltavam (#1600)
@@ -483,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `966494b` refactor(compras): clima de compras usa o indicador de tendencia que existia sem tela (#1592)
 - 2026-12-30 `6d42cfc` chore(db): sincronizar types.ts com o banco [auto] (#1544)
 - 2026-12-30 `6b9b61b` fix(aprovacoes): criador nao rejeita a propria solicitacao, escalacao grava e avisa o substituto (resgate #1498) (#1587)
-- 2026-12-30 `332176e` feat(cotacao): cota item que nao esta no catalogo (resgate #1526) (#1577)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
