@@ -26,6 +26,10 @@ import { logger } from '@/lib/logger';
  */
 export type DecisaoSolicitacao = 'aprovada' | 'rejeitada';
 
+/** O banco recusa com 42501 e mensagem iniciada em `autoaprovacao` quem decide o que criou. */
+export const MENSAGEM_AUTOAPROVACAO =
+  'Você criou esta solicitação: outro administrador ou coordenador precisa aprovar ou rejeitar.';
+
 export interface ContextoDaDecisao {
   solicitacaoId: string;
   decisao: DecisaoSolicitacao;
@@ -82,6 +86,9 @@ export async function decidirSolicitacao(ctx: ContextoDaDecisao): Promise<Result
       .eq('id', ctx.solicitacaoId)
       .select('id');
 
+    if (error?.message.startsWith('autoaprovacao')) {
+      return { situacao: 'erro', mensagem: MENSAGEM_AUTOAPROVACAO };
+    }
     // `guard_solicitacao_escrita` recusa com 42501 quem nao pode alterar a linha.
     if (error && (error as { code?: string }).code === '42501') return { situacao: 'sem_permissao' };
     if (error) return { situacao: 'erro', mensagem: error.message };
