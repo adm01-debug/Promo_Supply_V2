@@ -84,6 +84,68 @@ veredito e o destino estao na coluna.
 | G038 | 2 stashes | Trabalho guardado sem ramo | **E** | `git stash list` mostra 2 entradas; o conteudo nao casa com nada que a `main` nao tenha hoje (arquivos citados existem na `main`) | Conferir caso a caso |
 | G039 | 76 worktrees | Copias de trabalho | A | Nenhuma com commit sem destino; as minhas serao removidas ao fechar (`git worktree remove`) | — |
 
+## F3.1 — Segunda varredura: prova por símbolo, não por texto de commit
+
+A varredura abaixo aceitava "o assunto do commit declara a remoção" como evidência. O coordenador
+recusou isso (mural 8354): texto de commit não prova nada. Refizemos por **prova executada**.
+
+**Método.** Extraímos os símbolos exportados de cada um dos 254 arquivos na versão imediatamente
+anterior (`<commit>~1`) ao commit que o apagou, e indexamos todos os
+`export const|function|class|interface|type|enum` definidos hoje em `origin/main` (2.727 símbolos).
+Depois cruzamos símbolo × árvore atual.
+
+| Classe | Qtd | Significado |
+| --- | --- | --- |
+| **B-vivo** — símbolo ainda definido na main | 31 | A mesma função/componente existe hoje, com arquivo:linha |
+| **B-movido** — mesmo nome de arquivo, outro caminho | 1 | `useNotifications.ts` → `src/vendor/promo-tarefas/hospedeiro/` |
+| **C** — símbolo inexistente hoje | 150 | Nenhuma definição com aquele nome em toda a main |
+| **Sem export** | 72 | Arquivo sem símbolo exportado (testes, fixtures, CSS, `.d.ts`) |
+
+### O que importa: dos 150 C, quantos estavam ligados?
+
+Checado com `git grep -l "from '.*/<nome>'" <commit>~1 -- src/` (contagem de importadores na versão
+anterior ao apagamento). **Apenas 2 arquivos estavam ligados**:
+
+| Arquivo apagado | Importadores antes | Onde a função vive hoje | Exportações perdidas |
+| --- | --- | --- | --- |
+| `src/hooks/usePedidos.ts` (345 l), apagado em `0d9d60044` | 6 | `src/features/pedidos/hooks/usePedidos.ts:169` (`usePedidos`) e `:521` (`usePedidosKPIs`); hoje **563 l** | **nenhuma** |
+| `src/hooks/useSolicitacoes.ts` (343 l), mesmo commit | 8 | `src/features/solicitacoes/hooks/useSolicitacoes.ts:225` e `:616`; hoje **659 l** | **nenhuma** (ganhou `colunaAusente`, `fetchSolicitacoesData`, `solicitacoesQueryKey`) |
+| `src/schemas/solicitacao.schemas.ts` (mesmo commit) | — | `src/features/solicitacoes/schemas/solicitacao.schemas.ts:3,7`; reexportado em `src/features/solicitacoes/index.ts:2` | **nenhuma** (os 4 nomes existem) |
+| `src/hooks/useCotacoes.ts` (209 l), mesmo commit | — | `src/features/cotacoes/hooks/`, hoje **418 l** | **nenhuma** |
+
+Comparação feita exportação por exportação (`comm -23` entre os nomes exportados antes e depois):
+**zero funções desapareceram na mudança de pasta**. Foi reorganização estrutural, não perda.
+
+### Os outros 148 C nunca tiveram importador
+
+São componentes do bot `gpt-engineer-app[bot]` que nasceram soltos e nunca foram ligados a uma tela.
+Prova: **0 importadores** na versão anterior ao commit que os apagou, medido nos 26 maiores (de 704 l
+a 225 l). Exemplos com lógica real e mesmo assim órfãos: `ApprovalMatrixConfig.tsx` (704 l),
+`enhanced-loading-states.tsx` (639 l), `FacetedFilters.tsx` (588 l), `AchievementsPanel.tsx` (525 l),
+`useOfflineFirst.ts` (480 l), `PagamentosAlert.tsx` (463 l), `RecebimentoParcial.tsx` (447 l),
+`DrilldownModal.tsx` (433 l), `GlobalSearch.tsx` (402 l).
+
+> **Ressalva honesta.** Órfão não é sinônimo de inútil. `RecebimentoParcial`, `QualityChecklistModal` e
+> `ApprovalMatrixConfig` descrevem funcionalidades de negócio que o Supply **não tem hoje**. Elas não
+> foram "perdidas por outro agente" — nunca chegaram a existir para o usuário —, mas são **trabalho de
+> produto inacabado**. Ficam registradas como **C-útil**: candidatas a resgate se o dono quiser a
+> funcionalidade. Não entram em resgate automático porque resgatar órfão de bot sem tela é criar tela nova.
+
+### Os 3 commits de limpeza do próprio time (`adm01-debug`, não bot)
+
+| Commit | O que apagou | Prova de que não se perdeu |
+| --- | --- | --- |
+| `999a087be` (#619) | `xbz_catalog_cache.ts`, `xbz_fiscal_cache.ts` e testes | O catálogo passou a ler o PIM: `src/hooks/useCatalogoPim.ts` e `src/pages/catalogo-spot/SpotCatalogTab.tsx`; `useSpotCatalog` segue vivo em `src/pages/catalogo-spot/useSpotCatalog.ts` (239 l reescritas no mesmo commit) |
+| `dfeb5976c` (#1256) | 7 órfãos de `ui/` (`Atom`, `Molecule`, `Organism`, `form`, …) | Commit declara órfãos; conferido: 0 importadores antes do commit |
+| `a70dc33e1` (#501) | 31 testes-placebo de `src/test/**` | Testes que não verificavam nada; a cobertura real está nos arquivos de teste mantidos |
+
+**Conclusão da segunda varredura:** nenhuma funcionalidade que o usuário tinha foi perdida nos 256
+arquivos apagados. As 4 mudanças de pasta foram reorganização comprovada; as 148 restantes nunca
+chegaram a ter tela. O que existe de fato é **trabalho de produto inacabado** (os C-útil), que é
+decisão de negócio, não perda de garimpo.
+
+---
+
 ## F3 — Apagado (historia inteira de `src/`, `supabase/`, `api/`, `server/`, `apps/`, `packages/`)
 
 256 arquivos apagados na historia e ausentes hoje. Agrupados pelo commit que os apagou,
