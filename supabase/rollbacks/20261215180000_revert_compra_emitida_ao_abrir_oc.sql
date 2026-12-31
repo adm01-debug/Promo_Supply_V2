@@ -7,6 +7,13 @@
 -- publicar `compra.emitida` (era o estado medido em 15/12/2026).
 -- ============================================================================
 
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 DROP TRIGGER IF EXISTS a2_publica_compra_emitida ON public.pedidos;
 CREATE TRIGGER a2_publica_compra_emitida
   AFTER UPDATE OF status ON public.pedidos
@@ -22,3 +29,5 @@ BEGIN
   END IF;
 
 END $$;
+
+commit;

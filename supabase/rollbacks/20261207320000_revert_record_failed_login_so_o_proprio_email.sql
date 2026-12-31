@@ -11,6 +11,13 @@
 -- nao muda: authenticated + service_role, sem anon/PUBLIC.
 -- ============================================================================
 
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 CREATE OR REPLACE FUNCTION public.record_failed_login(_email text)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -85,3 +92,5 @@ BEGIN
   END IF;
 END;
 $function$;
+
+commit;

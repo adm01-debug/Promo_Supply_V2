@@ -10,6 +10,13 @@
 --   - alertas `system_alerts` ja abertos por triagem parcial/retencao: continuam na
 --     tela de Compras e sao fechados pelo conferente.
 -- Rodar so com o dono.
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 ALTER TABLE public.pedidos
   ADD COLUMN IF NOT EXISTS triagem_ok_em timestamptz,
   ADD COLUMN IF NOT EXISTS triagem_resumo jsonb;
@@ -208,3 +215,5 @@ COMMENT ON FUNCTION public.registrar_triagem_ok(uuid, text, timestamptz, jsonb, 
 
 REVOKE ALL ON FUNCTION public.registrar_triagem_ok(uuid, text, timestamptz, jsonb, jsonb) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.registrar_triagem_ok(uuid, text, timestamptz, jsonb, jsonb) TO service_role;
+
+commit;

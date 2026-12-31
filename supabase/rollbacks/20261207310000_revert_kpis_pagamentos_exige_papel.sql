@@ -8,6 +8,13 @@
 -- nesse caso prefira acrescentar o papel a lista da funcao e das policies.
 -- ============================================================================
 
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 CREATE OR REPLACE FUNCTION public.get_pagamentos_kpis(p_organization_id uuid, p_empresa_ids uuid[] DEFAULT NULL::uuid[])
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -40,3 +47,5 @@ $function$;
 
 REVOKE ALL ON FUNCTION public.get_pagamentos_kpis(uuid, uuid[]) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_pagamentos_kpis(uuid, uuid[]) TO authenticated, service_role;
+
+commit;

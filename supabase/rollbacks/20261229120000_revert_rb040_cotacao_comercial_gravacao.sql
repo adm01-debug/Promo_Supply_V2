@@ -3,6 +3,13 @@
 -- Aplicar somente se a 20261229120000_rb040_cotacao_comercial_gravacao.sql precisar ser desfeita.
 -- Apaga as cotacoes comercial/servico_gravacao antes de restaurar o NOT NULL de
 -- solicitacao_id; guarde o conteudo dessas linhas antes de rodar, se houver.
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 DO $$
 BEGIN
   IF EXISTS (SELECT 1 FROM public.cotacoes WHERE tipo <> 'material') THEN
@@ -71,3 +78,5 @@ BEGIN
     RETURN NEW;
 END;
 $function$;
+
+commit;

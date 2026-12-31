@@ -12,6 +12,13 @@
 --
 -- Ordem: funcoes primeiro (elas leem `outbox`), cron depois. Rodar so com o dono.
 
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 SELECT cron.unschedule(jobid) FROM cron.job WHERE jobname = 'eventos-despachante-1min';
 
 DROP FUNCTION IF EXISTS public.eventos_despachante_autorizado(text);
@@ -380,3 +387,5 @@ $fn$;
 REVOKE ALL ON FUNCTION public.publicar_compra_emitida() FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON FUNCTION public.registrar_pedido_pagamento(uuid, jsonb, text, uuid, text, text, uuid) FROM PUBLIC, anon, authenticated;
 GRANT EXECUTE ON FUNCTION public.registrar_pedido_pagamento(uuid, jsonb, text, uuid, text, text, uuid) TO service_role;
+
+commit;
