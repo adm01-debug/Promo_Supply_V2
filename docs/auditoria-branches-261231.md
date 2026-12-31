@@ -184,7 +184,7 @@ O número é o da branch na tabela acima.
 | `copilot/fix-1534-311231` | `fc3bca9bf` | - |
 | `copilot/fix-1552-contrato-301230-2235` | `8758d7da5` | #1583 mergeada |
 | `copilot/fix-1558-aviso-recusado-310100-0040` | `bc1b24fc1` | - |
-| `copilot/fix-1564-arquivar-310100-0100` | `06ea36536` | - |
+| `copilot/fix-e181-arquivamento-26` | `aa9d2d2e` | versão mais nova da #1564: autor do arquivamento sempre do usuário logado, sem execução anônima, e desfazer que recusa havendo registro arquivado. Mergear a #1564 sem isso perde a correção |
 | `copilot/fix-1569-ordem-301230-2340` | `fd75a8812` | - |
 | `copilot/fix-1571-autoaprovacao-301230-2255` | `0c6008290` | #1585 mergeada |
 | `copilot/fix-autoaprovacao-1498-301230-1258` | `a2a601e79` | #1571 fechada |
