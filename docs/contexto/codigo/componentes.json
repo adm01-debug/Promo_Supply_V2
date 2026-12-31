@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 382,
+ "total": 383,
  "orfaos": 4,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -286,7 +286,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -3031,7 +3031,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 212,
+   "usado_por": 213,
    "orfao": false
   },
   {
@@ -3100,7 +3100,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 198,
+   "usado_por": 199,
    "orfao": false
   },
   {
@@ -3218,7 +3218,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 84,
+   "usado_por": 85,
    "orfao": false
   },
   {
@@ -3467,7 +3467,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 105,
+   "usado_por": 106,
    "orfao": false
   },
   {
@@ -3495,7 +3495,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 82,
+   "usado_por": 83,
    "orfao": false
   },
   {
@@ -3596,7 +3596,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 76,
+   "usado_por": 77,
    "orfao": false
   },
   {
@@ -3823,7 +3823,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 42,
+   "usado_por": 43,
    "orfao": false
   },
   {
@@ -5515,6 +5515,25 @@
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/pages/cotacao/PedidosDoOrcamento.tsx",
+   "exports": [
+    "FormularioDeResposta",
+    "PedidosDoOrcamento"
+   ],
+   "export_default": null,
+   "linhas": 232,
+   "dominio": "pages/cotacao",
+   "hooks_locais": [
+    "useDebouncedValue",
+    "useFornecedores",
+    "usePedidosDeCotacao"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 0,
    "orfao": false
   },
   {

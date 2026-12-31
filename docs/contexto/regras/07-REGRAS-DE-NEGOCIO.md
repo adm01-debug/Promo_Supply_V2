@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `22088afb50` · branch `main` · 2026-12-30 23:56 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `332176e80d` · branch `main` · 2026-12-31 00:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -263,6 +263,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `contracts` | buyer_le_contracts | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)` |  |
 | `contract_items` | buyer_le_contract_items | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)` |  |
 | `contract_documents` | buyer_le_contract_documents | SELECT | authenticated | permissive | `public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)` |  |
+| `pedidos_de_cotacao` | Compras le os pedidos de cotacao | SELECT | authenticated | permissive | `public.tenant_in_my_group(tenant_id) and (public.has_role((select auth.uid()), 'admin') or public.has_role((select auth.uid()), 'coordinator') or public.has_role((select auth.uid()), 'buyer'))` |  |
 | `acesso_usuario` | acesso_usuario_ler_proprio | SELECT | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` |  |
 | `acesso_usuario` | acesso_usuario_ler_time | SELECT | authenticated | permissive | `time_id is not null and time_id = public.acesso_meu_time_id()` |  |
 | `acesso_usuario` | acesso_usuario_atualizar_proprio | UPDATE | authenticated | permissive | `user_id = auth.uid() or auth_user_id = auth.uid()` | `user_id = auth.uid() or auth_user_id = auth.uid()` |
@@ -442,13 +443,8 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `cotacoes` | `selecionada` | default false |
 | `cotacoes` | `created_at` | obrigatório |
 | `cotacoes` | `currency` | obrigatório |
-| `cotacoes` | `numero` | obrigatório |
-| `cotacoes` | `prazo_entrega` | obrigatório |
 | `cotacoes` | `quantidade` | obrigatório |
-| `cotacoes` | `tenant_id` | obrigatório |
-| `cotacoes` | `tipo` | obrigatório |
 | `cotacoes` | `updated_at` | obrigatório |
-| `cotacoes` | `valor_total` | obrigatório |
 | `cotacoes` | `valor_unitario` | obrigatório |
 | `fornecedores` | `id` | PK; default gen_random_uuid() |
 | `fornecedores` | `codigo` | obrigatório |
@@ -717,7 +713,12 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_tour_preferences` | `created_at` | default now() |
 | `user_tour_preferences` | `updated_at` | default now() |
 | `user_tour_preferences` | `(tabela)` | UNIQUE(user_id, tour_key) |
-| … +1364 linhas — lista completa em `context.json` | | |
+| `contact_notes` | `id` | PK; default gen_random_uuid() |
+| `contact_notes` | `contact_id` | obrigatório |
+| `contact_notes` | `fornecedor_id` | FK → fornecedores.id ON DELETE CASCADE |
+| `contact_notes` | `author_id` | FK → users.id |
+| `contact_notes` | `content` | obrigatório |
+| … +1372 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -1065,8 +1066,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `selecionar_cotacao_vencedora` | Cotacao % nao gravada: sem permissao de escrita | `supabase/tests/sql/autoaprovacao.stub.sql` |
 | `deve_bloquear` | NAO bloqueou: % | `supabase/tests/sql/autoaprovacao.test.sql` |
 | `deve_gravar` | FALHOU: % gravou % linha(s) | `supabase/tests/sql/autoaprovacao.test.sql` |
-| `recusa` | motivo errado: % (esperado %) | `supabase/tests/sql/coleta_autorizada.test.sql` |
-| `recusa` | deveria recusar: % | `supabase/tests/sql/coleta_autorizada.test.sql` |
+| `recusa` | esperava %, veio % | `supabase/tests/sql/cotacao_fora_do_catalogo.test.sql` |
+| `recusa` | esperava %, e foi aceito | `supabase/tests/sql/cotacao_fora_do_catalogo.test.sql` |
 | `validate_solicitacao_status_transition` | Transicao de status invalida: % -> % | `supabase/tests/sql/e384_fluxo_compra.test.sql` |
 | `validate_pedido_status_transition` | Transicao de status invalida: % -> % | `supabase/tests/sql/e384_fluxo_compra.test.sql` |
 | `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
@@ -1139,6 +1140,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tarefa_robo_execucoes` | `status` | `erro`, `ignorada`, `morta`, `ok`, `pendente` | `pendente` |
 | `tarefa_robo_passos` | `status` | `desfeito`, `erro`, `ok`, `pulado`, `sem_destino` |  |
 | `tarefa_ferias` | `situacao` | `cancelada`, `encerrada`, `marcada` |  |
+| `pedidos_de_cotacao` | `status` | `aberto`, `cancelado`, `cotado`, `sem_fornecedor`, `substituido` | `aberto` |
 | `sourcing_pipeline` | `status` | `baseline`, `cancelled`, `completed`, `execution`, `identification`, `negotiation`, `strategy` | `identification` |
 | `workflow_tasks` | `status` | `cancelled`, `completed`, `pending`, `rejected` | `pending` |
 | `comprovantes_fornecedor` | `envio_status` | **livre (sem enum/CHECK)** |  |
@@ -1305,6 +1307,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `status` | `PROCESSING` | escreve | `supabase/functions/spot-api/index.ts` |
 | `status` | `SUBSCRIBED` | compara | `src/features/layout/components/SupplierChat.tsx` |
 | `status` | `Status` | escreve | `src/pages/pagamentos/trilhaFinanceira.ts` |
+| `status` | `aberto` | filtra | `src/features/cotacoes/hooks/usePedidosDeCotacao.ts` |
 | `status` | `aceito` | escreve | `src/pages/recompra/RecompraInteligente.tsx` |
 | `status` | `active` | compara, escreve, filtra | `src/components/compras/ContractDetailsModal.tsx`<br>`src/hooks/useExecutiveDashboardData.ts`<br>`src/pages/contratos/Contratos.tsx`<br>`src/pages/portal-fornecedor/PortalFornecedor.tsx`<br>`supabase/functions/check-expiry-alerts/contractExpiry_test.ts`<br>… +2 |
 | `status` | `agendado` | compara | `src/components/pagamentos/PagamentoMobileCard.tsx`<br>`src/lib/pedidoPagamento.ts`<br>`src/pages/pagamentos/Pagamentos.tsx` |
@@ -1470,8 +1473,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `role` | `finance` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
 | `role` | `system` | escreve | `supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>`supabase/functions/ai-supplier-suggestion/index.ts`<br>`supabase/functions/guided-buying-ai/index.ts`<br>… +2 |
 | `role` | `user` | compara, escreve | `src/features/layout/components/GuidedBuyingAssistant.tsx`<br>`src/hooks/useGuidedBuying.ts`<br>`supabase/functions/ai-demand-prediction/index.ts`<br>`supabase/functions/ai-negotiation/index.ts`<br>`supabase/functions/ai-supplier-risk/index.ts`<br>… +4 |
-| `role` | `viewer` | escreve | `supabase/functions/check-expiry-alerts/destinatarios_test.ts` |
-| … +38 linhas — lista completa em `context.json` | | | |
+| … +39 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1807,6 +1809,19 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { erro: z.string().regex(/^[a-z][a-z0-9_]*$/), codigo: z.string().regex(/^[a-z][a-z0-9_]*$/), mensagem: z.string().min(1), campos: z.array(CampoInvalidoSchema), }
   ```
   - Regras cruzadas (refine): “erro_e_codigo_diferentes”
+- **texto** (`supabase/functions/eventos-inbox/cotacaoDoGifts.ts`, z.string):
+  ```ts
+  
+  ```
+- **instante** (`supabase/functions/eventos-inbox/cotacaoDoGifts.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “instante invalido”
+- **revisao** (`supabase/functions/eventos-inbox/cotacaoDoGifts.ts`, z.number):
+  ```ts
+  
+  ```
 - **instante** (`supabase/functions/eventos-inbox/ocorrenciaAberta.ts`, z.string, encadeia refine):
   ```ts
   
@@ -1985,6 +2000,7 @@ _nenhum item encontrado_
 | `campo-configuracoescentrocusto-alcada-de-aprovacao-r` | type=number | `src/pages/configuracoes/ConfiguracoesCentroCusto.tsx` |
 | `cc-validade` | type=date | `src/pages/cotacao/CotacoesComerciais.tsx` |
 | `validade-renovacao` | type=date, min=validadeSugeridaRenovacao(new Date(), 0) | `src/pages/cotacao/CotacoesExpiradasPanel.tsx` |
+| `po-validade` | type=date | `src/pages/cotacao/PedidosDoOrcamento.tsx` |
 | `revisao-data` | type=date | `src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx` |
 | `campo-gestaoestoque-estoque-minimo` | min, type=number | `src/pages/estoque/GestaoEstoque.tsx` |
 | `campo-gestaoestoque-quantidade` | type=number | `src/pages/estoque/GestaoEstoque.tsx` |
@@ -3886,6 +3902,9 @@ _nenhum item encontrado_
 | `buyer` | `supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql` |
 | `coordinator` | `supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql` |
 | `finance` | `supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql` |
+| `admin` | `supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql` |
+| `buyer` | `supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql` |
+| `coordinator` | `supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql` |
 | `admin` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `buyer` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
 | `coordinator` | `supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql` |
@@ -3894,7 +3913,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 | `finance` | `supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql` |
 
-## K. Testes como especificação (7090 testes em 647 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7099 testes em 648 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4148,6 +4167,7 @@ _nenhum item encontrado_
 | `src/pages/admin/__tests__/CambioCotacoes.test.tsx` | 9 | CambioCotacoes · estado vazio: sem moedas avisa e bloqueia o cadastro · estado vazio de cotacoes explica que nao ha conversao · lista cotacoes com data e taxa formatadas … |
 | `src/pages/catalogo-xbz/__tests__/xbzAuditoria.test.ts` | 9 | valorHistoricoLabel · traduz o codigo de pagamento gravado como texto · junta as linhas do status logistico e nao inventa valor para vazio · rotulos … |
 | `src/pages/cotacao/__tests__/cotacaoEmAnalise.test.ts` | 9 | motivoBloqueioAnalise · libera a cotação pendente e solta · trata status ausente como pendente · avisa que já está em análise em vez de repetir a gravação … |
+| `src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx` | 9 | montarResposta · lê número brasileiro e leva o que a pessoa respondeu · em falta, diz o que falta: %o · diz como a peça vem … |
 | `src/pages/dashboard/__tests__/ComprasDashboard.vencimento.test.tsx` | 9 | ComprasDashboard — vencimento das urgências · roda no fuso do Brasil (pré-condição do teste) · data_necessidade  · ComprasDashboard — distribuição de SLA … |
 | `src/pages/estoque/__tests__/movimentacaoEstoque.test.ts` | 9 | movimentacaoEstoque - acerto de inventario (tipo  · os tipos manuais cabem no CHECK da tabela · separa ajuste de inventario de entrada/saida na referencia · entrada e saida continuam exigindo quantidade positiva … |
 | `src/pages/gerar-ordem/__tests__/GerarOrdem.avisoHomologacao.test.tsx` | 9 | GerarOrdem - aviso de homologacao do fornecedor · sem homologacao: avisa e nao bloqueia a emissao · reprovado: avisa e nao bloqueia a emissao · provisorio vencido: avisa a data … |
@@ -4197,8 +4217,7 @@ _nenhum item encontrado_
 | `src/components/compras/__tests__/cotacaoManualQuantidadeOfertada.test.tsx` | 7 | CotacaoManualModal trata a quantidade ofertada contra a pedida · oferta parcial nao e erro: salva a quantidade cotada e avisa na tela · acima do pedido sem justificativa nao salva e diz o porque · acima do pedido com justificativa nas observacoes salva a quantidade cotada … |
 | `src/components/compras/__tests__/enhancedBulkActionsA11y.test.tsx` | 7 | EnhancedBulkActionsBar - nome acess\u00edvel das a\u00e7\u00f5es · nomeia o gatilho s\u00f3-\u00edcone do menu de a\u00e7\u00f5es da sele\u00e7\u00e3o · nomeia o gatilho s\u00f3-\u00edcone que expande e recolhe a pr\u00e9via · n\u00e3o deixa nenhum bot\u00e3o da barra sem nome acess\u00edvel … |
 | `src/components/compras/__tests__/fornecedorModalCategorias.test.tsx` | 7 | FornecedorModal — categorias atendidas · falha ao salvar expõe mensagem viva e mantém o modal aberto · o campo obrigatório vazio é marcado como inválido e a marcação sai ao digitar · sem a prop  … |
-| `src/components/compras/__tests__/produtoPersonalizacoes.test.tsx` | 7 | técnicas de gravação do produto (espelho do PIM) · lê produto_personalizacoes com recomendada primeiro · mostra preço, limites, posições e a origem do dado · sem técnica sincronizada mostra o estado vazio, nunca preço inventado … |
-| … +347 linhas — lista completa em `context.json` | | |
+| … +348 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -4546,4 +4565,4 @@ _nenhum item encontrado_
 | regra existe no banco e nao tem a quem atribuir. | `src/pages/admin/usuariosAdmin.ts` |
 | * Traduz "usuario deve ficar com o papel X" em operacoes minimas sobre as linhas | `src/pages/admin/usuariosAdmin.ts` |
 | * As leituras trazem apenas as N linhas mais recentes (ver LIMITE_HISTORICO_APROVACOES | `src/pages/aprovacoes/aprovacoesData.ts` |
-| … +375 linhas — lista completa em `context.json` | |
+| … +376 linhas — lista completa em `context.json` | |

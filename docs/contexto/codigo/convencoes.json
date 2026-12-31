@@ -9,12 +9,12 @@
   ],
   "componentes": [
    "src/components (230)",
-   "src/pages (116)",
+   "src/pages (117)",
    "src/features (33)"
   ],
   "hooks": [
    "src/hooks (84)",
-   "src/features (17)",
+   "src/features (18)",
    "src/components (9)"
   ],
   "servicos_logica": [
@@ -23,9 +23,9 @@
    "src/integrations (3)"
   ],
   "testes": [
-   "co-localizado (__tests__) (557)",
+   "co-localizado (__tests__) (558)",
    "co-localizado (*.test) (88)",
-   "outro (84)"
+   "outro (85)"
   ],
   "edge_functions": "supabase/functions",
   "migrations": "supabase/migrations",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (382)"
+  ".tsx (383)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "feat(cotacao): cota item que nao esta no catalogo (resgate #1526) (#1577)",
    "fix(aprovacoes): quem criou a solicitacao nao aprova nem aumenta depois (#1585)",
    "fix(eventos): Finance assina so ocorrencia.resolvida (tira compra.encerrada) (#1583)",
    "fix(xbz): pedido ao fornecedor exige chave ligada e alcada aprovada (#1584)",
-   "feat(sla): limites de prazo configurados por empresa (#1575)",
-   "docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)"
+   "feat(sla): limites de prazo configurados por empresa (#1575)"
   ]
  },
  "pr_template": null,

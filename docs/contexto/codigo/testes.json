@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 793,
+ "total": 797,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 721
+  "unit": 723
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 557
+   "arquivos": 558
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -23,7 +23,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 84
+   "arquivos": 85
   },
   {
    "padrao": "tests-e2e/",
@@ -4556,6 +4556,15 @@
    "casos": 13
   },
   {
+   "arquivo": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 122,
+   "testa": [
+    "src/pages/cotacao/PedidosDoOrcamento.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
    "tipo": "unit",
    "linhas": 157,
@@ -6246,6 +6255,18 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/eventos-inbox/cotacaoDoGifts_test.ts",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+    "supabase/functions/_shared/tarefasDeCompras.ts",
+    "supabase/functions/eventos-inbox/cotacaoDoGifts.ts",
+    "supabase/functions/eventos-inbox/pagamentoEfetuado.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/eventos-inbox/ocorrenciaAberta_test.ts",
    "tipo": "unit",
    "linhas": 219,
@@ -6799,6 +6820,8 @@
   "supabase/tests/sql/comprovante_fornecedor.stub.sql",
   "supabase/tests/sql/comprovante_fornecedor.test.sql",
   "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
+  "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql",
+  "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
   "supabase/tests/sql/documento_qualificacao.stub.sql",
   "supabase/tests/sql/documento_qualificacao.test.sql",
   "supabase/tests/sql/e076_tarefas_compras.stub.sql",
@@ -7193,6 +7216,7 @@
   "src/pages/cotacao/Cotacao.tsx": 5,
   "src/pages/cotacao/CotacoesExpiradasPanel.tsx": 1,
   "src/pages/cotacao/CotacoesRejeitadasPanel.tsx": 1,
+  "src/pages/cotacao/PedidosDoOrcamento.tsx": 1,
   "src/pages/cotacao/cotacaoComercial.ts": 1,
   "src/pages/cotacao/cotacaoHelpers.ts": 7,
   "src/pages/cotacao/followUpManual.ts": 1,
@@ -7283,7 +7307,7 @@
   "supabase/functions/_shared/logger.ts": 2,
   "supabase/functions/_shared/notifications.ts": 1,
   "supabase/functions/_shared/promo-tarefas/api.ts": 3,
-  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 16,
+  "supabase/functions/_shared/promo-tarefas/assinatura.ts": 17,
   "supabase/functions/_shared/promo-tarefas/banco.ts": 4,
   "supabase/functions/_shared/promo-tarefas/chaveNegocio.ts": 1,
   "supabase/functions/_shared/promo-tarefas/contrato.ts": 2,
@@ -7301,7 +7325,7 @@
   "supabase/functions/_shared/retry.ts": 1,
   "supabase/functions/_shared/security.ts": 2,
   "supabase/functions/_shared/spot_api.ts": 2,
-  "supabase/functions/_shared/tarefasDeCompras.ts": 1,
+  "supabase/functions/_shared/tarefasDeCompras.ts": 2,
   "supabase/functions/_shared/validation.ts": 3,
   "supabase/functions/_shared/webauthn_verify.ts": 2,
   "supabase/functions/_shared/xbz_client.ts": 1,
@@ -7322,8 +7346,9 @@
   "supabase/functions/dependency-health/audit.ts": 1,
   "supabase/functions/escalate-solicitacao/recipients.ts": 1,
   "supabase/functions/eventos-despachante/autorizacao.ts": 1,
+  "supabase/functions/eventos-inbox/cotacaoDoGifts.ts": 1,
   "supabase/functions/eventos-inbox/ocorrenciaAberta.ts": 1,
-  "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": 5,
+  "supabase/functions/eventos-inbox/pagamentoEfetuado.ts": 6,
   "supabase/functions/eventos-inbox/prazoIniciado.ts": 1,
   "supabase/functions/eventos-inbox/recusaDeContrato.ts": 1,
   "supabase/functions/eventos-inbox/roteador.ts": 1,
@@ -7373,6 +7398,7 @@
    "src/components/ui/undo-toast.tsx",
    "src/features/auth/hooks/useAuthContext.ts",
    "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+   "src/features/cotacoes/hooks/usePedidosDeCotacao.ts",
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/features/empresas/index.ts",
    "src/features/layout/transitions/index.ts",

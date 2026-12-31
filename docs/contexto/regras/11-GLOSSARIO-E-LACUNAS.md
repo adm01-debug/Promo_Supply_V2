@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `22088afb50` · branch `main` · 2026-12-30 23:56 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `332176e80d` · branch `main` · 2026-12-31 00:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -114,6 +114,7 @@
 | `pedido_itens` | _(sem COMMENT ON TABLE — significado não documentado)_ | 19 colunas | migration |
 | `pedido_ocorrencias` | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). | 20 colunas | migration |
 | `pedidos` | _(sem COMMENT ON TABLE — significado não documentado)_ | 35 colunas | migration |
+| `pedidos_de_cotacao` | Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709). | 21 colunas | migration |
 | `penalty_escalation_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `permissions` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
 | `produto_fornecedores` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -306,8 +307,7 @@
 | `SituacaoParticao` (TS) | ok \| ignorada \| erro |  | `src/pages/admin/manutencaoParticoes.ts` |
 | `SeveridadeSessao` (TS) | ok \| falha \| aberta \| neutra |  | `src/pages/admin/punchoutSessions.ts` |
 | `PAPEIS_ATRIBUIVEIS` (TS) | 'admin', 'diretor', 'coordinator', 'assistente', 'buyer', 'finance', 'viewer' |  | `src/pages/admin/usuariosAdmin.ts` |
-| `SeveridadeEvento` (TS) | falha \| pendente \| ok |  | `src/pages/admin/webhookEvents.ts` |
-| … +61 linhas — lista completa em `context.json` | | | |
+| … +62 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -367,7 +367,6 @@
 | status | valor `applied` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/contract/ContractPenaltiesTab.tsx`<br>`compara:src/components/compras/contract/contractPenaltyActions.ts`<br>`compara:supabase/functions/generate-contract-pdf/index.ts`<br>`escreve:src/components/compras/contract/contractPenaltyActions.ts` |
 | status | valor `contested` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/contract/contractPenaltyActions.ts` |
 | status | valor `scheduled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts`<br>`escreve:src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts` |
-| status | valor `cancelado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/pagamentos/PagamentoFinancialDashboard.tsx`<br>`compara:src/components/pedidos/PedidoMobileCard.tsx`<br>`compara:src/components/pedidos/SolicitarPagamentoDialog.tsx`<br>`compara:src/lib/pedidoPagamento.ts` |
 | status | valor `skipped` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/TourSettingsPanel.tsx`<br>`compara:src/features/solicitacoes/fluxoAprovacao.ts`<br>`compara:src/hooks/useApprovalWorkflow.ts`<br>`compara:src/pages/admin/DependencyHealth.tsx` |
 | status | valor `online` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx`<br>`escreve:src/components/ui/indicators/MiscIndicators.tsx` |
 | status | valor `connecting` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/ui/indicators/MiscIndicators.tsx` |
@@ -445,6 +444,7 @@
 | rls | `qualification_requirements`: acessada do front (1 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_documents`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/DashboardInsights.tsx`<br>`src/hooks/useFornecedores.ts`<br>`src/hooks/useSupplierQualification.ts` |
 | rls | `supplier_qualification_scores`: acessada do front (3 arquivo(s)) e nenhuma migration do repo liga RLS nela — NÃO VERIFICADO, confirme no banco real | `src/components/compras/scorecard/supplierScorecardData.ts`<br>`src/hooks/useSupplierQualification.ts`<br>`src/pages/portal-fornecedor/portalFornecedorData.ts` |
+| rpc | RPC `responder_pedido_de_cotacao` chamada mas não definida nas migrations/types | `src/features/cotacoes/hooks/usePedidosDeCotacao.ts` |
 | dinâmico | 4 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useOfflineSync.ts` |
 | dinâmico | 7 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/hooks/useWorkflowDLQ.ts` |
 | dinâmico | 3 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/_shared/spot_api.ts` |
@@ -553,7 +553,7 @@
 - `supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 207/226 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
+- 207/227 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …
 - Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes

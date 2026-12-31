@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 888,
- "arestas": 3995,
+ "nos": 891,
+ "arestas": 4019,
  "hubs": [
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,43 +14,43 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 212
+   "importado_por": 213
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 208
+   "importado_por": 209
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 199
+   "importado_por": 200
   },
   {
    "arquivo": "src/lib/feedbackToast.ts",
-   "importado_por": 139
+   "importado_por": 141
   },
   {
    "arquivo": "src/features/auth/index.ts",
-   "importado_por": 128
+   "importado_por": 129
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 105
+   "importado_por": 106
   },
   {
    "arquivo": "src/lib/logger.ts",
-   "importado_por": 95
+   "importado_por": 96
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 84
+   "importado_por": 85
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 82
+   "importado_por": 83
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 76
+   "importado_por": 77
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -73,12 +73,12 @@
    "importado_por": 43
   },
   {
-   "arquivo": "supabase/functions/_shared/contrato_erro.ts",
+   "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 43
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 42
+   "arquivo": "supabase/functions/_shared/contrato_erro.ts",
+   "importado_por": 43
   },
   {
    "arquivo": "src/lib/dateUtils.ts",
@@ -113,11 +113,11 @@
    "importado_por": 27
   },
   {
-   "arquivo": "src/lib/tenant.ts",
-   "importado_por": 23
+   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "importado_por": 24
   },
   {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/assinatura.ts",
+   "arquivo": "src/lib/tenant.ts",
    "importado_por": 23
   },
   {
@@ -133,11 +133,11 @@
    "importado_por": 20
   },
   {
-   "arquivo": "src/hooks/usePagamentos.ts",
-   "importado_por": 19
+   "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "importado_por": 20
   },
   {
-   "arquivo": "supabase/functions/_shared/promo-tarefas/eventos.ts",
+   "arquivo": "src/hooks/usePagamentos.ts",
    "importado_por": 19
   },
   {
@@ -153,16 +153,16 @@
    "importado_por": 17
   },
   {
+   "arquivo": "src/hooks/useFornecedores.ts",
+   "importado_por": 17
+  },
+  {
    "arquivo": "src/hooks/usePurchaseHistory.ts",
    "importado_por": 17
   },
   {
    "arquivo": "src/lib/exportData.ts",
    "importado_por": 17
-  },
-  {
-   "arquivo": "src/features/layout/components/ModuleErrorBoundary.tsx",
-   "importado_por": 16
   }
  ],
  "ciclos": {

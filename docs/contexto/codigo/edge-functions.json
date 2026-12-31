@@ -736,8 +736,8 @@
   {
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
-   "arquivos": 9,
-   "linhas": 1326,
+   "arquivos": 10,
+   "linhas": 1465,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -755,6 +755,7 @@
     "PROMO_EVENTOS_SUPPLY",
     "PROMO_EVENTOS_SUPPLY_DESIGN",
     "PROMO_EVENTOS_SUPPLY_ESTOKI",
+    "PROMO_EVENTOS_SUPPLY_GIFTS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -774,7 +775,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": true,
    "orfa": false,
-   "testes": 8
+   "testes": 9
   },
   {
    "nome": "external-db-bridge",

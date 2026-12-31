@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "22088afb50e9facd5edf722f77ffb5629004ddde",
+  "sha": "332176e80d0f22a68cf2a76a914b3ede4956e0c3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-30 23:56 UTC",
-  "files_total": 2738,
-  "code_files": 2460,
-  "code_lines": 413191,
+  "generated_at": "2026-12-31 00:00 UTC",
+  "files_total": 2748,
+  "code_files": 2469,
+  "code_lines": 414371,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "056bc65ce51345fb",
+ "facts_hash": "02fbfb8e1c278d3b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,9 +326,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".ts": 840,
-   ".sql": 831,
-   ".tsx": 695,
+   ".ts": 843,
+   ".sql": 835,
+   ".tsx": 697,
    ".mjs": 85,
    ".py": 5,
    ".js": 3,
@@ -798,6 +798,83 @@
       "src": "supabase/tests/sql/autoaprovacao.stub.sql"
      },
      {
+      "name": "numero",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "tipo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "descricao_item",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "fornecedor_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "valor_total",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "valor_frete",
+      "type": "numeric",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "prazo_entrega",
+      "type": "integer",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "validade_proposta",
+      "type": "date",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "observacoes",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
+      "name": "organization_id",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql"
+     },
+     {
       "name": "anexos",
       "type": "Json | null",
       "fk": "",
@@ -847,21 +924,7 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "descricao_item",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "follow_up_status",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "fornecedor_id",
       "type": "string | null",
       "fk": "",
       "generated": "",
@@ -877,34 +940,6 @@
      {
       "name": "moeda",
       "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "numero",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "observacoes",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "organization_id",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "prazo_entrega",
-      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -959,43 +994,8 @@
       "src": "src/integrations/supabase/types.ts"
      },
      {
-      "name": "tenant_id",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "tipo",
-      "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
       "name": "updated_at",
       "type": "string not null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "validade_proposta",
-      "type": "string | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "valor_frete",
-      "type": "number | null",
-      "fk": "",
-      "generated": "",
-      "src": "src/integrations/supabase/types.ts"
-     },
-     {
-      "name": "valor_total",
-      "type": "number not null",
       "fk": "",
       "generated": "",
       "src": "src/integrations/supabase/types.ts"
@@ -15540,6 +15540,164 @@
     "comment": "",
     "origin": "migration"
    },
+   "pedidos_de_cotacao": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid primary key default gen_random_uuid()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "tenant_id",
+      "type": "uuid not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "gifts_orcamento_id",
+      "type": "text not null check (btrim(gifts_orcamento_id) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "gifts_item_id",
+      "type": "text not null check (btrim(gifts_item_id) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "revisao",
+      "type": "integer not null check (revisao >= 1)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "orcamento_numero",
+      "type": "text not null",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "descricao",
+      "type": "text not null check (btrim(descricao) <> '')",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "quantidade",
+      "type": "numeric not null check (quantidade > 0)",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "gravacao",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "observacao",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "foto_ref",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "responder_ate",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "vendedor_dp_colaborador_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "singu_fornecedor_sugerido_id",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "status",
+      "type": "text not null default 'aberto' check (status in ('aberto', 'cotado', 'sem_fornecedor', 'cancelado', 'substituido'))",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "motivo",
+      "type": "text",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "cotacao_id",
+      "type": "uuid references public.cotacoes(id) on delete restrict",
+      "fk": "cotacoes.id on delete restrict",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "resposta",
+      "type": "jsonb",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "respondido_por",
+      "type": "uuid",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "respondido_em",
+      "type": "timestamptz",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     },
+     {
+      "name": "criado_em",
+      "type": "timestamptz not null default now()",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+     }
+    ],
+    "constraints": [
+     "unique (gifts_orcamento_id, gifts_item_id, revisao)",
+     "check ((status = 'cotado') = (cotacao_id is not null))"
+    ],
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+    "comment": "Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709).",
+    "origin": "migration"
+   },
    "telemetry_logs_202605": {
     "columns": [],
     "constraints": [
@@ -21767,6 +21925,16 @@
     "using": "public.has_role(auth.uid(), 'buyer'::app_role) AND public.tenant_in_my_group(tenant_id)",
     "check": "",
     "src": "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql"
+   },
+   {
+    "name": "Compras le os pedidos de cotacao",
+    "table": "pedidos_de_cotacao",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.tenant_in_my_group(tenant_id) and (public.has_role((select auth.uid()), 'admin') or public.has_role((select auth.uid()), 'coordinator') or public.has_role((select auth.uid()), 'buyer'))",
+    "check": "",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
    },
    {
     "name": "acesso_usuario_ler_proprio",
@@ -29734,16 +29902,16 @@
     ]
    },
    "recusa": {
-    "args": "p_sql text, p_trecho text",
+    "args": "p_codigo text, p_item text, p_rev int, p_resposta jsonb",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/coleta_autorizada.test.sql",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "BEGIN BEGIN EXECUTE p_sql; EXCEPTION WHEN OTHERS THEN IF strpos(SQLERRM, p_trecho) = 0 THEN RAISE EXCEPTION 'motivo errado: % (esperado %)', SQLERRM, p_trecho; END IF; RETURN; END; RAISE EXCEPTION 'deveria recusar: %', p_trecho; END",
+    "body": "begin begin perform pg_temp.responder(p_item, p_rev, p_resposta); exception when others then if sqlerrm like p_codigo || ':%' then return; end if; raise exception 'esperava %, veio %', p_codigo, sqlerrm; end; raise exception 'esperava %, e foi aceito', p_codigo; end",
     "raises": [
-     "motivo errado: % (esperado %)",
-     "deveria recusar: %"
+     "esperava %, veio %",
+     "esperava %, e foi aceito"
     ],
     "tables": []
    },
@@ -29781,6 +29949,41 @@
     "body": "SELECT jsonb_build_object('supply_pedido_compra_id', pg_temp.u('oc1'), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr'))",
     "raises": [],
     "tables": []
+   },
+   "pedir": {
+    "args": "p_item text, p_rev int, p_extra jsonb default '{}'",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select public.registrar_cotacao_solicitada(gen_random_uuid(), 'gifts', now(), jsonb_build_object('gifts_orcamento_id', 'O1', 'gifts_item_id', p_item, 'dp_colaborador_id', 'V1'), jsonb_build_object('revisao', p_rev, 'orcamento_numero', 'ORC-7', 'descricao', 'Caixa', 'quantidade', 200) || p_extra)",
+    "raises": [],
+    "tables": []
+   },
+   "cancelar": {
+    "args": "p_item text, p_rev int",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select public.registrar_cotacao_cancelada(gen_random_uuid(), 'gifts', now(), jsonb_build_object('gifts_orcamento_id', 'O1', 'gifts_item_id', p_item), jsonb_build_object('revisao', p_rev, 'motivo', 'item_removido'))",
+    "raises": [],
+    "tables": []
+   },
+   "responder": {
+    "args": "p_item text, p_rev int, p_resposta jsonb",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select public.responder_pedido_de_cotacao( (select id from public.pedidos_de_cotacao where gifts_item_id = p_item and revisao = p_rev), p_resposta)",
+    "raises": [],
+    "tables": [
+     "pedidos_de_cotacao"
+    ]
    },
    "create_secret": {
     "args": "new_secret text, new_name text DEFAULT NULL, new_description text DEFAULT NULL",
@@ -35110,6 +35313,22 @@
     "src": "supabase/migrations/20270111172000_uma_compra_por_item.sql"
    },
    {
+    "name": "pedidos_de_cotacao_abertos",
+    "table": "pedidos_de_cotacao",
+    "columns": "tenant_id, criado_em",
+    "unique": false,
+    "where": "where status = 'aberto'",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "name": "pedidos_de_cotacao_cotacao",
+    "table": "pedidos_de_cotacao",
+    "columns": "cotacao_id",
+    "unique": false,
+    "where": "where cotacao_id is not null",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
     "name": "acesso_usuario_user_id_uidx",
     "table": "acesso_usuario",
     "columns": "user_id",
@@ -36966,6 +37185,7 @@
    "supabase/migrations/20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
    "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
    "supabase/migrations/20270111172000_uma_compra_por_item.sql",
+   "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
    "supabase/migrations/20270112110000_sla_config_por_empresa.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
@@ -37117,6 +37337,7 @@
    "supabase/rollbacks/20270111165000_revert_destino_finance_ocorrencia_e_encerramento.sql",
    "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
    "supabase/rollbacks/20270111172000_revert_uma_compra_por_item.sql",
+   "supabase/rollbacks/20270112090000_revert_cotacao_de_item_fora_do_catalogo.sql",
    "supabase/rollbacks/20270112110000_revert_sla_config_por_empresa.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
@@ -37133,6 +37354,8 @@
    "supabase/tests/sql/comprovante_fornecedor.stub.sql",
    "supabase/tests/sql/comprovante_fornecedor.test.sql",
    "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
+   "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql",
+   "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
    "supabase/tests/sql/documento_qualificacao.stub.sql",
    "supabase/tests/sql/documento_qualificacao.test.sql",
    "supabase/tests/sql/e076_tarefas_compras.stub.sql",
@@ -37336,6 +37559,7 @@
    "evento_inbox_erros": "enabled",
    "contratos_produzidos": "enabled",
    "tarefa_ferias": "enabled",
+   "pedidos_de_cotacao": "enabled",
    "spot_produtos": "enabled",
    "spot_skus": "enabled",
    "spot_customization_options": "enabled",
@@ -47916,6 +48140,78 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pedidos_de_cotacao",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pedidos_de_cotacao",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pedido_de_cotacao_fechar_tarefa",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_cotacao_solicitada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_cotacao_cancelada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "responder_pedido_de_cotacao",
+    "objkind": "function",
+    "roles": "public, anon, service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_cotacao_solicitada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_cotacao_cancelada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "responder_pedido_de_cotacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "sla_config",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -51495,13 +51791,13 @@
    },
    {
     "function": "recusa",
-    "msg": "motivo errado: % (esperado %)",
-    "src": "supabase/tests/sql/coleta_autorizada.test.sql"
+    "msg": "esperava %, veio %",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql"
    },
    {
     "function": "recusa",
-    "msg": "deveria recusar: %",
-    "src": "supabase/tests/sql/coleta_autorizada.test.sql"
+    "msg": "esperava %, e foi aceito",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql"
    },
    {
     "function": "validate_solicitacao_status_transition",
@@ -51723,7 +52019,8 @@
    "table:chave_mestra_alvo": "Declaração deste sistema (E039): qual tabela local é qual entidade do ecossistema. Só esta tabela muda de repo para repo.",
    "table:acesso_delegacao": "E027: A empresta papeis para B entre inicio e fim (ferias, afastamento). papeis vazio = todos os papeis de A. revogada_em fecha antes do fim da janela.",
    "table:acesso_auditoria": "E027: trilha append-only de permissao e identidade. ator_user_id vem de auth.uid(), nunca do corpo da chamada.",
-   "column:solicitacoes.papel_compra": "O que se compra para o item do pedido: principal (o produto) ou gravacao (so a gravacao feita fora, com o produto liso comprado a parte)."
+   "column:solicitacoes.papel_compra": "O que se compra para o item do pedido: principal (o produto) ou gravacao (so a gravacao feita fora, com o produto liso comprado a parte).",
+   "table:pedidos_de_cotacao": "Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709)."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -52584,6 +52881,7 @@
      "PROMO_EVENTOS_SUPPLY",
      "PROMO_EVENTOS_SUPPLY_DESIGN",
      "PROMO_EVENTOS_SUPPLY_ESTOKI",
+     "PROMO_EVENTOS_SUPPLY_GIFTS",
      "SUPABASE_SERVICE_ROLE_KEY",
      "SUPABASE_URL"
     ],
@@ -54792,6 +55090,10 @@
     "file": "src/features/cotacoes/hooks/useCotacoesComerciais.ts"
    },
    {
+    "name": "usePedidosDeCotacao",
+    "file": "src/features/cotacoes/hooks/usePedidosDeCotacao.ts"
+   },
+   {
     "name": "useEmpresaFilter",
     "file": "src/features/empresas/hooks/useEmpresaFilter.ts"
    },
@@ -56356,17 +56658,19 @@
   },
   {
    "module": "src/features/cotacoes",
-   "files": 7,
-   "lines": 1177,
+   "files": 8,
+   "lines": 1284,
    "tables": [
     "cotacoes",
     "pedidos",
+    "pedidos_de_cotacao",
     "solicitacoes"
    ],
    "exports": [
     "useCotacoes.ts: Cotacao, CreateCotacaoInput, CotacaoFilters, mensagemExclusaoCotacaoComPedido, useCotacoes",
     "useCotacoesComPedido.ts: useCotacoesComPedido",
-    "useCotacoesComerciais.ts: CotacaoComercial, TIPOS_COMERCIAIS_DB, TipoCotacaoComercialDB, CreateCotacaoComercialInput, colunaComercialAusente, useCotacoesComerciais"
+    "useCotacoesComerciais.ts: CotacaoComercial, TIPOS_COMERCIAIS_DB, TipoCotacaoComercialDB, CreateCotacaoComercialInput, colunaComercialAusente, useCotacoesComerciais",
+    "usePedidosDeCotacao.ts: PedidoDeCotacao, RespostaDeCotacao, fraseDoBanco, usePedidosDeCotacao"
    ],
    "docs": [
     "useCotacoes.escrita.test.tsx: TST-06 (etapa 282): o caminho de ESCRITA de useCotacoes nunca era exercitado. O RLS filtra a linha em silencio (0 linhas, sem erro), entao updateCotacao, selectCotacao e deleteCotacao comemoravam sucesso sem gravar nada - e no caso da selecao a solicitacao ficava com a vencedora antiga desmarcada e …",
@@ -56390,6 +56694,7 @@
     "src/features/cotacoes/hooks/useCotacoes.ts",
     "src/features/cotacoes/hooks/useCotacoesComPedido.ts",
     "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
+    "src/features/cotacoes/hooks/usePedidosDeCotacao.ts",
     "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx",
     "src/features/cotacoes/hooks/__tests__/useCotacoes.recusa.test.tsx",
     "src/features/cotacoes/hooks/__tests__/useCotacoesComPedido.test.tsx"
@@ -57214,8 +57519,8 @@
   },
   {
    "module": "src/pages",
-   "files": 374,
-   "lines": 72953,
+   "files": 376,
+   "lines": 73307,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -57667,8 +57972,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 259,
-   "lines": 46280,
+   "files": 261,
+   "lines": 46514,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -57868,8 +58173,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 593,
-   "lines": 85448,
+   "files": 594,
+   "lines": 85759,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -57977,8 +58282,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 146,
-   "lines": 10923,
+   "files": 147,
+   "lines": 10932,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58069,8 +58374,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 53,
-   "lines": 7487,
+   "files": 55,
+   "lines": 7652,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -58092,6 +58397,8 @@
     "supabase/tests/sql/comprovante_fornecedor.stub.sql",
     "supabase/tests/sql/comprovante_fornecedor.test.sql",
     "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
+    "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql",
+    "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
     "supabase/tests/sql/documento_qualificacao.stub.sql",
     "supabase/tests/sql/documento_qualificacao.test.sql",
     "supabase/tests/sql/e076_tarefas_compras.stub.sql",
@@ -59296,6 +59603,11 @@
     "delete": [
      "src/features/pedidos/hooks/usePedidos.ts",
      "src/pages/recebimento/pedidoComplementar.ts"
+    ]
+   },
+   "pedidos_de_cotacao": {
+    "select": [
+     "src/features/cotacoes/hooks/usePedidosDeCotacao.ts"
     ]
    },
    "penalty_escalation_config": {
@@ -60818,6 +61130,19 @@
     "valor_frete",
     "valor_total"
    ],
+   "pedidos_de_cotacao": [
+    "criado_em",
+    "descricao",
+    "foto_ref",
+    "gravacao",
+    "id",
+    "observacao",
+    "orcamento_numero",
+    "quantidade",
+    "responder_ate",
+    "revisao",
+    "status"
+   ],
    "penalty_escalation_config": [
     "id"
    ],
@@ -61530,6 +61855,9 @@
    "PROMO_EVENTOS_SUPPLY_ESTOKI": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
+   "PROMO_EVENTOS_SUPPLY_GIFTS": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
    "PROMO_TAREFAS_CONTRATO": [
     "supabase/functions/tarefas-inbox/index.ts"
    ],
@@ -62153,6 +62481,9 @@
     "src/components/admin/telemetry/SystemAlertsView.tsx",
     "src/lib/supabaseRpc.ts",
     "src/pages/admin/HealthDashboard.tsx"
+   ],
+   "responder_pedido_de_cotacao": [
+    "src/features/cotacoes/hooks/usePedidosDeCotacao.ts"
    ],
    "rpc_de_fixture": [
     "scripts/regras_negocio/test_generate.py"
@@ -63163,6 +63494,34 @@
     ]
    },
    {
+    "file": "supabase/functions/eventos-inbox/cotacaoDoGifts.ts",
+    "name": "texto",
+    "kind": "string",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/cotacaoDoGifts.ts",
+    "name": "instante",
+    "kind": "string",
+    "body": "",
+    "refines": [
+     "instante invalido"
+    ],
+    "chain": [
+     "refine"
+    ]
+   },
+   {
+    "file": "supabase/functions/eventos-inbox/cotacaoDoGifts.ts",
+    "name": "revisao",
+    "kind": "number",
+    "body": "",
+    "refines": [],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/eventos-inbox/ocorrenciaAberta.ts",
     "name": "instante",
     "kind": "string",
@@ -63716,6 +64075,11 @@
     "file": "src/pages/cotacao/CotacoesExpiradasPanel.tsx",
     "field": "validade-renovacao",
     "rules": "type=date, min=validadeSugeridaRenovacao(new Date(), 0)"
+   },
+   {
+    "file": "src/pages/cotacao/PedidosDoOrcamento.tsx",
+    "field": "po-validade",
+    "rules": "type=date"
    },
    {
     "file": "src/pages/documentos/RevisaoDocumentoFiscalDialog.tsx",
@@ -68369,6 +68733,18 @@
     "value": "finance"
    },
    {
+    "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+    "value": "admin"
+   },
+   {
+    "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+    "value": "buyer"
+   },
+   {
+    "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+    "value": "coordinator"
+   },
+   {
     "file": "supabase/rollbacks/20261228130000_revert_trava_coleta_externa.sql",
     "value": "admin"
    },
@@ -70691,6 +71067,10 @@
     "text": "aparece na env desta funcao. A RPC confere o token apenas contra"
    },
    {
+    "file": "supabase/functions/eventos-inbox/cotacaoDoGifts.ts",
+    "text": "Recusa de negocio do banco: 422. O despachante do Gifts tenta de novo. */"
+   },
+   {
     "file": "supabase/functions/eventos-inbox/index.ts",
     "text": "de negócio: `eventos_receber` grava na `evento_inbox` já processado e nada mais acontece."
    },
@@ -71227,37 +71607,12 @@
    },
    {
     "table": "cotacoes",
-    "column": "numero",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "cotacoes",
-    "column": "prazo_entrega",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "cotacoes",
     "column": "quantidade",
     "rule": "obrigatório"
    },
    {
     "table": "cotacoes",
-    "column": "tenant_id",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "cotacoes",
-    "column": "tipo",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "cotacoes",
     "column": "updated_at",
-    "rule": "obrigatório"
-   },
-   {
-    "table": "cotacoes",
-    "column": "valor_total",
     "rule": "obrigatório"
    },
    {
@@ -77911,6 +78266,71 @@
     "rule": "check (fim >= inicio)"
    },
    {
+    "table": "pedidos_de_cotacao",
+    "column": "id",
+    "rule": "PK; default gen_random_uuid()"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "tenant_id",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "gifts_orcamento_id",
+    "rule": "obrigatório; CHECK btrim(gifts_orcamento_id) <> ''"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "gifts_item_id",
+    "rule": "obrigatório; CHECK btrim(gifts_item_id) <> ''"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "revisao",
+    "rule": "obrigatório; CHECK revisao >= 1"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "orcamento_numero",
+    "rule": "obrigatório"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "descricao",
+    "rule": "obrigatório; CHECK btrim(descricao) <> ''"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "quantidade",
+    "rule": "obrigatório; CHECK quantidade > 0"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "status",
+    "rule": "default 'aberto'; CHECK status in ('aberto', 'cotado', 'sem_fornecedor', 'cancelado', 'substituido')"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "cotacao_id",
+    "rule": "FK → cotacoes.id on delete restrict"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "criado_em",
+    "rule": "default now()"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "(tabela)",
+    "rule": "unique (gifts_orcamento_id, gifts_item_id, revisao)"
+   },
+   {
+    "table": "pedidos_de_cotacao",
+    "column": "(tabela)",
+    "rule": "check ((status = 'cotado') = (cotacao_id is not null))"
+   },
+   {
     "table": "telemetry_logs_202605",
     "column": "(tabela)",
     "rule": "LIKE public.telemetry_logs INCLUDING ALL"
@@ -83649,6 +84069,12 @@
     "field": "tipo",
     "value": "servico_gravacao",
     "kind": "compara"
+   },
+   {
+    "file": "src/features/cotacoes/hooks/usePedidosDeCotacao.ts",
+    "field": "status",
+    "value": "aberto",
+    "kind": "filtra"
    },
    {
     "file": "src/features/layout/destinoNotificacao.ts",
@@ -111145,6 +111571,42 @@
     "name": "lista vazia nao avisa nada"
    },
    {
+    "file": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+    "name": "montarResposta"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+    "name": "lê número brasileiro e leva o que a pessoa respondeu"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+    "name": "em falta, diz o que falta: %o"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+    "name": "diz como a peça vem"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+    "name": "PedidosDoOrcamento"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+    "name": "some quando não há pedido, e também quando a tabela ainda não existe"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+    "name": "falha de leitura aparece como falha"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+    "name": "procura o fornecedor no servidor e só envia com tudo respondido"
+   },
+   {
+    "file": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+    "name": "sem fornecedor exige motivo, e a recusa do banco aparece em português, com a janela aberta"
+   },
+   {
     "file": "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts",
     "name": "montarMensagemCotacao"
    },
@@ -123235,6 +123697,16 @@
     "src": "supabase/migrations/20270104090000_buyer_le_contratos_isolado_por_tenant.sql"
    },
    {
+    "name": "Compras le os pedidos de cotacao",
+    "table": "pedidos_de_cotacao",
+    "cmd": "SELECT",
+    "roles": "authenticated",
+    "mode": "permissive",
+    "using": "public.tenant_in_my_group(tenant_id) and (public.has_role((select auth.uid()), 'admin') or public.has_role((select auth.uid()), 'coordinator') or public.has_role((select auth.uid()), 'buyer'))",
+    "check": "",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
     "name": "acesso_usuario_ler_proprio",
     "table": "acesso_usuario",
     "cmd": "SELECT",
@@ -131200,16 +131672,16 @@
     ]
    },
    "recusa": {
-    "args": "p_sql text, p_trecho text",
+    "args": "p_codigo text, p_item text, p_rev int, p_resposta jsonb",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/coleta_autorizada.test.sql",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "BEGIN BEGIN EXECUTE p_sql; EXCEPTION WHEN OTHERS THEN IF strpos(SQLERRM, p_trecho) = 0 THEN RAISE EXCEPTION 'motivo errado: % (esperado %)', SQLERRM, p_trecho; END IF; RETURN; END; RAISE EXCEPTION 'deveria recusar: %', p_trecho; END",
+    "body": "begin begin perform pg_temp.responder(p_item, p_rev, p_resposta); exception when others then if sqlerrm like p_codigo || ':%' then return; end if; raise exception 'esperava %, veio %', p_codigo, sqlerrm; end; raise exception 'esperava %, e foi aceito', p_codigo; end",
     "raises": [
-     "motivo errado: % (esperado %)",
-     "deveria recusar: %"
+     "esperava %, veio %",
+     "esperava %, e foi aceito"
     ],
     "tables": []
    },
@@ -131247,6 +131719,41 @@
     "body": "SELECT jsonb_build_object('supply_pedido_compra_id', pg_temp.u('oc1'), 'finance_conta_pagar_id', pg_temp.u('fin_cp'), 'finance_transferencia_id', pg_temp.u('fin_tr'))",
     "raises": [],
     "tables": []
+   },
+   "pedir": {
+    "args": "p_item text, p_rev int, p_extra jsonb default '{}'",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select public.registrar_cotacao_solicitada(gen_random_uuid(), 'gifts', now(), jsonb_build_object('gifts_orcamento_id', 'O1', 'gifts_item_id', p_item, 'dp_colaborador_id', 'V1'), jsonb_build_object('revisao', p_rev, 'orcamento_numero', 'ORC-7', 'descricao', 'Caixa', 'quantidade', 200) || p_extra)",
+    "raises": [],
+    "tables": []
+   },
+   "cancelar": {
+    "args": "p_item text, p_rev int",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select public.registrar_cotacao_cancelada(gen_random_uuid(), 'gifts', now(), jsonb_build_object('gifts_orcamento_id', 'O1', 'gifts_item_id', p_item), jsonb_build_object('revisao', p_rev, 'motivo', 'item_removido'))",
+    "raises": [],
+    "tables": []
+   },
+   "responder": {
+    "args": "p_item text, p_rev int, p_resposta jsonb",
+    "returns": "jsonb",
+    "lang": "sql",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select public.responder_pedido_de_cotacao( (select id from public.pedidos_de_cotacao where gifts_item_id = p_item and revisao = p_rev), p_resposta)",
+    "raises": [],
+    "tables": [
+     "pedidos_de_cotacao"
+    ]
    },
    "create_secret": {
     "args": "new_secret text, new_name text DEFAULT NULL, new_description text DEFAULT NULL",
@@ -132955,13 +133462,13 @@
    },
    {
     "function": "recusa",
-    "msg": "motivo errado: % (esperado %)",
-    "src": "supabase/tests/sql/coleta_autorizada.test.sql"
+    "msg": "esperava %, veio %",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql"
    },
    {
     "function": "recusa",
-    "msg": "deveria recusar: %",
-    "src": "supabase/tests/sql/coleta_autorizada.test.sql"
+    "msg": "esperava %, e foi aceito",
+    "src": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql"
    },
    {
     "function": "validate_solicitacao_status_transition",
@@ -134069,6 +134576,20 @@
      "type": "text not null check (situacao in ('marcada', 'encerrada', 'cancelada'))"
     },
     {
+     "table": "pedidos_de_cotacao",
+     "column": "status",
+     "enum": "",
+     "allowed": [
+      "aberto",
+      "cancelado",
+      "cotado",
+      "sem_fornecedor",
+      "substituido"
+     ],
+     "default": "aberto",
+     "type": "text not null default 'aberto' check (status in ('aberto', 'cotado', 'sem_fornecedor', 'cancelado', 'substituido'))"
+    },
+    {
      "table": "sourcing_pipeline",
      "column": "status",
      "enum": "",
@@ -135151,6 +135672,9 @@
       "compara:src/features/cotacoes/hooks/useCotacoes.ts",
       "compara:src/pages/cotacao/Cotacao.tsx",
       "escreve:supabase/functions/check-expiry-alerts/index.ts"
+     ],
+     "aberto": [
+      "filtra:src/features/cotacoes/hooks/usePedidosDeCotacao.ts"
      ],
      "read": [
       "compara:src/features/layout/components/chat/MessageBubble.tsx",
@@ -137324,6 +137848,15 @@
      "authenticated: tenant_in_my_group(tenant_id) AND (has_role(auth.uid(),'admin'::app_role) OR has_role(auth.uid(),'coordinator'::app_role) OR ",
      "authenticated: public.tenant_in_my_group(tenant_id)"
     ]
+   },
+   "pedidos_de_cotacao": {
+    "rls": "enabled",
+    "SELECT": [
+     "authenticated: public.tenant_in_my_group(tenant_id) and (public.has_role((select auth.uid()), 'admin') or public.has_role((select auth.uid()"
+    ],
+    "INSERT": [],
+    "UPDATE": [],
+    "DELETE": []
    },
    "penalty_escalation_config": {
     "rls": "enabled",
@@ -149808,6 +150341,78 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "pedidos_de_cotacao",
+    "objkind": "table",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "select",
+    "object": "pedidos_de_cotacao",
+    "objkind": "table",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "pedido_de_cotacao_fechar_tarefa",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_cotacao_solicitada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "registrar_cotacao_cancelada",
+    "objkind": "function",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "responder_pedido_de_cotacao",
+    "objkind": "function",
+    "roles": "public, anon, service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_cotacao_solicitada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "registrar_cotacao_cancelada",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "responder_pedido_de_cotacao",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "sla_config",
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
@@ -153193,6 +153798,7 @@
    "signature_requests",
    "signature_records",
    "pedido_ocorrencias",
+   "pedidos_de_cotacao",
    "xbz_produtos",
    "xbz_produto_fiscal",
    "approval_hierarchy",
@@ -153213,7 +153819,7 @@
    "workflow_dlq"
   ],
   "tenant_missing": [],
-  "tenant_cov": 0.43,
+  "tenant_cov": 0.44,
   "soft_delete": [
    [
     "categorias",
@@ -153847,6 +154453,9 @@
    "tarefa_ferias": [
     "atualizado_em"
    ],
+   "pedidos_de_cotacao": [
+    "criado_em"
+   ],
    "telemetry_logs_202605": [],
    "telemetry_logs_202606": [],
    "telemetry_logs_202607": [],
@@ -154121,22 +154730,22 @@
    ],
    [
     "cotacoes",
+    "valor_total",
+    "numeric"
+   ],
+   [
+    "cotacoes",
+    "valor_frete",
+    "numeric"
+   ],
+   [
+    "cotacoes",
     "desconto_percentual",
     "number"
    ],
    [
     "cotacoes",
     "taxa_conversao",
-    "number"
-   ],
-   [
-    "cotacoes",
-    "valor_frete",
-    "number"
-   ],
-   [
-    "cotacoes",
-    "valor_total",
     "number"
    ],
    [
@@ -154779,16 +155388,6 @@
    },
    {
     "kind": "status",
-    "msg": "valor `cancelado` para `status` usado no código não existe em nenhum enum do banco/TS",
-    "where": [
-     "compara:src/components/pagamentos/PagamentoFinancialDashboard.tsx",
-     "compara:src/components/pedidos/PedidoMobileCard.tsx",
-     "compara:src/components/pedidos/SolicitarPagamentoDialog.tsx",
-     "compara:src/lib/pedidoPagamento.ts"
-    ]
-   },
-   {
-    "kind": "status",
     "msg": "valor `skipped` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/components/settings/TourSettingsPanel.tsx",
@@ -155361,6 +155960,13 @@
     ]
    },
    {
+    "kind": "rpc",
+    "msg": "RPC `responder_pedido_de_cotacao` chamada mas não definida nas migrations/types",
+    "where": [
+     "src/features/cotacoes/hooks/usePedidosDeCotacao.ts"
+    ]
+   },
+   {
     "kind": "dinâmico",
     "msg": "4 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
@@ -155809,7 +156415,7 @@
    "`supplier_qualification_scores.qualification_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`etapas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`workflow_dlq.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "207/226 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …",
+   "207/227 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `solicitacoes`, `cotacoes`, `fornecedores`, `historico_compras`, `user_roles`, `profiles`, `dashboard_filter_favorites`, `contracts`, `contract_items`, `contract_documents`, `contract_history`, `order_contracts` …",
    "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
@@ -169420,7 +170026,7 @@
   },
   "src/features/cotacoes/index.ts": {
    "path": "src/features/cotacoes/index.ts",
-   "lines": 4
+   "lines": 5
   },
   "src/features/cotacoes/hooks/useCotacoes.ts": {
    "path": "src/features/cotacoes/hooks/useCotacoes.ts",
@@ -169666,6 +170272,50 @@
    ],
    "hooks": [
     "useCotacoesComerciais"
+   ]
+  },
+  "src/features/cotacoes/hooks/usePedidosDeCotacao.ts": {
+   "path": "src/features/cotacoes/hooks/usePedidosDeCotacao.ts",
+   "lines": 106,
+   "exports": [
+    "interface PedidoDeCotacao",
+    "type RespostaDeCotacao",
+    "const fraseDoBanco",
+    "function usePedidosDeCotacao"
+   ],
+   "tables": [
+    {
+     "table": "pedidos_de_cotacao",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "pedidos_de_cotacao": [
+     "criado_em",
+     "descricao",
+     "foto_ref",
+     "gravacao",
+     "id",
+     "observacao",
+     "orcamento_numero",
+     "quantidade",
+     "responder_ate",
+     "revisao",
+     "status"
+    ]
+   },
+   "rpc": [
+    "responder_pedido_de_cotacao"
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "aberto",
+     "kind": "filtra"
+    }
+   ],
+   "hooks": [
+    "usePedidosDeCotacao"
    ]
   },
   "src/features/cotacoes/hooks/__tests__/useCotacoes.escrita.test.tsx": {
@@ -186711,6 +187361,22 @@
     "function CotacoesRejeitadasPanel"
    ]
   },
+  "src/pages/cotacao/PedidosDoOrcamento.tsx": {
+   "path": "src/pages/cotacao/PedidosDoOrcamento.tsx",
+   "lines": 232,
+   "exports": [
+    "type FormularioDeResposta",
+    "function montarResposta",
+    "function comoVem",
+    "function PedidosDoOrcamento"
+   ],
+   "html_constraints": [
+    {
+     "field": "po-validade",
+     "rules": "type=date"
+    }
+   ]
+  },
   "src/pages/cotacao/cotacaoComercial.ts": {
    "path": "src/pages/cotacao/cotacaoComercial.ts",
    "lines": 212,
@@ -187366,6 +188032,25 @@
     "todas na mesma moeda estrangeira avisa sem falar em mistura",
     "mais de uma estrangeira sai em ordem alfabetica",
     "lista vazia nao avisa nada"
+   ]
+  },
+  "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx": {
+   "path": "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+   "lines": 122,
+   "is_test": true,
+   "errors": [
+    ")).textContent).toMatch(/sem permissão/);\n  });\n\n  it("
+   ],
+   "tests": [
+    "montarResposta",
+    "lê número brasileiro e leva o que a pessoa respondeu",
+    "em falta, diz o que falta: %o",
+    "diz como a peça vem",
+    "PedidosDoOrcamento",
+    "some quando não há pedido, e também quando a tabela ainda não existe",
+    "falha de leitura aparece como falha",
+    "procura o fornecedor no servidor e só envia com tudo respondido",
+    "sem fornecedor exige motivo, e a recusa do banco aparece em português, com a janela aberta"
    ]
   },
   "src/pages/cotacao/__tests__/transmissaoFornecedor.test.ts": {
@@ -200338,9 +201023,53 @@
    "doc": "Edge `eventos-despachante` (RB-004): entrega a outbox do kit promo-tarefas aos destinos ativos de `evento_destinos`, assinada com HMAC. Causa: as migrations do Supply publicavam em `integration_outbox` porque nao havia quem chamasse `eventos_reservar_lote` — a outbox do kit existia e ficava vazia pa …",
    "uses_service_role": true
   },
+  "supabase/functions/eventos-inbox/cotacaoDoGifts.ts": {
+   "path": "supabase/functions/eventos-inbox/cotacaoDoGifts.ts",
+   "lines": 112,
+   "exports": [
+    "type TipoDeCotacao",
+    "const RECUSAS",
+    "interface BancoCotacao",
+    "function criarHandlerCotacaoDoGifts"
+   ],
+   "zod": [
+    {
+     "name": "texto",
+     "kind": "string",
+     "body": "",
+     "refines": [],
+     "chain": []
+    },
+    {
+     "name": "instante",
+     "kind": "string",
+     "body": "",
+     "refines": [
+      "instante invalido"
+     ],
+     "chain": [
+      "refine"
+     ]
+    },
+    {
+     "name": "revisao",
+     "kind": "number",
+     "body": "",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "rule_comments": [
+    "Recusa de negocio do banco: 422. O despachante do Gifts tenta de novo. */"
+   ]
+  },
+  "supabase/functions/eventos-inbox/cotacaoDoGifts_test.ts": {
+   "path": "supabase/functions/eventos-inbox/cotacaoDoGifts_test.ts",
+   "lines": 95
+  },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 198,
+   "lines": 225,
    "rpc": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
@@ -200353,6 +201082,7 @@
     "PROMO_EVENTOS_SUPPLY",
     "PROMO_EVENTOS_SUPPLY_DESIGN",
     "PROMO_EVENTOS_SUPPLY_ESTOKI",
+    "PROMO_EVENTOS_SUPPLY_GIFTS",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
    ],
@@ -207726,6 +208456,15 @@
    "path": "supabase/migrations/20270111172000_uma_compra_por_item.sql",
    "lines": 38
   },
+  "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql": {
+   "path": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+   "lines": 311,
+   "role_checks": [
+    "admin",
+    "buyer",
+    "coordinator"
+   ]
+  },
   "supabase/migrations/20270112110000_sla_config_por_empresa.sql": {
    "path": "supabase/migrations/20270112110000_sla_config_por_empresa.sql",
    "lines": 83
@@ -208497,6 +209236,10 @@
    "path": "supabase/rollbacks/20270111172000_revert_uma_compra_por_item.sql",
    "lines": 5
   },
+  "supabase/rollbacks/20270112090000_revert_cotacao_de_item_fora_do_catalogo.sql": {
+   "path": "supabase/rollbacks/20270112090000_revert_cotacao_de_item_fora_do_catalogo.sql",
+   "lines": 9
+  },
   "supabase/rollbacks/20270112110000_revert_sla_config_por_empresa.sql": {
    "path": "supabase/rollbacks/20270112110000_revert_sla_config_por_empresa.sql",
    "lines": 30
@@ -208591,6 +209334,16 @@
   "supabase/tests/sql/comprovante_parcela_pendente.test.sql": {
    "path": "supabase/tests/sql/comprovante_parcela_pendente.test.sql",
    "lines": 80,
+   "is_test": true
+  },
+  "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql": {
+   "path": "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql",
+   "lines": 38,
+   "is_test": true
+  },
+  "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql": {
+   "path": "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql",
+   "lines": 127,
    "is_test": true
   },
   "supabase/tests/sql/documento_qualificacao.stub.sql": {
@@ -209053,10 +209806,31 @@
   }
  },
  "git": {
-  "sha": "22088afb50e9facd5edf722f77ffb5629004ddde",
+  "sha": "332176e80d0f22a68cf2a76a914b3ede4956e0c3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "332176e",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "feat(cotacao): cota item que nao esta no catalogo (resgate #1526) (#1577)",
+    "files": [
+     "src/features/cotacoes/hooks/usePedidosDeCotacao.ts",
+     "src/features/cotacoes/index.ts",
+     "src/pages/cotacao/PedidosDoOrcamento.tsx",
+     "src/pages/cotacao/__tests__/pedidosDoOrcamento.test.tsx",
+     "supabase/functions/eventos-inbox/cotacaoDoGifts.ts",
+     "supabase/functions/eventos-inbox/cotacaoDoGifts_test.ts",
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270112090000_revert_cotacao_de_item_fora_do_catalogo.sql",
+     "supabase/tests/sql/cotacao_fora_do_catalogo.sh",
+     "supabase/tests/sql/cotacao_fora_do_catalogo.stub.sql",
+     "supabase/tests/sql/cotacao_fora_do_catalogo.test.sql"
+    ]
+   },
    {
     "sha": "22088af",
     "date": "2026-12-30",
@@ -209464,24 +210238,12 @@
      "supabase/tests/sql/triagem_ok.sh",
      "supabase/tests/sql/triagem_ok.test.sql"
     ]
-   },
-   {
-    "sha": "63c1e81",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(xbz): incluir não muda de aba e a busca não carrega o catálogo inteiro (#1523)",
-    "files": [
-     "src/pages/catalogo-xbz/CatalogoXbz.tsx",
-     "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
-     "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
-     "src/pages/catalogo-xbz/__tests__/XbzCatalogoTab.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    8
+    9
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -209492,12 +210254,8 @@
     3
    ],
    [
-    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
-    3
-   ],
-   [
-    "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
-    3
+    "supabase/functions/eventos-inbox/index.ts",
+    2
    ],
    [
     "package-lock.json",
@@ -209552,11 +210310,15 @@
     2
    ],
    [
-    "src/pages/catalogo-xbz/CatalogoXbz.tsx",
+    "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
     2
    ],
    [
-    "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
+    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
+    2
+   ],
+   [
+    "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
     2
    ]
   ]

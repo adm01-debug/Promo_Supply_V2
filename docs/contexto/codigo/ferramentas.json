@@ -3,11 +3,11 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (1536)",
-   "SQL (831)",
+   "TypeScript (1541)",
+   "SQL (835)",
    "Markdown (163)",
    "JavaScript (89)",
-   "Shell (33)",
+   "Shell (34)",
    "JSON (28)",
    "YAML (24)",
    "CSS (6)"
@@ -925,6 +925,7 @@
    "PROMO_EVENTOS_SUPPLY",
    "PROMO_EVENTOS_SUPPLY_DESIGN",
    "PROMO_EVENTOS_SUPPLY_ESTOKI",
+   "PROMO_EVENTOS_SUPPLY_GIFTS",
    "PROMO_TAREFAS_CONTRATO",
    "PROMO_TAREFAS_ENVELOPE",
    "PROMO_TAREFAS_ENVELOPE_SUNSET",

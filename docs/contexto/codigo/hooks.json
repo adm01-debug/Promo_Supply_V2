@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 119,
+ "total": 120,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -290,7 +290,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 122,
+   "usado_por": 123,
    "usado_por_arquivos": [
     "src/App.tsx",
     "src/components/admin/DependencyHealthBadge.tsx",
@@ -406,6 +406,34 @@
     "src/features/cotacoes/index.ts"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/features/cotacoes/hooks/usePedidosDeCotacao.ts",
+   "hooks_exportados": [
+    "usePedidosDeCotacao"
+   ],
+   "linhas": 106,
+   "dominio": "features/cotacoes",
+   "tabelas": [
+    "pedidos_de_cotacao"
+   ],
+   "rpcs": [
+    "responder_pedido_de_cotacao"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useQuery",
+    "useQueryClient",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/features/cotacoes/index.ts"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/features/empresas/hooks/useEmpresaFilter.ts",
@@ -1336,9 +1364,10 @@
     "useEffect"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
     "src/pages/catalogo-spot/SpotCatalogTab.tsx",
+    "src/pages/cotacao/PedidosDoOrcamento.tsx",
     "src/pages/fornecedores/Fornecedores.tsx"
    ],
    "coberto_por_testes": 0
@@ -1605,13 +1634,14 @@
     "useRealtimeSubscription"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 11,
    "usado_por_arquivos": [
     "src/components/compras/AISupplierSuggestion.tsx",
     "src/features/layout/components/SupplierChat.tsx",
     "src/pages/admin/PunchOutCatalogs.tsx",
     "src/pages/cotacao/Cotacao.tsx",
     "src/pages/cotacao/CotacoesComerciais.tsx",
+    "src/pages/cotacao/PedidosDoOrcamento.tsx",
     "src/pages/devolucoes/DevolucoesModals.tsx",
     "src/pages/fornecedores/Fornecedores.tsx",
     "src/pages/fornecedores/fornecedorHelpers.ts",

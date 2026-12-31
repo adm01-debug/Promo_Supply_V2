@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 593,
+ "migrations": 594,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -339,6 +339,7 @@
   "normalize_email_lowercase",
   "normalize_phone_br",
   "ocorrencias_abertas_do_pedido",
+  "pedido_de_cotacao_fechar_tarefa",
   "pedido_ocorrencias_segura_parcela",
   "perfil_no_meu_grupo",
   "pg_activity_watchdog",
@@ -353,6 +354,8 @@
   "record_failed_login",
   "refresh_mv_dashboard_kpis",
   "registrar_alerta_pagamento_xbz",
+  "registrar_cotacao_cancelada",
+  "registrar_cotacao_solicitada",
   "registrar_falha_arquivo_comprovante",
   "registrar_historico_documento_qualificacao",
   "registrar_historico_nota_qualificacao",
@@ -363,6 +366,7 @@
   "registrar_triagem_ok",
   "resolve_alert",
   "resolve_stale_system_error_alerts",
+  "responder_pedido_de_cotacao",
   "run_all_health_scans",
   "saldo_do_fabricado_atualizar",
   "saldo_retido_por",
@@ -15437,6 +15441,187 @@
    "sem_rls": false,
    "nao_usada": false
   },
+  "pedidos_de_cotacao": {
+   "colunas": {
+    "cotacao_id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": "cotacoes"
+    },
+    "criado_em": {
+     "tipo": "timestamptz",
+     "nn": true,
+     "pk": false,
+     "default": "now()",
+     "ref": null
+    },
+    "descricao": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "foto_ref": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gifts_item_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gifts_orcamento_id": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "gravacao": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": "gen_random_uuid()",
+     "ref": null
+    },
+    "motivo": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "observacao": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "orcamento_numero": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "quantidade": {
+     "tipo": "numeric",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "responder_ate": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "respondido_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "respondido_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "resposta": {
+     "tipo": "jsonb",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "revisao": {
+     "tipo": "integer",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "singu_fornecedor_sugerido_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "status": {
+     "tipo": "text",
+     "nn": true,
+     "pk": false,
+     "default": "'aberto'",
+     "ref": null
+    },
+    "tenant_id": {
+     "tipo": "uuid",
+     "nn": true,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "vendedor_dp_colaborador_id": {
+     "tipo": "text",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [
+    {
+     "nome": "Compras le os pedidos de cotacao",
+     "comando": "select",
+     "para": "authenticated",
+     "tipo": "permissive"
+    }
+   ],
+   "indices": [
+    {
+     "nome": "pedidos_de_cotacao_abertos",
+     "colunas": "tenant_id, criado_em",
+     "unico": false
+    },
+    {
+     "nome": "pedidos_de_cotacao_cotacao",
+     "colunas": "cotacao_id",
+     "unico": false
+    }
+   ],
+   "fks": [
+    "cotacao_id->cotacoes"
+   ],
+   "criada_em": "20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "penalty_escalation_config": {
    "colunas": {
     "action_type": {
@@ -29195,6 +29380,11 @@
    "nome": "resolve_alert",
    "definida": true,
    "usada_em": 3
+  },
+  {
+   "nome": "responder_pedido_de_cotacao",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "scan_pagamento_xbz_pendente",

@@ -68,6 +68,7 @@
     "usePagamentosKPIs",
     "usePedidoOcorrencias",
     "usePedidos",
+    "usePedidosDeCotacao",
     "usePedidosKPIs",
     "usePersonalizacoesDoProduto",
     "usePessoasDaEmpresa",
@@ -155,6 +156,7 @@
     "pedido_itens",
     "pedido_ocorrencias",
     "pedidos",
+    "pedidos_de_cotacao",
     "produto_fornecedores",
     "produto_personalizacoes",
     "produtos",
@@ -195,6 +197,7 @@
     "get_pedidos_kpis",
     "get_solicitacoes_compradores",
     "get_solicitacoes_kpis",
+    "responder_pedido_de_cotacao",
     "set_savings_goal"
    ],
    "buckets": [
@@ -559,6 +562,7 @@
     "usePageTransition",
     "usePedidoOcorrencias",
     "usePedidos",
+    "usePedidosDeCotacao",
     "usePedidosKPIs",
     "usePerformanceMonitor",
     "usePersonalizacoesDoProduto",
@@ -669,6 +673,7 @@
     "pedido_itens",
     "pedido_ocorrencias",
     "pedidos",
+    "pedidos_de_cotacao",
     "penalty_escalation_config",
     "prazo_aceite_por_fornecedor",
     "produto_fornecedores",
@@ -717,6 +722,7 @@
     "get_solicitacoes_compradores",
     "get_solicitacoes_kpis",
     "homologar_fornecedor",
+    "responder_pedido_de_cotacao",
     "set_savings_goal"
    ],
    "buckets": [
@@ -2159,9 +2165,9 @@
   },
   {
    "modulo": "features/cotacoes",
-   "arquivos": 4,
+   "arquivos": 5,
    "testes": 3,
-   "linhas": 650,
+   "linhas": 757,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2173,12 +2179,14 @@
     "useCotacoesComerciais",
     "useFeedback",
     "useFeedbackPreferences",
+    "usePedidosDeCotacao",
     "useRealtimeSubscription"
    ],
    "hooks_definidos": [
     "useCotacoes",
     "useCotacoesComerciais",
-    "useCotacoesComPedido"
+    "useCotacoesComPedido",
+    "usePedidosDeCotacao"
    ],
    "edges": [
     "security-event",
@@ -2189,6 +2197,7 @@
     "audit_logs",
     "cotacoes",
     "pedidos",
+    "pedidos_de_cotacao",
     "profiles",
     "solicitacoes",
     "user_roles",
@@ -2196,7 +2205,8 @@
    ],
    "rpcs": [
     "current_tenant_id",
-    "generate_sequential_number"
+    "generate_sequential_number",
+    "responder_pedido_de_cotacao"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -2216,10 +2226,12 @@
     "tabelas": [
      "cotacoes",
      "pedidos",
+     "pedidos_de_cotacao",
      "solicitacoes"
     ],
     "rpcs": [
-     "generate_sequential_number"
+     "generate_sequential_number",
+     "responder_pedido_de_cotacao"
     ]
    },
    "importado_por_outros_modulos": [
@@ -2393,6 +2405,7 @@
     "usePageTransition",
     "usePedidoOcorrencias",
     "usePedidos",
+    "usePedidosDeCotacao",
     "usePedidosKPIs",
     "usePerformanceMonitor",
     "usePersonalizacoesDoProduto",
@@ -2498,6 +2511,7 @@
     "pedido_itens",
     "pedido_ocorrencias",
     "pedidos",
+    "pedidos_de_cotacao",
     "produto_fornecedores",
     "produto_personalizacoes",
     "produtos",
@@ -2541,6 +2555,7 @@
     "get_pedidos_kpis",
     "get_solicitacoes_compradores",
     "get_solicitacoes_kpis",
+    "responder_pedido_de_cotacao",
     "set_savings_goal"
    ],
    "buckets": [
@@ -3729,6 +3744,7 @@
     "usePagamentosKPIs",
     "usePedidoOcorrencias",
     "usePedidos",
+    "usePedidosDeCotacao",
     "usePedidosKPIs",
     "usePersonalizacoesDoProduto",
     "usePessoasDaEmpresa",
@@ -3817,6 +3833,7 @@
     "pedido_itens",
     "pedido_ocorrencias",
     "pedidos",
+    "pedidos_de_cotacao",
     "produto_fornecedores",
     "produto_personalizacoes",
     "produtos",
@@ -3866,6 +3883,7 @@
     "log_login_attempt",
     "record_failed_login",
     "resolve_alert",
+    "responder_pedido_de_cotacao",
     "set_savings_goal"
    ],
    "buckets": [
@@ -5292,13 +5310,13 @@
   },
   {
    "modulo": "pages/cotacao",
-   "arquivos": 9,
-   "testes": 16,
-   "linhas": 2975,
+   "arquivos": 10,
+   "testes": 17,
+   "linhas": 3207,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 4,
+   "componentes": 5,
    "hooks_locais": [
     "useApprovalHistory",
     "useApprovalRules",
@@ -5308,6 +5326,7 @@
     "useCotacoes",
     "useCotacoesComPedido",
     "useCotacoesComerciais",
+    "useDebouncedValue",
     "useEmpresaFilter",
     "useFeedback",
     "useFeedbackPreferences",
@@ -5317,6 +5336,7 @@
     "useIsMobile",
     "useLongPress",
     "useOnboardingTour",
+    "usePedidosDeCotacao",
     "usePriceHistoryAnalysis",
     "usePullToRefresh",
     "useRealtimeSubscription",
@@ -5346,6 +5366,7 @@
     "fornecedores",
     "pagamentos",
     "pedidos",
+    "pedidos_de_cotacao",
     "profiles",
     "qualification_history",
     "solicitacoes",
@@ -5361,7 +5382,8 @@
     "generate_sequential_number",
     "get_effective_approver",
     "get_fornecedores_kpis",
-    "get_solicitacoes_kpis"
+    "get_solicitacoes_kpis",
+    "responder_pedido_de_cotacao"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -5406,6 +5428,7 @@
     "lib"
    ],
    "pacotes_externos": [
+    "date-fns",
     "framer-motion",
     "lucide-react",
     "react-markdown",
@@ -5997,6 +6020,7 @@
     "useFeedback",
     "useFeedbackPreferences",
     "usePedidos",
+    "usePedidosDeCotacao",
     "usePedidosKPIs",
     "useRealtimeSubscription",
     "useToast"
@@ -6015,6 +6039,7 @@
     "fornecedores",
     "pedido_itens",
     "pedidos",
+    "pedidos_de_cotacao",
     "profiles",
     "receiving_checklists",
     "solicitacoes",
@@ -6025,7 +6050,8 @@
    "rpcs": [
     "current_tenant_id",
     "generate_sequential_number",
-    "get_pedidos_kpis"
+    "get_pedidos_kpis",
+    "responder_pedido_de_cotacao"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -6367,6 +6393,7 @@
     "useCotacoesComerciais",
     "useFeedback",
     "useFeedbackPreferences",
+    "usePedidosDeCotacao",
     "useRealtimeSubscription"
    ],
    "hooks_definidos": [],
@@ -6382,6 +6409,7 @@
     "fornecedores",
     "negotiation_analyses",
     "pedidos",
+    "pedidos_de_cotacao",
     "profiles",
     "solicitacoes",
     "user_roles",
@@ -6389,7 +6417,8 @@
    ],
    "rpcs": [
     "current_tenant_id",
-    "generate_sequential_number"
+    "generate_sequential_number",
+    "responder_pedido_de_cotacao"
    ],
    "buckets": [],
    "canais_realtime": [],
@@ -7848,6 +7877,7 @@
     "usePasswordResetRequests",
     "usePedidoOcorrencias",
     "usePedidos",
+    "usePedidosDeCotacao",
     "usePedidosKPIs",
     "usePerformanceMonitor",
     "usePermissions",
@@ -8021,6 +8051,7 @@
     "pedido_itens",
     "pedido_ocorrencias",
     "pedidos",
+    "pedidos_de_cotacao",
     "penalty_escalation_config",
     "permissions",
     "prazo_aceite_por_fornecedor",
@@ -8119,6 +8150,7 @@
     "log_login_attempt",
     "record_failed_login",
     "resolve_alert",
+    "responder_pedido_de_cotacao",
     "set_savings_goal",
     "verificar_integridade_audit_logs"
    ],

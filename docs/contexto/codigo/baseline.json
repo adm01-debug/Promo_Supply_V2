@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "22088afb50e9facd5edf722f77ffb5629004ddde",
+  "commit": "332176e80d0f22a68cf2a76a914b3ede4956e0c3",
   "branch": "main",
-  "data_commit": "2026-12-30T20:52:18-03:00",
+  "data_commit": "2026-12-30T20:52:55-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "332176e",
+    "data": "2026-12-30",
+    "assunto": "feat(cotacao): cota item que nao esta no catalogo (resgate #1526) (#1577)"
+   },
    {
     "sha": "22088af",
     "data": "2026-12-30",
@@ -126,14 +131,9 @@
     "sha": "237d8d5",
     "data": "2026-12-28",
     "assunto": "test(solicitacoes): resgata o teste do filtro avancado que ficou fora da #1491 (E052) (#1541)"
-   },
-   {
-    "sha": "da3c084",
-    "data": "2026-12-28",
-    "assunto": "fix(triagem): a migration do saldo passa a aplicar sem superusuário (#1540)"
    }
   ],
-  "arquivos_mudados_7d": 549,
+  "arquivos_mudados_7d": 560,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 101
+    "mudancas": 104
    },
    {
     "pasta": "src/pages/admin",
@@ -176,16 +176,16 @@
     "mudancas": 54
    },
    {
-    "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 42
+    "pasta": "supabase/functions/eventos-inbox",
+    "mudancas": 44
    },
    {
-    "pasta": "supabase/functions/eventos-inbox",
-    "mudancas": 41
+    "pasta": "supabase/migrations/ledger.json",
+    "mudancas": 43
    },
    {
     "pasta": "src/pages/cotacao",
-    "mudancas": 39
+    "mudancas": 41
    },
    {
     "pasta": "src/components/security",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 22
+    "mudancas": 21
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -238,6 +238,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "supabase/functions/eventos-inbox/index.ts",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/components/compras/SolicitacaoCard.tsx",
     "mudancas": 9
    },
@@ -247,10 +251,6 @@
    },
    {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "supabase/functions/eventos-inbox/index.ts",
     "mudancas": 9
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2736,
-  "arquivos_codigo": 1628,
-  "linhas_codigo": 300593,
+  "arquivos_total": 2746,
+  "arquivos_codigo": 1633,
+  "linhas_codigo": 301288,
   "rotas": 65,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
   "modulos": 94,
-  "componentes": 382,
-  "hooks": 119,
+  "componentes": 383,
+  "hooks": 120,
   "edge_functions": 50,
-  "tabelas": 189,
-  "migrations": 593,
+  "tabelas": 190,
+  "migrations": 594,
   "cron_jobs": 98,
-  "testes": 793,
+  "testes": 797,
   "workflows": 21,
   "scripts": 62,
   "docs_md": 163
@@ -447,8 +447,8 @@
    "linhas": 69914
   },
   "src/features": {
-   "arquivos": 136,
-   "linhas": 17932
+   "arquivos": 137,
+   "linhas": 18039
   },
   "src/hooks": {
    "arquivos": 170,
@@ -471,8 +471,8 @@
    "linhas": 65
   },
   "src/pages": {
-   "arquivos": 374,
-   "linhas": 72953
+   "arquivos": 376,
+   "linhas": 73307
   },
   "src/routes": {
    "arquivos": 2,
@@ -503,8 +503,8 @@
    "linhas": 359
   },
   "supabase/functions": {
-   "arquivos": 259,
-   "linhas": 46280
+   "arquivos": 261,
+   "linhas": 46514
   },
   "tailwind.config.ts": {
    "arquivos": 1,
