@@ -93,16 +93,6 @@ BEGIN
 END $$;
 
 \echo '== conversao do que a regra antiga somou (migration aplicada 2x)'
-CREATE TEMP TABLE pg_temp.med(t text, v1 text, v2 text);
-DO $$ DECLARE r record; BEGIN
- FOR r IN SELECT type, amount, reference_type FROM public.budget_transactions ORDER BY amount DESC LOOP
-   INSERT INTO pg_temp.med VALUES (r.type, r.amount::text, r.reference_type); END LOOP;
- FOR r IN SELECT valor_comprometido a, valor_utilizado b, mes FROM public.department_budgets LOOP
-   INSERT INTO pg_temp.med VALUES ('L' || COALESCE(r.mes::text,'anual'), r.a::text, r.b::text); END LOOP;
- FOR r IN SELECT committed_amount a, used_amount b FROM public.cost_centers LOOP
-   INSERT INTO pg_temp.med VALUES ('CC', r.a::text, r.b::text); END LOOP;
-END $$;
-SELECT t.exige('MED ' || COALESCE((SELECT string_agg(t||'='||v1||'/'||v2,' | ') FROM pg_temp.med),'vazio'), false);
 SELECT t.exige('legado: sai a reserva da pendente e o consumo por pedido/avulso reentra pelo razao',
   (SELECT (valor_comprometido, valor_utilizado) = (450, 170) FROM public.department_budgets
     WHERE cost_center_id = '30000000-0000-0000-0000-000000000001'));
