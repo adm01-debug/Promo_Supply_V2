@@ -2944,12 +2944,28 @@
       "sha256": "463a0a3373f6db72e7d16817343b34789124cbe98aa9c67eb96382421e03d893"
     },
     {
+      "arquivo": "20270111100500_bloqueia_autoaprovacao.sql",
+      "aplicada_em": null,
+      "sha256": "cb3b4eecd4e441f8f3d83400c310b39caad2a8da9a918590f9d2b3d22088fa28"
+    },
+    {
+      "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",
+      "aplicada_em": null,
+      "sha256": "99914bd66f34a0d3a71aac7d73545d11461e76c8a4717b27c2c41418e460f908"
+    },
+    {
+      "arquivo": "20270111165000_destino_finance_ocorrencia_e_encerramento.sql",
+      "aplicada_em": null,
+      "sha256": "b3cae2d4a7a08fe35be470adacb6722a8527adc415ee54f892df205bea62088f"
+    },
+    {
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "aplicada_em": null,
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
     },
     {
       "arquivo": "20270111172000_uma_compra_por_item.sql",
+      "aplicada_em": null,
       "sha256": "3ee06712cf35ed8e74c2a089c13ba8aad1f8cbb9728aea56a2b8421edecf2266"
     },
     {
@@ -2961,6 +2977,16 @@
       "arquivo": "20270111190000_ocorrencia_resolvida.sql",
       "aplicada_em": null,
       "sha256": "d40608d9865013313008f94244f660e2ed935dee99007f7da5e69833ecf9adf4"
+    },
+    {
+      "arquivo": "20270112090000_cotacao_de_item_fora_do_catalogo.sql",
+      "aplicada_em": null,
+      "sha256": "91893f08b373a68c441f0dea8a14fa4187ddf3e8edd0e8b7cc563ccc36ea1364"
+    },
+    {
+      "arquivo": "20270112110000_sla_config_por_empresa.sql",
+      "aplicada_em": null,
+      "sha256": "23361672b39037ede1aab4cd90c0d851016ef5e1e96c3597a5b445307783dd2f"
     }
   ]
 }
