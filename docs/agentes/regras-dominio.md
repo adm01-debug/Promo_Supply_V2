@@ -39,6 +39,8 @@ consumido com o razão `budget_transactions`, grava só a diferença, e o razão
   Rejeitada, cancelada ou pedido cancelado libera; o que foi pago continua consumido.
 - O consumo depende de `pagamentos.status` pago/parcial, que só o Financeiro grava
   (`registrar_pagamento_efetuado`).
+- Compra encerrada com menos peças: a reserva passa a seguir `pedidos.valor_devido` (não `valor_total`) e a
+  sobra volta ao centro de custo na hora (`20270113090000`).
 - A trava (`orcamento_insuficiente`) vale ao criar, aprovar (tela, fluxo ou cotação vencedora), trocar de
   centro e aumentar o valor. Urgente, `service_role` e centro sem orçamento passam.
 - Reserva e consumo ficam no ano/mês de criação da solicitação. `valor_aprovado` não entra na conta.
