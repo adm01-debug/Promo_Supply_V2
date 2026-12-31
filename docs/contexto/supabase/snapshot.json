@@ -299,9 +299,9 @@
         "name": "admin-usuarios",
         "slug": "admin-usuarios",
         "status": "ACTIVE",
-        "updated_at": 1798723458104,
+        "updated_at": 1798758421548,
         "verify_jwt": true,
-        "version": 38
+        "version": 39
       },
       {
         "created_at": 1785935820451,
@@ -311,9 +311,9 @@
         "name": "ai-demand-prediction",
         "slug": "ai-demand-prediction",
         "status": "ACTIVE",
-        "updated_at": 1798723460979,
+        "updated_at": 1798758424105,
         "verify_jwt": true,
-        "version": 93
+        "version": 94
       },
       {
         "created_at": 1785935824160,
@@ -323,9 +323,9 @@
         "name": "ai-negotiation",
         "slug": "ai-negotiation",
         "status": "ACTIVE",
-        "updated_at": 1798723464299,
+        "updated_at": 1798758426667,
         "verify_jwt": true,
-        "version": 95
+        "version": 96
       },
       {
         "created_at": 1785935827299,
@@ -335,9 +335,9 @@
         "name": "ai-supplier-risk",
         "slug": "ai-supplier-risk",
         "status": "ACTIVE",
-        "updated_at": 1798723466897,
+        "updated_at": 1798758429153,
         "verify_jwt": true,
-        "version": 79
+        "version": 80
       },
       {
         "created_at": 1785935830982,
@@ -347,9 +347,9 @@
         "name": "ai-supplier-suggestion",
         "slug": "ai-supplier-suggestion",
         "status": "ACTIVE",
-        "updated_at": 1798723469879,
+        "updated_at": 1798758431717,
         "verify_jwt": true,
-        "version": 94
+        "version": 95
       },
       {
         "created_at": 1785935866015,
@@ -419,21 +419,21 @@
         "name": "cotacao-followup-request",
         "slug": "cotacao-followup-request",
         "status": "ACTIVE",
-        "updated_at": 1798723483044,
+        "updated_at": 1798758442532,
         "verify_jwt": true,
-        "version": 46
+        "version": 47
       },
       {
         "created_at": 1785935910356,
-        "entrypoint_path": "file:///app/supabase/functions/dependency-health/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/dependency-health/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "dependency-health",
         "slug": "dependency-health",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758444941,
         "verify_jwt": false,
-        "version": 181
+        "version": 182
       },
       {
         "created_at": 1795210713630,
@@ -443,9 +443,9 @@
         "name": "erp-credential-encrypt",
         "slug": "erp-credential-encrypt",
         "status": "ACTIVE",
-        "updated_at": 1798723489063,
+        "updated_at": 1798758448254,
         "verify_jwt": true,
-        "version": 59
+        "version": 60
       },
       {
         "created_at": 1785935841869,
@@ -455,9 +455,9 @@
         "name": "erp-sync",
         "slug": "erp-sync",
         "status": "ACTIVE",
-        "updated_at": 1798723491793,
+        "updated_at": 1798758451371,
         "verify_jwt": true,
-        "version": 90
+        "version": 91
       },
       {
         "created_at": 1795374141517,
@@ -467,33 +467,33 @@
         "name": "escalate-solicitacao",
         "slug": "escalate-solicitacao",
         "status": "ACTIVE",
-        "updated_at": 1798723494603,
+        "updated_at": 1798758454052,
         "verify_jwt": true,
-        "version": 62
+        "version": 63
       },
       {
         "created_at": 1797330000090,
-        "entrypoint_path": "file:///app/supabase/functions/eventos-despachante/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-despachante/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-despachante",
         "slug": "eventos-despachante",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758457210,
         "verify_jwt": false,
-        "version": 66
+        "version": 67
       },
       {
         "created_at": 1796985734540,
-        "entrypoint_path": "file:///app/supabase/functions/eventos-inbox/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/eventos-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "eventos-inbox",
         "slug": "eventos-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758460333,
         "verify_jwt": false,
-        "version": 101
+        "version": 102
       },
       {
         "created_at": 1785935927495,
@@ -503,9 +503,9 @@
         "name": "external-db-bridge",
         "slug": "external-db-bridge",
         "status": "ACTIVE",
-        "updated_at": 1798723504268,
+        "updated_at": 1798758462972,
         "verify_jwt": true,
-        "version": 78
+        "version": 79
       },
       {
         "created_at": 1785935838150,
@@ -515,9 +515,9 @@
         "name": "fiscal-orchestrator",
         "slug": "fiscal-orchestrator",
         "status": "ACTIVE",
-        "updated_at": 1798723507565,
+        "updated_at": 1798758465840,
         "verify_jwt": true,
-        "version": 92
+        "version": 93
       },
       {
         "created_at": 1785935858385,
@@ -527,9 +527,9 @@
         "name": "generate-contract-pdf",
         "slug": "generate-contract-pdf",
         "status": "ACTIVE",
-        "updated_at": 1798723510309,
+        "updated_at": 1798758468516,
         "verify_jwt": true,
-        "version": 76
+        "version": 77
       },
       {
         "created_at": 1785935862710,
@@ -539,9 +539,9 @@
         "name": "guided-buying-ai",
         "slug": "guided-buying-ai",
         "status": "ACTIVE",
-        "updated_at": 1798723513444,
+        "updated_at": 1798758471206,
         "verify_jwt": true,
-        "version": 94
+        "version": 95
       },
       {
         "created_at": 1794580652434,
@@ -575,21 +575,21 @@
         "name": "migrate-storage-paths",
         "slug": "migrate-storage-paths",
         "status": "ACTIVE",
-        "updated_at": 1798723520285,
+        "updated_at": 1798758477281,
         "verify_jwt": true,
-        "version": 71
+        "version": 72
       },
       {
         "created_at": 1798723406349,
-        "entrypoint_path": "file:///app/supabase/functions/portal-fornecedor-convite/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/portal-fornecedor-convite/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "portal-fornecedor-convite",
         "slug": "portal-fornecedor-convite",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758479947,
         "verify_jwt": false,
-        "version": 3
+        "version": 4
       },
       {
         "created_at": 1785935855305,
@@ -599,21 +599,21 @@
         "name": "process-invoice-idp",
         "slug": "process-invoice-idp",
         "status": "ACTIVE",
-        "updated_at": 1798723525941,
+        "updated_at": 1798758482488,
         "verify_jwt": true,
-        "version": 79
+        "version": 80
       },
       {
         "created_at": 1785935883056,
-        "entrypoint_path": "file:///app/supabase/functions/process-outbox/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/process-outbox/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "process-outbox",
         "slug": "process-outbox",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758485217,
         "verify_jwt": true,
-        "version": 88
+        "version": 89
       },
       {
         "created_at": 1795183975258,
@@ -623,9 +623,9 @@
         "name": "process-solicitacao-neural",
         "slug": "process-solicitacao-neural",
         "status": "ACTIVE",
-        "updated_at": 1798723531606,
+        "updated_at": 1798758487800,
         "verify_jwt": true,
-        "version": 82
+        "version": 83
       },
       {
         "created_at": 1795005314879,
@@ -635,21 +635,21 @@
         "name": "punchout-encrypt",
         "slug": "punchout-encrypt",
         "status": "ACTIVE",
-        "updated_at": 1798723535127,
+        "updated_at": 1798758494581,
         "verify_jwt": true,
-        "version": 71
+        "version": 72
       },
       {
         "created_at": 1785935851193,
-        "entrypoint_path": "file:///app/supabase/functions/punchout-receive/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/punchout-receive/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "punchout-receive",
         "slug": "punchout-receive",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758497401,
         "verify_jwt": false,
-        "version": 169
+        "version": 170
       },
       {
         "created_at": 1785935848102,
@@ -659,45 +659,45 @@
         "name": "punchout-setup",
         "slug": "punchout-setup",
         "status": "ACTIVE",
-        "updated_at": 1798723541325,
+        "updated_at": 1798758500036,
         "verify_jwt": true,
-        "version": 72
+        "version": 73
       },
       {
         "created_at": 1795462093958,
-        "entrypoint_path": "file:///app/supabase/functions/receive-os-sync/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/receive-os-sync/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "receive-os-sync",
         "slug": "receive-os-sync",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758503029,
         "verify_jwt": false,
-        "version": 157
+        "version": 158
       },
       {
         "created_at": 1785935914012,
-        "entrypoint_path": "file:///app/supabase/functions/run-audit/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "run-audit",
         "slug": "run-audit",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758505666,
         "verify_jwt": true,
-        "version": 96
+        "version": 97
       },
       {
         "created_at": 1785935900512,
-        "entrypoint_path": "file:///app/supabase/functions/scim-v2/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/scim-v2/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "scim-v2",
         "slug": "scim-v2",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758508348,
         "verify_jwt": false,
-        "version": 178
+        "version": 179
       },
       {
         "created_at": 1796961668003,
@@ -707,9 +707,9 @@
         "name": "security-event",
         "slug": "security-event",
         "status": "ACTIVE",
-        "updated_at": 1798723554026,
+        "updated_at": 1798758510797,
         "verify_jwt": true,
-        "version": 39
+        "version": 40
       },
       {
         "created_at": 1785935903898,
@@ -719,45 +719,45 @@
         "name": "send-push-notification",
         "slug": "send-push-notification",
         "status": "ACTIVE",
-        "updated_at": 1798723557004,
+        "updated_at": 1798758513472,
         "verify_jwt": true,
-        "version": 92
+        "version": 93
       },
       {
         "created_at": 1797010584152,
-        "entrypoint_path": "file:///app/supabase/functions/sincronizar-cadastros-singu/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-cadastros-singu/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "sincronizar-cadastros-singu",
         "slug": "sincronizar-cadastros-singu",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758516204,
         "verify_jwt": false,
-        "version": 115
+        "version": 116
       },
       {
         "created_at": 1797026436469,
-        "entrypoint_path": "file:///app/supabase/functions/sincronizar-produtos-gifts/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/sincronizar-produtos-gifts/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "sincronizar-produtos-gifts",
         "slug": "sincronizar-produtos-gifts",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758518753,
         "verify_jwt": false,
-        "version": 97
+        "version": 98
       },
       {
         "created_at": 1794580657952,
-        "entrypoint_path": "file:///app/supabase/functions/spot-api/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/spot-api/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "spot-api",
         "slug": "spot-api",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758521373,
         "verify_jwt": false,
-        "version": 177
+        "version": 178
       },
       {
         "created_at": 1785935930982,
@@ -767,81 +767,81 @@
         "name": "spot-proxy",
         "slug": "spot-proxy",
         "status": "ACTIVE",
-        "updated_at": 1798723568002,
+        "updated_at": 1798758523926,
         "verify_jwt": true,
-        "version": 77
+        "version": 78
       },
       {
         "created_at": 1785935919139,
-        "entrypoint_path": "file:///app/supabase/functions/system-simulation/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/system-simulation/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "system-simulation",
         "slug": "system-simulation",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758526941,
         "verify_jwt": true,
-        "version": 109
+        "version": 110
       },
       {
         "created_at": 1797902623804,
-        "entrypoint_path": "file:///app/supabase/functions/tarefas-api/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-api/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-api",
         "slug": "tarefas-api",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758530400,
         "verify_jwt": false,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1797902627793,
-        "entrypoint_path": "file:///app/supabase/functions/tarefas-inbox/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/tarefas-inbox/index.ts",
         "import_map": null,
         "import_map_path": null,
         "name": "tarefas-inbox",
         "slug": "tarefas-inbox",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758533712,
         "verify_jwt": false,
-        "version": 37
+        "version": 38
       },
       {
         "created_at": 1785935906684,
-        "entrypoint_path": "file:///app/supabase/functions/telemetry/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/telemetry/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "telemetry",
         "slug": "telemetry",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758536770,
         "verify_jwt": true,
-        "version": 110
+        "version": 111
       },
       {
         "created_at": 1785935896372,
-        "entrypoint_path": "file:///app/supabase/functions/webauthn-authenticate/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-authenticate/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-authenticate",
         "slug": "webauthn-authenticate",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758539321,
         "verify_jwt": false,
-        "version": 172
+        "version": 173
       },
       {
         "created_at": 1785935893295,
-        "entrypoint_path": "file:///app/supabase/functions/webauthn-register/index.ts",
+        "entrypoint_path": "file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/webauthn-register/index.ts",
         "import_map": false,
         "import_map_path": null,
         "name": "webauthn-register",
         "slug": "webauthn-register",
         "status": "ACTIVE",
-        "updated_at": 1798725533855,
+        "updated_at": 1798758541670,
         "verify_jwt": true,
-        "version": 78
+        "version": 79
       },
       {
         "created_at": 1785935886703,
@@ -875,9 +875,9 @@
         "name": "workflow-engine",
         "slug": "workflow-engine",
         "status": "ACTIVE",
-        "updated_at": 1798723594677,
+        "updated_at": 1798758547744,
         "verify_jwt": true,
-        "version": 94
+        "version": 95
       },
       {
         "created_at": 1794580660511,
@@ -887,9 +887,9 @@
         "name": "xbz-proxy",
         "slug": "xbz-proxy",
         "status": "ACTIVE",
-        "updated_at": 1798723597384,
+        "updated_at": 1798758550551,
         "verify_jwt": true,
-        "version": 88
+        "version": 89
       },
       {
         "created_at": 1794580663042,
@@ -899,9 +899,9 @@
         "name": "xbz-sync-pedidos",
         "slug": "xbz-sync-pedidos",
         "status": "ACTIVE",
-        "updated_at": 1798383748625,
+        "updated_at": 1798758552857,
         "verify_jwt": true,
-        "version": 84
+        "version": 85
       }
     ],
     "enabled": true,
@@ -1035,20 +1035,7 @@
     },
     "url": "https://lmypcdfsrgfftzhxawao.supabase.co"
   },
-  "carried": [
-    "api.project",
-    "api.edge_functions",
-    "api.secrets",
-    "api.auth_config",
-    "api.postgrest_config",
-    "api.postgres_config",
-    "api.pooler_config",
-    "api.storage_config",
-    "api.network_restrictions",
-    "api.ssl_enforcement",
-    "api.branches",
-    "api.backups"
-  ],
+  "carried": [],
   "db": {
     "columns": [
       {
@@ -91964,60 +91951,8 @@
   },
   "errors": [
     {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao",
-      "section": "api.project"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/functions",
-      "section": "api.edge_functions"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/secrets",
-      "section": "api.secrets"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/auth",
-      "section": "api.auth_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/postgrest",
-      "section": "api.postgrest_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/database/postgres",
-      "section": "api.postgres_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/database/pooler",
-      "section": "api.pooler_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/config/storage",
-      "section": "api.storage_config"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/network-restrictions",
-      "section": "api.network_restrictions"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/ssl-enforcement",
-      "section": "api.ssl_enforcement"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
+      "error": "HTTP 400 em /projects/lmypcdfsrgfftzhxawao/custom-hostname",
       "section": "api.custom_hostname"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/branches",
-      "section": "api.branches"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/database/backups",
-      "section": "api.backups"
-    },
-    {
-      "error": "HTTP 401 em /projects/lmypcdfsrgfftzhxawao/health?services=auth,db,pooler,realtime,rest,storage",
-      "section": "api.health"
     }
   ],
   "format_version": 2

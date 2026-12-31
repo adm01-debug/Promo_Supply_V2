@@ -1,7 +1,5 @@
 # Auth
 
-> ⚠️ Seção `api.auth_config` não pôde ser atualizada nesta coleta (ver errors.md); mostrando a versão anterior.
-
 Contagens de usuários em `stats.md` (apenas agregados — sem dados pessoais).
 
 
