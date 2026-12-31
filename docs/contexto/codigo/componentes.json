@@ -743,7 +743,7 @@
     "UrgencyDetailsSheet"
    ],
    "export_default": null,
-   "linhas": 411,
+   "linhas": 416,
    "dominio": "components/compras",
    "hooks_locais": [
     "useAuth"

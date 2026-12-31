@@ -1208,11 +1208,12 @@
   {
    "arquivo": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 147,
    "testa": [
-    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx"
+    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    "src/features/aprovacoes/decidirSolicitacao.ts"
    ],
-   "casos": 2
+   "casos": 3
   },
   {
    "arquivo": "src/components/compras/dashboard/__tests__/urgenciaNomeSolicitante.test.tsx",
@@ -1764,11 +1765,11 @@
   {
    "arquivo": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
    "tipo": "unit",
-   "linhas": 138,
+   "linhas": 148,
    "testa": [
     "src/features/aprovacoes/decidirSolicitacao.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
@@ -2457,11 +2458,12 @@
   {
    "arquivo": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
    "tipo": "unit",
-   "linhas": 283,
+   "linhas": 305,
    "testa": [
-    "src/hooks/useApprovalWorkflow.ts"
+    "src/hooks/useApprovalWorkflow.ts",
+    "src/integrations/supabase/client.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "src/hooks/__tests__/useApprovalWorkflow.solicitante.test.tsx",
@@ -4236,7 +4238,7 @@
   {
    "arquivo": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
    "tipo": "unit",
-   "linhas": 72,
+   "linhas": 79,
    "testa": [
     "src/pages/catalogo-xbz/CatalogoXbz.tsx"
    ],
@@ -6126,9 +6128,9 @@
   {
    "arquivo": "supabase/functions/check-approval-escalations/index.test.ts",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 102,
    "testa": [],
-   "casos": 7
+   "casos": 13
   },
   {
    "arquivo": "supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts",
@@ -7006,7 +7008,7 @@
   "src/components/ui/tooltip.tsx": 4,
   "src/features/aprovacoes/alcadaSolicitacao.ts": 1,
   "src/features/aprovacoes/components/ApprovalStats.tsx": 1,
-  "src/features/aprovacoes/decidirSolicitacao.ts": 1,
+  "src/features/aprovacoes/decidirSolicitacao.ts": 2,
   "src/features/aprovacoes/pedidoProprio.ts": 1,
   "src/features/auth/components/ProtectedRoute.tsx": 1,
   "src/features/auth/hooks/useAuth.tsx": 2,
@@ -7095,7 +7097,7 @@
   "src/hooks/useXbzAuditoria.ts": 1,
   "src/hooks/useXbzIntegration.ts": 2,
   "src/i18n/config.ts": 2,
-  "src/integrations/supabase/client.ts": 8,
+  "src/integrations/supabase/client.ts": 9,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/categoriasCadastro.ts": 1,
   "src/lib/clearFiltersShortcut.ts": 1,

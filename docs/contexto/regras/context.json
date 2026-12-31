@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "332176e80d0f22a68cf2a76a914b3ede4956e0c3",
+  "sha": "6b9b61b57174d7784cd144f17d5e6b7eebff7ec7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-31 00:00 UTC",
+  "generated_at": "2026-12-31 00:52 UTC",
   "files_total": 2748,
   "code_files": 2469,
-  "code_lines": 414371,
+  "code_lines": 414487,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "02fbfb8e1c278d3b",
+ "facts_hash": "81a0c70389645eff",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -56327,7 +56327,7 @@
   {
    "module": "src/components",
    "files": 409,
-   "lines": 69914,
+   "lines": 69937,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -56551,7 +56551,7 @@
   {
    "module": "src/features/aprovacoes",
    "files": 11,
-   "lines": 1499,
+   "lines": 1516,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -56559,7 +56559,7 @@
    ],
    "exports": [
     "alcadaSolicitacao.ts: PapelAprovadorCompra, ALCADA_SOLICITACAO_DD135, ItemDoPedido, EntradaAlcadaSolicitacao, MotivoDaAlcada, EscalonamentoPorPrazo",
-    "decidirSolicitacao.ts: DecisaoSolicitacao, ContextoDaDecisao, ResultadoDaDecisao, decidirSolicitacao",
+    "decidirSolicitacao.ts: DecisaoSolicitacao, MENSAGEM_AUTOAPROVACAO, ContextoDaDecisao, ResultadoDaDecisao, decidirSolicitacao",
     "pedidoProprio.ts: AVISO_PEDIDO_PROPRIO, ehPedidoProprio",
     "ApprovalCharts.tsx: ApprovalTrendChart, StatusDistributionChart, BottleneckAnalysis",
     "ApprovalStats.tsx: ApprovalKPIs",
@@ -57057,7 +57057,7 @@
   {
    "module": "src/hooks",
    "files": 170,
-   "lines": 27417,
+   "lines": 27460,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -57520,7 +57520,7 @@
   {
    "module": "src/pages",
    "files": 376,
-   "lines": 73307,
+   "lines": 73314,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -57973,7 +57973,7 @@
   {
    "module": "supabase/functions",
    "files": 261,
-   "lines": 46514,
+   "lines": 46540,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -66069,6 +66069,10 @@
    {
     "file": "src/hooks/useApprovalWorkflow.ts",
     "msg": "Segregação de funções: a solicitação não pode ser aprovada por quem a criou."
+   },
+   {
+    "file": "src/hooks/useApprovalWorkflow.ts",
+    "msg": "Segregação de funções: a solicitação não pode ser rejeitada por quem a criou."
    },
    {
     "file": "src/hooks/useBudgetManagement.ts",
@@ -83941,6 +83945,12 @@
    {
     "file": "src/features/aprovacoes/decidirSolicitacao.ts",
     "field": "situacao",
+    "value": "erro",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/features/aprovacoes/decidirSolicitacao.ts",
+    "field": "situacao",
     "value": "sem_permissao",
     "kind": "escreve"
    },
@@ -95500,6 +95510,10 @@
    },
    {
     "file": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
+    "name": "quem criou a solicitacao ve o motivo da recusa e nada entra na trilha"
+   },
+   {
+    "file": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
     "name": "com fluxo de aprovacao pendente, nao aprova por fora do workflow"
    },
    {
@@ -98505,6 +98519,10 @@
    {
     "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
     "name": "42501 do guard do banco e tratado como sem permissao"
+   },
+   {
+    "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+    "name": "autoaprovacao recusada pelo banco diz o motivo e nao grava trilha"
    },
    {
     "file": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
@@ -101689,6 +101707,10 @@
    {
     "file": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
     "name": "quem criou a solicitacao nao aprova a propria solicitacao"
+   },
+   {
+    "file": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
+    "name": "quem criou a solicitacao nao rejeita: nada e gravado nem vai para a DLQ"
    },
    {
     "file": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
@@ -119897,6 +119919,10 @@
    {
     "file": "supabase/functions/check-approval-escalations/index.test.ts",
     "name": "toda acao do historico pertence ao CHECK de approval_history"
+   },
+   {
+    "file": "supabase/functions/check-approval-escalations/index.test.ts",
+    "name": "a escalada avisa e registra quem ficou na etapa, nao o destinatario da regra"
    },
    {
     "file": "supabase/functions/dependency-health/audit.test.ts",
@@ -164971,7 +164997,7 @@
   },
   "src/components/compras/dashboard/UrgencyDetailsSheet.tsx": {
    "path": "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
-   "lines": 411,
+   "lines": 416,
    "exports": [
     "const UrgencyDetailsSheet"
    ],
@@ -165048,12 +165074,13 @@
   },
   "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx": {
    "path": "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
-   "lines": 129,
+   "lines": 147,
    "is_test": true,
    "doc": "QA J3-24: os botoes Aprovar/Rejeitar do painel de urgencia gravavam `solicitacoes.status` direto. Passavam por cima do fluxo de aprovacao aberto (alcada e `approval_steps` ignorados) e nao deixavam registro de quem decidiu nem de qual valor foi autorizado — nenhuma trilha para auditoria depois.",
    "tests": [
     "painel de urgencia: Aprovar/Rejeitar",
     "sem fluxo aberto, grava quem decidiu e o valor na trilha de aprovacao",
+    "quem criou a solicitacao ve o motivo da recusa e nada entra na trilha",
     "com fluxo de aprovacao pendente, nao aprova por fora do workflow"
    ]
   },
@@ -169347,9 +169374,10 @@
   },
   "src/features/aprovacoes/decidirSolicitacao.ts": {
    "path": "src/features/aprovacoes/decidirSolicitacao.ts",
-   "lines": 124,
+   "lines": 131,
    "exports": [
     "type DecisaoSolicitacao",
+    "const MENSAGEM_AUTOAPROVACAO",
     "interface ContextoDaDecisao",
     "type ResultadoDaDecisao",
     "function decidirSolicitacao"
@@ -169413,6 +169441,11 @@
     {
      "field": "situacao",
      "value": "fluxo_aberto",
+     "kind": "escreve"
+    },
+    {
+     "field": "situacao",
+     "value": "erro",
      "kind": "escreve"
     },
     {
@@ -169529,7 +169562,7 @@
   },
   "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts": {
    "path": "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
-   "lines": 138,
+   "lines": 148,
    "is_test": true,
    "rule_comments": [
     "`solicitacoes`. A regra passou a morar num lugar so, e estes testes a cobram.",
@@ -169543,6 +169576,7 @@
     "sem empresa na sessao, a decisao vale mas avisa que a trilha nao gravou",
     "RLS filtrando a linha em silencio e tratado como sem permissao",
     "42501 do guard do banco e tratado como sem permissao",
+    "autoaprovacao recusada pelo banco diz o motivo e nao grava trilha",
     "considera fluxo escalado como aberto, nao so pendente"
    ]
   },
@@ -173203,7 +173237,7 @@
   },
   "src/hooks/useApprovalWorkflow.ts": {
    "path": "src/hooks/useApprovalWorkflow.ts",
-   "lines": 691,
+   "lines": 712,
    "exports": [
     "const useApprovalWorkflow"
    ],
@@ -173293,6 +173327,14 @@
      "op": "select"
     },
     {
+     "table": "solicitacoes",
+     "op": "select"
+    },
+    {
+     "table": "audit_logs",
+     "op": "insert"
+    },
+    {
      "table": "approval_steps",
      "op": "select,update"
     },
@@ -173354,7 +173396,8 @@
     "Etapa rejeitada, mas a solicitação não foi marcada como rejeitada: você não tem permissão para alterar esta solicitação.",
     "Regra de alcada encontrada, mas sem aprovador designado. A solicitacao ficou pendente em Aprovacoes ate a regra ser corrigida.",
     "Rejeição não gravada: você não tem permissão para rejeitar esta etapa.",
-    "Segregação de funções: a solicitação não pode ser aprovada por quem a criou."
+    "Segregação de funções: a solicitação não pode ser aprovada por quem a criou.",
+    "Segregação de funções: a solicitação não pode ser rejeitada por quem a criou."
    ],
    "status_values": [
     {
@@ -177769,7 +177812,7 @@
   },
   "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx": {
    "path": "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
-   "lines": 283,
+   "lines": 305,
    "is_test": true,
    "doc": "TST-06 (etapa 281): o caminho de ESCRITA de useApprovalWorkflow nunca era exercitado. O RLS do Postgres filtra a linha em silencio -- o PostgREST devolve 0 linhas e nenhum erro --, entao approveStep/rejectStep anunciavam \"Aprovacao registrada\" e a solicitacao continuava parada na etapa.",
    "tests": [
@@ -177780,6 +177823,7 @@
     "aprovar etapa fora de ordem e recusado e nao fecha o workflow",
     "etapa ja decidida nao e aprovada duas vezes",
     "quem criou a solicitacao nao aprova a propria solicitacao",
+    "quem criou a solicitacao nao rejeita: nada e gravado nem vai para a DLQ",
     "a ultima etapa nao fecha o workflow enquanto houver etapa anterior pendente",
     "rejectStep com 0 linhas afetadas retorna false e nao comemora",
     "rejectStep com erro explicito do banco manda para a DLQ e nao escreve o resto do fluxo",
@@ -186662,7 +186706,7 @@
   },
   "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx": {
    "path": "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
-   "lines": 72,
+   "lines": 79,
    "is_test": true,
    "tests": [
     "CatalogoXbz: inclusão no carrinho com a XBZ lenta",
@@ -199404,22 +199448,24 @@
   },
   "supabase/functions/check-approval-escalations/index.test.ts": {
    "path": "supabase/functions/check-approval-escalations/index.test.ts",
-   "lines": 91,
+   "lines": 102,
    "is_test": true,
    "rule_comments": [
-    "QA J3-17: o workflow NAO pode ir para 'escalated'. `approveStep` recusa decidir"
+    "QA J3-17: o workflow NAO pode ir para 'escalated'. `approveStep` recusa decidir",
+    "solicitacao: avisar `rule.escalacao_para` avisaria quem nao pode decidir."
    ],
    "tests": [
     "nenhum status em portugues e usado como filtro ou como valor gravado",
     "o filtro de passos vencidos usa pending",
     "o guarda do workflow usa pending",
     "todo status gravado pertence aos CHECK de approval_steps/approval_workflows",
-    "toda acao do historico pertence ao CHECK de approval_history"
+    "toda acao do historico pertence ao CHECK de approval_history",
+    "a escalada avisa e registra quem ficou na etapa, nao o destinatario da regra"
    ]
   },
   "supabase/functions/check-approval-escalations/index.ts": {
    "path": "supabase/functions/check-approval-escalations/index.ts",
-   "lines": 339,
+   "lines": 354,
    "tables": [
     {
      "table": "approval_steps",
@@ -199440,6 +199486,10 @@
     {
      "table": "approval_steps",
      "op": "ref"
+    },
+    {
+     "table": "approval_workflows",
+     "op": "update"
     },
     {
      "table": "approval_steps",
@@ -209806,10 +209856,27 @@
   }
  },
  "git": {
-  "sha": "332176e80d0f22a68cf2a76a914b3ede4956e0c3",
+  "sha": "6b9b61b57174d7784cd144f17d5e6b7eebff7ec7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "6b9b61b",
+    "date": "2026-12-30",
+    "author": "adm01-debug",
+    "subject": "fix(aprovacoes): criador nao rejeita a propria solicitacao, escalacao grava e avisa o substituto (resgate #1498) (#1587)",
+    "files": [
+     "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+     "src/components/compras/dashboard/__tests__/urgenciaAprovacaoTrilha.test.tsx",
+     "src/features/aprovacoes/__tests__/decidirSolicitacao.test.ts",
+     "src/features/aprovacoes/decidirSolicitacao.ts",
+     "src/hooks/__tests__/useApprovalWorkflow.escrita.test.tsx",
+     "src/hooks/useApprovalWorkflow.ts",
+     "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
+     "supabase/functions/check-approval-escalations/index.test.ts",
+     "supabase/functions/check-approval-escalations/index.ts"
+    ]
+   },
    {
     "sha": "332176e",
     "date": "2026-12-30",
@@ -210222,28 +210289,16 @@
      "supabase/functions/scim-v2/escopo_test.ts",
      "supabase/functions/scim-v2/index.ts"
     ]
-   },
-   {
-    "sha": "d2ead27",
-    "date": "2026-12-27",
-    "author": "adm01-debug",
-    "subject": "fix(triagem): encerrar a ocorrência só libera o saldo com a mercadoria aprovada (#1524)",
-    "files": [
-     "src/hooks/__tests__/usePedidoOcorrencias.test.tsx",
-     "src/hooks/usePedidoOcorrencias.ts",
-     "supabase/migrations/20270111170000_saldo_so_com_mercadoria_aprovada.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20270111170000_revert_saldo_so_com_mercadoria_aprovada.sql",
-     "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
-     "supabase/tests/sql/triagem_ok.sh",
-     "supabase/tests/sql/triagem_ok.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    9
+    8
+   ],
+   [
+    "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
+    3
    ],
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
@@ -210252,6 +210307,14 @@
    [
     "supabase/tests/sql/e076_tarefas_compras.test.sql",
     3
+   ],
+   [
+    "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
+    2
+   ],
+   [
+    "src/hooks/useApprovalWorkflow.ts",
+    2
    ],
    [
     "supabase/functions/eventos-inbox/index.ts",
@@ -210307,18 +210370,6 @@
    ],
    [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    2
-   ],
-   [
-    "src/pages/catalogo-xbz/XbzCarrinhoTab.tsx",
-    2
-   ],
-   [
-    "src/pages/catalogo-xbz/XbzCatalogoTab.tsx",
-    2
-   ],
-   [
-    "src/pages/catalogo-xbz/__tests__/CatalogoXbz.incluirLento.test.tsx",
     2
    ]
   ]

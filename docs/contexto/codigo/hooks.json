@@ -966,7 +966,7 @@
    "hooks_exportados": [
     "useApprovalWorkflow"
    ],
-   "linhas": 691,
+   "linhas": 712,
    "dominio": "hooks",
    "tabelas": [
     "approval_history",
