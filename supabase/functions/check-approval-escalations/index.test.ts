@@ -89,3 +89,13 @@ Deno.test('toda acao do historico pertence ao CHECK de approval_history', () => 
   }
   assert(acoes.includes('escalated'), 'a escalada automatica precisa gravar acao escalated');
 });
+// O gatilho b_guard_autoaprovacao_etapa troca o aprovador quando o destinatario criou a
+// solicitacao: avisar `rule.escalacao_para` avisaria quem nao pode decidir.
+Deno.test('a escalada avisa e registra quem ficou na etapa, nao o destinatario da regra', () => {
+  const src = codigo();
+  assert(/\.select\('aprovador_id'\)\s*\.single\(\)/.test(src), 'o insert da etapa devolve o aprovador gravado');
+  assert(/destinatario:\s*string\s*=\s*novaEtapa\?\.aprovador_id/.test(src));
+  assert(/user_id:\s*destinatario,\s*type:\s*'escalation'/.test(src), 'o aviso vai para quem ficou na etapa');
+  assert(/\.update\(\{\s*escalado_para:\s*destinatario\s*\}\)/.test(src), 'escalado_para segue o substituto');
+  assert(/escalado_para:\s*destinatario,\s*aprovador_original/.test(src), 'o historico segue o substituto');
+});
