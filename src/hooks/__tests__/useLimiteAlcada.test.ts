@@ -38,10 +38,11 @@ describe("calcularLimiteAlcada", () => {
     expect(r.limiteDoCentroDeCusto).toBeNull();
   });
 
-  it("valor acima de tudo nao muda o limite (o teto e' o menor dos tres)", () => {
-    const r = calcularLimiteAlcada({ pisoDaMatriz: 40_000, limiteDoCentroDeCusto: 25_000 });
-    expect(r.limite).toBe(LIMITE_LEGADO);
-    expect(r.origem).toBe("legado");
+  it("com a Matriz acima de mil, o legado nao entra na conta, como no gatilho", () => {
+    const r = calcularLimiteAlcada({ pisoDaMatriz: 2500.01, limiteDoCentroDeCusto: null });
+    expect(r.limite).toBe(2500.01);
+    expect(r.origem).toBe("matriz");
+    expect(calcularLimiteAlcada({ pisoDaMatriz: 40_000, limiteDoCentroDeCusto: 25_000 }).limite).toBe(25_000);
   });
 
   it("mantem as fontes originais no resultado para a tela explicar de onde veio", () => {
