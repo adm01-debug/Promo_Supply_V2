@@ -2979,6 +2979,11 @@
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
     },
     {
+      "arquivo": "20270111171000_meta_de_economia_por_papel.sql",
+      "aplicada_em": null,
+      "sha256": "c2a51ca29eccddcb0dd3ff1c1eb3d6f9bf257dc907f335cc2b53d928d4025953"
+    },
+    {
       "arquivo": "20270111172000_uma_compra_por_item.sql",
       "aplicada_em": null,
       "sha256": "3ee06712cf35ed8e74c2a089c13ba8aad1f8cbb9728aea56a2b8421edecf2266"
