@@ -171,6 +171,21 @@ BEGIN
         v_res := v_aberto;
       END IF;
     END IF;
+  ELSIF p_tipo = 'pedido' THEN
+    -- Pedido: a reserva da solicitacao dele ja cobre o valor; o pedido so diz
+    -- quanto virou consumo de verdade (as parcelas pagas). O centro e o da
+    -- solicitacao, que e onde o razao tambem grava.
+    SELECT so.cost_center_id, pe.created_at::date, pe.numero,
+           COALESCE((SELECT SUM(COALESCE(NULLIF(a.valor_pago, 0), a.valor))
+                       FROM public.pagamentos a
+                      WHERE a.pedido_id = pe.id AND a.status = 'pago'), 0)
+      INTO v_cc, v_comp, v_doc, v_con
+      FROM public.pedidos pe
+      JOIN public.solicitacoes so ON so.id = pe.solicitacao_id
+     WHERE pe.id = p_id
+       AND so.cost_center_id IS NOT NULL
+       AND pe.status <> 'cancelado';
+    v_con := COALESCE(v_con, 0);
   ELSE
     -- Pagamento sem solicitacao com centro de custo: consome no centro dele.
     SELECT a.cost_center_id, a.created_at::date, a.numero,
@@ -615,8 +630,26 @@ BEGIN
 
   PERFORM public.orcamento_sincronizar('solicitacao', id)
      FROM public.solicitacoes WHERE cost_center_id IS NOT NULL;
+  PERFORM public.orcamento_sincronizar('pedido', p.id)
+     FROM public.pedidos p JOIN public.solicitacoes s ON s.id = p.solicitacao_id
+    WHERE s.cost_center_id IS NOT NULL;
   PERFORM public.orcamento_sincronizar('pagamento', id)
      FROM public.pagamentos WHERE cost_center_id IS NOT NULL;
+
+  -- O gatilho do razao atualiza as colunas do centro e da linha do mes, mas nao a
+  -- linha ANUAL (mes IS NULL): quem somou pela regra antiga ficaria zerado nela.
+  -- Depois da conversao o razao e a fonte de verdade, entao a linha anual passa a
+  -- refletir a soma de todas as competencias do ano, que e o que ela representa.
+  UPDATE public.department_budgets b
+     SET valor_comprometido = r.reservado, valor_utilizado = r.consumido
+    FROM (SELECT cost_center_id, EXTRACT(YEAR FROM competencia)::int AS ano,
+                 COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
+                                       WHEN 'actual' THEN -amount ELSE 0 END), 0) AS reservado,
+                 COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS consumido
+            FROM public.budget_transactions GROUP BY 1, 2) r
+   WHERE b.mes IS NULL
+     AND b.cost_center_id = r.cost_center_id
+     AND b.ano = r.ano;
 END
 $conv$;
 
