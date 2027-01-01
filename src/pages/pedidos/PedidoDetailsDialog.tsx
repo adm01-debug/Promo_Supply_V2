@@ -36,7 +36,6 @@ import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDial
 import { LiberarColetaBotao } from "@/components/pedidos/LiberarColetaDialog";
 import { ComprovantesPagamentoPedido } from "@/components/pedidos/ComprovantesPagamentoPedido";
 import { SituacaoDaCompra } from "@/components/pedidos/SituacaoDaCompra";
-import { TriagemRecebimentoCard } from "@/components/pedidos/TriagemRecebimentoCard";
 import { AvisosRecusadosPeloFinanceiro } from "@/components/pedidos/AvisosRecusadosPeloFinanceiro";
 import { OcorrenciasFornecedorPedido } from "@/components/pedidos/OcorrenciasFornecedorPedido";
 import { useAuth } from "@/features/auth";
