@@ -93,6 +93,7 @@ function novaConexao(id: number): Conexao {
       if (estadoDaConexao.encerrada) return Promise.reject(new Error("conexao encerrada"));
       const txt = s.trim();
       const k = n++;
+      if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `id=${id} k=${k} out=${estadoDaConexao.encerrada} sql=${txt.replace(/\n/g, " ").slice(0, 60)}\n`, { append: true });
       Deno.writeTextFileSync(`${CONEXOES}/ped-${id}-${k}.sql`, txt.endsWith(";") ? txt : txt + ";");
       Deno.writeTextFileSync(`${CONEXOES}/ok-${id}-${k}`, "");
       // O JSON do harness e' `[{"...":...}]` (json_agg da linha). So embrulhamos quando
@@ -103,7 +104,7 @@ function novaConexao(id: number): Conexao {
         return { data: ehEnvelope ? lido : { data: lido } } as { data: unknown };
       });
     },
-    fim: () => { estadoDaConexao.encerrada = true; },
+    fim: () => { estadoDaConexao.encerrada = true; if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `fim id=${id}\n`, { append: true }); },
     atual: () => id,
   };
   return c;
@@ -241,6 +242,7 @@ function conexao(real: Canal) {
         const temLeitura = estado.todas.length > 0;
         estado.todas = [];
         estado.atual = null;
+        if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `then mu=${estado.todas.length} canal=${(canal as Conexao).atual?.() ?? "-"}\n`, { append: true });
         return canal.queue(sqls.map((s) => s + ";").join("\n"), temLeitura).then((r) => {
           let d: unknown = r.data;
           let erro: { message: string } | null = null;
@@ -310,28 +312,31 @@ function conexao(real: Canal) {
 
 /** Banco no zero, como o script deixou: so' o esquema. */
 function bancoLimpo(segundos = 0): { banco: SupabaseClient; t: number } {
-  return { banco: novoBanco(), t: Date.parse("1970-01-01T00:00:00Z") + segundos * 1000 };
-}
-
-/** Cada caso de teste comeca com o banco no zero: abre uma sessao nova e fecha a anterior. */
-function bancoNovo() {
-  fecharConexoes();
-  return novoBanco();
+  return { banco: bancoNovo(), t: Date.parse("1970-01-01T00:00:00Z") + segundos * 1000 };
 }
 
 function novoBanco() {
-  // Cada `novoBanco()` e' uma "sessao" do ensaio: avisa o harness que fecha a
-  // anterior (`fim-<id>`) para ele zerar o banco antes da primeira leitura da nova.
-  // As duas conexoes de uma corrida sao abertas juntas; o harness so' zera quando a
-  // sessao anterior terminou.
-  try { Deno.mkdirSync(CONEXOES, { recursive: true }); } catch { /* ja existe */ }
-  if (proximaConexao > 0) Deno.writeTextFileSync(`${CONEXOES}/fim-${proximaConexao}`, "");
+  // Sessao nova = banco no zero: o proprio deno zera pelo `E630_RESET_CMD`
+  // (o harness so' atende os pedidos). `bancoNovo()` e' chamado de dentro do
+  // proprio teste, entao o reset acontece em serie com a leitura.
   return conexao(novaConexao(++proximaConexao));
 }
 
-/** Encerra a sessao corrente (o harness zera o banco para a proxima). */
-export function fecharConexoes(): void {
-  if (proximaConexao > 0) Deno.writeTextFileSync(`${CONEXOES}/fim-${proximaConexao}`, "");
+/** Zera o banco e abre uma sessao nova (o zero e' conferido pelo harness). */
+function bancoNovo() {
+  zeraBanco();
+  return novoBanco();
+}
+
+function zeraBanco(): void {
+  if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `reset\n`, { append: true });
+  const r = new Deno.Command("bash", {
+    args: ["-c", RESET_CMD],
+    env: { T_SQL: "" },
+    stdout: "piped",
+    stderr: "piped",
+  }).outputSync();
+  if (!r.success) throw new Error(`reset: ${new TextDecoder().decode(r.stderr).trim().slice(0, 300)}`);
 }
 
 type Resposta = { status: number; data: unknown[] };
