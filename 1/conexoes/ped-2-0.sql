@@ -1,1 +1,0 @@
-select coalesce(json_agg(t), '[]'::json) from (select success, response_status, created_at from public."xbz_carrinho_log" where "tenant_id" = '11111111-1111-4111-8111-111111111111' and "action" = 'gerarPedidos' and "created_at" >= '1970-01-01T02:41:40.000Z') t;

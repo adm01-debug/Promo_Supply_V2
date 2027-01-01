@@ -13,7 +13,6 @@ vi.mock('@/features/pedidos', () => ({
     loading: false,
     refetch: vi.fn(),
     bulkUpdateStatus: vi.fn(async () => true),
-    bulkDelete: vi.fn(async () => true),
   }),
   usePedidosKPIs: () => ({
     kpis: { total: 1, pendentes: 1, emTransito: 0, entregues: 0, valorTotal: 100 },
@@ -114,7 +113,9 @@ afterEach(() => {
 });
 
 describe('acao de excluir na lista de pedidos', () => {
-  it('some quando o pedido selecionado ja entrou no ciclo de recebimento', async () => {
+  // Etapa E181: a lista nao apaga mais nada. O lugar da exclusao definitiva e o
+  // arquivamento, disponivel para qualquer status e sem tirar o pedido do banco.
+  it('nao oferece excluir definitivo em pedido ja recebido', async () => {
     h.pedidos = [pedido('P-ENTREGUE', 'entregue')];
     renderPagina();
     marcarLinhas([1]);
@@ -125,17 +126,27 @@ describe('acao de excluir na lista de pedidos', () => {
     expect(screen.queryByText('Excluir')).toBeNull();
   });
 
-  it('continua disponivel para pedido pendente', async () => {
+  it('nao oferece excluir definitivo nem para pedido pendente', async () => {
     h.pedidos = [pedido('P-PENDENTE', 'pendente')];
     renderPagina();
     marcarLinhas([1]);
 
     await abrirAcoesEmMassa();
 
-    expect(screen.getByText('Excluir')).toBeTruthy();
+    expect(screen.queryByText('Excluir')).toBeNull();
   });
 
-  it('some na selecao mista de pendente com entregue', async () => {
+  it('oferece arquivar no lugar de excluir', async () => {
+    h.pedidos = [pedido('P-PENDENTE', 'pendente')];
+    renderPagina();
+    marcarLinhas([1]);
+
+    await abrirAcoesEmMassa();
+
+    expect(screen.getByText('Arquivar')).toBeTruthy();
+  });
+
+  it('nao oferece excluir definitivo na selecao mista', async () => {
     h.pedidos = [pedido('P-PENDENTE', 'pendente'), pedido('P-ENTREGUE', 'entregue')];
     renderPagina();
     marcarLinhas([1, 2]);

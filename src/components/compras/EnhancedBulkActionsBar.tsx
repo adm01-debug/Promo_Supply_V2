@@ -3,8 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useSuppressFloatingFabs } from '@/lib/floating-fab-layer';
 import {
   X,
-  Trash2,
-  FileDown,
+  Archive,
   RefreshCw,
   CheckSquare,
   Square,
@@ -21,7 +20,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { cn, formatCurrency } from '@/lib/utils';
@@ -38,7 +36,6 @@ interface EnhancedBulkActionsBarProps {
   onSelectAll: () => void;
   onDeselectAll: () => void;
   onExecute: (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => Promise<boolean | string[]>;
-  onExport?: (format: 'pdf' | 'excel', itemIds: string[]) => void;
   isAllSelected: boolean;
   statusOptions: { value: string; label: string; color?: string }[];
   availableActions?: BulkAction[];
@@ -48,12 +45,12 @@ export const defaultBulkActions: Record<string, BulkAction[]> = {
   solicitacoes: [
     { id: 'change-status', label: 'Alterar Status', icon: RefreshCw },
     { id: 'duplicate', label: 'Duplicar', icon: Copy },
-    { id: 'delete', label: 'Excluir', icon: Trash2, variant: 'destructive', requiresConfirmation: true },
+    { id: 'archive', label: 'Arquivar', icon: Archive, variant: 'warning', requiresConfirmation: true },
   ],
   pedidos: [
     { id: 'change-status', label: 'Alterar Status', icon: RefreshCw },
     { id: 'mark-shipped', label: 'Marcar como Enviado', icon: RefreshCw, targetStatus: 'enviado' },
-    { id: 'delete', label: 'Excluir', icon: Trash2, variant: 'destructive', requiresConfirmation: true },
+    { id: 'archive', label: 'Arquivar', icon: Archive, variant: 'warning', requiresConfirmation: true },
   ],
   pagamentos: [
     { id: 'change-status', label: 'Alterar Status', icon: RefreshCw },
@@ -73,7 +70,6 @@ export function EnhancedBulkActionsBar({
   onSelectAll,
   onDeselectAll,
   onExecute,
-  onExport,
   isAllSelected,
   statusOptions,
   availableActions,
@@ -215,25 +211,6 @@ export function EnhancedBulkActionsBar({
                     <Square className="h-4 w-4 mr-3" />
                     Desmarcar Todos
                   </DropdownMenuItem>
-                  {onExport && (
-                    <>
-                      <DropdownMenuSeparator className="bg-white/5" />
-                      <DropdownMenuItem 
-                        onClick={() => onExport('excel', selectedItems.map(i => i.id))}
-                        className="text-[10px] font-black uppercase tracking-widest p-3 rounded-xl hover:bg-white/5 cursor-pointer"
-                      >
-                        <FileDown className="h-4 w-4 mr-3" />
-                        Exportar Excel
-                      </DropdownMenuItem>
-                      <DropdownMenuItem 
-                        onClick={() => onExport('pdf', selectedItems.map(i => i.id))}
-                        className="text-[10px] font-black uppercase tracking-widest p-3 rounded-xl hover:bg-white/5 cursor-pointer"
-                      >
-                        <FileDown className="h-4 w-4 mr-3" />
-                        Exportar PDF
-                      </DropdownMenuItem>
-                    </>
-                  )}
                 </DropdownMenuContent>
               </DropdownMenu>
             </div>
@@ -250,7 +227,6 @@ export function EnhancedBulkActionsBar({
           statusOptions={statusOptions}
           onExecute={handleExecute}
           onClose={handleClosePreview}
-          onExport={onExport}
         />
       )}
     </>

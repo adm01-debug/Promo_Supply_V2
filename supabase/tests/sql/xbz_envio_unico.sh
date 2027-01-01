@@ -26,6 +26,7 @@ TMP="$(mktemp -d)"
 trap 'if [ -n "${E630_DEBUG:-}" ]; then mkdir -p "$E630_DEBUG" && cp -r "$TMP/conexoes" "$E630_DEBUG/" 2>/dev/null || true; fi; rm -rf "$TMP"' EXIT
 
 psql_() { psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q "$@"; }
+export PGOPTIONS="-c client_min_messages=warning"
 contar() { psql "$DATABASE_URL" -tAc "$1" | tr -d ' '; }
 
 echo "--- limpando schemas do ensaio (banco descartavel, nada de producao)"

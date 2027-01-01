@@ -31,7 +31,7 @@ vi.mock('@/integrations/supabase/client', () => {
     let operacao = 'select';
     let ids: string[] = [];
     const chain: Record<string, unknown> = {};
-    for (const m of ['select', 'eq', 'order', 'range', 'limit']) chain[m] = () => chain;
+    for (const m of ['select', 'eq', 'order', 'range', 'limit', 'is']) chain[m] = () => chain;
     chain.in = (coluna: string, valores: string[]) => { if (coluna === 'id') ids = valores; return chain; };
     chain.update = (dados: Record<string, unknown>) => { operacao = 'update'; h.updates.push(dados); return chain; };
     chain.delete = () => { operacao = 'delete'; return chain; };
@@ -55,7 +55,7 @@ const acoes = (a: Acao) => [{ ...a, label: 'Aplicar', icon: () => null }];
 
 /** Como a tela de Solicitacoes: a janela fala o vocabulario da UI, o hook o do banco. */
 function JanelaSolicitacoes({ acao }: { acao: Acao }) {
-  const { solicitacoes, bulkUpdateStatus, bulkDelete } = useSolicitacoes();
+  const { solicitacoes, bulkUpdateStatus, bulkArquivar } = useSolicitacoes();
   if (solicitacoes.length === 0) return null;
   return (
     <BulkOperationsPreview
@@ -64,7 +64,7 @@ function JanelaSolicitacoes({ acao }: { acao: Acao }) {
       availableActions={acoes(acao)}
       statusOptions={[]}
       onExecute={(a, ids, o) => (a.id === 'delete'
-        ? bulkDelete(ids)
+        ? bulkArquivar(ids)
         : bulkUpdateStatus(ids, mapLegacyStatusToDb(o?.['targetStatus'] as string)))}
       onClose={() => {}}
     />
@@ -72,7 +72,7 @@ function JanelaSolicitacoes({ acao }: { acao: Acao }) {
 }
 
 function JanelaPedidos({ acao }: { acao: Acao }) {
-  const { pedidos, bulkUpdateStatus, bulkDelete } = usePedidos();
+  const { pedidos, bulkUpdateStatus, bulkArquivar } = usePedidos();
   if (pedidos.length === 0) return null;
   return (
     <BulkOperationsPreview
@@ -81,7 +81,7 @@ function JanelaPedidos({ acao }: { acao: Acao }) {
       availableActions={acoes(acao)}
       statusOptions={[]}
       onExecute={(a, ids, o) => (a.id === 'delete'
-        ? bulkDelete(ids)
+        ? bulkArquivar(ids)
         : bulkUpdateStatus(ids, o?.['targetStatus'] as Pedido['status']))}
       onClose={() => {}}
     />
@@ -170,13 +170,15 @@ describe('pedidos: Desfazer so quando da para voltar', () => {
   });
 });
 
-describe('exclusao em massa: um aviso de sucesso so', () => {
+describe('arquivamento em massa: um aviso de sucesso so (E181)', () => {
   it.each([
-    ['solicitacoes', JanelaSolicitacoes, '2 de 2 solicitação(ões) excluída(s)!'],
-    ['pedidos', JanelaPedidos, '2 pedido(s) excluído(s)!'],
+    ['solicitacoes', JanelaSolicitacoes, /2 solicita.*arquivada/],
+    ['pedidos', JanelaPedidos, /2 pedido\(s\) arquivado/],
   ])('%s', async (_nome, Janela, texto) => {
     await executar(Janela, { id: 'delete' }, 'pendente', 'pendente');
 
-    expect(h.toast.success.mock.calls.map((c) => c[0])).toEqual([texto]);
+    const falas = h.toast.success.mock.calls.map((c) => String(c[0]));
+    expect(falas).toHaveLength(1);
+    expect(falas[0]).toMatch(texto);
   });
 });

@@ -54,7 +54,6 @@ vi.mock("@/features/pedidos", () => ({
       error: estado.error,
       refetch: estado.refetch,
       bulkUpdateStatus: vi.fn(),
-      bulkDelete: vi.fn(),
     };
   },
   usePedidosKPIs: () => ({ kpis: {} }),

@@ -88,6 +88,7 @@ function novaConexao(id: number): Conexao {
   // cooperativo: quando chama `await Promise.allSettled(...)`, o `await` do
   // JS cede o controle e o outro comando da corrida entra na fila.
   const encerrada = false;
+  const espera = new Int32Array(new SharedArrayBuffer(4));
   const c: Conexao = {
     queue: (s: string, leitura?: boolean) => {
       if (!leitura) return Promise.resolve({ data: null as unknown });
@@ -102,7 +103,7 @@ function novaConexao(id: number): Conexao {
           const lido = Deno.readTextFileSync(caminho);
           if (lido.length > 0) return Promise.resolve({ data: JSON.parse(lido) as unknown });
         } catch { /* ainda nao existe */ }
-        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2);
+        Atomics.wait(espera, 0, 0, 2);
       }
     },
     fim: () => {},

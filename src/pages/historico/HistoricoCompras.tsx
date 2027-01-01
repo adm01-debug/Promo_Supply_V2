@@ -27,9 +27,9 @@ import { endOfMonth } from "date-fns/endOfMonth";
 import { isWithinInterval } from "date-fns/isWithinInterval";
 import { parseISO } from "date-fns/parseISO";
 import { ptBR } from "date-fns/locale/pt-BR";
-import { cn, formatCurrency , formatCurrencyCompact} from "@/lib/utils";
+import { cn, formatCurrencyCompact} from "@/lib/utils";
 import { DateRange } from "react-day-picker";
-import { exportToCSV } from "@/lib/exportData";
+import { usePedidoExportacao } from "@/features/exportacao/estadoPedidoExportacao";
 import { toast } from "@/lib/feedbackToast";
 import { usePurchaseHistory, type PurchaseRecord } from "@/hooks/usePurchaseHistory";
 import { useGlobalUndo } from "@/hooks/useGlobalUndo";
@@ -49,6 +49,7 @@ interface DrilldownData {
 }
 
 const HistoricoCompras = () => {
+  const pedirExportacao = usePedidoExportacao((s) => s.pedir);
   const { purchaseRecords, productsHistory, suppliersHistory, productCategories, isLoading } = usePurchaseHistory();
   // Desfazer/refazer global (pilha do undoStore). Antes o botao so dava toast.
   const { undo: undoGlobal, canUndo } = useGlobalUndo();
@@ -258,29 +259,16 @@ const HistoricoCompras = () => {
     return { pct, alta: pct >= 0 };
   };
 
-  const handleExport = () => {
-    if (!filteredPurchaseRecords.length) { toast.error("Sem dados para exportar"); return; }
-    const exportData = filteredPurchaseRecords.map((r) => ({ 
-      numero: r.orderNumber, 
-      produto: r.productName, 
-      fornecedor: r.supplierName, 
-      cliente: r.centroCusto || r.departamento || "Geral",
-      quantidade: r.quantity, 
-      preco_unitario: r.unitPrice, 
-      total: r.totalPrice, 
-      desconto: r.discount, 
-      status: r.status, 
-      data: r.purchaseDate 
-    }));
-    exportToCSV(exportData, [
-      { key: "numero", label: "Pedido" }, { key: "produto", label: "Produto" }, { key: "fornecedor", label: "Fornecedor" }, { key: "cliente", label: "Cliente/Origem" }, { key: "quantidade", label: "Qtd" },
-      { key: "preco_unitario", label: "Preço Unit.", formatter: (v) => formatCurrency(Number(v)) },
-      { key: "total", label: "Total", formatter: (v) => formatCurrency(Number(v)) },
-      { key: "desconto", label: "Desconto %", formatter: (v) => `${v}%` }, { key: "status", label: "Status" }, { key: "data", label: "Data" },
-    ], "historico_compras_sourcing");
-    toast.success("Relatório de Sourcing exportado!");
+  // Etapa E181: historico de compras nao sai por botao; o botao abre o pedido
+  // de exportacao, com o recorte filtrado e o motivo registrados na trilha.
+  const handlePedirExportacao = () => {
+    if (!filteredPurchaseRecords.length) { toast.error("Sem dados no recorte para pedir exporta??o"); return; }
+    pedirExportacao({
+      origem: 'historico',
+      entidade: 'pedido',
+      quantidade: filteredPurchaseRecords.length,
+    });
   };
-
   if (isLoading) {
     return (<div className="space-y-6"><Skeleton className="h-10 w-64" /><div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">{[1, 2, 3, 4, 5, 6].map((i) => <Skeleton key={i} className="h-20" />)}</div><Skeleton className="h-96" /></div>);
   }
@@ -312,8 +300,8 @@ const HistoricoCompras = () => {
           >
             <X className="w-4 h-4 mr-2" /> Desfazer Global
           </Button>
-          <Button variant="outline" size="sm" onClick={handleExport} className="hover:bg-primary/5">
-            <Download className="w-4 h-4 mr-2" /> Exportar Sourcing
+          <Button variant="outline" size="sm" onClick={handlePedirExportacao} className="hover:bg-primary/5">
+            <Download className="w-4 h-4 mr-2" /> Pedir exporta??o
           </Button>
         </div>
       </div>

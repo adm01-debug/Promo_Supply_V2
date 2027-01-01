@@ -21,6 +21,7 @@ const criarBuilder = () => {
   builder.lte = encadear;
   builder.or = encadear;
   builder.in = encadear;
+  builder.is = encadear;
   builder.range = (...args: unknown[]) => {
     chamadas.range.push(args);
     return builder;

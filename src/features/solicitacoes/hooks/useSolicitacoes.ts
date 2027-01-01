@@ -123,34 +123,6 @@ export interface SolicitacaoFilters {
   triagem?: string;
 }
 
-const MOTIVO_DEPENDENTES_SOLICITACAO =
-  'Solicitação com cotação ou histórico de aprovação não pode ser excluída: use o status Cancelada para encerrar sem perder o histórico.';
-
-/**
- * cotacoes.solicitacao_id e approval_workflows.solicitacao_id estao em ON DELETE
- * CASCADE e approval_history.solicitacao_id em SET NULL: o DELETE apagava as
- * propostas de fornecedor (com preco) e a trilha de aprovacao, ou deixava o
- * historico orfao. A exclusao so passa quando nao ha nenhum desses filhos.
- */
-async function solicitacoesComDependentes(ids: string[]): Promise<Set<string>> {
-  const [cotacoes, workflows, historico] = await Promise.all([
-    supabase.from('cotacoes').select('solicitacao_id').in('solicitacao_id', ids),
-    supabase.from('approval_workflows').select('solicitacao_id').in('solicitacao_id', ids),
-    supabase.from('approval_history').select('solicitacao_id').in('solicitacao_id', ids),
-  ]);
-
-  const erro = cotacoes.error ?? workflows.error ?? historico.error;
-  if (erro) throw erro;
-
-  const bloqueados = new Set<string>();
-  for (const resultado of [cotacoes, workflows, historico]) {
-    const linhas = (resultado.data ?? []) as Array<{ solicitacao_id: string | null }>;
-    for (const linha of linhas) {
-      if (linha.solicitacao_id) bloqueados.add(linha.solicitacao_id);
-    }
-  }
-  return bloqueados;
-}
 
 /**
  * Chave unica da listagem. O prefetch (`src/hooks/usePrefetch.ts`) precisa montar
@@ -186,6 +158,8 @@ export async function fetchSolicitacoesData(userId: string | undefined, organiza
       .select(colunas, { count: 'exact' })
       .order('created_at', { ascending: false })
       .eq('organization_id', organizationId)
+      // Etapa E181: arquivada sai da lista padrao, mas continua no banco.
+      .is('arquivado_em', null)
       .range(from, to);
 
     if (filters?.id) query = query.eq('id', filters.id);
@@ -420,63 +394,38 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
     return updateSolicitacao(id, { status: newStatus });
   }, [solicitacoes, updateSolicitacao, tenantId, organizationId, user, invalidate]);
 
-  const deleteSolicitacao = useCallback(async (id: string) => {
-    let bloqueados: Set<string>;
+  /**
+   * Arquiva solicitacoes em vez de apaga-las (etapa E181). Solicitacao e o
+   * inicio do rastro de uma compra: apagada, o pedido emitido fica sem origem
+   * e a aprovacao sem registro. Arquivar tira da lista sem perder nada.
+   */
+  const bulkArquivar = useCallback(async (ids: string[]) => {
     try {
-      bloqueados = await solicitacoesComDependentes([id]);
-    } catch {
-      toast.error('Não foi possível conferir o histórico da solicitação. Exclusão cancelada.');
-      return false;
-    }
-    if (bloqueados.has(id)) {
-      toast.error(MOTIVO_DEPENDENTES_SOLICITACAO);
-      return false;
-    }
-    try {
-      const { data, error } = await supabase.from('solicitacoes').delete().eq('id', id).select('id');
+      const { data, error } = await supabase
+        .from('solicitacoes')
+        .update({ arquivado_em: new Date().toISOString() } as unknown as never)
+        .in('id', ids)
+        .is('arquivado_em', null)
+        .select('id');
       if (error) throw error;
-      if (!data?.length) throw new Error(SEM_PERMISSAO);
-      toast.success('Solicitação excluída!');
-      invalidate();
-      return true;
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
-      toast.error('Erro ao excluir: ' + msg);
-      return false;
-    }
-  }, [invalidate]);
-
-  const bulkDelete = useCallback(async (ids: string[]) => {
-    let bloqueados: Set<string>;
-    try {
-      bloqueados = await solicitacoesComDependentes(ids);
-    } catch {
-      toast.error('Não foi possível conferir o histórico das solicitações. Exclusão cancelada.');
-      return false;
-    }
-    const liberados = ids.filter((id) => !bloqueados.has(id));
-    if (liberados.length === 0) {
-      toast.error(MOTIVO_DEPENDENTES_SOLICITACAO);
-      return false;
-    }
-    try {
-      const { data, error } = await supabase.from('solicitacoes').delete().in('id', liberados).select('id');
-      if (error) throw error;
-      const excluidos = data?.length ?? 0;
-      if (excluidos > 0) invalidate();
-      if (excluidos < ids.length) {
-        toast.warning(`${excluidos} de ${ids.length} solicitação(ões) excluída(s). ${MOTIVO_DEPENDENTES_SOLICITACAO}`);
+      const arquivadas = data?.length ?? 0;
+      if (arquivadas > 0) invalidate();
+      if (arquivadas === 0) {
+        toast.error(`Nenhuma solicitacao foi arquivada: ${SEM_PERMISSAO}.`);
         return false;
       }
-      toast.success(`${excluidos} de ${ids.length} solicitação(ões) excluída(s)!`);
+      if (arquivadas < ids.length) {
+        toast.warning(`${arquivadas} de ${ids.length} solicitacao(oes) arquivada(s). As demais ja estavam arquivadas ou fora do seu alcance.`);
+        return false;
+      }
+      toast.success(`${arquivadas} solicitacao(oes) arquivada(s)!`);
       return true;
     } catch (err: unknown) {
       const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
-      toast.error('Erro ao excluir: ' + msg);
+      toast.error('Erro ao arquivar: ' + msg);
       return false;
     }
   }, [invalidate]);
-
   // Devolve os ids que mudaram. O aviso de sucesso (com o "Desfazer") é de quem
   // chama; daqui sai só o que não mudou e por quê.
   const bulkUpdateStatus = useCallback(async (ids: string[], newStatus: Solicitacao['status']) => {
@@ -608,7 +557,7 @@ export function useSolicitacoes(filters?: SolicitacaoFilters) {
     solicitacoes, totalCount, loading: isLoading, error: error?.message || null,
     costCenters, loadingCostCenters,
     refetch, createSolicitacao, updateSolicitacao, updateStatus,
-    deleteSolicitacao, bulkDelete, bulkUpdateStatus, duplicateSolicitacao,
+    bulkArquivar, bulkUpdateStatus, duplicateSolicitacao,
   };
 }
 
