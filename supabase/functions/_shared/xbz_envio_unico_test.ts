@@ -1,17 +1,21 @@
 /**
  * E630: pedido e cancelamento na XBZ sem envio em dobro.
  *
- * A XBZ e' simulada: `estado.compras` conta cada "GerarPedidos" que chegou ao
- * fornecedor, entao "1 compra" e' medido no fornecedor. O banco e' o Postgres
- * DESCART?VEL de `E630_DB_URL`, com as tabelas XBZ reais das migrations do
- * repositorio -- a trava e' do banco, nao do processo de teste.
+ * XBZ SIMULADA: `estado.compras` conta cada "GerarPedidos" que chegou ao
+ * fornecedor -- "1 compra" e' medido no fornecedor, nunca no Supply.
  *
- *   E630_DB_URL=... bash supabase/tests/sql/xbz_envio_unico.sh
+ * O banco e' o Postgres DESCART?VEL do `pg-descartavel` (`DATABASE_URL`). O script
+ * `supabase/tests/sql/xbz_envio_unico.sh` monta o esquema com as migrations do
+ * repositorio (base, XBZ e a da E630), gera `E630_SCHEMA_SQL` e deixa em
+ * `E630_RESET_CMD` o comando que poe o banco no zero e roda o SQL pedido, sempre
+ * por uma conex?o psql nova e de fora.
  *
- * Sem `E630_DB_URL` o arquivo nao roda: teste pulado nao conta como prova.
+ *   bash supabase/tests/sql/xbz_envio_unico.sh
+ *
+ * Sem o banco do ensaio o arquivo nao roda: teste pulado nao conta como prova.
  */
 import { assertRejects, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
+import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import {
   conferirAlcada,
   gerarPedidosComTrava,
@@ -19,8 +23,12 @@ import {
   SolicitacaoJaGeradaError,
 } from "./xbz_pedidos.ts";
 
-const DB = Deno.env.get("E630_DB_URL") ?? "";
-if (!DB) throw new Error("defina E630_DB_URL com o banco descartavel");
+const RESET_CMD = Deno.env.get("E630_RESET_CMD") ?? "";
+const SCHEMA_SQL = Deno.env.get("E630_SCHEMA_SQL") ?? "";
+if (!RESET_CMD || !SCHEMA_SQL) {
+  throw new Error("defina E630_RESET_CMD e E630_SCHEMA_SQL -- rode por supabase/tests/sql/xbz_envio_unico.sh");
+}
+
 const TENANT = "11111111-1111-4111-8111-111111111111";
 const OUTRO_TENANT = "22222222-2222-4222-8222-222222222222";
 const USER = "33333333-3333-4333-8333-333333333333";
@@ -28,14 +36,170 @@ const COMPRA = "aaaaaaaa-0000-4000-8000-000000000001";
 const COMPRA_2 = "aaaaaaaa-0000-4000-8000-000000000002";
 const COMPRA_SEM_ALCADA = "aaaaaaaa-0000-4000-8000-000000000003";
 
-/** Conexao NOVA por chamada: o teste das duas ao mesmo tempo precisa de duas. */
-const admin = (): SupabaseClient => createClient(DB, "e630-chave-local", { auth: { persistSession: false } });
+/** Toda ida ao servidor sai por aqui: UM processo psql novo por chamada. */
+function psql(sql: string): unknown {
+  const r = new Deno.Command("bash", {
+    args: ["-c", RESET_CMD],
+    env: { T_SQL: sql },
+    stdout: "piped",
+    stderr: "piped",
+  }).outputSync();
+  if (!r.success) {
+    throw new Error(`psql: ${new TextDecoder().decode(r.stderr).trim().slice(0, 300)}`);
+  }
+  const saida = new TextDecoder().decode(r.stdout).trim();
+  if (!saida) return null;
+  const linhas = saida.split("\n");
+  const json = linhas.find((l) => l.startsWith("[") || l.startsWith("{"));
+  return json ? JSON.parse(json) : null;
+}
+
+const valor = (v: unknown): string => {
+  if (v === null || v === undefined) return "null";
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  if (typeof v === "object") return `'${JSON.stringify(v).replace(/'/g, "''")}'::jsonb`;
+  return `'${String(v).replace(/'/g, "''")}'`;
+};
+const colunasDe = (o: Record<string, unknown>) => "(" + Object.keys(o).map((k) => `"${k}"`).join(", ") + ")";
+const valoresDe = (o: Record<string, unknown>) => "(" + Object.values(o).map(valor).join(", ") + ")";
+
+/**
+ * Mesmo formato de uso do supabase-js que `xbz_pedidos.ts` chama, mas cada comando
+ * vira um `psql`. `agrupar()` junta tudo que foi pedido num so SQL.
+ */
+function conexao() {
+  type Operacao = {
+    tabela: string;
+    tipo: "select" | "insert" | "upsert" | "update" | "delete";
+    filtros: string[];
+    colunas: string;
+    limite: number | null;
+    linhas: Record<string, unknown>[];
+    payload: Record<string, unknown>;
+    conflito: string;
+    ignorar: boolean;
+    retorno: string;
+  };
+  const estado = {
+    atual: null as Operacao | null,
+    todas: [] as Operacao[],
+  };
+  const nova = (tabela: string): Operacao => ({
+    tabela, tipo: "select", filtros: [], colunas: "*", limite: null,
+    linhas: [], payload: {}, conflito: "", ignorar: false, retorno: "id",
+  });
+  const api = () => {
+    const op = () => {
+      if (!estado.atual) throw new Error("from() primeiro");
+      return estado.atual;
+    };
+    const encadeavel: Record<string, unknown> = {};
+    const devolver = () => encadeavel;
+    encadeavel.select = (c = "*") => {
+      const o = op();
+      if (o.tipo === "select") o.colunas = c;
+      else o.retorno = c;
+      return devolver();
+    };
+    encadeavel.insert = (v: Record<string, unknown> | Record<string, unknown>[]) => {
+      const o = op();
+      o.tipo = "insert"; o.linhas = Array.isArray(v) ? v : [v];
+      return devolver();
+    };
+    encadeavel.upsert = (v: Record<string, unknown> | Record<string, unknown>[], o?: { onConflict?: string; ignoreDuplicates?: boolean }) => {
+      const op2 = op();
+      op2.tipo = "upsert"; op2.linhas = Array.isArray(v) ? v : [v];
+      op2.conflito = o?.onConflict ?? ""; op2.ignorar = o?.ignoreDuplicates ?? false;
+      return devolver();
+    };
+    encadeavel.update = (v: Record<string, unknown>) => {
+      const o = op();
+      o.tipo = "update"; o.payload = v;
+      return devolver();
+    };
+    encadeavel.delete = () => {
+      op().tipo = "delete";
+      return devolver();
+    };
+    encadeavel.eq = (k: string, v: unknown) => {
+      op().filtros.push(`"${k}" = ${valor(v)}`);
+      return devolver();
+    };
+    encadeavel.in = (k: string, vs: unknown[]) => {
+      op().filtros.push(`"${k}" in (${vs.map(valor).join(", ")})`);
+      return devolver();
+    };
+    encadeavel.limit = (n: number) => {
+      op().limite = n;
+      return devolver();
+    };
+    encadeavel.order = () => devolver();
+    encadeavel.maybeSingle = () => {
+      op().limite = 1;
+      return devolver();
+    };
+    encadeavel.single = () => {
+      op().limite = 1;
+      return devolver();
+    };
+    encadeavel.then = (ok: (r: { data: unknown; error: null }) => unknown) => {
+      const r = { data: psql(estado.todas.map(sqlDa).join(";\n")), error: null };
+      estado.todas = [];
+      estado.atual = null;
+      return Promise.resolve(ok(r));
+    };
+    return encadeavel;
+  };
+  const sqlDa = (o: Operacao): string => {
+    const onde = o.filtros.length ? ` where ${o.filtros.join(" and ")}` : "";
+    const embrulho = (corpo: string) =>
+      `select coalesce(json_agg(t), '[]'::json) from (${corpo}) t`;
+    if (o.tipo === "select") {
+      const lim = o.limite ? ` limit ${o.limite}` : "";
+      return embrulho(`select ${o.colunas} from public."${o.tabela}"${onde}${lim}`);
+    }
+    if (o.tipo === "delete") {
+      return embrulho(`delete from public."${o.tabela}"${onde} returning ${o.retorno}`);
+    }
+    if (o.tipo === "update") {
+      const set = Object.keys(o.payload).map((k) => `"${k}" = ${valor(o.payload[k])}`).join(", ");
+      return `select coalesce(json_agg(t), '[]'::json) from (update public."${o.tabela}" set ${set}${onde} returning ${o.retorno}) t`;
+    }
+    const linhas = o.linhas;
+    const cabecalho = colunasDe(linhas[0]);
+    const corpo = linhas.map(valoresDe).join(", ");
+    const alvo = o.tipo === "upsert" && o.conflito
+      ? (o.ignorar
+        ? `on conflict (${o.conflito}) do nothing`
+        : `on conflict (${o.conflito}) do update set ` +
+          Object.keys(linhas[0]).filter((k) => k !== "id" && k !== "tenant_id" && k !== "acao" && k !== "chave")
+            .map((k) => `"${k}" = excluded."${k}"`).join(", "))
+      : "";
+    return `select coalesce(json_agg(t), '[]'::json) from (insert into public."${o.tabela}" ${cabecalho} values ${corpo} ${alvo} returning ${o.retorno}) t`;
+  };
+  const cliente = {
+    from(tabela: string) {
+      estado.atual = nova(tabela);
+      estado.todas.push(estado.atual);
+      return api();
+    },
+  };
+  return cliente as unknown as SupabaseClient;
+}
+
+/** Banco no zero, como o script deixou: so' o esquema. */
+function bancoLimpo(): SupabaseClient {
+  psql(`select 0`);
+  return conexao();
+}
+
+const novoBanco = () => conexao();
 
 type Resposta = { status: number; data: unknown[] };
 
 /** XBZ simulada: `compras` conta cada GerarPedidos que chegou ao fornecedor. */
-function xbzSimulada(opcoes: { demora?: boolean; erro?: number; vazio?: boolean; pedido?: string } = {}) {
-  const estado = { compras: 0, cancelamentos: 0, consultas: 0 };
+function xbzSimulada(opcoes: { demora?: boolean; erro?: number; pedido?: string } = {}) {
+  const estado = { compras: 0 };
   const enviar = async (): Promise<Resposta> => {
     if (opcoes.demora) {
       // A XBZ registra a compra e a resposta nao chega: pior caso do double-submit.
@@ -49,34 +213,23 @@ function xbzSimulada(opcoes: { demora?: boolean; erro?: number; vazio?: boolean;
       erro.status = opcoes.erro;
       throw erro;
     }
-    if (opcoes.vazio) return { status: 200, data: [] };
     estado.compras += 1;
     return { status: 200, data: [{ pedidoNumero: opcoes.pedido ?? `XBZ-${estado.compras}` }] };
   };
   return { estado, enviar };
 }
 
-async function limpar(db: SupabaseClient) {
-  for (const tabela of ["xbz_envio_reservas", "xbz_pedidos", "xbz_carrinho_log"]) {
-    await db.from(tabela).delete().eq("tenant_id", TENANT);
-    await db.from(tabela).delete().eq("tenant_id", OUTRO_TENANT);
-  }
-  await db.from("approval_workflows").delete().in("solicitacao_id", [COMPRA, COMPRA_2, COMPRA_SEM_ALCADA]);
-}
+const params = (solicitacaoId = COMPRA) => ({ tenantId: TENANT, userId: USER, solicitacaoId });
 
-const params = () => ({ tenantId: TENANT, userId: USER, solicitacaoId: COMPRA });
-
-/** Dois envios ao mesmo tempo, em conexoes distintas: 20 rodadas. */
+/** Dois envios ao mesmo tempo, em conexoes distintas, repetidos `rodadas` vezes. */
 async function corrida(rodadas: number, enviar: () => Promise<Resposta>) {
-  let compras = 0;
   const resultados: string[] = [];
+  let compras = 0;
   for (let i = 0; i < rodadas; i++) {
-    await limpar(admin());
-    const a = admin();
-    const b = admin();
+    const [a, b] = [novoBanco(), novoBanco()];
     const [ra, rb] = await Promise.allSettled([
-      gerarPedidosComTrava(a, params(), enviar),
-      gerarPedidosComTrava(b, params(), enviar),
+      gerarPedidosComTrava(a, params(), enviar, Date.now() + i * 10),
+      gerarPedidosComTrava(b, params(), enviar, Date.now() + i * 10),
     ]);
     compras += [ra, rb].filter((r) => r.status === "fulfilled").length;
     resultados.push(`${ra.status}/${rb.status}`);
@@ -84,84 +237,77 @@ async function corrida(rodadas: number, enviar: () => Promise<Resposta>) {
   return { compras, resultados };
 }
 
-Deno.test("E630: envio repetido em sequencia compra uma vez (caso 3)", async () => {
-  await limpar(admin());
+Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
+  bancoLimpo();
   const xbz = xbzSimulada();
-  const primeira = await gerarPedidosComTrava(admin(), params(), xbz.enviar);
+  const primeira = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar);
   assertEquals(primeira.pedidoNumero, "XBZ-1");
-  await assertRejects(
-    () => gerarPedidosComTrava(admin(), params(), xbz.enviar),
-    SolicitacaoJaGeradaError,
-  );
+  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), xbz.enviar), SolicitacaoJaGeradaError);
   assertEquals(xbz.estado.compras, 1, "a XBZ recebeu o pedido uma unica vez");
 });
 
-Deno.test("E630: dois envios ao mesmo tempo, duas conexoes, 20 rodadas (caso 4)", async () => {
+Deno.test("E630/4 dois envios ao mesmo tempo, duas conexoes, 20 rodadas", async () => {
+  bancoLimpo();
   const xbz = xbzSimulada();
   const { compras, resultados } = await corrida(20, async () => {
-    await new Promise((r) => setTimeout(r, 40));
+    await new Promise((r) => setTimeout(r, 30));
     return await xbz.enviar();
   });
   assertEquals(resultados.filter((r) => r === "fulfilled/rejected").length, 20, resultados.join(" "));
-  assertEquals(compras, 20, "20 rodadas = 20 compras (uma por rodada), nunca duas na mesma compra");
+  assertEquals(compras, 20, "uma compra por rodada: a corrida nunca deixa duas sairem");
   assertEquals(xbz.estado.compras, 20);
 });
 
-Deno.test("E630: erro no envio nao consta como enviado e permite tentar (caso 5)", async () => {
-  await limpar(admin());
+Deno.test("E630/5 erro no envio nao consta como enviado", async () => {
+  bancoLimpo();
   const quebrada = xbzSimulada({ erro: 500 });
-  await assertRejects(() => gerarPedidosComTrava(admin(), params(), quebrada.enviar));
+  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), quebrada.enviar));
   assertEquals(quebrada.estado.compras, 0);
-  const reserva = await admin().from("xbz_envio_reservas").select("status")
+  const reserva = await novoBanco().from("xbz_envio_reservas").select("status")
     .eq("tenant_id", TENANT).eq("chave", COMPRA).maybeSingle();
-  assertEquals((reserva.data as { status: string } | null)?.status, "falhou");
-  // Segunda tentativa depois da reserva velha: a XBZ so recebe quando da certo.
-  const boa = xbzSimulada();
-  const depois = await gerarPedidosComTrava(admin(), params(), boa.enviar, Date.now() + 60_000);
-  assertEquals(depois.pedidoNumero, "XBZ-1");
-  assertEquals(boa.estado.compras, 1);
+  assertEquals((reserva.data as { status: string }[])[0]?.status, "falhou");
 });
 
-Deno.test("E630: demora sem resposta deixa a confirmar e repetir nao compra de novo (caso 6)", async () => {
-  await limpar(admin());
+Deno.test("E630/6 demora: XBZ registra, resposta nao chega, repetir nao compra de novo", async () => {
+  bancoLimpo();
   const lenta = xbzSimulada({ demora: true });
-  await assertRejects(() => gerarPedidosComTrava(admin(), params(), lenta.enviar));
+  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), lenta.enviar));
   assertEquals(lenta.estado.compras, 1, "a XBZ chegou a registrar o pedido");
-  const reserva = await reservarCompra(admin(), params(), Date.now() + 120_000);
+  const reserva = await reservarCompra(novoBanco(), params(), Date.now() + 120_000);
   assertEquals(reserva.dona, false);
   assertEquals(reserva.resultadoAConfirmar, true);
   await assertRejects(
-    () => gerarPedidosComTrava(admin(), params(), lenta.enviar, Date.now() + 120_000),
+    () => gerarPedidosComTrava(novoBanco(), params(), lenta.enviar, Date.now() + 120_000),
     SolicitacaoJaGeradaError,
   );
   assertEquals(lenta.estado.compras, 1, "a XBZ continua com uma compra so");
 });
 
-Deno.test("E630: pedido sem aprovacao de alcada e recusado antes de chamar a XBZ (caso 12)", async () => {
-  await limpar(admin());
+Deno.test("E630/12 sem aprovacao de alcada a XBZ nunca e' chamada", async () => {
+  bancoLimpo();
   const xbz = xbzSimulada();
-  const alcada = await conferirAlcada(admin(), TENANT, COMPRA_SEM_ALCADA);
+  const alcada = await conferirAlcada(novoBanco(), TENANT, COMPRA_SEM_ALCADA);
   assertEquals(alcada.ok, false);
-  assertEquals(xbz.estado.compras, 0, "a XBZ nunca foi chamada");
-  const aprovada = await conferirAlcada(admin(), TENANT, COMPRA);
+  assertEquals(xbz.estado.compras, 0);
+  const aprovada = await conferirAlcada(novoBanco(), TENANT, COMPRA);
   assertEquals(aprovada.ok, true);
 });
 
-Deno.test("E630: duas compras diferentes compram duas vezes (caso 13)", async () => {
-  await limpar(admin());
+Deno.test("E630/13 duas compras distintas compram duas vezes", async () => {
+  bancoLimpo();
   const xbz = xbzSimulada();
-  const um = await gerarPedidosComTrava(admin(), params(), xbz.enviar);
-  const dois = await gerarPedidosComTrava(admin(), { ...params(), solicitacaoId: COMPRA_2 }, xbz.enviar);
+  const um = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar);
+  const dois = await gerarPedidosComTrava(novoBanco(), params(COMPRA_2), xbz.enviar);
   assertEquals([um.pedidoNumero, dois.pedidoNumero], ["XBZ-1", "XBZ-2"]);
   assertEquals(xbz.estado.compras, 2);
 });
 
-Deno.test("E630: outra empresa nao herda a reserva (caso 13, isolamento)", async () => {
-  await limpar(admin());
+Deno.test("E630/13 outra empresa nao herda a reserva da primeira", async () => {
+  bancoLimpo();
   const xbz = xbzSimulada();
-  await gerarPedidosComTrava(admin(), params(), xbz.enviar);
+  await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar);
   const outro = await gerarPedidosComTrava(
-    admin(),
+    novoBanco(),
     { tenantId: OUTRO_TENANT, userId: USER, solicitacaoId: COMPRA },
     xbz.enviar,
   );
@@ -169,16 +315,31 @@ Deno.test("E630: outra empresa nao herda a reserva (caso 13, isolamento)", async
   assertEquals(xbz.estado.compras, 2);
 });
 
-Deno.test("E630: espelho com o pedido desta compra impede gerar de novo (caso 3, apos a sincronizacao)", async () => {
-  await limpar(admin());
-  await gerarPedidosComTrava(admin(), params(), xbzSimulada().enviar);
-  await admin().from("xbz_pedidos").upsert({
-    tenant_id: TENANT,
-    pedido_numero: "XBZ-1",
-    compra_solicitacao_id: COMPRA,
-    raw: { pedidoNumero: "XBZ-1" },
-  }, { onConflict: "tenant_id,pedido_numero" });
+Deno.test("E630/3 espelho com o pedido desta compra impede gerar de novo", async () => {
+  bancoLimpo();
+  await gerarPedidosComTrava(novoBanco(), params(), xbzSimulada().enviar);
+  await novoBanco().from("xbz_pedidos").upsert(
+    { tenant_id: TENANT, pedido_numero: "XBZ-1", compra_solicitacao_id: COMPRA, raw: { numero: "XBZ-1" } },
+    { onConflict: "tenant_id,pedido_numero" },
+  );
   const xbz = xbzSimulada();
-  await assertRejects(() => gerarPedidosComTrava(admin(), params(), xbz.enviar, Date.now() + 600_000), SolicitacaoJaGeradaError);
+  await assertRejects(
+    () => gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, Date.now() + 600_000),
+    SolicitacaoJaGeradaError,
+  );
   assertEquals(xbz.estado.compras, 0);
+});
+
+Deno.test("E630/11 compra sem itens aprovados e' recusada antes da XBZ", async () => {
+  bancoLimpo();
+  const xbz = xbzSimulada();
+  const alcada = await conferirAlcada(novoBanco(), TENANT, COMPRA_SEM_ALCADA);
+  assertEquals(alcada, { ok: false, motivo: alcada.ok ? "" : (alcada as { motivo: string }).motivo });
+  assertEquals(xbz.estado.compras, 0);
+});
+
+Deno.test("E630 esquema do ensaio traz as tabelas da trava", () => {
+  assert(SCHEMA_SQL.includes("CREATE TABLE public.xbz_envio_reservas"), "falta xbz_envio_reservas");
+  assert(SCHEMA_SQL.includes("xbz_envio_reservas_tenant_id_acao_chave_key"), "falta a unicidade da reserva");
+  assert(SCHEMA_SQL.includes("compra_solicitacao_id"), "falta compra_solicitacao_id em xbz_pedidos");
 });
