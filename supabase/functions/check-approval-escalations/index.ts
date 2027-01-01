@@ -44,6 +44,7 @@ Deno.serve(async (req) => {
           organization_id,
           etapa_atual,
           rule:approval_rules!approval_workflows_rule_id_fkey(
+            id,
             escalacao_automatica,
             escalacao_para,
             tempo_limite_horas
@@ -74,9 +75,29 @@ Deno.serve(async (req) => {
 
       const rule = workflow.rule;
       
+      // DD-135 (E369): a subida por prazo so existe nas faixas ate R$ 50 mil e vai para o
+      // papel do destino lido AGORA no banco (diretor nas de 2,5-10 mil; finance/socios nas
+      // de 10-50 mil). Acima de 50 mil nao sobe. O destino nunca e o proprio aprovador da
+      // etapa: nesse caso a faixa apenas lembra. Tudo isso mora em alcada_deve_subir.
+      let escalacaoPara: string | null = null;
+      if (rule?.escalacao_automatica) {
+        const { data: destinoSubida, error: subidaError } = rule.id
+          ? await supabase.rpc('alcada_deve_subir', {
+            p_rule_id: rule.id,
+            p_prazo_limite: step.prazo_limite,
+            p_aprovador: step.aprovador_id,
+          })
+          : { data: null, error: null };
+        if (subidaError) {
+          logger.error('Error checking escalation destination', { workflowId: workflow.id, error: subidaError });
+        } else {
+          escalacaoPara = (destinoSubida as string | null) ?? null;
+        }
+      }
+
       // Check if automatic escalation is enabled
-      if (rule?.escalacao_automatica && rule?.escalacao_para) {
-        logger.info(`Escalating workflow`, { workflowId: workflow.id, escalateTo: rule.escalacao_para });
+      if (rule?.escalacao_automatica && escalacaoPara) {
+        logger.info(`Escalating workflow`, { workflowId: workflow.id, escalateTo: escalacaoPara });
         
         // A etapa nova precisa ser DECIDIVEL, e e isso que o `status` governa.
         // `approveStep` (src/hooks/useApprovalWorkflow.ts:327) recusa com "Este fluxo
@@ -90,12 +111,13 @@ Deno.serve(async (req) => {
         // / `escalado_para` (que e o que o filtro de reescalonamento le, nao o status)
         // e no historico com `acao: 'escalated'`. `etapa_atual` avanca junto com a
         // etapa criada logo abaixo, para a ordem bater.
+        const destino = escalacaoPara;
         const etapaEscalada = (workflow.etapa_atual ?? step.etapa ?? 1) + 1;
         const { error: updateWorkflowError } = await supabase
           .from('approval_workflows')
           .update({
             escalado_em: now,
-            escalado_para: rule.escalacao_para,
+            escalado_para: destino,
             etapa_atual: etapaEscalada,
             updated_at: now
           })
@@ -150,7 +172,7 @@ Deno.serve(async (req) => {
           .insert({
             workflow_id: workflow.id,
             etapa: etapaEscalada,
-            aprovador_id: rule.escalacao_para,
+            aprovador_id: destino,
             organization_id: workflow.organization_id ?? null,
             tenant_id: tenantId,
             prazo_limite: new Date(Date.now() + horasDoPrazo * 3600_000).toISOString(),
@@ -165,8 +187,8 @@ Deno.serve(async (req) => {
 
         // Se o destinatario criou a solicitacao, o gatilho do banco passa a etapa a outro
         // admin/coordinator: registro e aviso seguem quem ficou na etapa.
-        const destinatario: string = novaEtapa?.aprovador_id ?? rule.escalacao_para;
-        if (destinatario !== rule.escalacao_para) {
+        const destinatario: string = novaEtapa?.aprovador_id ?? destino;
+        if (destinatario !== destino) {
           const { error: destinatarioError } = await supabase
             .from('approval_workflows')
             .update({ escalado_para: destinatario })
