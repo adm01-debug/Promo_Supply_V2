@@ -87,26 +87,35 @@ function novaConexao(id: number): Conexao {
   // FIFO: cada comando pede um id; a leitura (espera) e' sincrona. O teste e'
   // cooperativo: quando chama `await Promise.allSettled(...)`, o `await` do
   // JS cede o controle e o outro comando da corrida entra na fila.
-  const encerrada = false;
+  const estadoDaConexao = { encerrada: false };
   const espera = new Int32Array(new SharedArrayBuffer(4));
   const c: Conexao = {
     queue: (s: string, leitura?: boolean) => {
+      if (Deno.env.get("E630_TRACE") === "1") console.error("E630Q", id, n, leitura ? "L" : "W", s.replace(/\s+/g, " ").slice(0, 160));
       if (!leitura) return Promise.resolve({ data: null as unknown });
-      if (encerrada) return Promise.reject(new Error("conexao encerrada"));
+      Deno.writeTextFileSync(`${CONEXOES}/trace-${id}-${
+        [...Array(0)].length
+      }-q.txt`, `${n} ${leitura ? "L" : "W"} ${s.replace(/\s+/g, " ").slice(0, 120)}\n`);
+      if (estadoDaConexao.encerrada) return Promise.reject(new Error("conexao encerrada"));
       const txt = s.trim();
       const k = n++;
       Deno.writeTextFileSync(`${CONEXOES}/ped-${id}-${k}.sql`, txt.endsWith(";") ? txt : txt + ";");
+      if (Deno.env.get("E630_TRACE") === "1") console.error("E630PED", id, k, txt.slice(0, 180).replace(/\s+/g, " "));
       Deno.writeTextFileSync(`${CONEXOES}/ok-${id}-${k}`, "");
       for (;;) {
         const caminho = `${CONEXOES}/leitura-${id}-${k}.txt`;
         try {
           const lido = Deno.readTextFileSync(caminho);
-          if (lido.length > 0) return Promise.resolve({ data: JSON.parse(lido) as unknown });
+          if (lido.length > 0) Deno.writeTextFileSync(`${CONEXOES}/trace-$id-$k.txt`, lido);
+          if (lido.length > 0) {
+            if (Deno.env.get("E630_TRACE") === "1") console.error("E630R", id, k, lido.slice(0, 160));
+            return Promise.resolve({ data: JSON.parse(lido) as unknown });
+          }
         } catch { /* ainda nao existe */ }
         Atomics.wait(espera, 0, 0, 2);
       }
     },
-    fim: () => {},
+    fim: () => { estadoDaConexao.encerrada = true; },
     atual: () => id,
   };
   return c;
@@ -227,6 +236,8 @@ function conexao(real?: Canal) {
         return canal.queue(sqls.map((s) => s + ";").join("\n"), temLeitura).then((r) => {
           let d: unknown = r.data;
           let erro: { message: string } | null = null;
+          const linha = d as { data?: unknown } | null;
+          d = linha && typeof linha === "object" && "data" in linha ? linha.data : null;
           if (temLeitura && unica) {
             const linhasD = d as unknown[] | null;
             if (linhasD === null || linhasD.length === 0) d = null;
