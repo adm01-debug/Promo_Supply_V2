@@ -13,7 +13,6 @@ CREATE OR REPLACE FUNCTION public.update_cost_center_budget_totals()
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-
 DECLARE
   v_res numeric := CASE NEW.type WHEN 'commitment' THEN NEW.amount WHEN 'release' THEN -NEW.amount
                                  WHEN 'actual' THEN -NEW.amount ELSE 0 END;
@@ -46,7 +45,6 @@ CREATE OR REPLACE FUNCTION public.orcamento_saldo_inicial()
  LANGUAGE plpgsql
  SET search_path TO 'public'
 AS $function$
-
 BEGIN
   IF NEW.cost_center_id IS NOT NULL THEN
     SELECT NEW.valor_comprometido + r.reservado, NEW.valor_utilizado + r.consumido
@@ -63,7 +61,6 @@ CREATE OR REPLACE FUNCTION public.check_budget_availability(p_cost_center_id uui
  STABLE SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-
 DECLARE
     v_ano INTEGER := EXTRACT(YEAR FROM COALESCE(p_data, CURRENT_DATE))::INTEGER;
     v_mes INTEGER := EXTRACT(MONTH FROM COALESCE(p_data, CURRENT_DATE))::INTEGER;
@@ -221,7 +218,6 @@ CREATE OR REPLACE FUNCTION public.orcamento_sincronizar(p_tipo text, p_id uuid)
  SECURITY DEFINER
  SET search_path TO 'public'
 AS $function$
-
 DECLARE
   s public.solicitacoes%ROWTYPE;
   r record;
