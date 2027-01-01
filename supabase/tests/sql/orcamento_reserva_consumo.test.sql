@@ -100,21 +100,20 @@ BEGIN
   RAISE EXCEPTION 'FALHOU %: deveria ter recusado', p_passo;
 END $$;
 
-SELECT t.exige('legado: centro com razao = razao do ano + sobra sem origem, nao o razao recomputado',
-  (SELECT (valor_comprometido, valor_utilizado) = (500, 500) FROM public.department_budgets
-    WHERE cost_center_id = '30000000-0000-0000-0000-0000000000b2' AND mes IS NULL)
-  AND (SELECT (committed_amount, used_amount) = (500, 500) FROM public.cost_centers
-        WHERE id = '30000000-0000-0000-0000-0000000000b2'));
 SELECT t.exige('legado: colunas do centro = razao (400 reservado, 100 consumido)',
   (SELECT (committed_amount, used_amount) = (400, 100) FROM public.cost_centers
     WHERE id = '30000000-0000-0000-0000-000000000001'));
+SELECT t.exige('legado: sobra vira saldo_sem_origem no razao do ano (50 reserva, 70 consumo)',
+  (SELECT sum(amount) FILTER (WHERE type = 'commitment') = 120
+         AND sum(amount) FILTER (WHERE type = 'actual') = 70
+         FROM public.budget_transactions
+        WHERE cost_center_id = '30000000-0000-0000-0000-000000000001'
+          AND reference_type = 'saldo_sem_origem'
+          AND competencia >= date_trunc('year', CURRENT_DATE)::date
+          AND competencia < (date_trunc('year', CURRENT_DATE) + interval '1 year')::date)
+  AND (SELECT (valor_comprometido, valor_utilizado) = (450, 170) FROM public.department_budgets
+        WHERE cost_center_id = '30000000-0000-0000-0000-000000000001' AND mes IS NULL));
 
-\echo '== legado: o centro conta o razao, nao o saldo antigo'
--- recalculate_department_budgets() reescreve a linha anual pelo razao: o saldo antigo
--- (450/170 = razao 400/100 + sobra 50/70) nao volta.
-SELECT public.recalculate_department_budgets('30000000-0000-0000-0000-000000000001');
-SELECT t.confere('legado: linha anual = razao, o saldo antigo nao volta',
-  '30000000-0000-0000-0000-000000000001', 400, 100);
 -- mesma comparacao de scan_security_definer_drift(), nos dois sentidos
 WITH vivas AS (
   SELECT 'public.' || proname || '(' || pg_get_function_identity_arguments(oid) || ')' AS assinatura
