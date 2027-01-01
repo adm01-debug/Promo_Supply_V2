@@ -399,10 +399,27 @@ export function usePedidos(filters?: PedidoFilters) {
    */
   const bulkArquivar = useCallback(async (ids: string[]) => {
     try {
+      // E181: a conferencia de recebimento nao some escondida junto com o
+      // pedido. Antes de arquivar, os que tem checklist continuam onde estao.
+      const { data: comChecklist, error: erroChecklist } = await supabase
+        .from('receiving_checklists')
+        .select('pedido_id')
+        .in('pedido_id', ids);
+      if (erroChecklist) {
+        logger.error('Nao foi possivel conferir checklists de recebimento antes de arquivar', { erroChecklist, ids });
+        toast.error('Nao foi possivel conferir o checklist de recebimento. Nenhum pedido foi arquivado.');
+        return false;
+      }
+      const bloqueados = new Set((comChecklist ?? []).map((c) => c.pedido_id));
+      const liberados = ids.filter((id) => !bloqueados.has(id));
+      if (liberados.length === 0) {
+        toast.warning('Nenhum pedido arquivado: todos tem checklist de recebimento em andamento.');
+        return false;
+      }
       const { data, error } = await supabase
         .from('pedidos')
         .update({ arquivado_em: new Date().toISOString() } as Database['public']['Tables']['pedidos']['Update'])
-        .in('id', ids)
+        .in('id', liberados)
         .is('arquivado_em', null)
         .select('id');
       if (error) throw error;
@@ -414,7 +431,7 @@ export function usePedidos(filters?: PedidoFilters) {
         return false;
       }
       if (arquivados < ids.length) {
-        toast.warning(`${arquivados} de ${ids.length} pedido(s) arquivado(s). Os demais ja estavam arquivados ou fora do seu alcance.`);
+        toast.warning(`${arquivados} de ${ids.length} pedido(s) arquivado(s). Os demais tem checklist de recebimento, ja estavam arquivados ou fora do seu alcance.`);
         return false;
       }
       toast.success(`${arquivados} pedido(s) arquivado(s)!`);
@@ -425,8 +442,6 @@ export function usePedidos(filters?: PedidoFilters) {
       return false;
     }
   }, [queryClient]);
-  // Bulk delete
-
   useRealtimeSubscription({
     tables: ['pedidos'],
     queryKeysToInvalidate: [['pedidos']],
