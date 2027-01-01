@@ -42,6 +42,9 @@ function rpcOk(retorno: unknown) {
 interface Cenario {
   publicaNaConsulta: number;
   esgotaNaConsulta?: number;
+  // Consultas do xbz_api_result (republicacao) antes da confirmacao do cache
+  // contar; a confirmacao nao pode gastar o ritmo do polling.
+  consultasAntesDaConfirmacao?: number;
 }
 
 function instalar(cenario: Cenario) {
@@ -80,7 +83,11 @@ function instalar(cenario: Cenario) {
       // embrulhado (o que o supabase-js 2.49.4 desta maquina entrega em `.data`).
       return Promise.resolve(rpcOk(reqId));
     }
-    if (url.endsWith("/rpc/xbz_api_result") && Number(args._req_id) === st.rpcAtual) {
+    if (
+      url.endsWith("/rpc/xbz_api_result") && Number(args._req_id) === st.rpcAtual &&
+      (cenario.consultasAntesDaConfirmacao === undefined ||
+        st.consultas < cenario.consultasAntesDaConfirmacao)
+    ) {
       st.consultas++;
       st.ora.push(Date.now());
       if (cenario.esgotaNaConsulta && st.consultas >= cenario.esgotaNaConsulta && !st.rodada) {
@@ -106,7 +113,8 @@ function instalar(cenario: Cenario) {
       const reqIdPut = Number(args._req_id);
       const slot = cache.get(reqIdPut);
       if (!slot || slot.pending) return Promise.resolve(rpcOk(null));
-      const corpo = JSON.stringify("OK");
+      // JSON valido: o cliente recusa texto puro na leitura (como a XBZ).
+      const corpo = JSON.stringify({ ok: true });
       Object.assign(slot, { status: 200, body: corpo, length: corpo.length, error: null });
       return Promise.resolve(rpcOk(true));
     }
@@ -131,13 +139,13 @@ Deno.test("E593: polling rapido no inicio, lento depois (2s) e a resposta public
   Deno.env.set("SUPABASE_URL", "https://fake.supabase.co");
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "fake-service-role");
   delete (globalThis as Record<string, unknown>).__xbzRodadaXbz;
-  const c = instalar({ publicaNaConsulta: 46 });
+  const c = instalar({ publicaNaConsulta: 46, consultasAntesDaConfirmacao: 2 });
   const originalFetch = globalThis.fetch;
   globalThis.fetch = c.fetchFalso as typeof fetch;
   try {
     const r = await xbzConsultaPedidos(CRED);
     assertEquals(r.status, 200);
-    assertEquals(r.data, "OK");
+    assertEquals(r.data, { ok: true });
     assertEquals(c.st.enfileirados, 1);
     assertEquals(c.st.consultas, 46);
     const gaps = c.st.ora.slice(1).map((t, i) => t - c.st.ora[i]);
@@ -181,7 +189,10 @@ Deno.test("E593: teto da rodada estourado no meio da espera encerra com 504 e na
       c.st.consultas <= 4,
       `polling deveria parar ao estourar a rodada, foi ate ${c.st.consultas} consultas`,
     );
-    assert((err as XbzError).status === 504, `esperado 504, veio: ${err.message}`);
+    assert(
+      (err as XbzError).status === 504 && /Orcamento da rodada/.test(err.message),
+      `esperado 504 de orcamento, veio: ${err.status} ${err.message}`,
+    );
   } finally {
     globalThis.fetch = originalFetch;
     delete (globalThis as Record<string, unknown>).__xbzRodadaXbz;

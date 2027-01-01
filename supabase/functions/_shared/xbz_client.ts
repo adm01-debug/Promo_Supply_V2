@@ -424,7 +424,7 @@ async function request<T>(
     throw new XbzError(502, `Falha de rede na XBZ: ${(err as Error).message}`);
   }
 
-  const text = res.text;
+  const text = decodificaCorpo(res.text);
 
   // 425 = conflito de estoque; o corpo ainda traz o item corrigido.
   const stockConflict = res.status === 425;
@@ -458,7 +458,6 @@ async function request<T>(
     try {
       data = JSON.parse(text) as T;
     } catch (e) {
-      console.error("XBZPARSE", String(e), "res.text=" + JSON.stringify(res.text));
       if (!opts.loose && !escrita) {
         throw new XbzError(502, "Resposta da XBZ não é JSON válido", text.slice(0, 300));
       }
