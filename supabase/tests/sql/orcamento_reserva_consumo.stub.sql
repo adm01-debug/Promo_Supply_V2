@@ -1425,6 +1425,7 @@ INSERT INTO public.cost_centers (id, name, tenant_id, total_budget) VALUES
   ('30000000-0000-0000-0000-000000000001', 'Legado', '10000000-0000-0000-0000-000000000001', 100000);
 INSERT INTO public.department_budgets (cost_center_id, tenant_id, valor_total, valor_comprometido, valor_utilizado)
 VALUES ('30000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 100000, 50, 70);
+
 INSERT INTO public.solicitacoes (id, tenant_id, cost_center_id, valor_estimado, status) VALUES
   ('40000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', 1000, 'pendente'),
   ('40000000-0000-0000-0000-000000000002', '10000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', 500, 'aprovada');
@@ -1436,8 +1437,21 @@ UPDATE public.pagamentos SET status = 'aprovado';
 UPDATE public.pagamentos SET status = 'pago';
 
 DO $$ BEGIN
-  IF (SELECT (valor_comprometido, valor_utilizado) FROM public.department_budgets) IS DISTINCT FROM (1050::numeric, 570::numeric) THEN
+  IF (SELECT (valor_comprometido, valor_utilizado) FROM public.department_budgets
+       WHERE cost_center_id = '30000000-0000-0000-0000-000000000001') IS DISTINCT FROM (1050::numeric, 570::numeric) THEN
     RAISE EXCEPTION 'stub: a regra antiga nao reproduziu o saldo esperado: %',
-      (SELECT (valor_comprometido, valor_utilizado) FROM public.department_budgets);
+      (SELECT (valor_comprometido, valor_utilizado) FROM public.department_budgets
+        WHERE cost_center_id = '30000000-0000-0000-0000-000000000001');
   END IF;
 END $$;
+
+-- Segunda aplicacao (o banco ja tem a regra nova): o mesmo legado chega com a sobra
+-- que a regra antiga somou sozinha, sem documentos. Rodar de novo nao pode somar 2x.
+INSERT INTO public.cost_centers (id, name, tenant_id, total_budget) VALUES
+  ('30000000-0000-0000-0000-0000000000a2', 'Legado', '10000000-0000-0000-0000-000000000001', 100000);
+INSERT INTO public.department_budgets (cost_center_id, tenant_id, valor_total, valor_comprometido, valor_utilizado)
+VALUES ('30000000-0000-0000-0000-0000000000a2', '10000000-0000-0000-0000-000000000001', 100000, 50, 70);
+UPDATE public.pagamentos SET status = 'aprovado'
+ WHERE cost_center_id = '30000000-0000-0000-0000-0000000000a2';
+UPDATE public.pagamentos SET status = 'pago'
+ WHERE cost_center_id = '30000000-0000-0000-0000-0000000000a2';

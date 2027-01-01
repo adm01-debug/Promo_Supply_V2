@@ -98,6 +98,24 @@ END $$;
 SELECT t.exige('legado: sai a reserva da pendente e o consumo por pedido/avulso reentra pelo razao',
   (SELECT (valor_comprometido, valor_utilizado) = (450, 170) FROM public.department_budgets
     WHERE cost_center_id = '30000000-0000-0000-0000-000000000001'));
+SELECT t.exige('legado: ano = centro + o que a regra antiga somou sozinha (450/170)',
+  (SELECT (valor_comprometido, valor_utilizado) = (450, 170) FROM public.department_budgets
+    WHERE cost_center_id = '30000000-0000-0000-0000-000000000001' AND mes IS NULL));
+SELECT t.exige('legado: o saldo sem origem guarda o que a regra antiga somou sozinha (50/70)',
+  (SELECT (res, con) = (50, 70) FROM (
+     SELECT SUM(CASE t.type WHEN 'commitment' THEN t.amount WHEN 'release' THEN -t.amount
+                            WHEN 'actual' THEN -t.amount ELSE 0 END) AS res,
+            SUM(CASE WHEN t.type = 'actual' THEN t.amount ELSE 0 END) AS con
+       FROM public.budget_transactions t
+      WHERE t.cost_center_id = '30000000-0000-0000-0000-000000000001'
+        AND t.reference_type = 'saldo_sem_origem') x));
+SELECT t.exige('legado: ano = custo do centro + saldo sem origem, nao o razao recomputado',
+  (SELECT (valor_comprometido, valor_utilizado) = (450, 170) FROM public.department_budgets
+    WHERE cost_center_id = '30000000-0000-0000-0000-000000000001' AND mes IS NULL)
+  AND (SELECT (committed_amount, used_amount) = (400, 100) FROM public.cost_centers
+        WHERE id = '30000000-0000-0000-0000-000000000001')
+  AND (SELECT (valor_comprometido, valor_utilizado) = (450, 170) FROM public.department_budgets
+        WHERE cost_center_id = '30000000-0000-0000-0000-0000000000a2' AND mes IS NULL));
 SELECT t.exige('legado: colunas do centro = razao (400 reservado, 100 consumido)',
   (SELECT (committed_amount, used_amount) = (400, 100) FROM public.cost_centers
     WHERE id = '30000000-0000-0000-0000-000000000001'));

@@ -45,6 +45,22 @@ psql_ -f "$VOLTA_CE"
 [ "$(psql_ -At -c "$CORPO")" = "$ANTES_CE" ] || { echo "FALHOU: o desfazer da compra encerrada nao devolveu o corpo"; exit 1; }
 psql_ -f "$MIG_CE"
 
+echo "--- centro e linha anual batem com o razao (20270114090000)"
+MIG140="$RAIZ/supabase/migrations/20270114090000_orcamento_centro_e_linha_anual.sql"
+VOLTA140="$RAIZ/supabase/rollbacks/20270114090000_revert_orcamento_centro_e_linha_anual.sql"
+CORPOS="SELECT 'fn ' || p.oid::regprocedure || ' ' || md5(p.prosrc) FROM pg_proc p
+         WHERE p.pronamespace = 'public'::regnamespace
+           AND p.proname IN ('update_cost_center_budget_totals','orcamento_saldo_inicial',
+                             'check_budget_availability','orcamento_sincronizar') ORDER BY 1"
+ANTES140="$(psql_ -At -c "$CORPOS")"
+psql_ -c "DROP SCHEMA IF EXISTS t CASCADE"
+psql_ -f "$MIG140"
+psql_ -f "$MIG140"
+if psql_ -f "$VOLTA140" >"$TMP/v140.err" 2>&1; then :; else cat "$TMP/v140.err"; echo "FALHOU: o desfazer da 20270114090000 nao rodou"; exit 1; fi
+[ "$(psql_ -At -c "$CORPOS")" = "$ANTES140" ] || { echo "FALHOU: o desfazer da 20270114090000 nao devolveu os corpos"; exit 1; }
+psql_ -f "$MIG140"
+psql_ -o /dev/null -f "$AQUI/orcamento_reserva_consumo.test.sql"
+
 echo "--- duas aprovacoes ao mesmo tempo, saldo para uma so"
 psql_ -o /dev/null <<'SQL'
 SELECT t.cc('J', 1000) AS j \gset
