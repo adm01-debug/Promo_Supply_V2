@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `01b6a2eda7` · branch `main` · 2027-01-01 08:22 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4c057980ab` · branch `main` · 2027-01-01 09:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2874,6 +2874,7 @@ _nenhum item encontrado_
 | `DIAS_ROTACAO_PADRAO` | `90` | `src/components/security/secretRotation.ts` |
 | `DIAS_ROTACAO_MINIMO` | `7` | `src/components/security/secretRotation.ts` |
 | `DIAS_ROTACAO_MAXIMO` | `730` | `src/components/security/secretRotation.ts` |
+| `MOTIVO_MINIMO` | `5` | `src/features/exportacao/pedidoDeExportacao.ts` |
 | `MAX_VISIBLE` | `3` | `src/features/layout/components/Breadcrumbs.tsx` |
 | `CLEAR_FILTERS_DESCRIPTION` | `"Limpar filtros (tela atual)"` | `src/features/layout/components/KeyboardShortcutsDialog.tsx` |
 | `MAX_HISTORY_ITEMS` | `10` | `src/features/layout/components/search/searchConfig.ts` |
@@ -3150,8 +3151,7 @@ _nenhum item encontrado_
 | `ORIGEM` | `'estoki'` | `supabase/functions/eventos-inbox/triagemOk.ts` |
 | `SEGREDO` | `'segredo-de-teste'` | `supabase/functions/eventos-inbox/triagemOk_test.ts` |
 | `EVENTO` | `'7d0c1e9a-3b0f-4d55-9a53-0a6f3f2b1c11'` | `supabase/functions/eventos-inbox/triagemOk_test.ts` |
-| `NOME_CONTRATO` | `'pagamento.efetuado'` | `supabase/functions/eventos-inbox/versaoDoPagamento.ts` |
-| … +74 linhas — lista completa em `context.json` | | |
+| … +75 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -3754,7 +3754,6 @@ _nenhum item encontrado_
 | Informe uma meta mensal maior que zero | `src/components/compras/SavingsGoalPanel.tsx` |
 | Não foi possível salvar a meta: ${err.message} | `src/components/compras/SavingsGoalPanel.tsx` |
 | Não foi possível abrir o anexo. | `src/components/compras/SolicitacaoAnexos.tsx` |
-| Nada para exportar | `src/components/compras/SourcingHistoryConsole.tsx` |
 | Sem base para análise | `src/components/compras/SourcingHistoryConsole.tsx` |
 | Sem base para varredura | `src/components/compras/SourcingHistoryConsole.tsx` |
 | Erro ao alterar a bonificação | `src/components/compras/SupplierBonificationsPanel.tsx` |
@@ -3857,17 +3856,18 @@ _nenhum item encontrado_
 | O threshold de atenção deve ser de no máximo 30 dias | `src/features/layout/components/SLASettingsPanel.tsx` |
 | O threshold de atenção deve ser maior que o crítico | `src/features/layout/components/SLASettingsPanel.tsx` |
 | Os thresholds devem ser pelo menos 1 dia | `src/features/layout/components/SLASettingsPanel.tsx` |
+| ${arquivados} de ${ids.length} pedido(s) arquivado(s). Os demais tem checklist de recebimento, ja estavam arquivados ou fora do seu alcance. | `src/features/pedidos/hooks/usePedidos.ts` |
 | ${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão. | `src/features/pedidos/hooks/usePedidos.ts` |
 | ${idsPermitidos.length} de ${ids.length} pedido(s) seguem para ${newStatus}; os demais nao aceitam essa transicao. | `src/features/pedidos/hooks/usePedidos.ts` |
+| Erro ao arquivar:  | `src/features/pedidos/hooks/usePedidos.ts` |
 | Erro ao atualizar pedidos:  | `src/features/pedidos/hooks/usePedidos.ts` |
 | Erro ao atualizar:  | `src/features/pedidos/hooks/usePedidos.ts` |
 | Erro ao criar pedido:  | `src/features/pedidos/hooks/usePedidos.ts` |
-| Erro ao excluir pedidos:  | `src/features/pedidos/hooks/usePedidos.ts` |
-| Erro ao excluir:  | `src/features/pedidos/hooks/usePedidos.ts` |
 | Informe o motivo do cancelamento. | `src/features/pedidos/hooks/usePedidos.ts` |
+| Nao foi possivel conferir o checklist de recebimento. Nenhum pedido foi arquivado. | `src/features/pedidos/hooks/usePedidos.ts` |
+| Nenhum pedido arquivado: todos tem checklist de recebimento em andamento. | `src/features/pedidos/hooks/usePedidos.ts` |
+| Nenhum pedido foi arquivado: sem permissao para alterar estes pedidos. | `src/features/pedidos/hooks/usePedidos.ts` |
 | Nenhum pedido foi atualizado: você não tem permissão para alterar estes pedidos. | `src/features/pedidos/hooks/usePedidos.ts` |
-| Não foi possível conferir o recebimento do pedido. Exclusão cancelada. | `src/features/pedidos/hooks/usePedidos.ts` |
-| Não foi possível conferir o recebimento dos pedidos. Exclusão cancelada. | `src/features/pedidos/hooks/usePedidos.ts` |
 | Pedido ${data.numero} foi gravado, mas os ${itensToInsert.length} item(ns) NAO foram: ${itensError.message}.  | `src/features/pedidos/hooks/usePedidos.ts` |
 | Pedido não encontrado | `src/features/pedidos/hooks/usePedidos.ts` |
 | Pedido não foi atualizado: você não tem permissão para alterar este pedido. | `src/features/pedidos/hooks/usePedidos.ts` |
@@ -3875,9 +3875,9 @@ _nenhum item encontrado_
 | Transicao invalida para ${newStatus}: nenhum dos pedidos selecionados pode mudar para este status. | `src/features/pedidos/hooks/usePedidos.ts` |
 | Transição inválida: ${pedido.status} → ${newStatus} | `src/features/pedidos/hooks/usePedidos.ts` |
 | Você precisa estar logado em uma organização | `src/features/pedidos/hooks/usePedidos.ts` |
-| ${excluidos} de ${ids.length} solicitação(ões) excluída(s). ${MOTIVO_DEPENDENTES_SOLICITACAO} | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
+| ${arquivadas} de ${ids.length} solicitacao(oes) arquivada(s). As demais ja estavam arquivadas ou fora do seu alcance. | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
 | ${ids.length - data.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join( | `src/features/solicitacoes/hooks/useSolicitacoes.ts` |
-| … +639 linhas — lista completa em `context.json` | |
+| … +629 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -3970,7 +3970,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql` |
 | `finance` | `supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql` |
 
-## K. Testes como especificação (7191 testes em 657 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7180 testes em 657 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4245,7 +4245,6 @@ _nenhum item encontrado_
 | `src/components/pedidos/__tests__/situacaoDaCompra.test.tsx` | 8 | SituacaoDaCompra · mostra a contagem e por que o saldo está retido · o cartão da triagem segue a conta do banco, e não só o último aviso · encerra só com o motivo; quantidade e valor não saem da tela … |
 | `src/features/auth/__tests__/limparCachesPrivados.test.ts` | 8 | limparCachesPrivados (etapa 019) · apaga supabase-storage-cache, onde ficam nota fiscal e contrato baixados · nao apaga asset publico nem o shell da SPA (apagar so deixaria o app lento) · apaga tambem o supabase-rest-cache legado de dispositivos antigos … |
 | `src/features/layout/__tests__/AppSidebar.ativo.test.ts` | 8 | AppSidebar / isItemActive (AUT-10) · marca o Dashboard em /compras · marca o Dashboard tambem na raiz, antes do redirect · sobrevive ao href antigo  … |
-| `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx` | 8 | useSolicitacoes - exclusao guardada por historico · recusa excluir solicitacao que tem cotacao de fornecedor · recusa excluir solicitacao que so tem historico de aprovacao · erro na contagem cancela a exclusao em vez de apagar … |
 | `src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts` | 8 | filtro  · a consulta filtra por solicitante_id e nao por status · sem o recorte a consulta nao filtra solicitante_id · status e solicitante coexistem quando os dois vem preenchidos … |
 | `src/hooks/__tests__/useAccountLockout.test.tsx` | 8 | useAccountLockout — normalizacao do e-mail e limpeza pela sessao · manda o e-mail normalizado para as RPCs de checagem e de tentativa falha · limpa o bloqueio do e-mail da sessao autenticada, e nao o do formulario · mantem o estado bloqueado quando o servidor recusa a limpeza … |
 | `src/hooks/__tests__/useApprovalWorkflow.delegacaoEmLote.test.tsx` | 8 | useApprovalWorkflow.createWorkflow — delegacao resolvida em lote (QA-217) · 5 aprovadores + gestor: as 6 consultas saem na MESMA rodada, nao em fila · aprovador repetido na regra nao e consultado duas vezes · gestor que tambem esta na regra e consultado uma vez so … |
@@ -4274,6 +4273,7 @@ _nenhum item encontrado_
 | `tests-rls/rls-isolation.test.ts` | 8 | RLS · anon isolation (tabelas críticas) · anon não consegue ler linhas de public.%s · anon não consegue inserir em audit_logs · anon não consegue chamar RPC administrativa count_legacy_storage_urls … |
 | `src/components/compras/__tests__/bonificacaoRevogar.test.tsx` | 7 | SupplierBonificationsPanel — revogar e reativar · bonificacao ativa oferece Revogar · revogar pede confirmacao antes de gravar · confirmar desliga is_active da linha certa, sem apagar o registro … |
 | `src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx` | 7 | solicitacoes: Desfazer so quando da para voltar · %s: sem botao · lote em que so parte volta: sem botao · rejeitar pendente: o botao aparece e volta para pendente … |
+| `src/components/compras/__tests__/cotacaoManualEdicao.test.tsx` | 7 | CotacaoManualModal em modo edicao · sem cotacao o titulo e de cotacao nova e o formulario vem vazio · com cotacao preenche o formulario e devolve os campos editados · condicao de texto livre fora da lista e preservada em vez de virar  … |
 | … +357 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
@@ -4457,6 +4457,10 @@ _nenhum item encontrado_
 | atalho de superusuario do admin nao pode atravessar essa fronteira. | `src/features/auth/hooks/useAuth.tsx` |
 | degradando como sempre degradou (papel nulo barra apenas as rotas com | `src/features/auth/hooks/useAuth.tsx` |
 | função com a regra da edge lendo o arquivo da edge. | `src/features/documentos/nomeArquivoFiscal.ts` |
+| reimplementa o formulario com regra propria. | `src/features/exportacao/estadoPedidoExportacao.ts` |
+| * Etapa E181: exportacao de dado de negocio so por pedido registrado. | `src/features/exportacao/pedidoDeExportacao.ts` |
+| num clique tirava o dado do sistema sem dono, sem prazo e sem quem responda | `src/features/exportacao/pedidoDeExportacao.ts` |
+| O botao so libera o pedido com um motivo escrito (minimo util para quem le depois). */ | `src/features/exportacao/pedidoDeExportacao.ts` |
 | * Decide para onde o botão de link de uma notificação deve levar. | `src/features/layout/destinoNotificacao.ts` |
 | * Devolve `null` quando há mais de `limite` ids distintos: nesse caso o recorte | `src/features/layout/destinoNotificacao.ts` |
 | Emojis de uso comum em conversa de negocio; o emoji vai como texto na propria mensagem. */ | `src/features/layout/components/chat/ChatArea.tsx` |
@@ -4620,8 +4624,4 @@ _nenhum item encontrado_
 | * Somente leitura. Lista as sessões PunchOut gravadas por punchout-setup e | `src/pages/admin/PunchOutSessionsPanel.tsx` |
 | Guarda de lista: o painel vive dentro do HealthDashboard e nao pode derrubar a | `src/pages/admin/WebhookEventsPanel.tsx` |
 | Dialog de Adicionar/Editar Regra SoD | `src/pages/admin/WorkflowAdmin.tsx` |
-| Dialog Adicionar/Editar Regra SoD */} | `src/pages/admin/WorkflowAdmin.tsx` |
-| casa os dois lados -- inventar aqui um limite de atraso daria numero | `src/pages/admin/cronHeartbeats.ts` |
-| passou do prazo dela. Ultimo status diferente de 'success' tambem. Erro | `src/pages/admin/cronHeartbeats.ts` |
-| - ligada e última sync acima do limite -> `degraded` | `src/pages/admin/erpSaudeConexoes.ts` |
-| … +388 linhas — lista completa em `context.json` | |
+| … +392 linhas — lista completa em `context.json` | |

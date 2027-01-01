@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 122,
+ "total": 123,
  "hooks": [
   {
    "arquivo": "src/components/accessibility/AdvancedAccessibility.tsx",
@@ -485,6 +485,29 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/features/exportacao/estadoPedidoExportacao.ts",
+   "hooks_exportados": [
+    "usePedidoExportacao"
+   ],
+   "linhas": 37,
+   "dominio": "features/exportacao",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 6,
+   "usado_por_arquivos": [
+    "src/components/pagamentos/PagamentoExportPanel.tsx",
+    "src/features/exportacao/DialogoPedidoExportacao.tsx",
+    "src/pages/auditoria/Auditoria.tsx",
+    "src/pages/historico/HistoricoCompras.tsx",
+    "src/pages/pedidos/Pedidos.tsx",
+    "src/pages/relatorios/Relatorios.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/features/layout/components/CommandPalette.tsx",
    "hooks_exportados": [
     "useCommandPalette"
@@ -562,7 +585,7 @@
     "usePedidos",
     "usePedidosKPIs"
    ],
-   "linhas": 564,
+   "linhas": 509,
    "dominio": "features/pedidos",
    "tabelas": [
     "pedido_itens",
@@ -666,13 +689,10 @@
     "useSolicitacoes",
     "useSolicitacoesKPIs"
    ],
-   "linhas": 660,
+   "linhas": 609,
    "dominio": "features/solicitacoes",
    "tabelas": [
-    "approval_history",
-    "approval_workflows",
     "cost_centers",
-    "cotacoes",
     "solicitacoes"
    ],
    "rpcs": [
@@ -773,9 +793,9 @@
     "src/components/compras/PriceComparator.tsx",
     "src/components/compras/SupplierRiskAnalysis.tsx",
     "src/components/pagamentos/PagamentoDetailModal.tsx",
-    "src/components/pagamentos/PagamentoExportPanel.tsx",
     "src/components/pwa/PWAInstallPrompt.tsx",
     "src/components/ui/toaster.tsx",
+    "src/features/exportacao/pedidoDeExportacao.ts",
     "src/hooks/useRealPushNotifications.ts",
     "src/pages/admin/DependencyHealth.tsx",
     "src/pages/admin/StorageMigration.tsx",
@@ -2054,11 +2074,10 @@
     "usePagamentos",
     "usePagamentosKPIs"
    ],
-   "linhas": 364,
+   "linhas": 271,
    "dominio": "hooks",
    "tabelas": [
-    "pagamentos",
-    "payment_history"
+    "pagamentos"
    ],
    "rpcs": [
     "get_pagamentos_kpis"

@@ -325,7 +325,7 @@
     "services",
     "stores"
    ],
-   "coberto_por_testes": 10,
+   "coberto_por_testes": 11,
    "orfao": false
   },
   {
@@ -732,20 +732,15 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/compras",
-    "components/pagamentos",
     "pages/admin",
     "pages/admin-telemetria",
-    "pages/auditoria",
     "pages/buyer",
-    "pages/historico",
-    "pages/pedidos",
-    "pages/relatorio-negociacoes",
-    "pages/relatorios"
+    "pages/relatorio-negociacoes"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {
@@ -2327,9 +2322,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_modulos": [
     "features/cotacoes",
+    "features/exportacao",
     "features/pedidos",
     "features/solicitacoes",
     "hooks",

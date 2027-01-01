@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `01b6a2eda7` · branch `main` · 2027-01-01 08:22 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4c057980ab` · branch `main` · 2027-01-01 09:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -430,6 +430,8 @@
 | status | valor `dispatch_error` para `sefaz_status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/fiscal-orchestrator/index.ts` |
 | status | valor `finalizada` para `v_old_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
 | status | valor `finalizada` para `v_new_status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260512142511_3e8db5bf-b32f-40a8-8fd9-7c7ddecc09de.sql`<br>`compara:supabase/migrations/20261113122251_fix_gatilhos_solicitacao_pagamento_orcamento.sql`<br>`compara:supabase/rollbacks/20261128230000_revert_fix_orcamento_comprometido_utilizado.sql` |
+| coluna | coluna `arquivado_em` usada no código não existe no schema de `solicitacoes` |  |
+| coluna | coluna `arquivado_em` usada no código não existe no schema de `pedidos` |  |
 | coluna | coluna `action` usada no código não existe no schema de `audit_logs` |  |
 | coluna | coluna `actor_id` usada no código não existe no schema de `audit_logs` |  |
 | coluna | coluna `resource_id` usada no código não existe no schema de `audit_logs` |  |

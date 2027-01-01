@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 392,
+ "total": 393,
  "orfaos": 3,
  "nomes_duplicados": {
   "AnimatedCounter": [
@@ -458,7 +458,7 @@
     "BulkOperationsPreview"
    ],
    "export_default": null,
-   "linhas": 620,
+   "linhas": 592,
    "dominio": "components/compras",
    "hooks_locais": [],
    "tabelas": [],
@@ -912,7 +912,7 @@
     "EnhancedBulkActionsBar"
    ],
    "export_default": null,
-   "linhas": 259,
+   "linhas": 235,
    "dominio": "components/compras",
    "hooks_locais": [
     "useSuppressFloatingFabs"
@@ -1722,7 +1722,7 @@
     "SourcingHistoryConsole"
    ],
    "export_default": null,
-   "linhas": 1325,
+   "linhas": 1218,
    "dominio": "components/compras",
    "hooks_locais": [
     "usePurchaseHistory"
@@ -2445,9 +2445,11 @@
     "PagamentoExportPanel"
    ],
    "export_default": null,
-   "linhas": 86,
+   "linhas": 43,
    "dominio": "components/pagamentos",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "usePedidoExportacao"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -3084,7 +3086,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 228,
+   "usado_por": 229,
    "orfao": false
   },
   {
@@ -3236,7 +3238,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 87,
+   "usado_por": 88,
    "orfao": false
   },
   {
@@ -3287,7 +3289,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -3513,7 +3515,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 85,
+   "usado_por": 86,
    "orfao": false
   },
   {
@@ -3826,7 +3828,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 31,
+   "usado_por": 30,
    "orfao": false
   },
   {
@@ -3841,7 +3843,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "orfao": false
   },
   {
@@ -4004,6 +4006,22 @@
    "dominio": "features/empresas",
    "hooks_locais": [
     "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/features/exportacao/DialogoPedidoExportacao.tsx",
+   "exports": [
+    "DialogoPedidoExportacao"
+   ],
+   "export_default": null,
+   "linhas": 83,
+   "dominio": "features/exportacao",
+   "hooks_locais": [
+    "usePedidoExportacao"
    ],
    "tabelas": [],
    "edges": [],
@@ -4330,7 +4348,7 @@
     "Shell"
    ],
    "export_default": null,
-   "linhas": 22,
+   "linhas": 25,
    "dominio": "features/layout",
    "hooks_locais": [],
    "tabelas": [],
@@ -4978,10 +4996,11 @@
     "Auditoria"
    ],
    "export_default": "Auditoria",
-   "linhas": 400,
+   "linhas": 394,
    "dominio": "pages/auditoria",
    "hooks_locais": [
-    "useAuth"
+    "useAuth",
+    "usePedidoExportacao"
    ],
    "tabelas": [],
    "edges": [],
@@ -5801,12 +5820,13 @@
     "HistoricoCompras"
    ],
    "export_default": "HistoricoCompras",
-   "linhas": 550,
+   "linhas": 538,
    "dominio": "pages/historico",
    "hooks_locais": [
     "useAccountFilters",
     "useClearFiltersFlow",
     "useGlobalUndo",
+    "usePedidoExportacao",
     "usePurchaseHistory"
    ],
    "tabelas": [],
@@ -5893,7 +5913,7 @@
     "HistoricoSourcingTab"
    ],
    "export_default": null,
-   "linhas": 478,
+   "linhas": 428,
    "dominio": "pages/historico",
    "hooks_locais": [],
    "tabelas": [],
@@ -6089,13 +6109,14 @@
     "Pedidos"
    ],
    "export_default": "Pedidos",
-   "linhas": 569,
+   "linhas": 565,
    "dominio": "pages/pedidos",
    "hooks_locais": [
     "useEmpresaFilter",
     "useFornecedores",
     "useIsMobile",
     "useOnboardingTour",
+    "usePedidoExportacao",
     "usePedidos",
     "usePedidosKPIs"
    ],
@@ -6363,9 +6384,11 @@
     "Relatorios"
    ],
    "export_default": "Relatorios",
-   "linhas": 308,
+   "linhas": 312,
    "dominio": "pages/relatorios",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "usePedidoExportacao"
+   ],
    "tabelas": [
     "fornecedores",
     "pedidos",
@@ -6416,7 +6439,7 @@
     "Solicitacoes"
    ],
    "export_default": "Solicitacoes",
-   "linhas": 771,
+   "linhas": 773,
    "dominio": "pages/solicitacoes",
    "hooks_locais": [
     "useAccountFilters",

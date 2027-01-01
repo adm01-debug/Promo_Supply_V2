@@ -10,11 +10,11 @@
   "componentes": [
    "src/components (231)",
    "src/pages (125)",
-   "src/features (33)"
+   "src/features (34)"
   ],
   "hooks": [
    "src/hooks (86)",
-   "src/features (18)",
+   "src/features (19)",
    "src/components (9)"
   ],
   "servicos_logica": [
@@ -48,7 +48,7 @@
  },
  "barrels_index": 5,
  "extensao_componentes": [
-  ".tsx (392)"
+  ".tsx (393)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -58,11 +58,11 @@
  "commits": {
   "convencao": "conventional commits (observado)",
   "exemplos": [
+   "fix: arquivar em vez de apagar e pedir exportacao registrada (E181) (#1619)",
    "fix(e369): alcada por papel renumerada e faixas DD-135 sobre a juncao da #1595 (#1621)",
    "fix(test): prazo da licitacao no fixture vira futuro de verdade (#1620)",
    "feat(xbz): escreve na API da XBZ com carrinho proprio e recusa mascarada (#1573) (#1588)",
-   "fix(compras): meta de economia so muda por coordenador ou direcao (#1608)",
-   "fix(orcamento): compra encerrada com menos peças devolve a sobra ao centro (#1604)"
+   "fix(compras): meta de economia so muda por coordenador ou direcao (#1608)"
   ]
  },
  "pr_template": null,

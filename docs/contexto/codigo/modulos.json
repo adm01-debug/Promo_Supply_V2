@@ -66,6 +66,7 @@
     "useOnboardingTour",
     "usePagamentos",
     "usePagamentosKPIs",
+    "usePedidoExportacao",
     "usePedidoOcorrencias",
     "usePedidos",
     "usePedidosDeCotacao",
@@ -488,7 +489,7 @@
    "modulo": "components/compras",
    "arquivos": 123,
    "testes": 93,
-   "linhas": 32136,
+   "linhas": 31976,
    "itens_menu": [],
    "telas": [
     "/__dev/visual-comparador"
@@ -563,6 +564,7 @@
     "usePagamentos",
     "usePagamentosKPIs",
     "usePageTransition",
+    "usePedidoExportacao",
     "usePedidoOcorrencias",
     "usePedidos",
     "usePedidosDeCotacao",
@@ -1470,7 +1472,7 @@
    "modulo": "components/pagamentos",
    "arquivos": 10,
    "testes": 11,
-   "linhas": 1897,
+   "linhas": 1854,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -1485,6 +1487,7 @@
     "useLongPress",
     "usePagamentos",
     "usePagamentosKPIs",
+    "usePedidoExportacao",
     "usePullToRefresh",
     "useRealtimeSubscription",
     "useSwipeGesture",
@@ -1543,6 +1546,7 @@
     "components/mobile",
     "components/ui",
     "features/auth",
+    "features/exportacao",
     "hooks",
     "integrations/supabase",
     "lib"
@@ -1935,6 +1939,7 @@
     "features/aprovacoes",
     "features/auth",
     "features/empresas",
+    "features/exportacao",
     "features/layout",
     "hooks",
     "pages/acompanhamento",
@@ -2349,10 +2354,68 @@
    ]
   },
   {
+   "modulo": "features/exportacao",
+   "arquivos": 3,
+   "testes": 0,
+   "linhas": 165,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [
+    "usePedidoExportacao",
+    "useToast"
+   ],
+   "hooks_definidos": [
+    "usePedidoExportacao"
+   ],
+   "edges": [
+    "telemetry"
+   ],
+   "tabelas": [
+    "audit_logs"
+   ],
+   "rpcs": [
+    "current_tenant_id"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [
+    "ENABLE_ANALYTICS",
+    "ENABLE_DEBUG"
+   ],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/pagamentos",
+    "features/layout",
+    "pages/auditoria",
+    "pages/historico",
+    "pages/pedidos",
+    "pages/relatorios"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "hooks",
+    "services"
+   ],
+   "pacotes_externos": [
+    "zustand"
+   ]
+  },
+  {
    "modulo": "features/layout",
    "arquivos": 33,
    "testes": 18,
-   "linhas": 5661,
+   "linhas": 5664,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2422,6 +2485,7 @@
     "usePagamentos",
     "usePagamentosKPIs",
     "usePageTransition",
+    "usePedidoExportacao",
     "usePedidoOcorrencias",
     "usePedidos",
     "usePedidosDeCotacao",
@@ -2640,6 +2704,7 @@
     "components/ui",
     "features/auth",
     "features/empresas",
+    "features/exportacao",
     "hooks",
     "integrations/supabase",
     "lib",
@@ -2663,7 +2728,7 @@
    "modulo": "features/pedidos",
    "arquivos": 5,
    "testes": 10,
-   "linhas": 678,
+   "linhas": 623,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2752,7 +2817,7 @@
    "modulo": "features/solicitacoes",
    "arquivos": 9,
    "testes": 16,
-   "linhas": 1148,
+   "linhas": 1097,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -2793,7 +2858,6 @@
     "approval_workflows",
     "audit_logs",
     "cost_centers",
-    "cotacoes",
     "profiles",
     "solicitacoes",
     "user_roles",
@@ -2828,7 +2892,6 @@
      "approval_steps",
      "approval_workflows",
      "cost_centers",
-     "cotacoes",
      "profiles",
      "solicitacoes"
     ],
@@ -2957,7 +3020,7 @@
    "modulo": "hooks",
    "arquivos": 91,
    "testes": 0,
-   "linhas": 17106,
+   "linhas": 17013,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -3238,7 +3301,6 @@
     "notifications",
     "pagamentos",
     "password_reset_requests",
-    "payment_history",
     "pedido_itens",
     "pedido_ocorrencias",
     "pedidos",
@@ -3372,7 +3434,6 @@
      "notifications",
      "pagamentos",
      "password_reset_requests",
-     "payment_history",
      "pedido_itens",
      "pedido_ocorrencias",
      "pedidos",
@@ -3444,6 +3505,7 @@
     "components/settings",
     "components/ui",
     "features/cotacoes",
+    "features/exportacao",
     "features/layout",
     "features/pedidos",
     "features/solicitacoes",
@@ -3776,6 +3838,7 @@
     "useOnboardingTour",
     "usePagamentos",
     "usePagamentosKPIs",
+    "usePedidoExportacao",
     "usePedidoOcorrencias",
     "usePedidos",
     "usePedidosDeCotacao",
@@ -4644,7 +4707,7 @@
    "modulo": "pages/auditoria",
    "arquivos": 1,
    "testes": 0,
-   "linhas": 400,
+   "linhas": 394,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -4652,7 +4715,8 @@
    "hooks_locais": [
     "useAuth",
     "useFeedback",
-    "useFeedbackPreferences"
+    "useFeedbackPreferences",
+    "usePedidoExportacao"
    ],
    "hooks_definidos": [],
    "edges": [
@@ -4699,6 +4763,7 @@
     "components/auditoria",
     "components/ui",
     "features/auth",
+    "features/exportacao",
     "lib",
     "services"
    ],
@@ -5214,7 +5279,6 @@
     "audit_logs",
     "budget_transactions",
     "cost_centers",
-    "cotacoes",
     "profiles",
     "solicitacoes",
     "user_roles",
@@ -6157,7 +6221,7 @@
    "modulo": "pages/historico",
    "arquivos": 8,
    "testes": 8,
-   "linhas": 1573,
+   "linhas": 1511,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6171,6 +6235,7 @@
     "useGlobalUndo",
     "useHapticFeedback",
     "useLongPress",
+    "usePedidoExportacao",
     "usePullToRefresh",
     "usePurchaseHistory",
     "useSwipeGesture",
@@ -6223,6 +6288,7 @@
    "depende_de_modulos": [
     "components/compras",
     "components/ui",
+    "features/exportacao",
     "hooks",
     "lib"
    ],
@@ -6560,7 +6626,6 @@
     "approval_workflows",
     "audit_logs",
     "cost_centers",
-    "cotacoes",
     "department_budgets",
     "profiles",
     "solicitacoes",
@@ -6631,6 +6696,7 @@
     "useLongPress",
     "usePagamentos",
     "usePagamentosKPIs",
+    "usePedidoExportacao",
     "usePullToRefresh",
     "useRealtimeSubscription",
     "useSwipeGesture",
@@ -6707,7 +6773,7 @@
    "modulo": "pages/pedidos",
    "arquivos": 5,
    "testes": 12,
-   "linhas": 1751,
+   "linhas": 1747,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -6731,6 +6797,7 @@
     "useLiberarColeta",
     "useLongPress",
     "useOnboardingTour",
+    "usePedidoExportacao",
     "usePedidoOcorrencias",
     "usePedidos",
     "usePedidosKPIs",
@@ -6820,6 +6887,7 @@
     "components/ui",
     "features/auth",
     "features/empresas",
+    "features/exportacao",
     "features/layout",
     "features/pedidos",
     "hooks",
@@ -7378,7 +7446,7 @@
    "modulo": "pages/relatorios",
    "arquivos": 2,
    "testes": 0,
-   "linhas": 628,
+   "linhas": 632,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -7392,6 +7460,7 @@
     "useFeedback",
     "useFeedbackPreferences",
     "useKPITargetsStore",
+    "usePedidoExportacao",
     "usePodeEditarEstrategias",
     "useSalvarEstrategia",
     "useSupplierSlaData",
@@ -7453,6 +7522,7 @@
     "components/compras",
     "components/organisms",
     "components/ui",
+    "features/exportacao",
     "features/layout",
     "integrations/supabase",
     "lib"
@@ -7589,7 +7659,7 @@
    "modulo": "pages/solicitacoes",
    "arquivos": 2,
    "testes": 7,
-   "linhas": 872,
+   "linhas": 874,
    "itens_menu": [
     "Solicitações"
    ],
@@ -7650,7 +7720,6 @@
     "audit_logs",
     "categorias",
     "cost_centers",
-    "cotacoes",
     "produtos",
     "profiles",
     "saved_filters",
@@ -8033,6 +8102,7 @@
     "usePagamentosKPIs",
     "usePageTransition",
     "usePasswordResetRequests",
+    "usePedidoExportacao",
     "usePedidoOcorrencias",
     "usePedidos",
     "usePedidosDeCotacao",
@@ -8510,6 +8580,7 @@
    "importado_por_outros_modulos": [
     "components/auditoria",
     "features/cotacoes",
+    "features/exportacao",
     "features/pedidos",
     "features/solicitacoes",
     "hooks",

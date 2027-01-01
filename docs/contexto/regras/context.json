@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "01b6a2eda759f801ba1dc19237768bf5ac75e3fd",
+  "sha": "4c057980ab89f558951ed936552c634cba518e8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2027-01-01 08:22 UTC",
-  "files_total": 2828,
-  "code_files": 2544,
-  "code_lines": 430472,
+  "generated_at": "2027-01-01 09:52 UTC",
+  "files_total": 2833,
+  "code_files": 2549,
+  "code_lines": 430196,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "3763e39060790839",
+ "facts_hash": "ba7af8e32d21bab0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,9 +326,9 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 877,
-   ".ts": 860,
-   ".tsx": 713,
+   ".sql": 879,
+   ".ts": 862,
+   ".tsx": 714,
    ".mjs": 85,
    ".py": 5,
    ".js": 3,
@@ -36218,6 +36218,22 @@
     "src": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql"
    },
    {
+    "name": "idx_pedidos_abertos",
+    "table": "pedidos",
+    "columns": "organization_id, created_at DESC",
+    "unique": false,
+    "where": "WHERE arquivado_em IS NULL",
+    "src": "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql"
+   },
+   {
+    "name": "idx_solicitacoes_abertas",
+    "table": "solicitacoes",
+    "columns": "organization_id, created_at DESC",
+    "unique": false,
+    "where": "WHERE arquivado_em IS NULL",
+    "src": "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql"
+   },
+   {
     "name": "acesso_usuario_user_id_uidx",
     "table": "acesso_usuario",
     "columns": "user_id",
@@ -38095,6 +38111,7 @@
    "supabase/migrations/20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql",
    "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
    "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
+   "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -38258,6 +38275,7 @@
    "supabase/rollbacks/20270113090000_revert_orcamento_devolve_sobra_da_compra_encerrada.sql",
    "supabase/rollbacks/20270115110000_revert_alcada_escalacao_por_papel_dd135.sql",
    "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql",
+   "supabase/rollbacks/20270116090000_revert_arquivar_em_vez_de_apagar.sql",
    "supabase/tests/sql/alcada_dd135.casos.sql",
    "supabase/tests/sql/alcada_dd135.dados.sql",
    "supabase/tests/sql/alcada_dd135.final.sql",
@@ -49569,6 +49587,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registrar_autor_do_arquivamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -53507,7 +53533,9 @@
    "column:pedidos.encerramento_triagens": "As triagens que valiam no encerramento. Aprovacao que chega depois nao muda a conta.",
    "column:pedido_ocorrencias.desconto_combinado": "Desconto que Compras digitou para as pecas desta ocorrencia. Uma resolucao nova substitui.",
    "column:pedido_ocorrencias.valor_abatimento": "Desconto que vale: o combinado, na proporcao das pecas da ocorrencia que sao pagas. Calculado.",
-   "table:pedidos_de_cotacao": "Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709)."
+   "table:pedidos_de_cotacao": "Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709).",
+   "column:pedidos.arquivado_em": "Quando o pedido foi arquivado. Nulo = na lista padrao. Arquivar nao apaga registro.",
+   "column:solicitacoes.arquivado_em": "Quando a solicitacao foi arquivada. Nulo = na lista padrao. Arquivar nao apaga registro."
   },
   "types_file": "src/integrations/supabase/types.ts",
   "dynamic_ddl": [
@@ -56667,6 +56695,10 @@
     "file": "src/features/empresas/hooks/useEmpresaFilter.ts"
    },
    {
+    "name": "usePedidoExportacao",
+    "file": "src/features/exportacao/estadoPedidoExportacao.ts"
+   },
+   {
     "name": "useCommandPalette",
     "file": "src/features/layout/components/CommandPalette.tsx"
    },
@@ -57920,7 +57952,7 @@
   {
    "module": "src/components",
    "files": 413,
-   "lines": 70452,
+   "lines": 70251,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -58045,6 +58077,7 @@
     "src/features/aprovacoes",
     "src/features/auth",
     "src/features/empresas",
+    "src/features/exportacao",
     "src/features/layout",
     "src/features/pedidos",
     "src/features/solicitacoes",
@@ -58144,7 +58177,7 @@
   {
    "module": "src/features/aprovacoes",
    "files": 11,
-   "lines": 1526,
+   "lines": 1525,
    "tables": [
     "approval_history",
     "approval_workflows",
@@ -58344,9 +58377,37 @@
    ]
   },
   {
+   "module": "src/features/exportacao",
+   "files": 3,
+   "lines": 165,
+   "tables": [],
+   "exports": [
+    "DialogoPedidoExportacao.tsx: DialogoPedidoExportacao",
+    "estadoPedidoExportacao.ts: PedidoPendente, usePedidoExportacao, ROTULOS_ORIGEM",
+    "pedidoDeExportacao.ts: PedidoDeExportacao, registrarPedidoDeExportacao, MOTIVO_MINIMO"
+   ],
+   "docs": [
+    "pedidoDeExportacao.ts: Etapa E181: exportacao de dado de negocio so por pedido registrado. Baixar a planilha de pedidos, solicitacoes, pagamentos ou trilha de auditoria num clique tirava o dado do sistema sem dono, sem prazo e sem quem responda depois (planilha de pagamento em maos erradas nao tem volta). O botao registra …"
+   ],
+   "deps": [
+    "react",
+    "zustand"
+   ],
+   "imports_modules": [
+    "src/components",
+    "src/hooks",
+    "src/services"
+   ],
+   "file_list": [
+    "src/features/exportacao/DialogoPedidoExportacao.tsx",
+    "src/features/exportacao/estadoPedidoExportacao.ts",
+    "src/features/exportacao/pedidoDeExportacao.ts"
+   ]
+  },
+  {
    "module": "src/features/layout",
    "files": 51,
-   "lines": 7580,
+   "lines": 7583,
    "tables": [
     "fornecedores"
    ],
@@ -58408,6 +58469,7 @@
     "src/components",
     "src/features/auth",
     "src/features/empresas",
+    "src/features/exportacao",
     "src/hooks",
     "src/integrations",
     "src/lib",
@@ -58471,7 +58533,7 @@
   {
    "module": "src/features/pedidos",
    "files": 15,
-   "lines": 1760,
+   "lines": 1710,
    "tables": [
     "pedido_itens",
     "pedidos",
@@ -58528,13 +58590,12 @@
   {
    "module": "src/features/solicitacoes",
    "files": 25,
-   "lines": 2950,
+   "lines": 2810,
    "tables": [
     "approval_history",
     "approval_steps",
     "approval_workflows",
     "cost_centers",
-    "cotacoes",
     "profiles",
     "solicitacoes"
    ],
@@ -58651,7 +58712,7 @@
   {
    "module": "src/hooks",
    "files": 173,
-   "lines": 28003,
+   "lines": 27818,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -58693,7 +58754,6 @@
     "notifications",
     "pagamentos",
     "password_reset_requests",
-    "payment_history",
     "pedido_itens",
     "pedido_ocorrencias",
     "pedidos",
@@ -59114,7 +59174,7 @@
   {
    "module": "src/pages",
    "files": 387,
-   "lines": 75438,
+   "lines": 75379,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -59261,6 +59321,7 @@
     "src/features/cotacoes",
     "src/features/documentos",
     "src/features/empresas",
+    "src/features/exportacao",
     "src/features/layout",
     "src/features/pedidos",
     "src/features/solicitacoes",
@@ -59770,8 +59831,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 605,
-   "lines": 89842,
+   "files": 606,
+   "lines": 89957,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59879,8 +59940,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 158,
-   "lines": 13133,
+   "files": 159,
+   "lines": 13210,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -60210,7 +60271,6 @@
     ],
     "select": [
      "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useApprovalHistory.ts",
      "src/tests/integration/supabase-db.test.ts"
     ]
@@ -60255,7 +60315,6 @@
      "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
      "src/features/aprovacoes/decidirSolicitacao.ts",
      "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useAlcadaSemRegra.ts",
      "src/hooks/useApprovalWorkflow.ts",
      "src/hooks/useSidebarBadges.ts",
@@ -60518,7 +60577,6 @@
      "src/components/compras/SupplierEcosystemSection.tsx",
      "src/features/cotacoes/hooks/useCotacoes.ts",
      "src/features/cotacoes/hooks/useCotacoesComerciais.ts",
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
      "src/hooks/useBuyerPerformanceData.ts",
      "src/hooks/usePrefetch.ts",
      "src/hooks/useSidebarBadges.ts",
@@ -61113,9 +61171,6 @@
      "src/hooks/usePagamentos.ts",
      "supabase/functions/check-expiry-alerts/index.ts"
     ],
-    "delete": [
-     "src/hooks/usePagamentos.ts"
-    ],
     "insert": [
      "tests-rls/rls-isolation.test.ts"
     ]
@@ -61136,8 +61191,7 @@
    },
    "payment_history": {
     "select": [
-     "src/components/pagamentos/PagamentoDetailModal.tsx",
-     "src/hooks/usePagamentos.ts"
+     "src/components/pagamentos/PagamentoDetailModal.tsx"
     ],
     "insert": [
      "src/components/pagamentos/PagamentoDetailModal.tsx"
@@ -61238,7 +61292,6 @@
      "src/pages/recebimento/pedidoComplementar.ts"
     ],
     "delete": [
-     "src/features/pedidos/hooks/usePedidos.ts",
      "src/pages/recebimento/pedidoComplementar.ts"
     ]
    },
@@ -61634,9 +61687,6 @@
      "src/components/compras/__tests__/orcamentoNaoChecado.test.ts",
      "src/components/compras/dashboard/UrgencyDetailsSheet.tsx",
      "supabase/functions/punchout-receive/index.ts"
-    ],
-    "delete": [
-     "src/features/solicitacoes/hooks/useSolicitacoes.ts"
     ]
    },
    "sourcing_awards": {
@@ -62756,6 +62806,7 @@
     "valor_unitario"
    ],
    "pedidos": [
+    "arquivado_em",
     "coleta_autorizada_em",
     "coleta_tipo",
     "comprador_id",
@@ -62973,6 +63024,7 @@
    ],
    "solicitacoes": [
     "aprovador_id",
+    "arquivado_em",
     "categoria_id",
     "centro_custo",
     "cost_center_id",
@@ -64751,6 +64803,14 @@
    "zz_prova_sem_pk_20261206"
   ],
   "columns_unknown": [
+   {
+    "table": "solicitacoes",
+    "column": "arquivado_em"
+   },
+   {
+    "table": "pedidos",
+    "column": "arquivado_em"
+   },
    {
     "table": "audit_logs",
     "column": "action"
@@ -67185,10 +67245,6 @@
    },
    {
     "file": "src/components/compras/SourcingHistoryConsole.tsx",
-    "msg": "Nada para exportar"
-   },
-   {
-    "file": "src/components/compras/SourcingHistoryConsole.tsx",
     "msg": "Sem base para análise"
    },
    {
@@ -67597,11 +67653,19 @@
    },
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
+    "msg": "${arquivados} de ${ids.length} pedido(s) arquivado(s). Os demais tem checklist de recebimento, ja estavam arquivados ou fora do seu alcance."
+   },
+   {
+    "file": "src/features/pedidos/hooks/usePedidos.ts",
     "msg": "${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão."
    },
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
     "msg": "${idsPermitidos.length} de ${ids.length} pedido(s) seguem para ${newStatus}; os demais nao aceitam essa transicao."
+   },
+   {
+    "file": "src/features/pedidos/hooks/usePedidos.ts",
+    "msg": "Erro ao arquivar: "
    },
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
@@ -67617,27 +67681,23 @@
    },
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
-    "msg": "Erro ao excluir pedidos: "
-   },
-   {
-    "file": "src/features/pedidos/hooks/usePedidos.ts",
-    "msg": "Erro ao excluir: "
-   },
-   {
-    "file": "src/features/pedidos/hooks/usePedidos.ts",
     "msg": "Informe o motivo do cancelamento."
    },
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
+    "msg": "Nao foi possivel conferir o checklist de recebimento. Nenhum pedido foi arquivado."
+   },
+   {
+    "file": "src/features/pedidos/hooks/usePedidos.ts",
+    "msg": "Nenhum pedido arquivado: todos tem checklist de recebimento em andamento."
+   },
+   {
+    "file": "src/features/pedidos/hooks/usePedidos.ts",
+    "msg": "Nenhum pedido foi arquivado: sem permissao para alterar estes pedidos."
+   },
+   {
+    "file": "src/features/pedidos/hooks/usePedidos.ts",
     "msg": "Nenhum pedido foi atualizado: você não tem permissão para alterar estes pedidos."
-   },
-   {
-    "file": "src/features/pedidos/hooks/usePedidos.ts",
-    "msg": "Não foi possível conferir o recebimento do pedido. Exclusão cancelada."
-   },
-   {
-    "file": "src/features/pedidos/hooks/usePedidos.ts",
-    "msg": "Não foi possível conferir o recebimento dos pedidos. Exclusão cancelada."
    },
    {
     "file": "src/features/pedidos/hooks/usePedidos.ts",
@@ -67669,7 +67729,7 @@
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "msg": "${excluidos} de ${ids.length} solicitação(ões) excluída(s). ${MOTIVO_DEPENDENTES_SOLICITACAO}"
+    "msg": "${arquivadas} de ${ids.length} solicitacao(oes) arquivada(s). As demais ja estavam arquivadas ou fora do seu alcance."
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -67681,6 +67741,10 @@
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+    "msg": "Erro ao arquivar: "
+   },
+   {
+    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "msg": "Erro ao atualizar: "
    },
    {
@@ -67689,19 +67753,11 @@
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "msg": "Erro ao excluir: "
-   },
-   {
-    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "msg": "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações."
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "msg": "Não foi possível conferir o histórico da solicitação. Exclusão cancelada."
-   },
-   {
-    "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-    "msg": "Não foi possível conferir o histórico das solicitações. Exclusão cancelada."
+    "msg": "Nenhuma solicitacao foi arquivada: ${SEM_PERMISSAO}."
    },
    {
     "file": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
@@ -68173,10 +68229,6 @@
    },
    {
     "file": "src/hooks/usePagamentos.ts",
-    "msg": "${apagadosCount} de ${ids.length} pagamento(s) excluído(s). Os demais estão sem permissão."
-   },
-   {
-    "file": "src/hooks/usePagamentos.ts",
     "msg": "${atualizadosCount} de ${validIds.length} pagamento(s) atualizado(s)."
    },
    {
@@ -68185,27 +68237,11 @@
    },
    {
     "file": "src/hooks/usePagamentos.ts",
-    "msg": "${liberados.length} de ${ids.length} pagamento(s) excluído(s). ${MOTIVO_HISTORICO_PAGAMENTO}"
-   },
-   {
-    "file": "src/hooks/usePagamentos.ts",
     "msg": "Erro ao atualizar pagamentos: "
    },
    {
     "file": "src/hooks/usePagamentos.ts",
     "msg": "Erro ao atualizar: "
-   },
-   {
-    "file": "src/hooks/usePagamentos.ts",
-    "msg": "Erro ao excluir pagamentos: "
-   },
-   {
-    "file": "src/hooks/usePagamentos.ts",
-    "msg": "Erro ao excluir: "
-   },
-   {
-    "file": "src/hooks/usePagamentos.ts",
-    "msg": "Nada foi excluído: pagamento inexistente ou sem permissão."
    },
    {
     "file": "src/hooks/usePagamentos.ts",
@@ -68218,14 +68254,6 @@
    {
     "file": "src/hooks/usePagamentos.ts",
     "msg": "Nenhum pagamento pode ir para ${newStatus}: ${blocked.join("
-   },
-   {
-    "file": "src/hooks/usePagamentos.ts",
-    "msg": "Não foi possível conferir o histórico do pagamento. Exclusão cancelada."
-   },
-   {
-    "file": "src/hooks/usePagamentos.ts",
-    "msg": "Não foi possível conferir o histórico dos pagamentos. Exclusão cancelada."
    },
    {
     "file": "src/hooks/usePagamentos.ts",
@@ -69105,15 +69133,7 @@
    },
    {
     "file": "src/pages/historico/HistoricoCompras.tsx",
-    "msg": "Sem dados para exportar"
-   },
-   {
-    "file": "src/pages/historico/HistoricoSourcingTab.tsx",
-    "msg": "Nenhum registro selecionado"
-   },
-   {
-    "file": "src/pages/historico/HistoricoSourcingTab.tsx",
-    "msg": "Sem base de comparação"
+    "msg": "Sem dados no recorte para pedir exporta??o"
    },
    {
     "file": "src/pages/kanban/KanbanWorkflow.tsx",
@@ -71110,6 +71130,22 @@
    {
     "file": "src/features/documentos/nomeArquivoFiscal.ts",
     "text": "função com a regra da edge lendo o arquivo da edge."
+   },
+   {
+    "file": "src/features/exportacao/estadoPedidoExportacao.ts",
+    "text": "reimplementa o formulario com regra propria."
+   },
+   {
+    "file": "src/features/exportacao/pedidoDeExportacao.ts",
+    "text": "* Etapa E181: exportacao de dado de negocio so por pedido registrado."
+   },
+   {
+    "file": "src/features/exportacao/pedidoDeExportacao.ts",
+    "text": "num clique tirava o dado do sistema sem dono, sem prazo e sem quem responda"
+   },
+   {
+    "file": "src/features/exportacao/pedidoDeExportacao.ts",
+    "text": "O botao so libera o pedido com um motivo escrito (minimo util para quem le depois). */"
    },
    {
     "file": "src/features/layout/destinoNotificacao.ts",
@@ -81744,6 +81780,11 @@
     "file": "src/components/security/secretRotation.ts",
     "name": "DIAS_ROTACAO_MAXIMO",
     "value": "730"
+   },
+   {
+    "file": "src/features/exportacao/pedidoDeExportacao.ts",
+    "name": "MOTIVO_MINIMO",
+    "value": "5"
    },
    {
     "file": "src/features/layout/components/Breadcrumbs.tsx",
@@ -95876,7 +95917,7 @@
    },
    {
     "file": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
-    "name": "exclusao em massa: um aviso de sucesso so"
+    "name": "arquivamento em massa: um aviso de sucesso so (E181)"
    },
    {
     "file": "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx",
@@ -102428,23 +102469,19 @@
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx",
-    "name": "usePedidos - exclusao guardada por checklist de recebimento"
+    "name": "usePedidos - checklist de recebimento barra o arquivamento (E181)"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx",
-    "name": "recusa excluir pedido com checklist de recebimento"
+    "name": "pedido com checklist nao e arquivado e a tela explica"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx",
-    "name": "bulkDelete recusa o lote inteiro quando algum pedido tem checklist"
+    "name": "erro na contagem de checklist cancela o arquivamento"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx",
-    "name": "erro na contagem de checklist cancela a exclusao"
-   },
-   {
-    "file": "src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx",
-    "name": "exclui pedido sem checklist"
+    "name": "arquiva pedido sem checklist"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
@@ -102488,27 +102525,23 @@
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-    "name": "usePedidos - exclusao so em pedido pendente"
+    "name": "usePedidos - arquivar em vez de apagar (E181)"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-    "name": "bulkDelete manda o filtro de status junto com os ids"
+    "name": "nao expoe mais exclusao de pedido"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-    "name": "bulkDelete sem nenhuma linha removida falha e explica o motivo"
+    "name": "bulkArquivar grava a data, so em quem ainda nao esta arquivado, e nunca apaga"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-    "name": "bulkDelete parcial avisa quantos ficaram de fora e nao comemora"
+    "name": "bulkArquivar sem nenhuma linha arquivada falha e explica o motivo"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-    "name": "deletePedido bloqueado pelo status nao comemora"
-   },
-   {
-    "file": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-    "name": "deletePedido de pedido descartavel continua funcionando"
+    "name": "bulkArquivar parcial avisa quantos ficaram de fora e nao comemora"
    },
    {
     "file": "src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx",
@@ -102900,35 +102933,15 @@
    },
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
-    "name": "useSolicitacoes - exclusao guardada por historico"
+    "name": "useSolicitacoes - arquivar em vez de apagar (E181)"
    },
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
-    "name": "recusa excluir solicitacao que tem cotacao de fornecedor"
+    "name": "nao expoe mais exclusao de solicitacao"
    },
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
-    "name": "recusa excluir solicitacao que so tem historico de aprovacao"
-   },
-   {
-    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
-    "name": "erro na contagem cancela a exclusao em vez de apagar"
-   },
-   {
-    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
-    "name": "exclui solicitacao sem cotacao nem historico"
-   },
-   {
-    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
-    "name": "bulkDelete com todo o lote bloqueado nao apaga nada"
-   },
-   {
-    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
-    "name": "bulkDelete parcial apaga so as liberadas e avisa"
-   },
-   {
-    "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
-    "name": "bulkDelete sem dependentes exclui o lote inteiro"
+    "name": "bulkArquivar grava arquivado_em e nunca apaga"
    },
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx",
@@ -102972,7 +102985,7 @@
    },
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
-    "name": "bulkUpdateStatus e bulkDelete com 0 linhas afetadas retornam false"
+    "name": "bulkUpdateStatus e bulkArquivar com 0 linhas afetadas retornam false"
    },
    {
     "file": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
@@ -105112,39 +105125,19 @@
    },
    {
     "file": "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
-    "name": "deletePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso"
-   },
-   {
-    "file": "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
-    "name": "bulkDelete com 0 linhas afetadas retorna false e nao anuncia exclusao"
-   },
-   {
-    "file": "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
     "name": "bulkUpdateStatus com 0 linhas afetadas retorna false e nao anuncia atualizacao"
    },
    {
     "file": "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
-    "name": "usePagamentos - exclusao guardada pelo historico"
+    "name": "usePagamentos (E181: sem exclusao)"
    },
    {
     "file": "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
-    "name": "recusa excluir pagamento que tem historico de alteracao"
+    "name": "nao expoe deletePagamento nem bulkDelete"
    },
    {
     "file": "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
-    "name": "bulkDelete exclui so os pagamentos sem historico e avisa"
-   },
-   {
-    "file": "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
-    "name": "bulkDelete com todo o lote com historico nao apaga nada"
-   },
-   {
-    "file": "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
-    "name": "erro na contagem de historico cancela a exclusao"
-   },
-   {
-    "file": "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
-    "name": "exclui pagamento sem historico"
+    "name": "nao chama .delete() em nenhuma tabela ao montar"
    },
    {
     "file": "src/hooks/__tests__/usePagamentos.kpisInvalidados.test.tsx",
@@ -116104,15 +116097,19 @@
    },
    {
     "file": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
-    "name": "some quando o pedido selecionado ja entrou no ciclo de recebimento"
+    "name": "nao oferece excluir definitivo em pedido ja recebido"
    },
    {
     "file": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
-    "name": "continua disponivel para pedido pendente"
+    "name": "nao oferece excluir definitivo nem para pedido pendente"
    },
    {
     "file": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
-    "name": "some na selecao mista de pendente com entregue"
+    "name": "oferece arquivar no lugar de excluir"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
+    "name": "nao oferece excluir definitivo na selecao mista"
    },
    {
     "file": "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
@@ -116260,11 +116257,11 @@
    },
    {
     "file": "src/pages/pedidos/__tests__/pedidosExportacao.test.ts",
-    "name": "usa o conjunto canonico de colunas em vez de lista vazia"
+    "name": "nao gera arquivo no navegador a partir da lista"
    },
    {
     "file": "src/pages/pedidos/__tests__/pedidosExportacao.test.ts",
-    "name": "o objeto exportado declara todas as chaves de pedidoColumns"
+    "name": "o botao pede a exportacao com a origem e o recorte da tela"
    },
    {
     "file": "src/pages/pedidos/__tests__/pedidosExportacao.test.ts",
@@ -154366,6 +154363,14 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "registrar_autor_do_arquivamento",
+    "objkind": "function",
+    "roles": "PUBLIC, anon, authenticated",
+    "src": "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -159918,6 +159923,16 @@
    },
    {
     "kind": "coluna",
+    "msg": "coluna `arquivado_em` usada no código não existe no schema de `solicitacoes`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
+    "msg": "coluna `arquivado_em` usada no código não existe no schema de `pedidos`",
+    "where": []
+   },
+   {
+    "kind": "coluna",
     "msg": "coluna `action` usada no código não existe no schema de `audit_logs`",
     "where": []
    },
@@ -164616,7 +164631,7 @@
   },
   "src/components/compras/BulkOperationsPreview.tsx": {
    "path": "src/components/compras/BulkOperationsPreview.tsx",
-   "lines": 620,
+   "lines": 592,
    "exports": [
     "function BulkOperationsPreview"
    ],
@@ -165566,7 +165581,7 @@
   },
   "src/components/compras/EnhancedBulkActionsBar.tsx": {
    "path": "src/components/compras/EnhancedBulkActionsBar.tsx",
-   "lines": 259,
+   "lines": 235,
    "exports": [
     "const defaultBulkActions",
     "function EnhancedBulkActionsBar"
@@ -166776,12 +166791,11 @@
   },
   "src/components/compras/SourcingHistoryConsole.tsx": {
    "path": "src/components/compras/SourcingHistoryConsole.tsx",
-   "lines": 1325,
+   "lines": 1218,
    "exports": [
     "const SourcingHistoryConsole"
    ],
    "errors": [
-    "Nada para exportar",
     "Sem base para análise",
     "Sem base para varredura"
    ],
@@ -167558,7 +167572,7 @@
   },
   "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx": {
    "path": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
-   "lines": 183,
+   "lines": 185,
    "is_test": true,
    "doc": "Janela de acao em massa ligada aos hooks reais: - \"Desfazer\" so quando o banco aceita a volta e ela restaura o estado anterior; - exclusao em massa com um aviso de sucesso so. O update falso recusa o que os triggers de status de producao recusam.",
    "tests": [
@@ -167568,7 +167582,7 @@
     "rejeitar pendente: o botao aparece e volta para pendente",
     "pedidos: Desfazer so quando da para voltar",
     "%s: sem botao",
-    "exclusao em massa: um aviso de sucesso so"
+    "arquivamento em massa: um aviso de sucesso so (E181)"
    ]
   },
   "src/components/compras/__tests__/bulkPlanningConsoleValorReal.test.tsx": {
@@ -168742,7 +168756,7 @@
   },
   "src/components/compras/bulk-operations/bulkOperationsTypes.ts": {
    "path": "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
-   "lines": 62,
+   "lines": 61,
    "exports": [
     "interface BulkItem",
     "interface BulkAction",
@@ -171157,7 +171171,7 @@
   },
   "src/components/pagamentos/PagamentoExportPanel.tsx": {
    "path": "src/components/pagamentos/PagamentoExportPanel.tsx",
-   "lines": 86,
+   "lines": 43,
    "exports": [
     "const PagamentoExportPanel"
    ]
@@ -173707,7 +173721,7 @@
   },
   "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx": {
    "path": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
-   "lines": 301,
+   "lines": 300,
    "is_test": true,
    "doc": "Quem criou a solicitacao nao aprova nem rejeita a propria: as telas escondem ou desabilitam a decisao e dizem quem precisa decidir. Cancelar continua.",
    "tests": [
@@ -174634,6 +174648,49 @@
     "useEmpresaFilter"
    ]
   },
+  "src/features/exportacao/DialogoPedidoExportacao.tsx": {
+   "path": "src/features/exportacao/DialogoPedidoExportacao.tsx",
+   "lines": 83,
+   "exports": [
+    "function DialogoPedidoExportacao"
+   ]
+  },
+  "src/features/exportacao/estadoPedidoExportacao.ts": {
+   "path": "src/features/exportacao/estadoPedidoExportacao.ts",
+   "lines": 37,
+   "exports": [
+    "interface PedidoPendente",
+    "const usePedidoExportacao",
+    "const ROTULOS_ORIGEM"
+   ],
+   "rule_comments": [
+    "reimplementa o formulario com regra propria."
+   ],
+   "hooks": [
+    "usePedidoExportacao"
+   ]
+  },
+  "src/features/exportacao/pedidoDeExportacao.ts": {
+   "path": "src/features/exportacao/pedidoDeExportacao.ts",
+   "lines": 45,
+   "exports": [
+    "interface PedidoDeExportacao",
+    "function registrarPedidoDeExportacao",
+    "const MOTIVO_MINIMO"
+   ],
+   "params": [
+    {
+     "name": "MOTIVO_MINIMO",
+     "value": "5"
+    }
+   ],
+   "rule_comments": [
+    "* Etapa E181: exportacao de dado de negocio so por pedido registrado.",
+    "num clique tirava o dado do sistema sem dono, sem prazo e sem quem responda",
+    "O botao so libera o pedido com um motivo escrito (minimo util para quem le depois). */"
+   ],
+   "doc": "Etapa E181: exportacao de dado de negocio so por pedido registrado. Baixar a planilha de pedidos, solicitacoes, pagamentos ou trilha de auditoria num clique tirava o dado do sistema sem dono, sem prazo e sem quem responda depois (planilha de pagamento em maos erradas nao tem volta). O botao registra …"
+  },
   "src/features/layout/destinoNotificacao.ts": {
    "path": "src/features/layout/destinoNotificacao.ts",
    "lines": 102,
@@ -175109,7 +175166,7 @@
   },
   "src/features/layout/components/Shell.tsx": {
    "path": "src/features/layout/components/Shell.tsx",
-   "lines": 22,
+   "lines": 25,
    "exports": [
     "const Shell"
    ]
@@ -175729,7 +175786,7 @@
   },
   "src/features/pedidos/hooks/usePedidos.ts": {
    "path": "src/features/pedidos/hooks/usePedidos.ts",
-   "lines": 564,
+   "lines": 509,
    "exports": [
     "type Pedido",
     "type PedidoItem",
@@ -175739,10 +175796,6 @@
     "function usePedidosKPIs"
    ],
    "tables": [
-    {
-     "table": "receiving_checklists",
-     "op": "select"
-    },
     {
      "table": "pedidos",
      "op": "select"
@@ -175768,19 +175821,17 @@
      "op": "select,update"
     },
     {
-     "table": "pedidos",
-     "op": "delete,select"
+     "table": "receiving_checklists",
+     "op": "select"
     },
     {
      "table": "pedidos",
-     "op": "delete,select"
+     "op": "select,update"
     }
    ],
    "table_cols": {
-    "receiving_checklists": [
-     "pedido_id"
-    ],
     "pedidos": [
+     "arquivado_em",
      "comprador_id",
      "condicao_pagamento",
      "cotacao_id",
@@ -175807,6 +175858,9 @@
     "solicitacoes": [
      "id",
      "status"
+    ],
+    "receiving_checklists": [
+     "pedido_id"
     ]
    },
    "rpc": [
@@ -175814,17 +175868,18 @@
     "get_pedidos_kpis"
    ],
    "errors": [
+    "${arquivados} de ${ids.length} pedido(s) arquivado(s). Os demais tem checklist de recebimento, ja estavam arquivados ou fora do seu alcance.",
     "${atualizados} de ${ids.length} pedido(s) atualizado(s). Os demais não foram alterados: sem permissão.",
     "${idsPermitidos.length} de ${ids.length} pedido(s) seguem para ${newStatus}; os demais nao aceitam essa transicao.",
+    "Erro ao arquivar: ",
     "Erro ao atualizar pedidos: ",
     "Erro ao atualizar: ",
     "Erro ao criar pedido: ",
-    "Erro ao excluir pedidos: ",
-    "Erro ao excluir: ",
     "Informe o motivo do cancelamento.",
+    "Nao foi possivel conferir o checklist de recebimento. Nenhum pedido foi arquivado.",
+    "Nenhum pedido arquivado: todos tem checklist de recebimento em andamento.",
+    "Nenhum pedido foi arquivado: sem permissao para alterar estes pedidos.",
     "Nenhum pedido foi atualizado: você não tem permissão para alterar estes pedidos.",
-    "Não foi possível conferir o recebimento do pedido. Exclusão cancelada.",
-    "Não foi possível conferir o recebimento dos pedidos. Exclusão cancelada.",
     "Pedido ${data.numero} foi gravado, mas os ${itensToInsert.length} item(ns) NAO foram: ${itensError.message}. ",
     "Pedido não encontrado",
     "Pedido não foi atualizado: você não tem permissão para alterar este pedido.",
@@ -175875,14 +175930,16 @@
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx": {
    "path": "src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx",
-   "lines": 133,
+   "lines": 151,
    "is_test": true,
+   "rule_comments": [
+    "conferencia de recebimento nao pode ficar escondida junto com o pedido."
+   ],
    "tests": [
-    "usePedidos - exclusao guardada por checklist de recebimento",
-    "recusa excluir pedido com checklist de recebimento",
-    "bulkDelete recusa o lote inteiro quando algum pedido tem checklist",
-    "erro na contagem de checklist cancela a exclusao",
-    "exclui pedido sem checklist"
+    "usePedidos - checklist de recebimento barra o arquivamento (E181)",
+    "pedido com checklist nao e arquivado e a tela explica",
+    "erro na contagem de checklist cancela o arquivamento",
+    "arquiva pedido sem checklist"
    ]
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx": {
@@ -175909,15 +175966,14 @@
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx": {
    "path": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
-   "lines": 118,
+   "lines": 105,
    "is_test": true,
    "tests": [
-    "usePedidos - exclusao so em pedido pendente",
-    "bulkDelete manda o filtro de status junto com os ids",
-    "bulkDelete sem nenhuma linha removida falha e explica o motivo",
-    "bulkDelete parcial avisa quantos ficaram de fora e nao comemora",
-    "deletePedido bloqueado pelo status nao comemora",
-    "deletePedido de pedido descartavel continua funcionando"
+    "usePedidos - arquivar em vez de apagar (E181)",
+    "nao expoe mais exclusao de pedido",
+    "bulkArquivar grava a data, so em quem ainda nao esta arquivado, e nunca apaga",
+    "bulkArquivar sem nenhuma linha arquivada falha e explica o motivo",
+    "bulkArquivar parcial avisa quantos ficaram de fora e nao comemora"
    ]
   },
   "src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx": {
@@ -176280,7 +176336,7 @@
   },
   "src/features/solicitacoes/hooks/useSolicitacoes.ts": {
    "path": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
-   "lines": 660,
+   "lines": 609,
    "exports": [
     "type CostCenter",
     "type GrupoProducao",
@@ -176295,18 +176351,6 @@
    ],
    "tables": [
     {
-     "table": "cotacoes",
-     "op": "select"
-    },
-    {
-     "table": "approval_workflows",
-     "op": "select"
-    },
-    {
-     "table": "approval_history",
-     "op": "select"
-    },
-    {
      "table": "solicitacoes",
      "op": "select"
     },
@@ -176320,11 +176364,7 @@
     },
     {
      "table": "solicitacoes",
-     "op": "delete,select"
-    },
-    {
-     "table": "solicitacoes",
-     "op": "delete,select"
+     "op": "select,update"
     },
     {
      "table": "solicitacoes",
@@ -176336,16 +176376,8 @@
     }
    ],
    "table_cols": {
-    "cotacoes": [
-     "solicitacao_id"
-    ],
-    "approval_workflows": [
-     "solicitacao_id"
-    ],
-    "approval_history": [
-     "solicitacao_id"
-    ],
     "solicitacoes": [
+     "arquivado_em",
      "id",
      "organization_id"
     ],
@@ -176372,15 +176404,14 @@
     "get_solicitacoes_kpis"
    ],
    "errors": [
-    "${excluidos} de ${ids.length} solicitação(ões) excluída(s). ${MOTIVO_DEPENDENTES_SOLICITACAO}",
+    "${arquivadas} de ${ids.length} solicitacao(oes) arquivada(s). As demais ja estavam arquivadas ou fora do seu alcance.",
     "${ids.length - data.length} de ${ids.length} solicitação(ões) não atualizada(s): ${motivos.join(",
     "Decisão registrada, mas a trilha de auditoria não foi gravada.",
+    "Erro ao arquivar: ",
     "Erro ao atualizar: ",
     "Erro ao criar solicitação: ",
-    "Erro ao excluir: ",
     "Esta solicitação tem fluxo de aprovação aberto: decida pelas etapas em Aprovações.",
-    "Não foi possível conferir o histórico da solicitação. Exclusão cancelada.",
-    "Não foi possível conferir o histórico das solicitações. Exclusão cancelada.",
+    "Nenhuma solicitacao foi arquivada: ${SEM_PERMISSAO}.",
     "Solicitação não encontrada",
     "Transição inválida: ${sol.status} → ${newStatus}",
     "Você precisa estar logado em uma organização"
@@ -176501,7 +176532,7 @@
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts",
-   "lines": 80,
+   "lines": 81,
    "is_test": true,
    "rule_comments": [
     "`matchesSearch` local casava apenas id/empresa/produto, procurar por numero",
@@ -176555,17 +176586,12 @@
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
-   "lines": 170,
+   "lines": 78,
    "is_test": true,
    "tests": [
-    "useSolicitacoes - exclusao guardada por historico",
-    "recusa excluir solicitacao que tem cotacao de fornecedor",
-    "recusa excluir solicitacao que so tem historico de aprovacao",
-    "erro na contagem cancela a exclusao em vez de apagar",
-    "exclui solicitacao sem cotacao nem historico",
-    "bulkDelete com todo o lote bloqueado nao apaga nada",
-    "bulkDelete parcial apaga so as liberadas e avisa",
-    "bulkDelete sem dependentes exclui o lote inteiro"
+    "useSolicitacoes - arquivar em vez de apagar (E181)",
+    "nao expoe mais exclusao de solicitacao",
+    "bulkArquivar grava arquivado_em e nunca apaga"
    ]
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx": {
@@ -176579,7 +176605,7 @@
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
-   "lines": 80,
+   "lines": 81,
    "is_test": true,
    "tests": [
     "recorte por id (QA J2-18)",
@@ -176603,7 +176629,7 @@
    "tests": [
     "useSolicitacoes — escrita negada pelo RLS",
     "updateSolicitacao com 0 linhas afetadas retorna false e mostra erro",
-    "bulkUpdateStatus e bulkDelete com 0 linhas afetadas retornam false",
+    "bulkUpdateStatus e bulkArquivar com 0 linhas afetadas retornam false",
     "updateSolicitacao com linha afetada continua retornando true"
    ],
    "pagination": [
@@ -176612,7 +176638,7 @@
   },
   "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts": {
    "path": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts",
-   "lines": 90,
+   "lines": 91,
    "is_test": true,
    "tests": [
     "filtro ",
@@ -179746,7 +179772,7 @@
   },
   "src/hooks/usePagamentos.ts": {
    "path": "src/hooks/usePagamentos.ts",
-   "lines": 364,
+   "lines": 271,
    "exports": [
     "type Pagamento",
     "interface PagamentoFilters",
@@ -179759,24 +179785,12 @@
      "op": "select"
     },
     {
-     "table": "payment_history",
-     "op": "select"
-    },
-    {
      "table": "pagamentos",
      "op": "select,update"
     },
     {
      "table": "pagamentos",
      "op": "select,update"
-    },
-    {
-     "table": "pagamentos",
-     "op": "delete,select"
-    },
-    {
-     "table": "pagamentos",
-     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -179809,29 +179823,19 @@
      "updated_at",
      "valor",
      "valor_pago"
-    ],
-    "payment_history": [
-     "pagamento_id"
     ]
    },
    "rpc": [
     "get_pagamentos_kpis"
    ],
    "errors": [
-    "${apagadosCount} de ${ids.length} pagamento(s) excluído(s). Os demais estão sem permissão.",
     "${atualizadosCount} de ${validIds.length} pagamento(s) atualizado(s).",
     "${blocked.length} pagamento(s) ficaram de fora (transição inválida): ${blocked.join(",
-    "${liberados.length} de ${ids.length} pagamento(s) excluído(s). ${MOTIVO_HISTORICO_PAGAMENTO}",
     "Erro ao atualizar pagamentos: ",
     "Erro ao atualizar: ",
-    "Erro ao excluir pagamentos: ",
-    "Erro ao excluir: ",
-    "Nada foi excluído: pagamento inexistente ou sem permissão.",
     "Nada foi gravado: nenhum dos pagamentos está acessível para alteração.",
     "Nada foi gravado: pagamento inexistente ou sem permissão.",
     "Nenhum pagamento pode ir para ${newStatus}: ${blocked.join(",
-    "Não foi possível conferir o histórico do pagamento. Exclusão cancelada.",
-    "Não foi possível conferir o histórico dos pagamentos. Exclusão cancelada.",
     "Transição inválida: ${current.status} → ${updates.status}"
    ],
    "status_values": [
@@ -182616,7 +182620,7 @@
   },
   "src/hooks/__tests__/usePagamentos.escrita.test.tsx": {
    "path": "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
-   "lines": 183,
+   "lines": 161,
    "is_test": true,
    "doc": "TST-06 (etapa 282): o caminho de ESCRITA de usePagamentos so tinha os testes de transicao (bulkStatus) e de exclusao guardada pelo historico. Faltava o caso-base: o RLS filtra a linha em silencio (0 linhas, sem erro) e o hook anunciava \"Pagamento atualizado!\" / \"Pagamento excluido!\" com o banco inta …",
    "tests": [
@@ -182624,22 +182628,17 @@
     "updatePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso",
     "updatePagamento com a linha gravada continua retornando true",
     "updatePagamento recusa transicao invalida sem tocar o banco",
-    "deletePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso",
-    "bulkDelete com 0 linhas afetadas retorna false e nao anuncia exclusao",
     "bulkUpdateStatus com 0 linhas afetadas retorna false e nao anuncia atualizacao"
    ]
   },
   "src/hooks/__tests__/usePagamentos.exclusao.test.tsx": {
    "path": "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
-   "lines": 147,
+   "lines": 74,
    "is_test": true,
    "tests": [
-    "usePagamentos - exclusao guardada pelo historico",
-    "recusa excluir pagamento que tem historico de alteracao",
-    "bulkDelete exclui so os pagamentos sem historico e avisa",
-    "bulkDelete com todo o lote com historico nao apaga nada",
-    "erro na contagem de historico cancela a exclusao",
-    "exclui pagamento sem historico"
+    "usePagamentos (E181: sem exclusao)",
+    "nao expoe deletePagamento nem bulkDelete",
+    "nao chama .delete() em nenhuma tabela ao montar"
    ]
   },
   "src/hooks/__tests__/usePagamentos.kpisInvalidados.test.tsx": {
@@ -182705,7 +182704,7 @@
   },
   "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx": {
    "path": "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
-   "lines": 85,
+   "lines": 88,
    "is_test": true,
    "tests": [
     "usePrefetch · solicitacoes (HK-01)",
@@ -189598,7 +189597,7 @@
   },
   "src/pages/auditoria/Auditoria.tsx": {
    "path": "src/pages/auditoria/Auditoria.tsx",
-   "lines": 400,
+   "lines": 394,
    "exports": [
     "default Auditoria"
    ],
@@ -194158,12 +194157,12 @@
   },
   "src/pages/historico/HistoricoCompras.tsx": {
    "path": "src/pages/historico/HistoricoCompras.tsx",
-   "lines": 550,
+   "lines": 538,
    "exports": [
     "default HistoricoCompras"
    ],
    "errors": [
-    "Sem dados para exportar"
+    "Sem dados no recorte para pedir exporta??o"
    ],
    "status_values": [
     {
@@ -194280,13 +194279,9 @@
   },
   "src/pages/historico/HistoricoSourcingTab.tsx": {
    "path": "src/pages/historico/HistoricoSourcingTab.tsx",
-   "lines": 478,
+   "lines": 428,
    "exports": [
     "const HistoricoSourcingTab"
-   ],
-   "errors": [
-    "Nenhum registro selecionado",
-    "Sem base de comparação"
    ],
    "status_values": [
     {
@@ -195340,7 +195335,7 @@
   },
   "src/pages/pedidos/Pedidos.tsx": {
    "path": "src/pages/pedidos/Pedidos.tsx",
-   "lines": 569,
+   "lines": 565,
    "exports": [
     "default Pedidos"
    ],
@@ -195450,13 +195445,14 @@
   },
   "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx": {
    "path": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
-   "lines": 149,
+   "lines": 160,
    "is_test": true,
    "tests": [
     "acao de excluir na lista de pedidos",
-    "some quando o pedido selecionado ja entrou no ciclo de recebimento",
-    "continua disponivel para pedido pendente",
-    "some na selecao mista de pendente com entregue"
+    "nao oferece excluir definitivo em pedido ja recebido",
+    "nao oferece excluir definitivo nem para pedido pendente",
+    "oferece arquivar no lugar de excluir",
+    "nao oferece excluir definitivo na selecao mista"
    ]
   },
   "src/pages/pedidos/__tests__/followUpPedido.test.tsx": {
@@ -195484,7 +195480,7 @@
   },
   "src/pages/pedidos/__tests__/pedidosA11y.test.tsx": {
    "path": "src/pages/pedidos/__tests__/pedidosA11y.test.tsx",
-   "lines": 108,
+   "lines": 107,
    "is_test": true,
    "tests": [
     "Pedidos - a\\u00e7\\u00e3o de linha acess\\u00edvel por teclado",
@@ -195496,7 +195492,7 @@
   },
   "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx": {
    "path": "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
-   "lines": 147,
+   "lines": 146,
    "is_test": true,
    "tests": [
     "Pedidos - estado vazio",
@@ -195524,12 +195520,15 @@
   },
   "src/pages/pedidos/__tests__/pedidosExportacao.test.ts": {
    "path": "src/pages/pedidos/__tests__/pedidosExportacao.test.ts",
-   "lines": 39,
+   "lines": 40,
    "is_test": true,
+   "rule_comments": [
+    "tem permissao. Estes testes guardam o contrato novo."
+   ],
    "tests": [
     "exportacao de pedidos",
-    "usa o conjunto canonico de colunas em vez de lista vazia",
-    "o objeto exportado declara todas as chaves de pedidoColumns",
+    "nao gera arquivo no navegador a partir da lista",
+    "o botao pede a exportacao com a origem e o recorte da tela",
     "nao anuncia sucesso quando nao ha pedido para exportar"
    ]
   },
@@ -195555,7 +195554,7 @@
   },
   "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx": {
    "path": "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
-   "lines": 112,
+   "lines": 111,
    "is_test": true,
    "tests": [
     "Pedidos - cabecalho ordenavel",
@@ -197394,7 +197393,7 @@
   },
   "src/pages/relatorios/Relatorios.tsx": {
    "path": "src/pages/relatorios/Relatorios.tsx",
-   "lines": 308,
+   "lines": 312,
    "exports": [
     "default Relatorios"
    ],
@@ -197494,7 +197493,7 @@
   },
   "src/pages/solicitacoes/Solicitacoes.tsx": {
    "path": "src/pages/solicitacoes/Solicitacoes.tsx",
-   "lines": 771,
+   "lines": 773,
    "exports": [
     "default Solicitacoes"
    ],
@@ -197618,7 +197617,7 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
-   "lines": 182,
+   "lines": 181,
    "is_test": true,
    "doc": "E052 (B1-294, B3-370, B3-452): o painel de filtro avancado coletava empresas, prioridades, periodo e valor, mas \"Aplicar\" chamava `onApply={() => {}}` e nada era aplicado; vendedor e fornecedor existiam no contrato sem campo na interface. Este teste monta a pagina com duas solicitacoes de vendedores …",
    "tests": [
@@ -197725,7 +197724,7 @@
   },
   "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx": {
    "path": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
-   "lines": 212,
+   "lines": 211,
    "is_test": true,
    "tests": [
     "Solicitacoes - limpar filtros",
@@ -213799,6 +213798,10 @@
    "path": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
    "lines": 215
   },
+  "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql": {
+   "path": "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql",
+   "lines": 115
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -214624,6 +214627,10 @@
    "path": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql",
    "lines": 49
   },
+  "supabase/rollbacks/20270116090000_revert_arquivar_em_vez_de_apagar.sql": {
+   "path": "supabase/rollbacks/20270116090000_revert_arquivar_em_vez_de_apagar.sql",
+   "lines": 77
+  },
   "supabase/tests/sql/alcada_dd135.casos.sql": {
    "path": "supabase/tests/sql/alcada_dd135.casos.sql",
    "lines": 74,
@@ -215363,10 +215370,66 @@
   }
  },
  "git": {
-  "sha": "01b6a2eda759f801ba1dc19237768bf5ac75e3fd",
+  "sha": "4c057980ab89f558951ed936552c634cba518e8c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "4c05798",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix: arquivar em vez de apagar e pedir exportacao registrada (E181) (#1619)",
+    "files": [
+     "scripts/ci/lint-ratchet.baseline.json",
+     "src/components/compras/BulkOperationsPreview.tsx",
+     "src/components/compras/EnhancedBulkActionsBar.tsx",
+     "src/components/compras/SourcingHistoryConsole.tsx",
+     "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
+     "src/components/compras/bulk-operations/bulkOperationsTypes.ts",
+     "src/components/pagamentos/PagamentoExportPanel.tsx",
+     "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
+     "src/features/exportacao/DialogoPedidoExportacao.tsx",
+     "src/features/exportacao/estadoPedidoExportacao.ts",
+     "src/features/exportacao/pedidoDeExportacao.ts",
+     "src/features/layout/components/Shell.tsx",
+     "src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx",
+     "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
+     "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
+     "src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx",
+     "src/features/pedidos/hooks/usePedidos.ts",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.contagemEmMassa.test.tsx",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.rls.test.tsx",
+     "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts",
+     "src/features/solicitacoes/hooks/useSolicitacoes.ts",
+     "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
+     "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
+     "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
+     "src/hooks/usePagamentos.ts",
+     "src/pages/auditoria/Auditoria.tsx",
+     "src/pages/historico/HistoricoCompras.tsx",
+     "src/pages/historico/HistoricoSourcingTab.tsx",
+     "src/pages/pagamentos/Pagamentos.tsx",
+     "src/pages/pedidos/Pedidos.tsx",
+     "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
+     "src/pages/pedidos/__tests__/pedidosA11y.test.tsx",
+     "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
+     "src/pages/pedidos/__tests__/pedidosEstadosDeCarga.test.tsx",
+     "src/pages/pedidos/__tests__/pedidosExportacao.test.ts",
+     "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
+     "src/pages/pedidos/__tests__/pedidosStatusEmMassa.test.tsx",
+     "src/pages/relatorios/Relatorios.tsx",
+     "src/pages/solicitacoes/Solicitacoes.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesEstadosDeCarga.test.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
+     "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
+     "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270116090000_revert_arquivar_em_vez_de_apagar.sql"
+    ]
+   },
    {
     "sha": "01b6a2e",
     "date": "2027-01-01",
@@ -215837,23 +215900,12 @@
     "files": [
      "src/integrations/supabase/types.ts"
     ]
-   },
-   {
-    "sha": "e7c7325",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "test(e353): prova que a segunda origem do mesmo item e recusada pelo banco (#1567)",
-    "files": [
-     "supabase/tests/sql/uma_compra_por_item.sh",
-     "supabase/tests/sql/uma_compra_por_item.stub.sql",
-     "supabase/tests/sql/uma_compra_por_item.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    12
+    13
    ],
    [
     "docs/auditoria-branches-261231.md",
@@ -215920,15 +215972,15 @@
     2
    ],
    [
-    "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
+    "scripts/ci/lint-ratchet.baseline.json",
     1
    ],
    [
-    "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
+    "src/components/compras/BulkOperationsPreview.tsx",
     1
    ],
    [
-    "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
+    "src/components/compras/EnhancedBulkActionsBar.tsx",
     1
    ]
   ]

@@ -524,7 +524,7 @@
   {
    "arquivo": "src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx",
    "tipo": "unit",
-   "linhas": 183,
+   "linhas": 185,
    "testa": [
     "src/components/compras/BulkOperationsPreview.tsx",
     "src/features/pedidos/hooks/usePedidos.ts",
@@ -1801,7 +1801,7 @@
   {
    "arquivo": "src/features/aprovacoes/__tests__/pedidoProprioTelas.test.tsx",
    "tipo": "unit",
-   "linhas": 301,
+   "linhas": 300,
    "testa": [
     "src/components/compras/BulkOperationsPreview.tsx",
     "src/components/compras/PendingApprovalsList.tsx",
@@ -2131,11 +2131,12 @@
   {
    "arquivo": "src/features/pedidos/hooks/__tests__/usePedidos.checklist.test.tsx",
    "tipo": "unit",
-   "linhas": 133,
+   "linhas": 151,
    "testa": [
-    "src/features/pedidos/hooks/usePedidos.ts"
+    "src/features/pedidos/hooks/usePedidos.ts",
+    "src/integrations/supabase/client.ts"
    ],
-   "casos": 4
+   "casos": 3
   },
   {
    "arquivo": "src/features/pedidos/hooks/__tests__/usePedidos.escrita.test.tsx",
@@ -2149,11 +2150,11 @@
   {
    "arquivo": "src/features/pedidos/hooks/__tests__/usePedidos.exclusao.test.tsx",
    "tipo": "unit",
-   "linhas": 118,
+   "linhas": 105,
    "testa": [
     "src/features/pedidos/hooks/usePedidos.ts"
    ],
-   "casos": 5
+   "casos": 4
   },
   {
    "arquivo": "src/features/pedidos/hooks/__tests__/usePedidos.filtrosServidor.test.tsx",
@@ -2248,7 +2249,7 @@
   {
    "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.buscaServidor.test.ts",
    "tipo": "unit",
-   "linhas": 80,
+   "linhas": 81,
    "testa": [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts"
    ],
@@ -2276,11 +2277,11 @@
   {
    "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.exclusao.test.tsx",
    "tipo": "unit",
-   "linhas": 170,
+   "linhas": 78,
    "testa": [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts"
    ],
-   "casos": 7
+   "casos": 2
   },
   {
    "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.kpisInvalidados.test.tsx",
@@ -2294,7 +2295,7 @@
   {
    "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.porId.test.ts",
    "tipo": "unit",
-   "linhas": 80,
+   "linhas": 81,
    "testa": [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts"
    ],
@@ -2312,7 +2313,7 @@
   {
    "arquivo": "src/features/solicitacoes/hooks/__tests__/useSolicitacoes.solicitante.test.ts",
    "tipo": "unit",
-   "linhas": 90,
+   "linhas": 91,
    "testa": [
     "src/features/solicitacoes/hooks/useSolicitacoes.ts"
    ],
@@ -2805,20 +2806,20 @@
   {
    "arquivo": "src/hooks/__tests__/usePagamentos.escrita.test.tsx",
    "tipo": "unit",
-   "linhas": 183,
+   "linhas": 161,
    "testa": [
     "src/hooks/usePagamentos.ts"
    ],
-   "casos": 6
+   "casos": 4
   },
   {
    "arquivo": "src/hooks/__tests__/usePagamentos.exclusao.test.tsx",
    "tipo": "unit",
-   "linhas": 147,
+   "linhas": 74,
    "testa": [
     "src/hooks/usePagamentos.ts"
    ],
-   "casos": 5
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/usePagamentos.kpisInvalidados.test.tsx",
@@ -2861,7 +2862,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePrefetch.solicitacoes.test.tsx",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 88,
    "testa": [
     "src/hooks/usePrefetch.ts"
    ],
@@ -5086,11 +5087,11 @@
   {
    "arquivo": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
    "tipo": "unit",
-   "linhas": 149,
+   "linhas": 160,
    "testa": [
     "src/pages/pedidos/Pedidos.tsx"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
@@ -5105,7 +5106,7 @@
   {
    "arquivo": "src/pages/pedidos/__tests__/pedidosA11y.test.tsx",
    "tipo": "unit",
-   "linhas": 108,
+   "linhas": 107,
    "testa": [
     "src/pages/pedidos/Pedidos.tsx"
    ],
@@ -5123,7 +5124,7 @@
   {
    "arquivo": "src/pages/pedidos/__tests__/pedidosEstadoVazio.test.tsx",
    "tipo": "unit",
-   "linhas": 147,
+   "linhas": 146,
    "testa": [
     "src/pages/pedidos/Pedidos.tsx"
    ],
@@ -5132,10 +5133,8 @@
   {
    "arquivo": "src/pages/pedidos/__tests__/pedidosExportacao.test.ts",
    "tipo": "unit",
-   "linhas": 39,
-   "testa": [
-    "src/lib/exportData.ts"
-   ],
+   "linhas": 40,
+   "testa": [],
    "casos": 3
   },
   {
@@ -5150,7 +5149,7 @@
   {
    "arquivo": "src/pages/pedidos/__tests__/pedidosOrdenacao.test.tsx",
    "tipo": "unit",
-   "linhas": 112,
+   "linhas": 111,
    "testa": [
     "src/pages/pedidos/Pedidos.tsx"
    ],
@@ -5404,7 +5403,7 @@
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx",
    "tipo": "unit",
-   "linhas": 182,
+   "linhas": 181,
    "testa": [
     "src/pages/solicitacoes/Solicitacoes.tsx"
    ],
@@ -5432,7 +5431,7 @@
   {
    "arquivo": "src/pages/solicitacoes/__tests__/solicitacoesLimparFiltros.test.tsx",
    "tipo": "unit",
-   "linhas": 212,
+   "linhas": 211,
    "testa": [
     "src/components/compras/FiltrosAvancados.tsx",
     "src/pages/solicitacoes/Solicitacoes.tsx"
@@ -7243,7 +7242,7 @@
   "src/hooks/useXbzAuditoria.ts": 1,
   "src/hooks/useXbzIntegration.ts": 2,
   "src/i18n/config.ts": 2,
-  "src/integrations/supabase/client.ts": 10,
+  "src/integrations/supabase/client.ts": 11,
   "src/integrations/supabase/types.ts": 1,
   "src/lib/categoriasCadastro.ts": 1,
   "src/lib/clearFiltersShortcut.ts": 1,
@@ -7254,7 +7253,7 @@
   "src/lib/devolucaoAceite.ts": 1,
   "src/lib/devolucaoFotos.ts": 1,
   "src/lib/devolucaoRastreio.ts": 1,
-  "src/lib/exportData.ts": 4,
+  "src/lib/exportData.ts": 3,
   "src/lib/feedbackToast.ts": 17,
   "src/lib/filterClearReporter.ts": 1,
   "src/lib/haptics.ts": 1,
@@ -7561,6 +7560,7 @@
    "src/features/cotacoes/hooks/usePedidosDeCotacao.ts",
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/features/empresas/index.ts",
+   "src/features/exportacao/estadoPedidoExportacao.ts",
    "src/features/layout/transitions/index.ts",
    "src/features/layout/transitions/usePageTransition.ts",
    "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",

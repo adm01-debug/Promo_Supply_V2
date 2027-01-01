@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 605,
+ "migrations": 606,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -385,6 +385,7 @@
   "record_failed_login",
   "refresh_mv_dashboard_kpis",
   "registrar_alerta_pagamento_xbz",
+  "registrar_autor_do_arquivamento",
   "registrar_cotacao_cancelada",
   "registrar_cotacao_solicitada",
   "registrar_falha_arquivo_comprovante",
@@ -1191,6 +1192,13 @@
    "funcao": "trg_pedido_entregue_transition"
   },
   {
+   "nome": "trg_pedidos_autor_arquivamento",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "pedidos",
+   "funcao": "registrar_autor_do_arquivamento"
+  },
+  {
    "nome": "trg_update_pedidos_updated_at",
    "quando": "before",
    "evento": "update",
@@ -1399,6 +1407,13 @@
    "evento": "insert or update or delete",
    "tabela": "solicitacoes",
    "funcao": "orcamento_ao_mudar"
+  },
+  {
+   "nome": "trg_solicitacoes_autor_arquivamento",
+   "quando": "before",
+   "evento": "insert or update",
+   "tabela": "solicitacoes",
+   "funcao": "registrar_autor_do_arquivamento"
   },
   {
    "nome": "trg_update_solicitacoes_updated_at",
@@ -3685,7 +3700,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 6,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "check-approval-escalations",
     "escalate-solicitacao"
@@ -4373,7 +4388,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 8,
+   "usada_no_front": 7,
    "usada_em_edges": [
     "check-approval-escalations",
     "xbz-proxy"
@@ -7681,7 +7696,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 17,
+   "usada_no_front": 16,
    "usada_em_edges": [
     "check-cotacao-followup",
     "check-expiry-alerts",
@@ -14906,7 +14921,7 @@
      "tenant_id"
     ]
    },
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -15405,6 +15420,20 @@
      "default": null,
      "ref": "auth"
     },
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "codigo_rastreamento": {
      "tipo": "text",
      "nn": false,
@@ -15723,6 +15752,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_pedidos_abertos",
+     "colunas": "organization_id, created_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_pedidos_aprovador_id",
      "colunas": "aprovador_id",
      "unico": false
@@ -15831,7 +15865,9 @@
      "quantidade_base",
      "devolvidas_descontadas",
      "valor_encerramento",
-     "encerramento_triagens"
+     "encerramento_triagens",
+     "arquivado_em",
+     "arquivado_por"
     ],
     "so_no_types": [
      "motivo_cancelamento"
@@ -15856,6 +15892,7 @@
     "trg_orcamento_pedidos",
     "trg_pedido_created_status",
     "trg_pedido_entregue_status",
+    "trg_pedidos_autor_arquivamento",
     "trg_update_pedidos_updated_at",
     "trg_update_saldo_on_pedido",
     "validate_pedido_status"
@@ -20057,6 +20094,20 @@
      "default": null,
      "ref": "auth"
     },
+    "arquivado_em": {
+     "tipo": "timestamptz",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "arquivado_por": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
     "categoria_id": {
      "tipo": "uuid",
      "nn": false,
@@ -20481,6 +20532,11 @@
    ],
    "indices": [
     {
+     "nome": "idx_solicitacoes_abertas",
+     "colunas": "organization_id, created_at DESC",
+     "unico": false
+    },
+    {
      "nome": "idx_solicitacoes_aprovador",
      "colunas": "aprovador_id",
      "unico": false
@@ -20624,7 +20680,9 @@
      "prazo_entrega",
      "fornecedor_selecionado",
      "valor_unitario",
-     "valor_total"
+     "valor_total",
+     "arquivado_em",
+     "arquivado_por"
     ],
     "so_no_types": []
    },
@@ -20645,6 +20703,7 @@
     "solicitacoes_updated_at",
     "trg_auto_approve_low_value",
     "trg_orcamento_solicitacoes",
+    "trg_solicitacoes_autor_arquivamento",
     "trg_update_solicitacoes_updated_at",
     "validate_solicitacao_status"
    ],

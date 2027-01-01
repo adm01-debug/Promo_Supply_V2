@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `01b6a2eda759f801ba1dc19237768bf5ac75e3fd` (2027-01-01T05:22:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4c057980ab89f558951ed936552c634cba518e8c` (2027-01-01T06:51:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1574), SQL (877), Markdown (164), JavaScript (89), Shell (38), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1577), SQL (879), Markdown (164), JavaScript (89), Shell (38), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,19 +34,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2826 |
-| arquivos_codigo | 1666 |
-| linhas_codigo | 306489 |
+| arquivos_total | 2831 |
+| arquivos_codigo | 1669 |
+| linhas_codigo | 306021 |
 | rotas | 68 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 52 |
-| modulos | 95 |
-| componentes | 392 |
-| hooks | 122 |
+| modulos | 96 |
+| componentes | 393 |
+| hooks | 123 |
 | edge_functions | 51 |
 | tabelas | 192 |
-| migrations | 605 |
+| migrations | 606 |
 | cron_jobs | 98 |
 | testes | 830 |
 | workflows | 21 |
@@ -55,8 +55,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Onde ficam as coisas
 - telas: src/pages (31), src/components (1), src/routes (1)
-- componentes: src/components (231), src/pages (125), src/features (33)
-- hooks: src/hooks (86), src/features (18), src/components (9)
+- componentes: src/components (231), src/pages (125), src/features (34)
+- hooks: src/hooks (86), src/features (19), src/components (9)
 - servicos_logica: src/lib (59), src/stores (5), src/integrations (3)
 - testes: co-localizado (__tests__) (565), co-localizado (*.test) (90), outro (89)
 - edge_functions: supabase/functions
@@ -71,20 +71,20 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|---|---|---|---|---|
 | components/accessibility | 0 | 0 | 5 | 1 | 0 | 0 |
 | components/admin | 0 | 0 | 8 | 4 | 2 | 6 |
-| components/compras | 0 | 1 | 123 | 115 | 11 | 74 |
+| components/compras | 0 | 1 | 123 | 116 | 11 | 74 |
 | components/navigation | 0 | 0 | 5 | 1 | 1 | 0 |
-| components/pagamentos | 0 | 0 | 10 | 13 | 2 | 9 |
+| components/pagamentos | 0 | 0 | 10 | 14 | 2 | 9 |
 | components/pedidos | 0 | 0 | 9 | 17 | 2 | 12 |
 | components/security | 0 | 0 | 19 | 10 | 4 | 21 |
 | components/ui | 0 | 0 | 57 | 9 | 1 | 0 |
 | features/aprovacoes | 0 | 0 | 7 | 0 | 1 | 3 |
 | features/auth | 0 | 0 | 8 | 3 | 2 | 4 |
 | features/cotacoes | 0 | 0 | 5 | 8 | 2 | 9 |
-| features/layout | 0 | 0 | 33 | 111 | 11 | 69 |
+| features/layout | 0 | 0 | 33 | 112 | 11 | 69 |
 | features/pedidos | 0 | 0 | 5 | 7 | 2 | 9 |
-| features/solicitacoes | 0 | 0 | 9 | 14 | 2 | 13 |
-| hooks | 0 | 0 | 91 | 98 | 8 | 78 |
-| lib | 0 | 0 | 59 | 88 | 10 | 64 |
+| features/solicitacoes | 0 | 0 | 9 | 14 | 2 | 12 |
+| hooks | 0 | 0 | 91 | 98 | 8 | 77 |
+| lib | 0 | 0 | 59 | 89 | 10 | 64 |
 | pages | 0 | 1 | 1 | 0 | 1 | 0 |
 | pages/admin | 13 | 14 | 39 | 20 | 14 | 42 |
 | pages/admin-telemetria | 1 | 1 | 3 | 3 | 2 | 3 |
@@ -92,25 +92,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages/catalogo-produtos | 1 | 1 | 2 | 4 | 2 | 8 |
 | pages/catalogo-spot | 0 | 0 | 8 | 10 | 4 | 2 |
 | pages/catalogo-xbz | 0 | 0 | 20 | 8 | 4 | 7 |
-| pages/configuracoes | 1 | 1 | 2 | 12 | 2 | 14 |
+| pages/configuracoes | 1 | 1 | 2 | 12 | 2 | 13 |
 | pages/cotacao | 0 | 0 | 10 | 26 | 4 | 21 |
 | pages/dashboard | 2 | 1 | 2 | 42 | 4 | 35 |
 | pages/dev | 0 | 1 | 1 | 3 | 2 | 0 |
 | pages/devolucoes | 0 | 0 | 5 | 13 | 2 | 16 |
 | pages/documentos | 0 | 0 | 8 | 3 | 4 | 8 |
 | pages/estoque | 1 | 1 | 2 | 6 | 2 | 8 |
-| pages/historico | 0 | 0 | 8 | 13 | 2 | 10 |
+| pages/historico | 0 | 0 | 8 | 14 | 2 | 10 |
 | pages/kanban | 1 | 1 | 1 | 3 | 2 | 7 |
 | pages/legal | 0 | 2 | 1 | 0 | 0 | 0 |
-| pages/pedidos | 0 | 0 | 5 | 27 | 2 | 24 |
+| pages/pedidos | 0 | 0 | 5 | 28 | 2 | 24 |
 | pages/perfil | 0 | 1 | 1 | 3 | 3 | 4 |
 | pages/portal | 0 | 3 | 6 | 7 | 3 | 4 |
 | pages/portal-fornecedor | 1 | 1 | 3 | 4 | 3 | 10 |
 | pages/recebimento | 0 | 0 | 7 | 3 | 2 | 10 |
 | pages/seguranca | 0 | 1 | 1 | 13 | 5 | 25 |
-| pages/solicitacoes | 1 | 1 | 2 | 33 | 4 | 19 |
+| pages/solicitacoes | 1 | 1 | 2 | 33 | 4 | 18 |
 | pages/sourcing | 0 | 0 | 10 | 15 | 3 | 19 |
-| routes | 28 | 33 | 2 | 157 | 33 | 133 |
+| routes | 28 | 33 | 2 | 158 | 33 | 133 |
 | stores | 0 | 0 | 5 | 0 | 1 | 2 |
 
 ## Rotas (url → arquivo)
@@ -376,21 +376,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/migrations/ledger.json (50)
+- supabase/migrations/ledger.json (51)
 - src/integrations/supabase/types.ts (19)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (17)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (13)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (12)
 - docs/ci/README.md (10)
 - package-lock.json (10)
+- src/pages/solicitacoes/Solicitacoes.tsx (10)
 - supabase/functions/eventos-inbox/index.ts (10)
 - bun.lock (9)
 - package.json (9)
 - src/components/compras/SolicitacaoCard.tsx (9)
+- src/features/solicitacoes/hooks/useSolicitacoes.ts (9)
 - src/pages/gerar-ordem/GerarOrdem.tsx (9)
-- src/pages/solicitacoes/Solicitacoes.tsx (9)
 - supabase/functions/spot-api/index.ts (9)
-- .github/workflows/main.yml (8)
 
 ## Workflows
 - `aplicar-migration-prod.yml` — Aplicar migration no banco de producao (workflow_dispatch)
@@ -469,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-01 `4c05798` fix: arquivar em vez de apagar e pedir exportacao registrada (E181) (#1619)
 - 2027-01-01 `01b6a2e` fix(e369): alcada por papel renumerada e faixas DD-135 sobre a juncao da #1595 (#1621)
 - 2027-01-01 `d8a2d28` fix(test): prazo da licitacao no fixture vira futuro de verdade (#1620)
 - 2026-12-31 `7830fb2` feat(xbz): escreve na API da XBZ com carrinho proprio e recusa mascarada (#1573) (#1588)
@@ -483,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `5da4d11` feat(portal): portal do fornecedor isolado por empresa, com convite desligado (#1596)
 - 2026-12-31 `57a7fe2` feat(ocorrencias): encerrar pede o desfecho, e o valor devido sai dos fatos (#1550)
 - 2026-12-31 `3e02a13` docs(auditoria): registra a prova de cada branch remota excluida ou mantida (#1598)
-- 2026-12-31 `19922ed` fix(plano): devolve o status de 18 etapas que a #1424 apagou por base antiga (#1597)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "01b6a2eda759f801ba1dc19237768bf5ac75e3fd",
+  "commit": "4c057980ab89f558951ed936552c634cba518e8c",
   "branch": "main",
-  "data_commit": "2027-01-01T05:22:17-03:00",
+  "data_commit": "2027-01-01T06:51:54-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "4c05798",
+    "data": "2027-01-01",
+    "assunto": "fix: arquivar em vez de apagar e pedir exportacao registrada (E181) (#1619)"
+   },
    {
     "sha": "01b6a2e",
     "data": "2027-01-01",
@@ -126,18 +131,13 @@
     "sha": "60ec5b6",
     "data": "2026-12-30",
     "assunto": "fix(xbz): pedido ao fornecedor exige chave ligada e alcada aprovada (#1584)"
-   },
-   {
-    "sha": "b92919a",
-    "data": "2026-12-30",
-    "assunto": "feat(sla): limites de prazo configurados por empresa (#1575)"
    }
   ],
-  "arquivos_mudados_7d": 632,
+  "arquivos_mudados_7d": 655,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 302
+    "mudancas": 307
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 92
+    "mudancas": 95
    },
    {
     "pasta": "src/pages/admin",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/features/layout",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/pages/catalogo-xbz",
@@ -177,29 +177,29 @@
    },
    {
     "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "supabase/functions/eventos-inbox",
     "mudancas": 45
    },
    {
+    "pasta": "src/features/solicitacoes",
+    "mudancas": 43
+   },
+   {
+    "pasta": "src/pages/pedidos",
+    "mudancas": 43
+   },
+   {
     "pasta": "src/pages/cotacao",
     "mudancas": 41
-   },
-   {
-    "pasta": "src/components/security",
-    "mudancas": 36
-   },
-   {
-    "pasta": "src/features/solicitacoes",
-    "mudancas": 36
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -226,6 +226,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "mudancas": 10
+   },
+   {
     "arquivo": "supabase/functions/eventos-inbox/index.ts",
     "mudancas": 10
    },
@@ -242,11 +246,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
+    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
+    "arquivo": "src/pages/gerar-ordem/GerarOrdem.tsx",
     "mudancas": 9
    },
    {
@@ -258,15 +262,7 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/pendencias/_indice.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/features/solicitacoes/hooks/useSolicitacoes.ts",
     "mudancas": 8
    },
    {
@@ -275,6 +271,18 @@
    },
    {
     "arquivo": "docs/agentes/github-ci.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/pendencias/_indice.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/compras/BulkOperationsPreview.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/features/pedidos/hooks/usePedidos.ts",
     "mudancas": 7
    },
    {
@@ -288,14 +296,6 @@
    {
     "arquivo": "supabase/functions/receive-os-sync/mapping.ts",
     "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/tests/sql/e076_tarefas_compras.test.sql",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "AGENTS.md",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,19 +314,19 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2826,
-  "arquivos_codigo": 1666,
-  "linhas_codigo": 306489,
+  "arquivos_total": 2831,
+  "arquivos_codigo": 1669,
+  "linhas_codigo": 306021,
   "rotas": 68,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
-  "modulos": 95,
-  "componentes": 392,
-  "hooks": 122,
+  "modulos": 96,
+  "componentes": 393,
+  "hooks": 123,
   "edge_functions": 51,
   "tabelas": 192,
-  "migrations": 605,
+  "migrations": 606,
   "cron_jobs": 98,
   "testes": 830,
   "workflows": 21,
@@ -444,15 +444,15 @@
   },
   "src/components": {
    "arquivos": 413,
-   "linhas": 70452
+   "linhas": 70251
   },
   "src/features": {
-   "arquivos": 138,
-   "linhas": 18176
+   "arquivos": 141,
+   "linhas": 18153
   },
   "src/hooks": {
    "arquivos": 173,
-   "linhas": 28003
+   "linhas": 27818
   },
   "src/i18n": {
    "arquivos": 4,
@@ -472,7 +472,7 @@
   },
   "src/pages": {
    "arquivos": 387,
-   "linhas": 75438
+   "linhas": 75379
   },
   "src/routes": {
    "arquivos": 2,
@@ -585,16 +585,16 @@
    "linhas": 1338
   },
   {
-   "arquivo": "src/components/compras/SourcingHistoryConsole.tsx",
-   "linhas": 1325
-  },
-  {
    "arquivo": "supabase/functions/_shared/promo-tarefas/contratos.gerado.ts",
    "linhas": 1321
   },
   {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 1247
+  },
+  {
+   "arquivo": "src/components/compras/SourcingHistoryConsole.tsx",
+   "linhas": 1218
   },
   {
    "arquivo": "scripts/automation.mjs",
