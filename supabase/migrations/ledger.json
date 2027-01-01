@@ -2946,7 +2946,7 @@
     {
       "arquivo": "20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
       "aplicada_em": null,
-      "sha256": "7fd964e950ab6fede5c8d496ba808d1edbf0996ac589c0a0ec74ba4bc683e8dc"
+      "sha256": "a5c376d3250adb4ac795f4ca659567585b711fcb69c69502238813930b4b241b"
     },
     {
       "arquivo": "20270111120000_portal_fornecedor_isolamento.sql",
