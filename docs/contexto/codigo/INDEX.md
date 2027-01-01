@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4c057980ab89f558951ed936552c634cba518e8c` (2027-01-01T06:51:54-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `457da6115f71cde75b95f20122f3d84f1c24d797` (2027-01-01T15:16:15-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1577), SQL (879), Markdown (164), JavaScript (89), Shell (38), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1578), SQL (879), Markdown (164), JavaScript (89), Shell (38), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,21 +34,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2831 |
-| arquivos_codigo | 1669 |
-| linhas_codigo | 306021 |
+| arquivos_total | 2832 |
+| arquivos_codigo | 1670 |
+| linhas_codigo | 306348 |
 | rotas | 68 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
 | itens_menu | 52 |
-| modulos | 96 |
+| modulos | 97 |
 | componentes | 393 |
 | hooks | 123 |
 | edge_functions | 51 |
 | tabelas | 192 |
 | migrations | 606 |
 | cron_jobs | 98 |
-| testes | 830 |
+| testes | 831 |
 | workflows | 21 |
 | scripts | 62 |
 | docs_md | 164 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (231), src/pages (125), src/features (34)
 - hooks: src/hooks (86), src/features (19), src/components (9)
 - servicos_logica: src/lib (59), src/stores (5), src/integrations (3)
-- testes: co-localizado (__tests__) (565), co-localizado (*.test) (90), outro (89)
+- testes: co-localizado (__tests__) (566), co-localizado (*.test) (90), outro (89)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/ci (25), scripts/types-sync (7), scripts/inventario (5)
@@ -469,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-01 `457da61` test(e181): prova nas telas de que exclusao virou arquivamento e exportacao virou pedido (#1623)
 - 2027-01-01 `4c05798` fix: arquivar em vez de apagar e pedir exportacao registrada (E181) (#1619)
 - 2027-01-01 `01b6a2e` fix(e369): alcada por papel renumerada e faixas DD-135 sobre a juncao da #1595 (#1621)
 - 2027-01-01 `d8a2d28` fix(test): prazo da licitacao no fixture vira futuro de verdade (#1620)
@@ -483,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `dc30276` fix(plano): devolve o status concluida de E045 a E048, apagado pela PR 1424 (#1599)
 - 2026-12-31 `5da4d11` feat(portal): portal do fornecedor isolado por empresa, com convite desligado (#1596)
 - 2026-12-31 `57a7fe2` feat(ocorrencias): encerrar pede o desfecho, e o valor devido sai dos fatos (#1550)
-- 2026-12-31 `3e02a13` docs(auditoria): registra a prova de cada branch remota excluida ou mantida (#1598)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

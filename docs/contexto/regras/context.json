@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "4c057980ab89f558951ed936552c634cba518e8c",
+  "sha": "457da6115f71cde75b95f20122f3d84f1c24d797",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2027-01-01 09:52 UTC",
-  "files_total": 2833,
-  "code_files": 2549,
-  "code_lines": 430196,
+  "generated_at": "2027-01-01 18:17 UTC",
+  "files_total": 2834,
+  "code_files": 2550,
+  "code_lines": 430523,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ba7af8e32d21bab0",
+ "facts_hash": "0b35f14f067b6543",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -328,7 +328,7 @@
   "languages": {
    ".sql": 879,
    ".ts": 862,
-   ".tsx": 714,
+   ".tsx": 715,
    ".mjs": 85,
    ".py": 5,
    ".js": 3,
@@ -57950,6 +57950,30 @@
    ]
   },
   {
+   "module": "src/__tests__",
+   "files": 1,
+   "lines": 304,
+   "tables": [],
+   "exports": [],
+   "docs": [
+    "e181TelasSemExcluirNemExportar.test.tsx: E181 -- prova de que as telas de Pedidos, Solicitacoes, Pagamentos e Trilhas (Historico de compras e Auditoria) nao oferecem excluir nem exportar arquivo: o lugar da exclusao e Arquivar (o registro fica no banco) e o lugar da exportacao e o pedido registrado na trilha. Cada tela e montada de verdade …"
+   ],
+   "deps": [
+    "@tanstack/react-query",
+    "@testing-library/react",
+    "react",
+    "react-router-dom",
+    "vitest"
+   ],
+   "imports_modules": [
+    "src/features/exportacao",
+    "src/pages"
+   ],
+   "file_list": [
+    "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx"
+   ]
+  },
+  {
    "module": "src/components",
    "files": 413,
    "lines": 70251,
@@ -59174,7 +59198,7 @@
   {
    "module": "src/pages",
    "files": 387,
-   "lines": 75379,
+   "lines": 75402,
    "tables": [
     "account_lockouts",
     "alert_subscriptions",
@@ -95092,6 +95116,58 @@
     "name": "RAIZ_REPO aponta para o pacote deste repositorio e esta entre as raizes permitidas"
    },
    {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "E181 -- Pedidos: so arquiva, nada de excluir nem de exportar arquivo"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "a lista oferece Arquivar na barra em massa e nao oferece Excluir"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "Arquivar chama o arquivamento do hook; nao existe caminho de exclusao"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "o botao de exportacao pede o registro e nao baixa nada"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "E181 -- Solicitacoes: so arquiva"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "a barra em massa oferece Arquivar e nao oferece Excluir"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "Arquivar chama o arquivamento do hook de solicitacoes"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "E181 -- Pagamentos: somente leitura, sem excluir e sem baixar arquivo"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "nao tem botao de excluir na tela"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "o botao de exportacao pede o registro na trilha, em vez de gerar planilha"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "E181 -- Trilhas (Historico de compras e Auditoria): sem excluir, exportacao vira pedido"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "Historico de compras pede o registro de exportacao e nao exclui nada"
+   },
+   {
+    "file": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "name": "Auditoria pede o registro de exportacao e nao exclui nada"
+   },
+   {
     "file": "src/components/accessibility/__tests__/accessibilityHelpers.test.ts",
     "name": "defaultSettings"
    },
@@ -116110,6 +116186,14 @@
    {
     "file": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
     "name": "nao oferece excluir definitivo na selecao mista"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
+    "name": "acao de arquivar na lista de pedidos (E181)"
+   },
+   {
+    "file": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
+    "name": "o botao Arquivar manda o pedido para bulkArquivar, sem apagar nada"
    },
    {
     "file": "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
@@ -163939,6 +164023,36 @@
    ],
    "doc": "/ <reference types=\"vite/client\" />"
   },
+  "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx": {
+   "path": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+   "lines": 304,
+   "is_test": true,
+   "errors": [
+    "sem caixas de selecao; texto: ${(container.textContent || "
+   ],
+   "rule_comments": [
+    "Nada e baixado: no maximo o pedido registrado entra, e a tela nunca apaga trilha."
+   ],
+   "doc": "E181 -- prova de que as telas de Pedidos, Solicitacoes, Pagamentos e Trilhas (Historico de compras e Auditoria) nao oferecem excluir nem exportar arquivo: o lugar da exclusao e Arquivar (o registro fica no banco) e o lugar da exportacao e o pedido registrado na trilha. Cada tela e montada de verdade …",
+   "temporal": [
+    "const botao = await screen.findByText('A\\u00e7\\u00f5es em Massa', { exact: true }, { timeout: 3000 });"
+   ],
+   "tests": [
+    "E181 -- Pedidos: so arquiva, nada de excluir nem de exportar arquivo",
+    "a lista oferece Arquivar na barra em massa e nao oferece Excluir",
+    "Arquivar chama o arquivamento do hook; nao existe caminho de exclusao",
+    "o botao de exportacao pede o registro e nao baixa nada",
+    "E181 -- Solicitacoes: so arquiva",
+    "a barra em massa oferece Arquivar e nao oferece Excluir",
+    "Arquivar chama o arquivamento do hook de solicitacoes",
+    "E181 -- Pagamentos: somente leitura, sem excluir e sem baixar arquivo",
+    "nao tem botao de excluir na tela",
+    "o botao de exportacao pede o registro na trilha, em vez de gerar planilha",
+    "E181 -- Trilhas (Historico de compras e Auditoria): sem excluir, exportacao vira pedido",
+    "Historico de compras pede o registro de exportacao e nao exclui nada",
+    "Auditoria pede o registro de exportacao e nao exclui nada"
+   ]
+  },
   "src/components/PrefetchLink.tsx": {
    "path": "src/components/PrefetchLink.tsx",
    "lines": 75,
@@ -195445,14 +195559,16 @@
   },
   "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx": {
    "path": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
-   "lines": 160,
+   "lines": 183,
    "is_test": true,
    "tests": [
     "acao de excluir na lista de pedidos",
     "nao oferece excluir definitivo em pedido ja recebido",
     "nao oferece excluir definitivo nem para pedido pendente",
     "oferece arquivar no lugar de excluir",
-    "nao oferece excluir definitivo na selecao mista"
+    "nao oferece excluir definitivo na selecao mista",
+    "acao de arquivar na lista de pedidos (E181)",
+    "o botao Arquivar manda o pedido para bulkArquivar, sem apagar nada"
    ]
   },
   "src/pages/pedidos/__tests__/followUpPedido.test.tsx": {
@@ -215370,10 +215486,20 @@
   }
  },
  "git": {
-  "sha": "4c057980ab89f558951ed936552c634cba518e8c",
+  "sha": "457da6115f71cde75b95f20122f3d84f1c24d797",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "457da61",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "test(e181): prova nas telas de que exclusao virou arquivamento e exportacao virou pedido (#1623)",
+    "files": [
+     "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+     "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx"
+    ]
+   },
    {
     "sha": "4c05798",
     "date": "2027-01-01",
@@ -215891,15 +216017,6 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "45d95e3",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "chore(types): declara arquivado_em em pedidos e solicitacoes (#1570)",
-    "files": [
-     "src/integrations/supabase/types.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -215918,6 +216035,10 @@
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     3
+   ],
+   [
+    "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
+    2
    ],
    [
     "supabase/functions/check-approval-escalations/index.test.ts",
@@ -215968,8 +216089,8 @@
     2
    ],
    [
-    "src/integrations/supabase/types.ts",
-    2
+    "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    1
    ],
    [
     "scripts/ci/lint-ratchet.baseline.json",
@@ -215977,10 +216098,6 @@
    ],
    [
     "src/components/compras/BulkOperationsPreview.tsx",
-    1
-   ],
-   [
-    "src/components/compras/EnhancedBulkActionsBar.tsx",
     1
    ]
   ]

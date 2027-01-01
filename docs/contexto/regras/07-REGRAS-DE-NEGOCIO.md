@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `4c057980ab` · branch `main` · 2027-01-01 09:52 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `457da6115f` · branch `main` · 2027-01-01 18:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3970,7 +3970,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql` |
 | `finance` | `supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql` |
 
-## K. Testes como especificação (7180 testes em 657 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7195 testes em 658 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4136,6 +4136,7 @@ _nenhum item encontrado_
 | `supabase/functions/_shared/contrato_versao.test.ts` | 14 | normalizarVersao aceita 2, v2, V2 e espaco · versaoPedida: header vence o corpo · versaoPedida: sem header, le do corpo (emissor sem controle de header) · versaoPedida: nada pedido e null, e ai vale o padrao … |
 | `supabase/functions/_shared/contratos_edges.test.ts` | 14 | todo contrato registrado tem payload valido conhecido neste teste · ${nome}: payload valido passa · ${nome}: campo obrigatorio ausente reprova e aponta o campo · ${nome}: tipo incorreto reprova … |
 | `supabase/functions/receive-os-sync/compra-unica.test.ts` | 14 | fabricado que ja vem gravado: a O.S. externa e a MESMA compra do pedido · pedido sem o grupo de producao: na duvida nao compra de novo, e avisa quem compra · reenvio da mesma O.S. nao avisa de novo · liso com gravacao fora: sao duas compras, uma de cada … |
+| `src/__tests__/e181TelasSemExcluirNemExportar.test.tsx` | 13 | E181 -- Pedidos: so arquiva, nada de excluir nem de exportar arquivo · a lista oferece Arquivar na barra em massa e nao oferece Excluir · Arquivar chama o arquivamento do hook; nao existe caminho de exclusao · o botao de exportacao pede o registro e nao baixa nada … |
 | `src/components/compras/__tests__/dadosReaisScorecardPrevisaoRisco.test.tsx` | 13 | scorecard de fornecedores: sem nota inventada · fornecedor sem entrega, sem avaliacao e sem qualificacao fica  · nao existem mais metricas comunicacao/flexibilidade/preco nem tendencia · usa a avaliacao real do cadastro quando e o unico dado, e ordena sem-avaliacao por ultimo … |
 | `src/components/compras/__tests__/supplierIntelligenceConsole.test.tsx` | 13 | SupplierIntelligenceConsole — nenhuma métrica inventada · não renderiza eixo de  · declara no subtítulo a conta que o código executa e diz que previsão de preço não existe · não promete mais do que garante: sem  … |
 | `src/features/layout/__tests__/destinoNotificacao.test.ts` | 13 | resolverDestinoNotificacao (QA-032/033) · caminho relativo vira navegacao interna (era 100% dos links em producao) · vazio, nulo e espaco em branco nao viram destino nenhum · URL absoluta do proprio host navega por dentro, sem abrir aba … |
@@ -4273,8 +4274,7 @@ _nenhum item encontrado_
 | `tests-rls/rls-isolation.test.ts` | 8 | RLS · anon isolation (tabelas críticas) · anon não consegue ler linhas de public.%s · anon não consegue inserir em audit_logs · anon não consegue chamar RPC administrativa count_legacy_storage_urls … |
 | `src/components/compras/__tests__/bonificacaoRevogar.test.tsx` | 7 | SupplierBonificationsPanel — revogar e reativar · bonificacao ativa oferece Revogar · revogar pede confirmacao antes de gravar · confirmar desliga is_active da linha certa, sem apagar o registro … |
 | `src/components/compras/__tests__/bulkDesfazerEExclusao.test.tsx` | 7 | solicitacoes: Desfazer so quando da para voltar · %s: sem botao · lote em que so parte volta: sem botao · rejeitar pendente: o botao aparece e volta para pendente … |
-| `src/components/compras/__tests__/cotacaoManualEdicao.test.tsx` | 7 | CotacaoManualModal em modo edicao · sem cotacao o titulo e de cotacao nova e o formulario vem vazio · com cotacao preenche o formulario e devolve os campos editados · condicao de texto livre fora da lista e preservada em vez de virar  … |
-| … +357 linhas — lista completa em `context.json` | | |
+| … +358 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

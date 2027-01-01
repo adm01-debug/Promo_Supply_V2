@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 830,
+ "total": 831,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
   "pytest": 2,
-  "unit": 736
+  "unit": 737
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 565
+   "arquivos": 566
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -411,6 +411,20 @@
    "linhas": 1429,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+   "tipo": "unit",
+   "linhas": 304,
+   "testa": [
+    "src/features/exportacao/estadoPedidoExportacao.ts",
+    "src/pages/auditoria/Auditoria.tsx",
+    "src/pages/historico/HistoricoCompras.tsx",
+    "src/pages/pagamentos/Pagamentos.tsx",
+    "src/pages/pedidos/Pedidos.tsx",
+    "src/pages/solicitacoes/Solicitacoes.tsx"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/components/accessibility/__tests__/accessibilityHelpers.test.ts",
@@ -5087,11 +5101,11 @@
   {
    "arquivo": "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
    "tipo": "unit",
-   "linhas": 160,
+   "linhas": 183,
    "testa": [
     "src/pages/pedidos/Pedidos.tsx"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/pages/pedidos/__tests__/followUpPedido.test.tsx",
@@ -7165,6 +7179,7 @@
   "src/features/cotacoes/hooks/useCotacoesComPedido.ts": 1,
   "src/features/cotacoes/index.ts": 1,
   "src/features/documentos/nomeArquivoFiscal.ts": 1,
+  "src/features/exportacao/estadoPedidoExportacao.ts": 1,
   "src/features/layout/components/AdvancedSearch.tsx": 1,
   "src/features/layout/components/AppSidebar.tsx": 3,
   "src/features/layout/components/CommandPalette.tsx": 1,
@@ -7334,6 +7349,7 @@
   "src/pages/admin/webhookEvents.ts": 1,
   "src/pages/aprovacoes/Aprovacoes.tsx": 1,
   "src/pages/aprovacoes/aprovacoesData.ts": 1,
+  "src/pages/auditoria/Auditoria.tsx": 1,
   "src/pages/auth/Auth.tsx": 4,
   "src/pages/auth/MfaDesafio.tsx": 1,
   "src/pages/buyer/buyerDashboardHelpers.tsx": 1,
@@ -7388,7 +7404,7 @@
   "src/pages/fornecedores/statusFornecedor.ts": 1,
   "src/pages/gerar-ordem/GerarOrdem.tsx": 4,
   "src/pages/gerar-ordem/gerarOrdemHelpers.ts": 2,
-  "src/pages/historico/HistoricoCompras.tsx": 4,
+  "src/pages/historico/HistoricoCompras.tsx": 5,
   "src/pages/historico/HistoricoHelpers.tsx": 3,
   "src/pages/historico/drilldownFilter.ts": 1,
   "src/pages/kanban/KanbanWorkflow.tsx": 2,
@@ -7397,11 +7413,11 @@
   "src/pages/licitacoes/licitacaoScore.ts": 1,
   "src/pages/negociacao-ia/NegociacaoIA.tsx": 2,
   "src/pages/orcamentos/Orcamentos.tsx": 1,
-  "src/pages/pagamentos/Pagamentos.tsx": 4,
+  "src/pages/pagamentos/Pagamentos.tsx": 5,
   "src/pages/pagamentos/TrilhaFinanceiraPanel.tsx": 1,
   "src/pages/pagamentos/trilhaFinanceira.ts": 1,
   "src/pages/pedidos/PedidoDetailsDialog.tsx": 2,
-  "src/pages/pedidos/Pedidos.tsx": 6,
+  "src/pages/pedidos/Pedidos.tsx": 7,
   "src/pages/pedidos/pedidosHelpers.ts": 1,
   "src/pages/pedidos/previsaoProducaoItem.ts": 2,
   "src/pages/perfil/MeuPerfil.tsx": 1,
@@ -7425,7 +7441,7 @@
   "src/pages/recompra/RecompraInteligente.tsx": 1,
   "src/pages/relatorio-negociacoes/useRelatorioNegociacoes.ts": 1,
   "src/pages/seguranca/Seguranca.tsx": 1,
-  "src/pages/solicitacoes/Solicitacoes.tsx": 4,
+  "src/pages/solicitacoes/Solicitacoes.tsx": 5,
   "src/pages/solicitacoes/origemDaSolicitacao.ts": 2,
   "src/pages/sourcing/AcessoPortalCard.tsx": 1,
   "src/pages/sourcing/AuctionRoom.tsx": 1,
@@ -7560,7 +7576,6 @@
    "src/features/cotacoes/hooks/usePedidosDeCotacao.ts",
    "src/features/empresas/hooks/useEmpresaFilter.ts",
    "src/features/empresas/index.ts",
-   "src/features/exportacao/estadoPedidoExportacao.ts",
    "src/features/layout/transitions/index.ts",
    "src/features/layout/transitions/usePageTransition.ts",
    "src/features/solicitacoes/hooks/useFluxosAprovacao.ts",

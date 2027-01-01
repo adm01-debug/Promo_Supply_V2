@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4c057980ab89f558951ed936552c634cba518e8c",
+  "commit": "457da6115f71cde75b95f20122f3d84f1c24d797",
   "branch": "main",
-  "data_commit": "2027-01-01T06:51:54-03:00",
+  "data_commit": "2027-01-01T15:16:15-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "457da61",
+    "data": "2027-01-01",
+    "assunto": "test(e181): prova nas telas de que exclusao virou arquivamento e exportacao virou pedido (#1623)"
+   },
    {
     "sha": "4c05798",
     "data": "2027-01-01",
@@ -126,18 +131,13 @@
     "sha": "109ddc9",
     "data": "2026-12-30",
     "assunto": "fix(eventos): Finance assina so ocorrencia.resolvida (tira compra.encerrada) (#1583)"
-   },
-   {
-    "sha": "60ec5b6",
-    "data": "2026-12-30",
-    "assunto": "fix(xbz): pedido ao fornecedor exige chave ligada e alcada aprovada (#1584)"
    }
   ],
-  "arquivos_mudados_7d": 655,
+  "arquivos_mudados_7d": 615,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
-    "mudancas": 307
+    "mudancas": 306
    },
    {
     "pasta": "src/vendor/promo-tarefas",
@@ -184,11 +184,11 @@
     "mudancas": 45
    },
    {
-    "pasta": "src/features/solicitacoes",
-    "mudancas": 43
+    "pasta": "src/pages/pedidos",
+    "mudancas": 44
    },
    {
-    "pasta": "src/pages/pedidos",
+    "pasta": "src/features/solicitacoes",
     "mudancas": 43
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2831,
-  "arquivos_codigo": 1669,
-  "linhas_codigo": 306021,
+  "arquivos_total": 2832,
+  "arquivos_codigo": 1670,
+  "linhas_codigo": 306348,
   "rotas": 68,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
   "itens_menu": 52,
-  "modulos": 96,
+  "modulos": 97,
   "componentes": 393,
   "hooks": 123,
   "edge_functions": 51,
   "tabelas": 192,
   "migrations": 606,
   "cron_jobs": 98,
-  "testes": 830,
+  "testes": 831,
   "workflows": 21,
   "scripts": 62,
   "docs_md": 164
@@ -442,6 +442,10 @@
    "arquivos": 1,
    "linhas": 90
   },
+  "src/__tests__": {
+   "arquivos": 1,
+   "linhas": 304
+  },
   "src/components": {
    "arquivos": 413,
    "linhas": 70251
@@ -472,7 +476,7 @@
   },
   "src/pages": {
    "arquivos": 387,
-   "linhas": 75379
+   "linhas": 75402
   },
   "src/routes": {
    "arquivos": 2,
