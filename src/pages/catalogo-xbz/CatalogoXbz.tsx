@@ -6,11 +6,13 @@ import { Badge } from '@/components/ui/badge';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { KeyRound, Loader2, Plug } from 'lucide-react';
 import { useAuth } from '@/features/auth';
+import { supabase } from '@/integrations/supabase/client';
 import { useXbzIntegration, type XbzCredentialStatus, type XbzDashboard } from '@/hooks/useXbzIntegration';
 import { XbzCredenciaisDialog } from './XbzCredenciaisDialog';
 import { XbzCatalogoTab } from './XbzCatalogoTab';
 import { XbzPedidosTab } from './XbzPedidosTab';
-import { XbzCarrinhoTab } from './XbzCarrinhoTab';
+import { XbzCarrinhoTab, type XbzCompraOpcao } from './XbzCarrinhoTab';
+import { formatBRL } from './xbzHelpers';
 import { XbzEspelhoTab } from './XbzEspelhoTab';
 import { XbzAuditoriaTab } from './XbzAuditoriaTab';
 import { XbzNetworkPanel } from './XbzNetworkPanel';
@@ -30,7 +32,14 @@ const CatalogoXbz = () => {
     setStatus(data ?? null);
   }, [getCredentialStatus]);
 
-  useEffect(() => { void loadStatus(); }, [loadStatus]);
+  // A resposta chega depois do efeito; o estado muda no then, não no corpo.
+  useEffect(() => {
+    let vivo = true;
+    void getCredentialStatus().then((data) => {
+      if (vivo) setStatus(data ?? null);
+    });
+    return () => { vivo = false; };
+  }, [getCredentialStatus]);
 
   const configured = Boolean(status?.pessoa_id) && status?.is_active !== false;
   const permissions = status?.permissions;
@@ -39,6 +48,52 @@ const CatalogoXbz = () => {
   // A edge só aceita gerar pedido e portador de admin/coordenador (ORDER_ROLES).
   const canGenerateOrders = Boolean(permissions?.WebPedidoEnviar) && hasRole(['admin', 'coordinator']);
   const canAudit = hasRole(['admin', 'coordinator']);
+
+  // Compras aprovadas que podem virar pedido na XBZ: é a alçada que o proxy
+  // confere antes de enviar. A trava do banco é por compra, então o usuário
+  // escolhe qual delas o pedido atende.
+  const [comprasAprovadas, setComprasAprovadas] = useState<XbzCompraOpcao[]>([]);
+  useEffect(() => {
+    let vivo = true;
+    if (!canGenerateOrders) {
+      void Promise.resolve().then(() => { if (vivo) setComprasAprovadas([]); });
+      return () => { vivo = false; };
+    }
+    void (async () => {
+      const { data } = await supabase
+        .from('approval_workflows')
+        .select('solicitacao_id, valor, created_at')
+        .eq('status', 'approved')
+        .not('solicitacao_id', 'is', null)
+        .order('created_at', { ascending: false })
+        .limit(100);
+      if (!vivo) return;
+      const linhas = (data ?? []) as Array<{ solicitacao_id: string | null; valor: number | null; created_at: string }>;
+      const ids = [...new Set(linhas.map((r) => r.solicitacao_id).filter((v): v is string => Boolean(v)))];
+      const porId = new Map<string, { numero: string | null; titulo: string | null; quantidade: number | null }>();
+      if (ids.length > 0) {
+        const { data: sols } = await supabase
+          .from('solicitacoes')
+          .select('id, numero, titulo, quantidade')
+          .in('id', ids)
+          .limit(100);
+        for (const s of (sols ?? []) as Array<{ id: string; numero: string | null; titulo: string | null; quantidade: number | null }>) {
+          porId.set(s.id, s);
+        }
+      }
+      if (!vivo) return;
+      const opcoes = linhas
+        .filter((r): r is { solicitacao_id: string; valor: number | null; created_at: string } => Boolean(r.solicitacao_id))
+        .map((r) => {
+          const s = porId.get(r.solicitacao_id);
+          const rotulo = `${s?.numero ?? r.solicitacao_id.slice(0, 8)} · ${s?.titulo ?? 'compra'} · ${s?.quantidade ?? '?'} un` +
+            (r.valor ? ` · ${formatBRL(r.valor)}` : '');
+          return { id: r.solicitacao_id, rotulo };
+        });
+      setComprasAprovadas(opcoes);
+    })();
+    return () => { vivo = false; };
+  }, [canGenerateOrders]);
 
 
   const handleTest = useCallback(async () => {
@@ -130,7 +185,7 @@ const CatalogoXbz = () => {
             </TabsContent>
 
             <TabsContent value="carrinho">
-              <XbzCarrinhoTab canGenerateOrders={canGenerateOrders} canWrite={canWrite} versao={versaoCarrinho} />
+              <XbzCarrinhoTab canGenerateOrders={canGenerateOrders} canWrite={canWrite} versao={versaoCarrinho} compras={comprasAprovadas} />
             </TabsContent>
 
             <TabsContent value="pedidos">
@@ -152,7 +207,7 @@ const CatalogoXbz = () => {
         </>
       )}
 
-      <XbzCredenciaisDialog open={dialogOpen} onOpenChange={setDialogOpen} onSaved={loadStatus} />
+      <XbzCredenciaisDialog open={dialogOpen} onOpenChange={setDialogOpen} onSaved={() => { void loadStatus(); }} />
     </div>
   );
 };
