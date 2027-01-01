@@ -152,7 +152,10 @@ espera_conexoes() {
       chave="${arq##*/ped-}"; chave="${chave%.sql}"
       id="${chave%-*}"
       if [ ! -f "$CONEXOES/aplicada-$chave" ]; then
-        [ "$id" != "$ultima" ] && reset_
+        # O banco so' e' zerado na primeira conexao do caso: as conexoes seguintes
+        # (a corrida de duas conexoes reais) rodam sobre o mesmo banco, que e' o
+        # unico jeito de a corrida disputar a mesma linha.
+        [ -z "$ultima" ] && reset_
         ultima="$id"
         aplica_comando "$chave"
         : > "$CONEXOES/aplicada-$chave"

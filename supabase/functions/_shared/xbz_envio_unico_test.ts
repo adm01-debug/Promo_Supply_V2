@@ -100,12 +100,14 @@ function novaConexao(id: number): Conexao {
       if (estadoDaConexao.encerrada) return Promise.reject(new Error("conexao encerrada"));
       const txt = s.trim();
       const k = n++;
-      Deno.writeTextFileSync(`${CONEXOES}/dbg-${id}-${k}.txt`, txt.slice(0, 80));
       Deno.writeTextFileSync(`${CONEXOES}/ped-${id}-${k}.sql`, txt.endsWith(";") ? txt : txt + ";");
       Deno.writeTextFileSync(`${CONEXOES}/ok-${id}-${k}`, "");
-      return esperaArquivo(`${CONEXOES}/leitura-${id}-${k}-${k}.txt`).then((lido) => {
-        if (lido === null) throw new Error("conexao encerrada");
-        return { data: JSON.parse(lido) as unknown };
+      // O JSON do harness e' `[{"...":...}]` (json_agg da linha). So embrulhamos quando
+      // vier um objeto com `data` (formato que o `then` acima desembrulha); senao o array
+      // de linhas era lido como envelope e virava `null`/`[]`.
+      return esperaLeitura(id, k).then((lido) => {
+        const ehEnvelope = lido !== null && typeof lido === "object" && !Array.isArray(lido) && "data" in (lido as object);
+        return { data: ehEnvelope ? lido : { data: lido } } as { data: unknown };
       });
     },
     fim: () => { estadoDaConexao.encerrada = true; },
@@ -127,19 +129,24 @@ async function espera(caminho: string): Promise<string> {
   }
 }
 
-/** Espera assincrona do arquivo que o harness grava (nao bloqueia o thread). */
-async function esperaArquivo(caminho: string): Promise<string | null> {
+/**
+ * Leitura do comando `k` da conexao `id`: o harness grava `leitura-<id>-<k>-<n>.txt`
+ * com o ordinal `n` da linha JSON daquele comando (0 quando veio mais de uma linha).
+ * O numero do pedido nao determina o do arquivo, entao varremos o prefixo.
+ */
+async function esperaLeitura(id: number, k: number): Promise<unknown> {
+  const prefixo = `${CONEXOES}/leitura-${id}-${k}-`;
   for (;;) {
+    let nomes: string[] = [];
     try {
-      const lido = Deno.readTextFileSync(caminho);
-      if (lido.length > 0) {
-        Deno.writeTextFileSync(`${CONEXOES}/tr-${caminho.split("/").pop()}.txt`, `LIDO ${lido.length}`);
-        return lido;
-      }
-    } catch (e) { Deno.writeTextFileSync(`${CONEXOES}/tr-${caminho.split("/").pop()}-e.txt`, String(e).slice(0, 100)); }
-    // `setTimeout` e' limitado pelo `setTimeout` do teste corrida (30ms no chao); um
-    // timer curto demais estoura o limite de 2 timers por rodada? Nao: aqui e' o
-    // proprio timer de poll -- mas o Deno aborta timer < 4ms (timer error). Usamos 5ms.
+      nomes = [...Deno.readDirSync(CONEXOES)].map((e) => e.name).filter((nm) => nm.startsWith(prefixo.replace(CONEXOES + "/", "")) && nm.endsWith(".txt")).sort();
+    } catch { /* diretorio ainda nao existe */ }
+    for (const nm of nomes) {
+      try {
+        const lido = Deno.readTextFileSync(`${CONEXOES}/${nm}`);
+        if (lido.length > 0) return JSON.parse(lido) as unknown;
+      } catch { /* arquivo em escrita */ }
+    }
     await new Promise((r) => setTimeout(r, 5));
   }
 }
@@ -366,12 +373,7 @@ async function corrida(rodadas: number, enviar: () => Promise<{ data: { status: 
 Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
   const { t } = bancoLimpo(10_000);
   const xbz = xbzSimulada();
-  Deno.writeTextFileSync(`${CONEXOES}/dbg.txt`, "A antes de gerarPedidos\n");
-  const primeira = await (async () => {
-    const r = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
-    Deno.writeTextFileSync(`${CONEXOES}/dbg.txt`, `B depois gerarPedidos ${JSON.stringify(r.pedidoNumero)}\n`);
-    return r;
-  })();
+  const primeira = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
   assertEquals(primeira.pedidoNumero, "XBZ-1");
   await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t + 1000), SolicitacaoJaGeradaError);
   assertEquals(xbz.estado.compras, 1, "a XBZ recebeu o pedido uma unica vez");
@@ -418,10 +420,11 @@ Deno.test("E630/6 demora: XBZ registra, resposta nao chega, repetir nao compra d
 Deno.test("E630/12 sem aprovacao de alcada a XBZ nunca e' chamada", async () => {
   bancoLimpo(240_000);
   const xbz = xbzSimulada();
-  const alcada = await conferirAlcada(novoBanco(), TENANT, COMPRA_SEM_ALCADA, USER);
+  const banco = novoBanco();
+  const alcada = await conferirAlcada(banco, TENANT, COMPRA_SEM_ALCADA, USER);
   assertEquals(alcada.ok, false);
   assertEquals(xbz.estado.compras, 0);
-  const aprovada = await conferirAlcada(novoBanco(), TENANT, COMPRA, USER);
+  const aprovada = await conferirAlcada(banco, TENANT, COMPRA, USER);
   assertEquals(aprovada.ok, true);
 });
 
