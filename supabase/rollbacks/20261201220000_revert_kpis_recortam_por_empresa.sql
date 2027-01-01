@@ -2,6 +2,13 @@
 -- p_empresa_ids e devolve os seis corpos exatamente como estavam em producao
 -- (snapshot origin/contexto de 2026-12-01) -- os KPIs voltam a somar o grupo
 -- inteiro, ignorando o seletor de empresa.
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 DROP FUNCTION IF EXISTS public.get_compras_dashboard_metrics(uuid, text, uuid, uuid, uuid[]);
 DROP FUNCTION IF EXISTS public.get_compras_sla_metrics(uuid, text, uuid, uuid, uuid[]);
 DROP FUNCTION IF EXISTS public.get_pedidos_kpis(uuid, uuid[]);
@@ -428,3 +435,5 @@ REVOKE ALL ON FUNCTION public.get_pagamentos_kpis(uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_pagamentos_kpis(uuid) TO authenticated, service_role;
 REVOKE ALL ON FUNCTION public.get_fornecedores_kpis(uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.get_fornecedores_kpis(uuid) TO authenticated, service_role;
+
+commit;

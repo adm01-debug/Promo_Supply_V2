@@ -12,6 +12,9 @@
  *  - HTTP 425 no carrinho = conflito de estoque com corpo válido
  *  - `consultaEstoque` exige `busca` com ao menos 3 caracteres (desde nov/2026;
  *    termos curtos devolvem [] com HTTP 200 — o antigo hack `busca=a` morreu)
+ *
+ * Transporte: quem faz o HTTP é o banco. GET pelo pg_net (`xbzGet`); POST, PUT e
+ * DELETE pela extensão `http`, via `public.xbz_api_write` (`xbzWrite`).
  */
 import { getBreaker } from "./circuit_breaker.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
@@ -107,14 +110,7 @@ async function downloadBody(reqId: number, length: number): Promise<string> {
  * publica a requisicao no COMMIT, e a transacao do PostgREST tem
  * statement_timeout de 8s. Enfileirar e esperar na mesma chamada nunca termina.
  */
-async function xbzGet(
-  url: string,
-  init: RequestInit = {},
-): Promise<{ status: number; text: string; ok: boolean }> {
-  if (init.method && init.method !== "GET") {
-    throw new XbzError(501, `Metodo ${init.method} nao suportado no transporte XBZ`);
-  }
-
+async function xbzGet(url: string): Promise<{ status: number; text: string; ok: boolean }> {
   const enq = await admin().rpc("xbz_api_enqueue", { _url: url });
   if (enq.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${enq.error.message}`);
   // O pg_net devolve bigint; dependendo do codificador, chega como string e
@@ -186,15 +182,76 @@ async function xbzGet(
   if (payload.error || payload.status == null) {
     throw new XbzError(502, `Falha de rede na XBZ: ${payload.error ?? "sem resposta"}`);
   }
-  // A XBZ devolve o JSON como string dentro do corpo (dupla codificacao).
-  let text = payload.body ?? (await downloadBody(reqId, payload.length ?? 0));
+  const text = decodificaCorpo(payload.body ?? (await downloadBody(reqId, payload.length ?? 0)));
+  return { status: payload.status, text, ok: payload.status >= 200 && payload.status < 300 };
+}
+
+/** A XBZ devolve o JSON como string dentro do corpo (dupla codificacao). */
+function decodificaCorpo(text: string): string {
   try {
     const once = JSON.parse(text);
-    if (typeof once === "string") text = once;
+    if (typeof once === "string") return once;
   } catch {
     // corpo nao-JSON: fica como veio
   }
-  return { status: payload.status, text, ok: payload.status >= 200 && payload.status < 300 };
+  return text;
+}
+
+/** Erros da RPC em que a escrita comprovadamente nao saiu do banco. */
+const XBZ_ESCRITA_NAO_ENVIADA = new Set(["PGRST202", "42501", "22023"]);
+
+const XBZ_RESULTADO_DESCONHECIDO =
+  "Resultado desconhecido: confira carrinho/pedidos na XBZ antes de repetir";
+
+/**
+ * Tira credencial e documento de um texto antes de ele virar mensagem de erro
+ * (a mensagem vai para o log da edge e para `xbz_carrinho_log`). A credencial
+ * viaja na query, entao um erro que ecoe a requisicao a traz de volta.
+ */
+function mascarar(texto: string, url: string): string {
+  let out = texto;
+  const query = new URL(url).searchParams;
+  for (const chave of ["_usuario", "_senha"]) {
+    const valor = query.get(chave);
+    if (!valor) continue;
+    const formas = [
+      valor,
+      encodeURIComponent(valor),
+      new URLSearchParams({ v: valor }).toString().slice(2),
+      JSON.stringify(valor).slice(1, -1),
+    ];
+    for (const forma of formas) out = out.split(forma).join("***");
+  }
+  return out
+    .replace(/(_usuario|_senha)=[^&\s"'<]*/gi, "$1=***")
+    // CPF, CNPJ, RG e afins, com ou sem pontuacao.
+    .replace(/\d(?:[.\-/ ]?\d){6,}/g, "***");
+}
+
+/**
+ * POST/PUT/DELETE pelo banco (`xbz_api_write`, sincrona). NUNCA repete: a API da
+ * XBZ nao tem chave de idempotencia, e sem resposta nao se sabe se ela executou.
+ */
+async function xbzWrite(
+  url: string,
+  method: string,
+  body: string | null,
+): Promise<{ status: number; text: string; ok: boolean }> {
+  const { data, error } = await admin().rpc("xbz_api_write", { _metodo: method, _url: url, _corpo: body });
+  if (error) {
+    // Só o código: a mensagem do banco pode trazer a URL, que leva a senha.
+    if (XBZ_ESCRITA_NAO_ENVIADA.has(error.code)) {
+      throw new XbzError(502, `Escrita não enviada à XBZ (transporte ${error.code})`);
+    }
+    throw new XbzError(504, `${XBZ_RESULTADO_DESCONHECIDO} (${error.code || "sem resposta do banco"})`);
+  }
+  const res = data as { status: number | null; body: string | null; error: string | null } | null;
+  if (!res || res.status == null) {
+    const motivo = mascarar(res?.error ?? "sem resposta", url).slice(0, 200);
+    throw new XbzError(504, `${XBZ_RESULTADO_DESCONHECIDO} (${motivo})`);
+  }
+  const text = decodificaCorpo(res.body ?? "");
+  return { status: res.status, text, ok: res.status >= 200 && res.status < 300 };
 }
 
 export class XbzError extends Error {
@@ -260,9 +317,12 @@ async function request<T>(
 ): Promise<XbzResult<T>> {
   if (!breaker.canRequest()) throw new XbzCircuitOpenError();
 
+  const escrita = !!init.method && init.method !== "GET";
   let res: { status: number; text: string; ok: boolean };
   try {
-    res = await xbzGet(url, init);
+    res = escrita
+      ? await xbzWrite(url, init.method!, (init.body as string | undefined) ?? null)
+      : await xbzGet(url);
   } catch (err) {
     if (err instanceof XbzError) {
       breaker.recordFailure();
@@ -286,21 +346,30 @@ async function request<T>(
       : res.status === 401
       ? "Credenciais XBZ inválidas ou token revogado"
       : `XBZ respondeu ${res.status}`;
-    throw new XbzError(res.status, message, text.slice(0, 500));
+    if (!escrita) throw new XbzError(res.status, message, text.slice(0, 500));
+    // Na escrita a resposta explica a recusa. A do portador pode trazer CPF e
+    // RG: não é anexada. Mascara antes de cortar, para não sobrar pedaço.
+    const anexo = url.includes("/api/expedicaoautorizacao/")
+      ? ""
+      : mascarar(text, url).trim().slice(0, 200);
+    throw new XbzError(res.status, anexo ? `${message}: ${anexo}` : message, anexo);
   }
 
   breaker.recordSuccess();
 
+  // Escrita aceita texto puro (CancelarPedido, Revogar) e corpo vazio, que vira
+  // `{ ok: true }`: as telas tratam `data: null` como "não confirmado".
   let data: T;
   if (!text.trim()) {
-    data = (opts.loose ? null : {}) as T;
+    data = (escrita ? { ok: true } : opts.loose ? null : {}) as T;
   } else {
     try {
       data = JSON.parse(text) as T;
     } catch {
-      if (!opts.loose) throw new XbzError(502, "Resposta da XBZ não é JSON válido", text.slice(0, 300));
+      if (!opts.loose && !escrita) throw new XbzError(502, "Resposta da XBZ não é JSON válido", text.slice(0, 300));
       data = { message: text.trim().slice(0, 500) } as T;
     }
+    if (escrita && (data === null || data === "")) data = { ok: true } as T;
   }
 
   return { data, status: res.status, stockConflict };

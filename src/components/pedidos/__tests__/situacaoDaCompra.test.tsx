@@ -77,4 +77,9 @@ describe("SituacaoDaCompra", () => {
     montar(null);
     expect(await screen.findByText("Disponível para Compras e Financeiro.")).toBeInTheDocument();
   });
+
+  it('mostra as peças aceitas que o Estoque ainda não aprovou', async () => {
+    montar({ ...BASE, saldo_retido_por: "aguarda_estoque_aprovar", aguarda_aprovacao_de: 10 });
+    expect(await screen.findByText(/Falta o Estoque aprovar as 10 peças que Compras aceitou/)).toBeInTheDocument();
+  });
 });

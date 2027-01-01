@@ -2939,14 +2939,34 @@
       "sha256": "b4c13c1663658681c6308b6a123db6b49875a159613e14c4c4d943c759276507"
     },
     {
-      "arquivo": "20270111100000_cron_repara_comando_estatico.sql",
+      "arquivo": "20270111090000_xbz_api_write.sql",
       "aplicada_em": null,
-      "sha256": "463a0a3373f6db72e7d16817343b34789124cbe98aa9c67eb96382421e03d893"
+      "sha256": "691763fbb959cd298b3c41d4cebf4414c14a25399e7ec1e6557d6a12e2351d97"
     },
     {
       "arquivo": "20270111100500_bloqueia_autoaprovacao.sql",
       "aplicada_em": null,
       "sha256": "cb3b4eecd4e441f8f3d83400c310b39caad2a8da9a918590f9d2b3d22088fa28"
+    },
+    {
+      "arquivo": "20270111110000_orcamento_reserva_na_aprovacao_consumo_no_pagamento.sql",
+      "aplicada_em": null,
+      "sha256": "7fd964e950ab6fede5c8d496ba808d1edbf0996ac589c0a0ec74ba4bc683e8dc"
+    },
+    {
+      "arquivo": "20270111120000_portal_fornecedor_isolamento.sql",
+      "aplicada_em": null,
+      "sha256": "dd295336cf43002dbb409a3ca6a2f34a34980ad764b8a247d4d65fe3db7e05f6"
+    },
+    {
+      "arquivo": "20270111140000_portal_fornecedor_leitura.sql",
+      "aplicada_em": null,
+      "sha256": "5749820456c813ceda962b4985be9b1bb73fb532c4d71dca20b852e2fe48e1c5"
+    },
+    {
+      "arquivo": "20270111150000_portal_fornecedor_proposta.sql",
+      "aplicada_em": null,
+      "sha256": "61aca1e73c5e57617751f2a1b21927bb65de532a251b390093a7a9a318b10171"
     },
     {
       "arquivo": "20270111160000_webauthn_challenges_somente_servidor.sql",
@@ -2962,6 +2982,11 @@
       "arquivo": "20270111170000_saldo_so_com_mercadoria_aprovada.sql",
       "aplicada_em": null,
       "sha256": "1eb8bd4a42e07854057fccc897d8c83e6b7075557458d683420d36634edbb228"
+    },
+    {
+      "arquivo": "20270111171000_meta_de_economia_por_papel.sql",
+      "aplicada_em": null,
+      "sha256": "c2a51ca29eccddcb0dd3ff1c1eb3d6f9bf257dc907f335cc2b53d928d4025953"
     },
     {
       "arquivo": "20270111172000_uma_compra_por_item.sql",
@@ -2987,6 +3012,21 @@
       "arquivo": "20270112110000_sla_config_por_empresa.sql",
       "aplicada_em": null,
       "sha256": "23361672b39037ede1aab4cd90c0d851016ef5e1e96c3597a5b445307783dd2f"
+    },
+    {
+      "arquivo": "20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql",
+      "aplicada_em": null,
+      "sha256": "fcf83da6a2a7651cd37192cd310bc139bd0dd1abf7a0c52198f0f43ed62cb36b"
+    },
+    {
+      "arquivo": "20270115110000_alcada_escalacao_por_papel_dd135.sql",
+      "aplicada_em": null,
+      "sha256": "8d1005085ca8877cbf3debf05690c672fc27172fe72a08e22e440132942e68f8"
+    },
+    {
+      "arquivo": "20270115120000_alcada_dd135_faixas_e_subida.sql",
+      "aplicada_em": null,
+      "sha256": "9577f3146ad4a3ea9a1575b3db4ceb81937835498f68a6e1ef7964dbc224205a"
     }
   ]
 }
