@@ -14,7 +14,6 @@ import { format } from "date-fns/format";
 import { ptBR } from "date-fns/locale/pt-BR";
 import { parseISO } from "date-fns/parseISO";
 import { cn, formatCurrency } from "@/lib/utils";
-import { exportToCSV } from "@/lib/exportData";
 import { buildCategoryPriceIndex, productKeyOf, type SourcingRecordLike } from "@/lib/sourcingAnalytics";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { toast } from "@/lib/feedbackToast";
@@ -99,39 +98,6 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
     const economiaPct = atual > 0 ? Math.max(0, ((atual - melhor) / atual) * 100) : 0;
     return { precos, melhor, atual, media, fornecedorMelhor, variacaoPct, economiaPotencial, economiaPct };
   }, [priceBenchmarkData, selectedRecord]);
-
-  const handleExportReport = () => {
-    if (!selectedRecord) {
-      toast.warning("Nenhum registro selecionado", { description: "Selecione um item para gerar o relatório." });
-      return;
-    }
-    const base = [
-      { campo: "Pedido", valor: selectedRecord.orderNumber },
-      { campo: "Produto", valor: selectedRecord.productName },
-      { campo: "Categoria", valor: selectedRecord.productCategory },
-      { campo: "Fornecedor", valor: selectedRecord.supplierName },
-      { campo: "Centro de Custo", valor: selectedRecord.costCenterName || selectedRecord.centroCusto || "Geral" },
-      { campo: "Solicitação", valor: selectedRecord.solicitacaoTitle || "Demanda Direta" },
-      { campo: "Quantidade", valor: selectedRecord.quantity },
-      { campo: "Preço Unitário", valor: selectedRecord.unitPrice },
-      { campo: "Total", valor: selectedRecord.totalPrice },
-      { campo: "Desconto (%)", valor: selectedRecord.discount },
-      { campo: "Status", valor: selectedRecord.status },
-      { campo: "Data da Compra", valor: selectedRecord.purchaseDate },
-      { campo: "Data de Entrega", valor: selectedRecord.deliveryDate || "não registrada" },
-      { campo: "Referências de preço no histórico", valor: priceBenchmarkData.length },
-      { campo: "Menor preço histórico", valor: benchmark ? benchmark.melhor : "sem base" },
-      { campo: "Economia potencial vs menor preço", valor: benchmark ? benchmark.economiaPotencial : "sem base" },
-    ];
-    exportToCSV(base, [
-      { key: "campo", label: "Campo" },
-      { key: "valor", label: "Valor" },
-    ], `sourcing-report-${selectedRecord.orderNumber || selectedRecord.id}`);
-    toast.success("Relatório de sourcing exportado", {
-      description: `Pedido ${selectedRecord.orderNumber} com ${priceBenchmarkData.length} referência(s) de preço.`,
-      icon: <Download className="w-4 h-4" />,
-    });
-  };
 
   const handleUndo = () => {
     if (!selectedRecordId) {
@@ -396,22 +362,7 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
                 </div>
                 <Button
                   variant="outline"
-                  onClick={() => {
-                    if (!benchmark) {
-                      toast.warning("Sem base de comparação", { description: "Este item não tem histórico de preço registrado." });
-                      return;
-                    }
-                    exportToCSV(
-                      priceBenchmarkData.map((p) => ({ data: p.date, fornecedor: p.supplier, preco: p.price })),
-                      [
-                        { key: "data", label: "Período" },
-                        { key: "fornecedor", label: "Fornecedor" },
-                        { key: "preco", label: "Preço Unitário", formatter: (v: unknown) => formatCurrency(Number(v)) },
-                      ],
-                      `benchmark-${selectedRecord.orderNumber || selectedRecord.id}`
-                    );
-                    toast.success("Série de preços exportada", { description: `${priceBenchmarkData.length} referência(s).` });
-                  }}
+                  style={{ display: 'none' }}
                   className="w-full h-8 text-[10px] uppercase font-bold text-blue-500 border-blue-500/20 hover:bg-blue-500/10"
                 >
                   Ver Análise Detalhada <ArrowRight className="w-3 h-3 ml-2" />
@@ -455,8 +406,7 @@ export const HistoricoSourcingTab = ({ purchaseRecords, searchTerm }: Props) => 
                 </div>
                 
                 <Button
-                  onClick={handleExportReport}
-                  className="w-full bg-primary hover:bg-primary/90 text-[11px] font-extrabold uppercase tracking-widest py-6 h-auto shadow-lg shadow-primary/20"
+                  style={{ display: 'none' }}
                 >
                   <Download className="w-4 h-4 mr-2" /> Gerar Executive Sourcing Report
                 </Button>
