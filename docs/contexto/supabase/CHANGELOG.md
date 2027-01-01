@@ -2,6 +2,14 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 10:11 UTC
+
+- **colunas** adicionado (4): `public.pedidos.arquivado_em`, `public.pedidos.arquivado_por`, `public.solicitacoes.arquivado_em`, `public.solicitacoes.arquivado_por`
+- **functions** adicionado (1): `public.registrar_autor_do_arquivamento()`
+- **indexes** adicionado (2): `public.idx_pedidos_abertos`, `public.idx_solicitacoes_abertas`
+- **migrations** adicionado (1): `20270116090000_arquivar_em_vez_de_apagar`
+- **triggers** adicionado (2): `public.pedidos.trg_pedidos_autor_arquivamento`, `public.solicitacoes.trg_solicitacoes_autor_arquivamento`
+
 ## 2027-01-01 09:13 UTC
 
 - **colunas** adicionado (7): `public.alcada_dd135_regras_copia.ativo_antes`, `public.alcada_dd135_regras_copia.ativo_depois`, `public.alcada_dd135_regras_copia.escalacao_automatica_antes`, `public.alcada_dd135_regras_copia.escalacao_automatica_depois`, `public.alcada_dd135_regras_copia.escalacao_para_antes`, `public.alcada_dd135_regras_copia.escalacao_para_depois`, `public.alcada_dd135_regras_copia.id`

@@ -15911,6 +15911,32 @@
         "type": "jsonb"
       },
       {
+        "comment": "Quando o pedido foi arquivado. Nulo = na lista padrao. Arquivar nao apaga registro.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": true,
+        "position": 45,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_por",
+        "nullable": true,
+        "position": 46,
+        "schema": "public",
+        "table": "pedidos",
+        "type": "uuid"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -21083,6 +21109,32 @@
         "schema": "public",
         "table": "solicitacoes",
         "type": "text"
+      },
+      {
+        "comment": "Quando a solicitacao foi arquivada. Nulo = na lista padrao. Arquivar nao apaga registro.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_em",
+        "nullable": true,
+        "position": 46,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "arquivado_por",
+        "nullable": true,
+        "position": 47,
+        "schema": "public",
+        "table": "solicitacoes",
+        "type": "uuid"
       },
       {
         "comment": null,
@@ -55308,6 +55360,44 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.pedidos.trg_pedidos_autor_arquivamento",
+            "public.solicitacoes.trg_solicitacoes_autor_arquivamento"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "2cbb7fb21299f677",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "registrar_autor_do_arquivamento",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "p_evento_id uuid, p_origem text, p_ocorrido_em timestamp with time zone, p_ids jsonb, p_dados jsonb",
         "callers": {
           "code": [],
@@ -71687,6 +71777,21 @@
       },
       {
         "columns": [
+          "organization_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_pedidos_abertos ON public.pedidos USING btree (organization_id, created_at DESC) WHERE (arquivado_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_pedidos_abertos",
+        "predicate": "(arquivado_em IS NULL)",
+        "schema": "public",
+        "table": "pedidos"
+      },
+      {
+        "columns": [
           "aprovador_id"
         ],
         "definition": "CREATE INDEX idx_pedidos_aprovador_id ON public.pedidos USING btree (aprovador_id)",
@@ -73393,6 +73498,21 @@
         "predicate": null,
         "schema": "public",
         "table": "sla_config"
+      },
+      {
+        "columns": [
+          "organization_id",
+          "created_at"
+        ],
+        "definition": "CREATE INDEX idx_solicitacoes_abertas ON public.solicitacoes USING btree (organization_id, created_at DESC) WHERE (arquivado_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_solicitacoes_abertas",
+        "predicate": "(arquivado_em IS NULL)",
+        "schema": "public",
+        "table": "solicitacoes"
       },
       {
         "columns": [
@@ -80302,6 +80422,12 @@
         "statements": 25,
         "statements_sha": "d7fec3d2c0f7d047",
         "version": "20270115120000"
+      },
+      {
+        "name": "arquivar_em_vez_de_apagar",
+        "statements": 13,
+        "statements_sha": "b9bbf9590bc85e22",
+        "version": "20270116090000"
       }
     ],
     "policies": [
@@ -90375,6 +90501,17 @@
         "timing": "AFTER"
       },
       {
+        "definition": "CREATE TRIGGER trg_pedidos_autor_arquivamento BEFORE INSERT OR UPDATE ON pedidos FOR EACH ROW EXECUTE FUNCTION registrar_autor_do_arquivamento()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.registrar_autor_do_arquivamento",
+        "level": "ROW",
+        "name": "trg_pedidos_autor_arquivamento",
+        "schema": "public",
+        "status": "enabled",
+        "table": "pedidos",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_update_pedidos_updated_at BEFORE UPDATE ON pedidos FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -90831,6 +90968,17 @@
         "function": "public.tg_solicitacao_quantidade_compra",
         "level": "ROW",
         "name": "trg_solicitacao_quantidade_compra",
+        "schema": "public",
+        "status": "enabled",
+        "table": "solicitacoes",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_solicitacoes_autor_arquivamento BEFORE INSERT OR UPDATE ON solicitacoes FOR EACH ROW EXECUTE FUNCTION registrar_autor_do_arquivamento()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.registrar_autor_do_arquivamento",
+        "level": "ROW",
+        "name": "trg_solicitacoes_autor_arquivamento",
         "schema": "public",
         "status": "enabled",
         "table": "solicitacoes",

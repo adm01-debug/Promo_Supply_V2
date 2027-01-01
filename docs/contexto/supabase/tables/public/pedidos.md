@@ -61,6 +61,8 @@
 | 42 | `devolvidas_descontadas` | `numeric` | sim |  |  | Pecas aprovadas que voltaram ao fornecedor e ja sairam da conta no encerramento. |
 | 43 | `valor_encerramento` | `numeric` | sim |  |  | Devido pelas pecas no encerramento, antes dos descontos das ocorrencias; valor_devido e o liquido. |
 | 44 | `encerramento_triagens` | `jsonb` | sim |  |  | As triagens que valiam no encerramento. Aprovacao que chega depois nao muda a conta. |
+| 45 | `arquivado_em` | `timestamp with time zone` | sim |  |  | Quando o pedido foi arquivado. Nulo = na lista padrao. Arquivar nao apaga registro. |
+| 46 | `arquivado_por` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -105,6 +107,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_pedidos_abertos | btree | organization_id, created_at | não | sim | `(arquivado_em IS NULL)` | `CREATE INDEX idx_pedidos_abertos ON public.pedidos USING btree (organization_id, created_at DESC) WHERE (arquivado_em IS NULL)` |
 | idx_pedidos_aprovador_id | btree | aprovador_id | não | sim |  | `CREATE INDEX idx_pedidos_aprovador_id ON public.pedidos USING btree (aprovador_id)` |
 | idx_pedidos_comprador_id | btree | comprador_id | não | sim |  | `CREATE INDEX idx_pedidos_comprador_id ON public.pedidos USING btree (comprador_id)` |
 | idx_pedidos_cotacao_id | btree | cotacao_id | não | sim |  | `CREATE INDEX idx_pedidos_cotacao_id ON public.pedidos USING btree (cotacao_id)` |
@@ -170,6 +173,7 @@
 | trg_orcamento_pedidos | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.orcamento_ao_mudar |
 | trg_pedido_created_status | AFTER | INSERT | ROW | enabled | public.auto_transition_solicitacao_on_pedido_created |
 | trg_pedido_entregue_status | AFTER | UPDATE | ROW | enabled | public.trg_pedido_entregue_transition |
+| trg_pedidos_autor_arquivamento | BEFORE | INSERT OR UPDATE | ROW | enabled | public.registrar_autor_do_arquivamento |
 | trg_update_pedidos_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | trg_update_saldo_on_pedido | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.trigger_update_saldo_on_pedido |
 | validate_pedido_status | BEFORE | UPDATE | ROW | enabled | public.validate_pedido_status_transition |

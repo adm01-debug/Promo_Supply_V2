@@ -368,6 +368,7 @@ Uso e tamanho em `stats.md`.
 | public.pedido_ocorrencias | idx_pedido_ocorrencias_tenant_recentes | btree | tenant_id, aberta_em | não | sim |  |
 | public.pedido_ocorrencias | pedido_ocorrencias_idempotente | btree | tenant_id, origem, ocorrencia_id | sim | sim |  |
 | public.pedido_ocorrencias | pedido_ocorrencias_pkey | btree | id | sim | sim |  |
+| public.pedidos | idx_pedidos_abertos | btree | organization_id, created_at | não | sim | `(arquivado_em IS NULL)` |
 | public.pedidos | idx_pedidos_aprovador_id | btree | aprovador_id | não | sim |  |
 | public.pedidos | idx_pedidos_comprador_id | btree | comprador_id | não | sim |  |
 | public.pedidos | idx_pedidos_cotacao_id | btree | cotacao_id | não | sim |  |
@@ -488,6 +489,7 @@ Uso e tamanho em `stats.md`.
 | public.signature_requests | idx_signature_requests_tenant_status | btree | tenant_id, status, created_at | não | sim |  |
 | public.signature_requests | signature_requests_pkey | btree | id | sim | sim |  |
 | public.sla_config | sla_config_pkey | btree | tenant_id | sim | sim |  |
+| public.solicitacoes | idx_solicitacoes_abertas | btree | organization_id, created_at | não | sim | `(arquivado_em IS NULL)` |
 | public.solicitacoes | idx_solicitacoes_aprovador | btree | aprovador_id | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_categoria_id | btree | categoria_id | não | sim |  |
 | public.solicitacoes | idx_solicitacoes_cost_center | btree | cost_center_id | não | sim |  |

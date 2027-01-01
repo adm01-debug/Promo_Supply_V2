@@ -61,6 +61,8 @@
 | 43 | `vendedor_email` | `text` | sim |  |  | E-mail do vendedor em minusculas (RB-071; Promo Champions). |
 | 44 | `personalizacao` | `jsonb` | sim |  |  | Personalizacao estruturada do item (RB-071): tecnica, cor, local, quantidade_personalizada, gravacoes[]. |
 | 45 | `papel_compra` | `text` | não | `'principal'::text` |  | O que se compra para o item do pedido: principal (o produto) ou gravacao (so a gravacao feita fora, com o produto liso comprado a parte). |
+| 46 | `arquivado_em` | `timestamp with time zone` | sim |  |  | Quando a solicitacao foi arquivada. Nulo = na lista padrao. Arquivar nao apaga registro. |
+| 47 | `arquivado_por` | `uuid` | sim |  |  |  |
 
 
 ## Constraints
@@ -103,6 +105,7 @@
 
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
+| idx_solicitacoes_abertas | btree | organization_id, created_at | não | sim | `(arquivado_em IS NULL)` | `CREATE INDEX idx_solicitacoes_abertas ON public.solicitacoes USING btree (organization_id, created_at DESC) WHERE (arquivado_em IS NULL)` |
 | idx_solicitacoes_aprovador | btree | aprovador_id | não | sim |  | `CREATE INDEX idx_solicitacoes_aprovador ON public.solicitacoes USING btree (aprovador_id)` |
 | idx_solicitacoes_categoria_id | btree | categoria_id | não | sim |  | `CREATE INDEX idx_solicitacoes_categoria_id ON public.solicitacoes USING btree (categoria_id)` |
 | idx_solicitacoes_cost_center | btree | cost_center_id | não | sim |  | `CREATE INDEX idx_solicitacoes_cost_center ON public.solicitacoes USING btree (cost_center_id)` |
@@ -226,6 +229,7 @@
 | trg_auto_approve_low_value | BEFORE | INSERT | ROW | enabled | public.auto_approve_low_value_solicitacao |
 | trg_orcamento_solicitacoes | AFTER | INSERT OR DELETE OR UPDATE | ROW | enabled | public.orcamento_ao_mudar |
 | trg_solicitacao_quantidade_compra | BEFORE | INSERT OR UPDATE | ROW | enabled | public.tg_solicitacao_quantidade_compra |
+| trg_solicitacoes_autor_arquivamento | BEFORE | INSERT OR UPDATE | ROW | enabled | public.registrar_autor_do_arquivamento |
 | trg_update_solicitacoes_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | validate_solicitacao_status | BEFORE | UPDATE | ROW | enabled | public.validate_solicitacao_status_transition |
 

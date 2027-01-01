@@ -93,7 +93,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.payment_history](tables/public/payment_history.md) | table | sim | 2 | 9 | não |  |
 | [public.pedido_itens](tables/public/pedido_itens.md) | table | sim | 3 | 19 | não |  |
 | [public.pedido_ocorrencias](tables/public/pedido_ocorrencias.md) | table | sim | 2 | 27 | não | Ocorrencia de fornecedor aberta pelo Estoki numa OC do Supply (divergencia/reprovacao). Enquanto houver linha com resolvida_em IS NULL a parcela triagem_aprovada da OC fica retida (RN-34). |
-| [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 44 | sim |  |
+| [public.pedidos](tables/public/pedidos.md) | table | sim | 3 | 46 | sim |  |
 | [public.pedidos_de_cotacao](tables/public/pedidos_de_cotacao.md) | table | sim | 1 | 21 | não | Pedido de custo de item fora do catalogo, vindo do Gifts. Uma linha por revisao (E709). |
 | [public.penalty_escalation_config](tables/public/penalty_escalation_config.md) | table | sim | 3 | 13 | não |  |
 | [public.permissions](tables/public/permissions.md) | table | sim | 2 | 6 | não |  |
@@ -121,7 +121,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.signature_records](tables/public/signature_records.md) | table | sim | 2 | 11 | não |  |
 | [public.signature_requests](tables/public/signature_requests.md) | table | sim | 4 | 14 | não |  |
 | [public.sla_config](tables/public/sla_config.md) | table | sim | 4 | 5 | não |  |
-| [public.solicitacoes](tables/public/solicitacoes.md) | table | sim | 9 | 45 | sim |  |
+| [public.solicitacoes](tables/public/solicitacoes.md) | table | sim | 9 | 47 | sim |  |
 | [public.sourcing_awards](tables/public/sourcing_awards.md) | table | sim | 3 | 13 | não |  |
 | [public.sourcing_event_criteria](tables/public/sourcing_event_criteria.md) | table | sim | 3 | 8 | não |  |
 | [public.sourcing_event_lots](tables/public/sourcing_event_lots.md) | table | sim | 3 | 12 | não |  |
