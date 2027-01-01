@@ -416,7 +416,7 @@ async function handleAction(
             "Informe a solicitacao de compra (solicitacaoId): pedido ao fornecedor sem compra identificada nao tem como conferir a alcada.",
           );
         }
-        const alcada = await conferirAlcada(admin, caller.tenantId, solicitacaoId);
+        const alcada = await conferirAlcada(admin, caller.tenantId, solicitacaoId, caller.userId);
         if (!alcada.ok) {
           throw new XbzError(403, alcada.motivo);
         }

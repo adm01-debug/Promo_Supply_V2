@@ -13600,6 +13600,16 @@ ALTER SEQUENCE public.temp_file_snapshots_id_seq OWNED BY public.temp_file_snaps
 -- Name: tenants; Type: TABLE; Schema: public; Owner: -
 --
 
+-- Stub do vinculo usuario<->empresa (migration 20260512191725), lido por xbz_auth/conferirAlcada.
+CREATE TABLE IF NOT EXISTS public.user_tenants (
+  user_id UUID NOT NULL,
+  tenant_id UUID NOT NULL,
+  role TEXT NOT NULL DEFAULT 'viewer',
+  is_default BOOLEAN NOT NULL DEFAULT false,
+  joined_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, tenant_id)
+);
+
 CREATE TABLE public.tenants (
     id uuid DEFAULT gen_random_uuid() NOT NULL,
     slug text NOT NULL,

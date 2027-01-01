@@ -14,7 +14,7 @@
  *
  * Sem o banco do ensaio o arquivo nao roda: teste pulado nao conta como prova.
  */
-import { assertRejects, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
+import { assert, assertRejects, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
 import {
   conferirAlcada,
@@ -79,6 +79,7 @@ function conexao() {
     conflito: string;
     ignorar: boolean;
     retorno: string;
+    unico: boolean;
   };
   const estado = {
     atual: null as Operacao | null,
@@ -86,7 +87,7 @@ function conexao() {
   };
   const nova = (tabela: string): Operacao => ({
     tabela, tipo: "select", filtros: [], colunas: "*", limite: null,
-    linhas: [], payload: {}, conflito: "", ignorar: false, retorno: "id",
+    linhas: [], payload: {}, conflito: "", ignorar: false, retorno: "id", unico: false,
   });
   const api = () => {
     const op = () => {
@@ -134,19 +135,37 @@ function conexao() {
       return devolver();
     };
     encadeavel.order = () => devolver();
+    encadeavel.gte = (k: string, v: unknown) => {
+      op().filtros.push(`"${k}" >= ${valor(v)}`);
+      return devolver();
+    };
+    encadeavel.lte = (k: string, v: unknown) => {
+      op().filtros.push(`"${k}" <= ${valor(v)}`);
+      return devolver();
+    };
     encadeavel.maybeSingle = () => {
-      op().limite = 1;
+      const o = op();
+      o.limite = 1; o.unico = true;
       return devolver();
     };
     encadeavel.single = () => {
       op().limite = 1;
       return devolver();
     };
-    encadeavel.then = (ok: (r: { data: unknown; error: null }) => unknown) => {
-      const r = { data: psql(estado.todas.map(sqlDa).join(";\n")), error: null };
+    encadeavel.then = (ok: (r: { data: unknown; error: { message: string } | null }) => unknown) => {
+      let dados: unknown = psql(estado.todas.map(sqlDa).join(";\n")) as unknown;
+      // maybeSingle(): zero linha -> null; mais de uma -> erro (como no supabase-js).
+      const unica = estado.todas.length === 1 && estado.todas[0].unico;
+      let erro: { message: string } | null = null;
+      if (unica) {
+        const linhasD = dados as unknown[] | null;
+        if (linhasD === null || linhasD.length === 0) dados = null;
+        else if (linhasD.length === 1) dados = linhasD[0];
+        else erro = { message: "JSON object requested, multiple (or no) rows returned" };
+      }
       estado.todas = [];
       estado.atual = null;
-      return Promise.resolve(ok(r));
+      return Promise.resolve(ok({ data: dados, error: erro }));
     };
     return encadeavel;
   };
@@ -159,11 +178,11 @@ function conexao() {
       return embrulho(`select ${o.colunas} from public."${o.tabela}"${onde}${lim}`);
     }
     if (o.tipo === "delete") {
-      return embrulho(`delete from public."${o.tabela}"${onde} returning ${o.retorno}`);
+      return `with t_ as (delete from public."${o.tabela}"${onde} returning ${o.retorno}) select coalesce(json_agg(t), '[]'::json) from t_ t`;
     }
     if (o.tipo === "update") {
       const set = Object.keys(o.payload).map((k) => `"${k}" = ${valor(o.payload[k])}`).join(", ");
-      return `select coalesce(json_agg(t), '[]'::json) from (update public."${o.tabela}" set ${set}${onde} returning ${o.retorno}) t`;
+      return `with t_ as (update public."${o.tabela}" set ${set}${onde} returning ${o.retorno}) select coalesce(json_agg(t), '[]'::json) from t_ t`;
     }
     const linhas = o.linhas;
     const cabecalho = colunasDe(linhas[0]);
@@ -175,7 +194,8 @@ function conexao() {
           Object.keys(linhas[0]).filter((k) => k !== "id" && k !== "tenant_id" && k !== "acao" && k !== "chave")
             .map((k) => `"${k}" = excluded."${k}"`).join(", "))
       : "";
-    return `select coalesce(json_agg(t), '[]'::json) from (insert into public."${o.tabela}" ${cabecalho} values ${corpo} ${alvo} returning ${o.retorno}) t`;
+    // Postgres nao aceita INSERT dentro de subconsulta: usa CTE.
+    return `with t_ as (insert into public."${o.tabela}" ${cabecalho} values ${corpo} ${alvo} returning ${o.retorno}) select coalesce(json_agg(t), '[]'::json) from t_ t`;
   };
   const cliente = {
     from(tabela: string) {
@@ -188,9 +208,9 @@ function conexao() {
 }
 
 /** Banco no zero, como o script deixou: so' o esquema. */
-function bancoLimpo(): SupabaseClient {
+function bancoLimpo(segundos = 0): { banco: SupabaseClient; t: number } {
   psql(`select 0`);
-  return conexao();
+  return { banco: conexao(), t: Date.parse("1970-01-01T00:00:00Z") + segundos * 1000 };
 }
 
 const novoBanco = () => conexao();
@@ -200,7 +220,7 @@ type Resposta = { status: number; data: unknown[] };
 /** XBZ simulada: `compras` conta cada GerarPedidos que chegou ao fornecedor. */
 function xbzSimulada(opcoes: { demora?: boolean; erro?: number; pedido?: string } = {}) {
   const estado = { compras: 0 };
-  const enviar = async (): Promise<Resposta> => {
+  const enviarCru = async (): Promise<Resposta> => {
     if (opcoes.demora) {
       // A XBZ registra a compra e a resposta nao chega: pior caso do double-submit.
       estado.compras += 1;
@@ -216,20 +236,20 @@ function xbzSimulada(opcoes: { demora?: boolean; erro?: number; pedido?: string 
     estado.compras += 1;
     return { status: 200, data: [{ pedidoNumero: opcoes.pedido ?? `XBZ-${estado.compras}` }] };
   };
-  return { estado, enviar };
+  return { estado, enviar: async (): Promise<{ data: Resposta }> => ({ data: await enviarCru() }) };
 }
 
 const params = (solicitacaoId = COMPRA) => ({ tenantId: TENANT, userId: USER, solicitacaoId });
 
 /** Dois envios ao mesmo tempo, em conexoes distintas, repetidos `rodadas` vezes. */
-async function corrida(rodadas: number, enviar: () => Promise<Resposta>) {
+async function corrida(rodadas: number, enviar: () => Promise<{ data: Resposta }>, t = Date.now()) {
   const resultados: string[] = [];
   let compras = 0;
   for (let i = 0; i < rodadas; i++) {
     const [a, b] = [novoBanco(), novoBanco()];
     const [ra, rb] = await Promise.allSettled([
-      gerarPedidosComTrava(a, params(), enviar, Date.now() + i * 10),
-      gerarPedidosComTrava(b, params(), enviar, Date.now() + i * 10),
+      gerarPedidosComTrava(a, params(), enviar, t),
+      gerarPedidosComTrava(b, params(), enviar, t),
     ]);
     compras += [ra, rb].filter((r) => r.status === "fulfilled").length;
     resultados.push(`${ra.status}/${rb.status}`);
@@ -238,16 +258,16 @@ async function corrida(rodadas: number, enviar: () => Promise<Resposta>) {
 }
 
 Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
-  bancoLimpo();
+  const { t } = bancoLimpo(10_000);
   const xbz = xbzSimulada();
-  const primeira = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar);
+  const primeira = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
   assertEquals(primeira.pedidoNumero, "XBZ-1");
-  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), xbz.enviar), SolicitacaoJaGeradaError);
+  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t + 1000), SolicitacaoJaGeradaError);
   assertEquals(xbz.estado.compras, 1, "a XBZ recebeu o pedido uma unica vez");
 });
 
 Deno.test("E630/4 dois envios ao mesmo tempo, duas conexoes, 20 rodadas", async () => {
-  bancoLimpo();
+  const { t } = bancoLimpo(60_000);
   const xbz = xbzSimulada();
   const { compras, resultados } = await corrida(20, async () => {
     await new Promise((r) => setTimeout(r, 30));
@@ -259,81 +279,83 @@ Deno.test("E630/4 dois envios ao mesmo tempo, duas conexoes, 20 rodadas", async 
 });
 
 Deno.test("E630/5 erro no envio nao consta como enviado", async () => {
-  bancoLimpo();
+  const { t } = bancoLimpo(120_000);
   const quebrada = xbzSimulada({ erro: 500 });
-  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), quebrada.enviar));
+  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), quebrada.enviar, t));
   assertEquals(quebrada.estado.compras, 0);
   const reserva = await novoBanco().from("xbz_envio_reservas").select("status")
     .eq("tenant_id", TENANT).eq("chave", COMPRA).maybeSingle();
-  assertEquals((reserva.data as { status: string }[])[0]?.status, "falhou");
+  const linha = (Array.isArray(reserva.data) ? reserva.data[0] : reserva.data) as { status?: string } | null;
+  assertEquals(linha?.status, "falhou");
 });
 
 Deno.test("E630/6 demora: XBZ registra, resposta nao chega, repetir nao compra de novo", async () => {
-  bancoLimpo();
+  const { t } = bancoLimpo(180_000);
   const lenta = xbzSimulada({ demora: true });
-  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), lenta.enviar));
+  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), lenta.enviar, t));
   assertEquals(lenta.estado.compras, 1, "a XBZ chegou a registrar o pedido");
-  const reserva = await reservarCompra(novoBanco(), params(), Date.now() + 120_000);
+  const reserva = await reservarCompra(novoBanco(), params(), t + 120_000);
   assertEquals(reserva.dona, false);
   assertEquals(reserva.resultadoAConfirmar, true);
   await assertRejects(
-    () => gerarPedidosComTrava(novoBanco(), params(), lenta.enviar, Date.now() + 120_000),
+    () => gerarPedidosComTrava(novoBanco(), params(), lenta.enviar, t + 120_000),
     SolicitacaoJaGeradaError,
   );
   assertEquals(lenta.estado.compras, 1, "a XBZ continua com uma compra so");
 });
 
 Deno.test("E630/12 sem aprovacao de alcada a XBZ nunca e' chamada", async () => {
-  bancoLimpo();
+  bancoLimpo(240_000);
   const xbz = xbzSimulada();
-  const alcada = await conferirAlcada(novoBanco(), TENANT, COMPRA_SEM_ALCADA);
+  const alcada = await conferirAlcada(novoBanco(), TENANT, COMPRA_SEM_ALCADA, USER);
   assertEquals(alcada.ok, false);
   assertEquals(xbz.estado.compras, 0);
-  const aprovada = await conferirAlcada(novoBanco(), TENANT, COMPRA);
+  const aprovada = await conferirAlcada(novoBanco(), TENANT, COMPRA, USER);
   assertEquals(aprovada.ok, true);
 });
 
 Deno.test("E630/13 duas compras distintas compram duas vezes", async () => {
-  bancoLimpo();
+  const { t } = bancoLimpo(300_000);
   const xbz = xbzSimulada();
-  const um = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar);
-  const dois = await gerarPedidosComTrava(novoBanco(), params(COMPRA_2), xbz.enviar);
+  const um = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
+  const dois = await gerarPedidosComTrava(novoBanco(), params(COMPRA_2), xbz.enviar, t);
   assertEquals([um.pedidoNumero, dois.pedidoNumero], ["XBZ-1", "XBZ-2"]);
   assertEquals(xbz.estado.compras, 2);
 });
 
 Deno.test("E630/13 outra empresa nao herda a reserva da primeira", async () => {
-  bancoLimpo();
+  const { t } = bancoLimpo(360_000);
   const xbz = xbzSimulada();
-  await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar);
+  await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
   const outro = await gerarPedidosComTrava(
     novoBanco(),
     { tenantId: OUTRO_TENANT, userId: USER, solicitacaoId: COMPRA },
     xbz.enviar,
+    t,
   );
   assertEquals(outro.pedidoNumero, "XBZ-2");
   assertEquals(xbz.estado.compras, 2);
 });
 
 Deno.test("E630/3 espelho com o pedido desta compra impede gerar de novo", async () => {
-  bancoLimpo();
-  await gerarPedidosComTrava(novoBanco(), params(), xbzSimulada().enviar);
+  const { t } = bancoLimpo(420_000);
+  await gerarPedidosComTrava(novoBanco(), params(), xbzSimulada().enviar, t);
   await novoBanco().from("xbz_pedidos").upsert(
     { tenant_id: TENANT, pedido_numero: "XBZ-1", compra_solicitacao_id: COMPRA, raw: { numero: "XBZ-1" } },
     { onConflict: "tenant_id,pedido_numero" },
   );
   const xbz = xbzSimulada();
   await assertRejects(
-    () => gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, Date.now() + 600_000),
+    () => gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t + 600_000),
     SolicitacaoJaGeradaError,
   );
   assertEquals(xbz.estado.compras, 0);
 });
 
 Deno.test("E630/11 compra sem itens aprovados e' recusada antes da XBZ", async () => {
-  bancoLimpo();
+  bancoLimpo(240_000);
   const xbz = xbzSimulada();
-  const alcada = await conferirAlcada(novoBanco(), TENANT, COMPRA_SEM_ALCADA);
+  const alcada = await conferirAlcada(novoBanco(), TENANT, COMPRA_SEM_ALCADA, USER);
   assertEquals(alcada, { ok: false, motivo: alcada.ok ? "" : (alcada as { motivo: string }).motivo });
   assertEquals(xbz.estado.compras, 0);
 });

@@ -38,16 +38,28 @@ export interface ReservaCompra {
 /**
  * Compra so vai ao fornecedor com aprovacao de alcada registrada. A verdade e a
  * tabela `approval_workflows`: `solicitacao_id` = solicitacao, `status` = approved.
+ * Ela NAO tem `tenant_id`; a empresa vem do vinculo do usuario (`user_tenants`, o
+ * mesmo de `xbz_auth.authenticate`), entao a chamada confere que o tenant pedido e'
+ * o do usuario antes de aceitar a alcada.
  */
 export async function conferirAlcada(
   admin: SupabaseClient,
   tenantId: string,
   solicitacaoId: string,
+  userId: string,
 ): Promise<{ ok: true } | { ok: false; motivo: string }> {
+  const { data: vinculo, error: erroVinculo } = await admin
+    .from("user_tenants")
+    .select("tenant_id")
+    .eq("user_id", userId)
+    .eq("tenant_id", tenantId)
+    .maybeSingle();
+  if (erroVinculo) return { ok: false, motivo: `Falha ao conferir a alcada: ${erroVinculo.message}` };
+  if (!vinculo) return { ok: false, motivo: "A compra nao e' da empresa deste usuario." };
+
   const { data, error } = await admin
     .from("approval_workflows")
     .select("status")
-    .eq("tenant_id", tenantId)
     .eq("solicitacao_id", solicitacaoId)
     .eq("status", "approved")
     .limit(1);
@@ -277,8 +289,12 @@ export async function gerarPedidosComTrava<T>(
 
 /** Numero do primeiro pedido que a XBZ devolveu (o espelho casa por ele). */
 export function pedidoNumeroGerado(data: unknown): string | null {
-  if (!Array.isArray(data)) return null;
-  for (const linha of data as Array<{ pedidoNumero?: unknown; PedidoNumero?: unknown } | null>) {
+  // A XBZ devolve { status, data: [...] } (o mesmo envelope que `algumPedidoGerado` le).
+  const lista = Array.isArray(data)
+    ? data
+    : (data && typeof data === "object" && Array.isArray((data as { data?: unknown }).data) ? (data as { data: unknown[] }).data : null);
+  if (!lista) return null;
+  for (const linha of lista as Array<{ pedidoNumero?: unknown; PedidoNumero?: unknown } | null>) {
     if (!linha) continue;
     const numero = String(linha.pedidoNumero ?? linha.PedidoNumero ?? "").trim();
     if (numero) return numero;

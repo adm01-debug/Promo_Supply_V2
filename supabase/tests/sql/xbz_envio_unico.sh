@@ -70,10 +70,14 @@ values ('11111111-1111-4111-8111-111111111111', 'Tenant E630', 'tenant-e630', '0
        ('22222222-2222-4222-8222-222222222222', 'Tenant E630 outro', 'tenant-e630-2', '002')
 on conflict (id) do nothing;
 insert into public.solicitacoes (id, item_number, empresa, produto, quantidade, tipo, status, vendedor, papel_compra)
-values ('aaaaaaaa-0000-4000-8000-000000000001', 1, 'Promo', 'brinde', 1, 'compra', 'FORNECEDOR_SELECIONADO', 'e630', 'compra'),
-       ('aaaaaaaa-0000-4000-8000-000000000002', 1, 'Promo', 'brinde', 1, 'compra', 'FORNECEDOR_SELECIONADO', 'e630', 'compra'),
-       ('aaaaaaaa-0000-4000-8000-000000000003', 1, 'Promo', 'brinde', 1, 'compra', 'FORNECEDOR_SELECIONADO', 'e630', 'compra')
+values ('aaaaaaaa-0000-4000-8000-000000000001', 1, 'Promo', 'brinde', 1, 'PE_LISO', 'FORNECEDOR_SELECIONADO', 'e630', 'principal'),
+       ('aaaaaaaa-0000-4000-8000-000000000002', 1, 'Promo', 'brinde', 1, 'PE_LISO', 'FORNECEDOR_SELECIONADO', 'e630', 'principal'),
+       ('aaaaaaaa-0000-4000-8000-000000000003', 1, 'Promo', 'brinde', 1, 'PE_LISO', 'FORNECEDOR_SELECIONADO', 'e630', 'principal')
 on conflict (id) do nothing;
+insert into public.user_tenants (user_id, tenant_id, is_default)
+values ('33333333-3333-4333-8333-333333333333', '11111111-1111-4111-8111-111111111111', true),
+       ('33333333-3333-4333-8333-333333333333', '22222222-2222-4222-8222-222222222222', false)
+on conflict do nothing;
 insert into public.approval_workflows (solicitacao_id, status, etapa_atual, total_etapas, valor)
 values ('aaaaaaaa-0000-4000-8000-000000000001', 'approved', 1, 1, 100),
        ('aaaaaaaa-0000-4000-8000-000000000002', 'approved', 1, 1, 100)
@@ -97,6 +101,7 @@ reset_() {
   fi
 }
 export -f reset_
+export -f rm_
 export DATABASE_URL TMP
 export E630_RESET_CMD='reset_'
 export E630_SCHEMA_SQL="$(psql "$DATABASE_URL" -tAc "
@@ -108,5 +113,5 @@ export E630_SCHEMA_SQL="$(psql "$DATABASE_URL" -tAc "
   select 'CREATE TABLE public.xbz_envio_reservas'")"
 echo ""
 
-deno test --allow-net --allow-env --allow-read --allow-sys \
+deno test --allow-net --allow-env --allow-read --allow-sys --allow-run \
   "$RAIZ/supabase/functions/_shared/xbz_envio_unico_test.ts"
