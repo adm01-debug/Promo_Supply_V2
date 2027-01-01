@@ -20,6 +20,6 @@ update public.approval_rules
 
 drop function if exists public.alcada_deve_subir(uuid, timestamptz, uuid);
 drop function if exists public.alcada_papel_do_destino(numeric, numeric);
-drop function if exists public.alcada_papel_da_faixa(numeric, numeric);
-drop function if exists public.alcada_destino_por_papel(text);
+-- alcada_destino_por_papel e alcada_papel_da_faixa nasceram na 20270115110000 (mesma PR);
+-- o desfazer dela cuida das duas.
 

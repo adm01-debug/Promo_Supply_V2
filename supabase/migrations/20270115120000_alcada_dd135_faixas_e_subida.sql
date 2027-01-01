@@ -51,17 +51,19 @@ comment on function public.alcada_destino_por_papel(text) is
   'DD-135: primeiro usuario com perfil do papel informado. NULL quando o papel esta vazio: a faixa apenas lembra, nunca escala para pessoa inventada.';
 
 -- Papel que DECIDE a faixa (aprovador), derivado do valor da regra, nunca do nome.
+-- A 20270115110000 (desta mesma PR) ja criou alcada_papel_da_faixa(numeric, numeric) devolvendo
+-- public.app_role. Aqui so o corpo muda (mesmo tipo de retorno); a faixa que decide e a mesma.
 create or replace function public.alcada_papel_da_faixa(p_min numeric, p_max numeric)
-returns text
+returns public.app_role
 language sql
 immutable
 as $$
   select case
            when p_min is null or p_max is null then null
            when p_min >= 0 and p_max <= 2500 then null -- passa sozinha
-           when p_min >= 2500.01 and p_max <= 10000 then 'coordinator'
-           when p_min > 10000 and p_max <= 50000 then 'coordinator'
-           when p_min > 50000 then 'finance'
+           when p_min >= 2500.01 and p_max <= 10000 then 'coordinator'::public.app_role
+           when p_min > 10000 and p_max <= 50000 then 'coordinator'::public.app_role
+           when p_min > 50000 then 'finance'::public.app_role
          end
 $$;
 revoke all on function public.alcada_papel_da_faixa(numeric, numeric) from public, anon;

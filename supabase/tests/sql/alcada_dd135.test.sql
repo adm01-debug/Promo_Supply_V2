@@ -16,7 +16,14 @@ VALUES
  ('Faixa 10.000,01 a 50.000: Coordenador e Diretor', true, 10000.01, 50000, jsonb_build_array(jsonb_build_object('user_id','00000000-0000-0000-0000-0000000000a1')), 12, false, null),
  ('Faixa acima de 50.000: Diretora Financeira', true, 50000.01, 999999999, jsonb_build_array(jsonb_build_object('user_id','00000000-0000-0000-0000-0000000000a1')), 24, false, null);
 
+-- As duas migrations da PR na ordem do arquivo: a primeira cria as funcoes com o tipo
+-- public.app_role; a segunda so troca o corpo e precisa aplicar por cima sem erro.
+-- A 20270115110000 traz begin/commit proprios: num ensaio que depois volta atras ela
+-- confirmaria o que rolou antes dela; o roteiro passa :MIG_ANTES como uma copia sem
+-- essas duas linhas (em producao o aplicador embrulha cada arquivo).
+\i :MIG_ANTES
 \i :MIG
+\i alcada_dd135.dados.sql
 \i :CASOS
 \i :FINAL
 
