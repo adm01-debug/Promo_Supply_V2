@@ -33,6 +33,8 @@ if (!PSQL || !RESET_CMD) {
 
 const TENANT = "11111111-1111-4111-8111-111111111111";
 const OUTRO_TENANT = "22222222-2222-4222-8222-222222222222";
+/** Usuario da OUTRA empresa: fora do tenant 1, com vinculo no tenant 2. */
+const USER_OUTRO = "55555555-5555-4555-8555-555555555555";
 const USER = "33333333-3333-4333-8333-333333333333";
 const COMPRA = "aaaaaaaa-0000-4000-8000-000000000001";
 const COMPRA_2 = "aaaaaaaa-0000-4000-8000-000000000002";
@@ -91,7 +93,7 @@ interface Consulta {
 function montarSql(c: Consulta): string {
   const where = c.filtros.map(([col, op, v]) => {
     if (op === "is") return `${col} is ${v === null ? "null" : texto(v)}`;
-    if (op === "in") return `${col} = any(array[${(v as unknown[]).map(texto).join(",")}]::text[])`;
+    if (op === "in") return `${col}::text = any(array[${(v as unknown[]).map(texto).join(",")}]::text[])`;
     return `${col} ${OPS[op] ?? op} ${texto(v)}`;
   }).join(" and ") || "true";
   const select = `select coalesce(json_agg(t), '[]'::json) from (select ${c.colunas} from ${c.tabela} where ${where}` +
@@ -191,13 +193,14 @@ const contagem = { compras: 0 };
 function xbzSimulada(c: Cenario) {
   return async (): Promise<{ data: { status: number; data: Array<Record<string, unknown>> }; status: number }> => {
     contagem.compras++;
+    
     if (c.demora > 0) await sleep(c.demora);
     if (c.erro) {
       const e = new Error(c.erro.mensagem) as Error & { status?: number };
       e.status = c.erro.status;
       throw e;
     }
-    return { data: { status: 200, data: [{ pedidoId: 1, pedidoNumero: c.pedido, status: 200 }] }, status: 200 };
+return { data: { status: 200, data: [{ pedidoId: 1, pedidoNumero: c.pedido, status: 200 }] }, status: 200 };
   };
 }
 
@@ -225,7 +228,7 @@ Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
   assert(!r2.ok && r2.e instanceof SolicitacaoJaGeradaError, "erro e' SolicitacaoJaGeradaError");
   assertEquals(contagem.compras, 1, "tres cliques = uma compra no fornecedor");
   const res = await admin.from("xbz_envio_reservas").select("status, pedido_numero").eq("tenant_id", TENANT).eq("chave", COMPRA);
-  assertEquals(res.error, null);
+  assertEquals(res.error, null, String(res.error?.message));
   assertEquals((res.data as unknown[] | null)!.length, 1);
   assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "enviado");
   assertEquals((res.data as Array<Record<string, unknown>>)[0].pedido_numero, "XBZ-PED-0001");
@@ -318,10 +321,11 @@ Deno.test("E630/13 compras distintas geram dois pedidos; outra empresa nao herda
   assertEquals(r2.ok, true);
   assertEquals(contagem.compras, 2, "duas compras distintas = dois pedidos");
   const res = await admin.from("xbz_envio_reservas").select("chave").eq("tenant_id", TENANT);
-  assertEquals((res.data as unknown[] | null)!.length, 2);
+  assertEquals(res.error, null, String(res.error?.message));
+  assertEquals((res.data as unknown[] | null)?.length, 2);
   // outra empresa: a reserva da primeira nao vale para ela
   const b = conexao();
-  const outra = await reservarCompra(b, { tenantId: OUTRO_TENANT, solicitacaoId: COMPRA, userId: USER });
+  const outra = await reservarCompra(b, { tenantId: OUTRO_TENANT, solicitacaoId: COMPRA, userId: USER_OUTRO });
   assert(outra.dona, "outra empresa tem reserva propria");
 });
 
@@ -352,13 +356,13 @@ Deno.test("E630/11 pedido sem itens aprovados: espelho com pedido impede gerar d
 async function cancela(
   admin: SupabaseClient,
   numero: string,
-  fornecedor: { estado: EstadoCancelamento; erro?: boolean },
+  fornecedor: { estado: EstadoCancelamento; erro?: number },
   agoraMs = Date.now(),
 ) {
   const envios = { n: 0 };
   const enviar = async () => {
     envios.n++;
-    if (fornecedor.erro) throw Object.assign(new Error("falha no cancelarPedido"), { status: 500 });
+    if (fornecedor.erro) throw Object.assign(new Error("falha no cancelarPedido"), { status: fornecedor.erro });
     return { data: "texto da XBZ", status: 200 };
   };
   const confirmar = () => Promise.resolve(fornecedor.estado);
@@ -382,9 +386,10 @@ Deno.test("E630/2 cancelamento normal: XBZ confirma cancelado -> pedido vira can
 Deno.test("E630/7 erro no cancelamento: nao vira cancelado e libera nova tentativa", async () => {
   zerarBanco();
   const admin = conexao();
-  const r = await cancela(admin, "XBZ-PED-0002", { estado: "a_confirmar", erro: true });
-  assertEquals(r.estado, "a_confirmar");
-  assertEquals(r.envios, 1);
+  // o erro do fornecedor sobe para quem chamou (o proxy devolve 5xx); a reserva nao trava
+  let lancou = false;
+  try { await cancela(admin, "XBZ-PED-0002", { estado: "a_confirmar", erro: 500 }); } catch { lancou = true; }
+  assertEquals(lancou, true, "erro do fornecedor chega ao chamador");
   const res = await admin.from("xbz_envio_reservas").select("status").eq("tenant_id", TENANT).eq("acao", "cancelarPedido").eq("chave", "XBZ-PED-0002");
   assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "falhou");
   // a nova tentativa pode enviar de novo (o pedido continua de pe')

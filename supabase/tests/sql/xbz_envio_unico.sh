@@ -75,7 +75,7 @@ values ('aaaaaaaa-0000-4000-8000-000000000001', 1, 'Promo', 'brinde', 1, 'PE_LIS
 on conflict (id) do nothing;
 insert into public.user_tenants (user_id, tenant_id, is_default)
 values ('33333333-3333-4333-8333-333333333333', '11111111-1111-4111-8111-111111111111', true),
-       ('33333333-3333-4333-8333-333333333333', '22222222-2222-4222-8222-222222222222', false)
+       ('55555555-5555-4555-8555-555555555555', '22222222-2222-4222-8222-222222222222', true)
 on conflict do nothing;
 insert into public.approval_workflows (solicitacao_id, status, etapa_atual, total_etapas, valor)
 values ('aaaaaaaa-0000-4000-8000-000000000001', 'approved', 1, 1, 100),
@@ -113,14 +113,14 @@ echo ""
 # (stdin = SQL em E630_SQL, stdout = JSON). `zerar_banco` zera e semeia.
 cat > "$TMP/run_psql.sh" <<'SH'
 #!/usr/bin/env bash
-printf '%s\n' "$E630_SQL" | psql "$DATABASE_URL" -tA -X -q -v ON_ERROR_STOP=0 2>"$E630_ERRO_LOG"
+printf '%s\n' "$E630_SQL" | psql "$DATABASE_URL" -tA -X -q -v ON_ERROR_STOP=0 2>"$E630_ERRO_LOG"; echo "SQL: $E630_SQL" >> "$E630_ERRO_LOG"
 SH
 chmod +x "$TMP/run_psql.sh"
 cat > "$TMP/zerar_banco.sh" <<'SH'
 #!/usr/bin/env bash
 set -e
-psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_ZERAR" >/dev/null 2>&1
-psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_SEMEIA" >/dev/null 2>&1
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_ZERAR" 2>>"$E630_ERRO_LOG" >/dev/null
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_SEMEIA" 2>>"$E630_ERRO_LOG" >/dev/null
 SH
 chmod +x "$TMP/zerar_banco.sh"
 export E630_PSQL="$TMP/run_psql.sh"
