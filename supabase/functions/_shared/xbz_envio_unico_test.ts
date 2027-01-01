@@ -104,7 +104,7 @@ function novaConexao(id: number): Conexao {
         return { data: ehEnvelope ? lido : { data: lido } } as { data: unknown };
       });
     },
-    fim: () => { estadoDaConexao.encerrada = true; if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `fim id=${id}\n`, { append: true }); },
+    fim: () => { estadoDaConexao.encerrada = true; if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `fim id=${id}\n`, { append: true }); if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `fim id=${id}\n`, { append: true }); },
     atual: () => id,
   };
   return c;
@@ -254,7 +254,8 @@ function conexao(real: Canal) {
             else if (linhasD.length === 1) d = linhasD[0];
             else erro = { message: "JSON object requested, multiple (or no) rows returned" };
           }
-          return ok({ data: d, error: erro });
+          if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `ok id=${(canal as Conexao).atual?.() ?? "-"} d=${JSON.stringify(d).slice(0, 60)}\n`, { append: true });
+          return (ok as (r: unknown) => unknown)({ data: d, error: erro });
         });
       }
       let dados: unknown = psql(sql) as unknown;

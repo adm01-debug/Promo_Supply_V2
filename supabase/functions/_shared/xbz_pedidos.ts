@@ -183,7 +183,7 @@ export async function reservarCompra(
   if (erroInsert) {
     return { dona: false, criadaAgora: false, motivo: `Falha ao reservar o envio: ${erroInsert.message}`, resultadoAConfirmar: false };
   }
-  if (criada && criada.length > 0) return { dona: true, criadaAgora: true, motivo: null, resultadoAConfirmar: false };
+  if (criada && (criada as unknown[]).length > 0) return { dona: true, criadaAgora: true, motivo: null, resultadoAConfirmar: false };
 
   // 3. Ja existia e estava velha: a troca so vale se ninguem mexeu no meio.
   const { data: trocada } = await admin
@@ -194,7 +194,7 @@ export async function reservarCompra(
     .eq("chave", solicitacaoId)
     .in("status", ["falhou", "liberado"])
     .select("id");
-  if (trocada && trocada.length > 0) return { dona: true, criadaAgora: false, motivo: null, resultadoAConfirmar: false };
+  if (trocada && (trocada as unknown[]).length > 0) return { dona: true, criadaAgora: false, motivo: null, resultadoAConfirmar: false };
 
   return {
     dona: false,
