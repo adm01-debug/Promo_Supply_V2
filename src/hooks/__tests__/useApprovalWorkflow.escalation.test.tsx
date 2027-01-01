@@ -163,11 +163,13 @@ describe('check-approval-escalations · a etapa do escalonamento nasce no cron (
   );
 
   it('insere a etapa do aprovador escalado', () => {
-    const insert = fonte.slice(fonte.indexOf("from('approval_steps')\n          .insert("));
+    // #1595: o destinatario e resolvido pelo papel (destino -> aprovador_id).
+    const insert = fonte.slice(fonte.indexOf("from('approval_steps')\n          .insert({"));
 
-    expect(insert).toContain('aprovador_id: rule.escalacao_para');
+    expect(insert).toContain('aprovador_id: destino');
     expect(insert).toContain('organization_id: workflow.organization_id');
     expect(insert).toContain('tenant_id: tenantId');
+    expect(insert).toContain('workflow_id: workflow.id');
   });
 
   it('desfaz o escalonamento quando a etapa nao nasce, em vez de prender a solicitacao', () => {
