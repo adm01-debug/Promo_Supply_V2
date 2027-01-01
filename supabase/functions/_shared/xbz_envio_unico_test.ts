@@ -84,10 +84,14 @@ type Conexao = Canal & { fim: () => void; atual: () => number };
  */
 function novaConexao(id: number): Conexao {
   let n = 0;
+  // FIFO: cada comando pede um id; a leitura (espera) e' sincrona. O teste e'
+  // cooperativo: quando chama `await Promise.allSettled(...)`, o `await` do
+  // JS cede o controle e o outro comando da corrida entra na fila.
+  const encerrada = false;
   const c: Conexao = {
     queue: (s: string, leitura?: boolean) => {
       if (!leitura) return Promise.resolve({ data: null as unknown });
-      // Comando que nao veio pelo `then` (ex.: `await` direto) -- grava e sai.
+      if (encerrada) return Promise.reject(new Error("conexao encerrada"));
       const txt = s.trim();
       const k = n++;
       Deno.writeTextFileSync(`${CONEXOES}/ped-${id}-${k}.sql`, txt.endsWith(";") ? txt : txt + ";");
@@ -98,7 +102,7 @@ function novaConexao(id: number): Conexao {
           const lido = Deno.readTextFileSync(caminho);
           if (lido.length > 0) return Promise.resolve({ data: JSON.parse(lido) as unknown });
         } catch { /* ainda nao existe */ }
-        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 2);
       }
     },
     fim: () => {},
