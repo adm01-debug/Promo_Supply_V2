@@ -61,7 +61,7 @@
 | `weekly-report` | `cotacoes`, `pagamentos`, `pedidos`, `solicitacoes`, `user_roles` |
 | `weekly-summary-report` | `cotacoes`, `pedidos`, `solicitacoes`, `user_roles` |
 | `workflow-engine` | `workflow_approvals`, `workflow_edges`, `workflow_instances`, `workflow_logs`, `workflow_nodes` |
-| `xbz-proxy` | `approval_workflows`, `xbz_carrinho_log`, `xbz_credentials` |
+| `xbz-proxy` | `xbz_credentials` |
 | `xbz-sync-pedidos` | `tenants`, `xbz_credentials`, `xbz_pedido_status_history`, `xbz_pedidos` |
 
 ## Por tabela
@@ -70,7 +70,7 @@
 |---|---|
 | `approval_history` | `check-approval-escalations`, `escalate-solicitacao` |
 | `approval_steps` | `check-approval-escalations` |
-| `approval_workflows` | `check-approval-escalations`, `xbz-proxy` |
+| `approval_workflows` | `check-approval-escalations` |
 | `audit_logs` | `admin-usuarios`, `dependency-health`, `health-dashboard`, `portal-fornecedor-convite`, `sincronizar-cadastros-singu` |
 | `contract_items` | `generate-contract-pdf` |
 | `contract_penalties` | `generate-contract-pdf` |
@@ -119,7 +119,6 @@
 | `workflow_instances` | `workflow-engine` |
 | `workflow_logs` | `workflow-engine` |
 | `workflow_nodes` | `workflow-engine` |
-| `xbz_carrinho_log` | `xbz-proxy` |
 | `xbz_credentials` | `xbz-proxy`, `xbz-sync-pedidos` |
 | `xbz_pedido_status_history` | `xbz-sync-pedidos` |
 | `xbz_pedidos` | `xbz-sync-pedidos` |
@@ -139,4 +138,6 @@
 | `_shared/tarefasDeCompras.ts` | `evento_inbox`, `evento_inbox_erros` |
 | `_shared/telemetry.ts` | `telemetry_logs` |
 | `_shared/xbz_auth.ts` | `user_roles`, `user_tenants`, `xbz_carrinho_log`, `xbz_credentials` |
+| `_shared/xbz_confirmacao.ts` | `xbz_pedidos` |
+| `_shared/xbz_pedidos.ts` | `approval_workflows`, `user_tenants`, `xbz_carrinho_log`, `xbz_envio_reservas`, `xbz_pedidos` |
 | `_shared/zappMensagens.ts` | `profiles` |
