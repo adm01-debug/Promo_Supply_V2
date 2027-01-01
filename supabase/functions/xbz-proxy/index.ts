@@ -375,9 +375,11 @@ async function handleAction(
             },
             cors,
             409,
-            headersDeContrato(contrato),
           );
         }
+        // Confirmado pela XBZ: o espelho ja foi atualizado em confirmarCancelamento;
+        // forca a sincronizacao completa para o resto do pedido (itens, valores) bater.
+        void sincronizarPedidoAgora(admin, caller.tenantId, logger);
         break;
       }
       case "portadorAutorizar": {
