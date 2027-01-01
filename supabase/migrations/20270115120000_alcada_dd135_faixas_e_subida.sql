@@ -120,6 +120,29 @@ grant execute on function public.alcada_deve_subir(uuid, timestamptz, uuid) to a
 comment on function public.alcada_deve_subir(uuid, timestamptz, uuid) is
   'DD-135: para quem subir a faixa vencida (rule, prazo_limite, aprovador atual). NULL = nao sobe (sem subida acima de 50 mil, prazo no futuro, ou destino igual ao aprovador).';
 
+-- 0) Copia do que havia antes de mexer, para o desfazer devolver so o que esta migration
+--    mudou (e so enquanto ninguem tiver alterado a linha na tela depois). Sem acesso para
+--    anon/authenticated: so o dono da tabela (aplicador de migrations) le e escreve.
+create table if not exists public.alcada_dd135_regras_copia (
+  id uuid primary key,
+  ativo_antes boolean,
+  escalacao_automatica_antes boolean,
+  escalacao_para_antes uuid,
+  ativo_depois boolean,
+  escalacao_automatica_depois boolean,
+  escalacao_para_depois uuid
+);
+alter table public.alcada_dd135_regras_copia enable row level security;
+revoke all on table public.alcada_dd135_regras_copia from public, anon, authenticated;
+
+insert into public.alcada_dd135_regras_copia (id, ativo_antes, escalacao_automatica_antes, escalacao_para_antes)
+select r.id, r.ativo, r.escalacao_automatica, r.escalacao_para
+  from public.approval_rules r
+ where coalesce(r.valor_min, 0) > 50000
+    or (r.ativo and (coalesce(r.valor_min, 0) <= 0 or r.valor_max <= 2500))
+    or (r.ativo and public.alcada_papel_do_destino(r.valor_min, r.valor_max) is not null)
+on conflict (id) do nothing;
+
 -- 1) Acima de 50 mil nao tem subida: desliga e limpa destino que tenha ficado gravado.
 update public.approval_rules r
    set escalacao_automatica = false,
@@ -157,6 +180,16 @@ update public.approval_rules r
          then public.alcada_destino_por_papel(public.alcada_papel_do_destino(r.valor_min, r.valor_max))
          else null
        end);
+
+-- 3b) Grava como cada regra ficou depois dos passos 1-3 (so onde ainda nao ha registro).
+update public.alcada_dd135_regras_copia c
+   set ativo_depois = r.ativo,
+       escalacao_automatica_depois = r.escalacao_automatica,
+       escalacao_para_depois = r.escalacao_para
+  from public.approval_rules r
+ where r.id = c.id
+   and (c.ativo_depois is null
+        or (c.escalacao_para_depois is null and r.escalacao_para is not null));
 
 -- 4) Aviso do que NAO pode ser ligado hoje (papel vazio): a faixa so lembra.
 do $aviso$

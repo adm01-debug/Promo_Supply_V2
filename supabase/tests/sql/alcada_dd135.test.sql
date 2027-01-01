@@ -27,4 +27,32 @@ VALUES
 \i :CASOS
 \i :FINAL
 
-rollback;
+-- L) O que a migration deixou no banco (visto DENTRO da transacao, antes do ROLLBACK; a
+--    conferencia do desfazer e' feita pelo roteiro, que confere a tabela de copia e o que
+--    pessoas mudaram depois).
+DO $$
+BEGIN
+  IF (SELECT count(*) FROM public.alcada_dd135_regras_copia WHERE ativo_depois IS NULL) <> 0 THEN
+    RAISE EXCEPTION 'copia sem estado depois';
+  END IF;
+  IF (SELECT count(*) FROM public.alcada_dd135_regras_copia c JOIN public.approval_rules r ON r.id = c.id
+       WHERE (r.ativo IS DISTINCT FROM c.ativo_antes OR r.escalacao_automatica IS DISTINCT FROM c.escalacao_automatica_antes OR r.escalacao_para IS DISTINCT FROM c.escalacao_para_antes)
+         AND (r.ativo IS DISTINCT FROM c.ativo_depois OR r.escalacao_automatica IS DISTINCT FROM c.escalacao_automatica_depois OR r.escalacao_para IS DISTINCT FROM c.escalacao_para_depois)) <> 0 THEN
+    RAISE EXCEPTION 'copia nao bate com o antes/depois das regras';
+  END IF;
+  IF (SELECT count(*) FROM public.alcada_dd135_regras_copia WHERE ativo_antes IS DISTINCT FROM ativo_depois OR escalacao_automatica_antes IS DISTINCT FROM escalacao_automatica_depois OR escalacao_para_antes IS DISTINCT FROM escalacao_para_depois) < 2 THEN
+    RAISE EXCEPTION 'a migration deveria ter mudado as duas faixas intermediarias (legado ja inativo, acima de 50 mil sem subida)';
+  END IF;
+  IF (SELECT count(*) FROM public.approval_rules WHERE ativo AND escalacao_automatica AND escalacao_para IS NOT NULL) <> 0 THEN
+    RAISE EXCEPTION 'sem diretor/finance cadastrados nenhuma faixa devia ter destino gravado';
+  END IF;
+END $$;
+SELECT 'L copia antes/depois bate com as regras; legado inativo e acima de 50 mil sem mudanca' AS resultado;
+
+-- M) O que pessoas mudam DEPOIS da migration. Fica confirmado (transacao propria, antes do
+--    ROLLBACK do ensaio) porque o desfazer e' rodado pelo roteiro em outra sessao.
+commit;
+update public.approval_rules set escalacao_para='00000000-0000-0000-0000-0000000000d1' where nome like 'Faixa 2.500,01%';
+insert into public.approval_rules(nome, ativo, valor_min, valor_max, aprovadores, tempo_limite_horas, escalacao_automatica, escalacao_para)
+values ('Regra da tela desativada', false, 100, 2000, '[]'::jsonb, 24, false, null);
+update public.approval_rules set escalacao_para='00000000-0000-0000-0000-0000000000a1' where nome like 'Faixa 10.000,01%';
