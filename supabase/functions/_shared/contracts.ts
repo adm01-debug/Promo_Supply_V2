@@ -412,9 +412,11 @@ export const XbzProxyContractV2 = z.discriminatedUnion("action", [
 
   z.object({
     action: z.literal("gerarPedidos"),
-    // Pedido real na XBZ, sem idempotency key do lado deles (index.ts:347-370):
-    // a confirmacao explicita e parte do contrato, nao um detalhe do handler.
+    // Pedido real na XBZ, sem idempotency key do lado deles: a confirmacao explicita
+    // e parte do contrato, nao um detalhe do handler. `solicitacaoId` identifica a
+    // compra aprovada que autoriza o pedido -- sem ela nao ha como conferir a alcada.
     confirm: z.literal(true),
+    solicitacaoId: z.string().trim().min(1, "solicitacaoId obrigatorio").max(80),
   }),
 ]);
 

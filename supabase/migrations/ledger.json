@@ -3031,6 +3031,10 @@
     {
       "arquivo": "20270116090000_arquivar_em_vez_de_apagar.sql",
       "sha256": "f5df3e03ea60fba0a129f07b2f66582b99d69c50e1eeaf559cc52df269bda29c"
+    },
+    {
+      "arquivo": "20270117090000_xbz_envio_reservas_e_compra.sql",
+      "sha256": "4de7b9dae9c644d67d3b29309faebb1b00fc2858756e8159aa0565cbb0d59e0b"
     }
   ]
 }
