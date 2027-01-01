@@ -1,20 +1,20 @@
 /**
  * Cliente HTTP da API XBZ Brindes (api.minhaxbz.com.br:5001).
  *
- * TrÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âªs controllers, dois esquemas de autenticaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o:
- *  - /api/clientes/  ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ header `cnpj` + `token`   (36 req/dia ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â apenas fallback)
- *  - /api/ruiz/      ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ query `user` + `passwd`
- *  - /api/carrinho/  ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ query `_usuario` + `_senha`
+ * Três controllers, dois esquemas de autenticação:
+ *  - /api/clientes/  → header `cnpj` + `token`   (36 req/dia — apenas fallback)
+ *  - /api/ruiz/      → query `user` + `passwd`
+ *  - /api/carrinho/  → query `_usuario` + `_senha`
  *
  * Armadilhas tratadas aqui (ver DOCS/INTEGRACOES/XBZ.md):
- *  - login sempre devolve HTTP 200 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ validar por `Id > 0`
+ *  - login sempre devolve HTTP 200 → validar por `Id > 0`
  *  - datas nulas chegam como "2000-01-01T00:00:00"
- *  - HTTP 425 no carrinho = conflito de estoque com corpo vÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡lido
+ *  - HTTP 425 no carrinho = conflito de estoque com corpo válido
  *  - `consultaEstoque` exige `busca` com ao menos 3 caracteres (desde nov/2026;
- *    termos curtos devolvem [] com HTTP 200 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â o antigo hack `busca=a` morreu)
+ *    termos curtos devolvem [] com HTTP 200 — o antigo hack `busca=a` morreu)
  *
- * Transporte: quem faz o HTTP ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â© o banco. GET pelo pg_net (`xbzGet`); POST, PUT e
- * DELETE pela extensÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o `http`, via `public.xbz_api_write` (`xbzWrite`).
+ * Transporte: quem faz o HTTP é o banco. GET pelo pg_net (`xbzGet`); POST, PUT e
+ * DELETE pela extensão `http`, via `public.xbz_api_write` (`xbzWrite`).
  */
 import { getBreaker } from "./circuit_breaker.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
@@ -38,7 +38,7 @@ function admin() {
 /** Teto de espera pela resposta da XBZ (a edge espera entre chamadas curtas).
  *  100s: a `consultaPedidos` (~3 MB de JSON) levou 51,0s e 50,7s em duas rodadas
  *  seguidas em 05/12/2026. Com 50s a sync era dada como falha com a XBZ
- *  respondendo 200 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â o heartbeat nunca renovava e o `xbz_sync_stalled` ficava
+ *  respondendo 200 — o heartbeat nunca renovava e o `xbz_sync_stalled` ficava
  *  aberto mesmo com o dado chegando a cada 30 min. */
 const XBZ_RPC_WAIT_MS = 100_000;
 const XBZ_RPC_POLL_MS = 250;
@@ -64,16 +64,17 @@ function rodadaEsgotada(): boolean {
   const r = g.__xbzRodadaXbz as RodadaXbz | undefined;
   return typeof r?.esgotou === "function" && r.esgotou() === true;
 }
+
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
- * Grava a resposta em `public.xbz_api_cache` pela edge, nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o pela funÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o SQL.
+ * Grava a resposta em `public.xbz_api_cache` pela edge, não pela função SQL.
  *
- * Medido em 05/12/2026: a mesma gravaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o feita pelo Management API (role
- * `supabase_read_only_user`) ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â© pulada em silÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âªncio ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â `INSERT ... SELECT` que lÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âª
- * `net._http_response` nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o afeta linha nenhuma ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â e pela funÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o `SECURITY DEFINER`
- * o `SET LOCAL statement_timeout = 0` nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o segura o teto do pool. O service_role
- * da edge nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o passa pelo teto do PostgREST e vÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âª o erro.
+ * Medido em 05/12/2026: a mesma gravação feita pelo Management API (role
+ * `supabase_read_only_user`) é pulada em silêncio — `INSERT ... SELECT` que lê
+ * `net._http_response` não afeta linha nenhuma — e pela função `SECURITY DEFINER`
+ * o `SET LOCAL statement_timeout = 0` não segura o teto do pool. O service_role
+ * da edge não passa pelo teto do PostgREST e vê o erro.
  */
 async function persistBody(reqId: number): Promise<boolean> {
   const res = await admin().rpc("xbz_api_cache_put", { _req_id: reqId });
@@ -136,7 +137,7 @@ async function downloadBody(reqId: number, length: number): Promise<string> {
  * `xbz_api_cache_put` -> `xbz_api_body`).
  *
  * O `fetch` do runtime das edge functions chega a XBZ e recebe HTTP 200 com
- * `Id: 0` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â a XBZ nao reconhece a origem, e o resultado e indistinguivel de
+ * `Id: 0` — a XBZ nao reconhece a origem, e o resultado e indistinguivel de
  * senha errada. Medido em 04/12/2026: a mesma URL, mesmas credenciais, pelo
  * pg_net devolve o usuario autenticado. Por isso quem faz o HTTP e o banco.
  *
@@ -146,10 +147,9 @@ async function downloadBody(reqId: number, length: number): Promise<string> {
  */
 async function xbzGet(url: string): Promise<{ status: number; text: string; ok: boolean }> {
   const enq = await admin().rpc("xbz_api_enqueue", { _url: url });
-  // Resposta do PostgREST: direto (fetch cru: {data: 140019}) ou embrulhada pelo
-  // supabase-js ({data: {data: 140019}, error: null}).
   if (enq.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${enq.error.message}`);
-  // O pg_net devolve bigint; dependendo do codificador, chega como string e `_req_id: "140019"` deixa de casar com `id = 140019` no WHERE.
+  // O pg_net devolve bigint; dependendo do codificador, chega como string e
+  // `_req_id: "140019"` deixa de casar com `id = 140019` no WHERE.
   const reqId = toRequestId(enq.data);
   if (!reqId) throw new XbzError(502, "Transporte XBZ indisponivel: pedido nao enfileirado");
 
@@ -236,10 +236,7 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
 
   if (!payload) {
     const motivo = lastError ? `; ultima falha: ${lastError}` : `; ${polls} consultas sem resposta`;
-    throw new XbzError(
-      504,
-      `XBZ sem resposta em ${Math.round(XBZ_RPC_WAIT_MS / 1000)}s (req ${reqId}${motivo})`,
-    );
+    throw new XbzError(504, `XBZ sem resposta em ${Math.round(XBZ_RPC_WAIT_MS / 1000)}s (req ${reqId}${motivo})`);
   }
   if (payload.error || payload.status == null) {
     throw new XbzError(502, `Falha de rede na XBZ: ${payload.error ?? "sem resposta"}`);
@@ -314,23 +311,13 @@ async function xbzWrite(
   method: string,
   body: string | null,
 ): Promise<{ status: number; text: string; ok: boolean }> {
-  const { data, error } = await admin().rpc("xbz_api_write", {
-    _metodo: method,
-    _url: url,
-    _corpo: body,
-  });
+  const { data, error } = await admin().rpc("xbz_api_write", { _metodo: method, _url: url, _corpo: body });
   if (error) {
-    // SÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³ o cÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³digo: a mensagem do banco pode trazer a URL, que leva a senha.
+    // Só o código: a mensagem do banco pode trazer a URL, que leva a senha.
     if (XBZ_ESCRITA_NAO_ENVIADA.has(error.code)) {
-      throw new XbzError(
-        502,
-        `Escrita nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o enviada ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â  XBZ (transporte ${error.code})`,
-      );
+      throw new XbzError(502, `Escrita não enviada à XBZ (transporte ${error.code})`);
     }
-    throw new XbzError(
-      504,
-      `${XBZ_RESULTADO_DESCONHECIDO} (${error.code || "sem resposta do banco"})`,
-    );
+    throw new XbzError(504, `${XBZ_RESULTADO_DESCONHECIDO} (${error.code || "sem resposta do banco"})`);
   }
   const res = data as { status: number | null; body: string | null; error: string | null } | null;
   if (!res || res.status == null) {
@@ -355,10 +342,7 @@ export class XbzError extends Error {
 
 export class XbzCircuitOpenError extends XbzError {
   constructor() {
-    super(
-      503,
-      "IntegraÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o XBZ temporariamente indisponÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­vel (circuit breaker aberto)",
-    );
+    super(503, "Integração XBZ temporariamente indisponível (circuit breaker aberto)");
     this.name = "XbzCircuitOpenError";
   }
 }
@@ -371,7 +355,7 @@ export interface XbzPortalCredentials {
 export interface XbzResult<T> {
   data: T;
   status: number;
-  /** true quando a XBZ devolveu 425 (conflito de estoque com corpo vÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡lido). */
+  /** true quando a XBZ devolveu 425 (conflito de estoque com corpo válido). */
   stockConflict: boolean;
 }
 
@@ -381,11 +365,9 @@ function buildUrl(path: string, params: Record<string, QueryValue | QueryValue[]
   const url = new URL(`${XBZ_BASE}${path}`);
   for (const [key, value] of Object.entries(params)) {
     if (value === undefined || value === null) continue;
-    // Listas (`lista_cores_id=1&lista_cores_id=2`) sÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o repetidas, como o portal faz.
+    // Listas (`lista_cores_id=1&lista_cores_id=2`) são repetidas, como o portal faz.
     if (Array.isArray(value)) {
-      for (const v of value) {
-        if (v !== undefined && v !== null) url.searchParams.append(key, String(v));
-      }
+      for (const v of value) if (v !== undefined && v !== null) url.searchParams.append(key, String(v));
       continue;
     }
     url.searchParams.set(key, String(value));
@@ -424,7 +406,7 @@ async function request<T>(
     throw new XbzError(502, `Falha de rede na XBZ: ${(err as Error).message}`);
   }
 
-  const text = decodificaCorpo(res.text);
+  const text = res.text;
 
   // 425 = conflito de estoque; o corpo ainda traz o item corrigido.
   const stockConflict = res.status === 425;
@@ -457,10 +439,8 @@ async function request<T>(
   } else {
     try {
       data = JSON.parse(text) as T;
-    } catch (e) {
-      if (!opts.loose && !escrita) {
-        throw new XbzError(502, "Resposta da XBZ não é JSON válido", text.slice(0, 300));
-      }
+    } catch {
+      if (!opts.loose && !escrita) throw new XbzError(502, "Resposta da XBZ não é JSON válido", text.slice(0, 300));
       data = { message: text.trim().slice(0, 500) } as T;
     }
     if (escrita && (data === null || data === "")) data = { ok: true } as T;
@@ -485,7 +465,7 @@ export interface XbzLoginResponse {
   [key: string]: unknown;
 }
 
-/** Flags de permissÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o retornadas pelo getToken ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â a UI deve respeitÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡-las. */
+/** Flags de permissão retornadas pelo getToken — a UI deve respeitá-las. */
 export const XBZ_PERMISSION_FLAGS = [
   "WebHabilitarAcessoPortal",
   "WebExibePreco",
@@ -509,12 +489,9 @@ export async function xbzLogin(c: XbzPortalCredentials): Promise<XbzLoginRespons
   const { data } = await request<XbzLoginResponse>(
     buildUrl("/api/ruiz/getToken", ruizAuth(c)),
   );
-  // ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã‚Â¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¸Ãƒâ€šÃ‚Â A XBZ devolve 200 mesmo com credenciais erradas ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â validar por Id.
+  // ⚠️ A XBZ devolve 200 mesmo com credenciais erradas — validar por Id.
   if (!data || typeof data.Id !== "number" || data.Id <= 0) {
-    throw new XbzError(
-      401,
-      "Login XBZ recusado: usuÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡rio ou senha invÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡lidos",
-    );
+    throw new XbzError(401, "Login XBZ recusado: usuário ou senha inválidos");
   }
   return data;
 }
@@ -564,16 +541,13 @@ export interface XbzCatalogoFilters {
   preco_maximo?: number;
 }
 
-/** Tamanho mÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­nimo de `busca` aceito pela XBZ; abaixo disso ela devolve [] silenciosamente. */
+/** Tamanho mínimo de `busca` aceito pela XBZ; abaixo disso ela devolve [] silenciosamente. */
 export const XBZ_BUSCA_MIN = 3;
 
 export function xbzConsultaEstoque(c: XbzPortalCredentials, f: XbzCatalogoFilters = {}) {
   const busca = (f.busca ?? "").trim();
   if (busca.length < XBZ_BUSCA_MIN) {
-    throw new XbzError(
-      400,
-      `Informe ao menos ${XBZ_BUSCA_MIN} caracteres para buscar no catÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡logo XBZ`,
-    );
+    throw new XbzError(400, `Informe ao menos ${XBZ_BUSCA_MIN} caracteres para buscar no catálogo XBZ`);
   }
   return request<Array<Record<string, unknown>>>(
     buildUrl("/api/ruiz/consultaEstoque", {
@@ -593,7 +567,7 @@ export function xbzConsultaEstoque(c: XbzPortalCredentials, f: XbzCatalogoFilter
   );
 }
 
-/** Filtros facetados do `mxbzConsultaEstoque` (ids repetÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­veis na query). */
+/** Filtros facetados do `mxbzConsultaEstoque` (ids repetíveis na query). */
 export interface XbzCatalogoListas {
   lista_cores_id?: number[];
   lista_departamentos_id?: number[];
@@ -615,29 +589,21 @@ export interface XbzMxbzCatalogoFilters extends XbzCatalogoListas {
 }
 
 function hasListas(f: XbzCatalogoListas): boolean {
-  return Object.entries(f).some(([k, v]) =>
-    k.startsWith("lista_") && Array.isArray(v) && v.length > 0
-  );
+  return Object.entries(f).some(([k, v]) => k.startsWith("lista_") && Array.isArray(v) && v.length > 0);
 }
 
 /**
- * CatÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡logo atual do portal (nov/2026). Mesmos 35 campos do `consultaEstoque`,
- * mas em camelCase ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â aqui normalizados para PascalCase (`toPascalKeys`) para
- * que o restante do sistema veja um ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âºnico formato.
+ * Catálogo atual do portal (nov/2026). Mesmos 35 campos do `consultaEstoque`,
+ * mas em camelCase — aqui normalizados para PascalCase (`toPascalKeys`) para
+ * que o restante do sistema veja um único formato.
  *
- * Regras observadas em 21/11/2026: `busca=a` varre o catÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡logo inteiro;
- * `busca=` vazio sÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³ devolve dados quando hÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡ algum `lista_*_id`.
+ * Regras observadas em 21/11/2026: `busca=a` varre o catálogo inteiro;
+ * `busca=` vazio só devolve dados quando há algum `lista_*_id`.
  */
-export async function xbzMxbzConsultaEstoque(
-  c: XbzPortalCredentials,
-  f: XbzMxbzCatalogoFilters = {},
-) {
+export async function xbzMxbzConsultaEstoque(c: XbzPortalCredentials, f: XbzMxbzCatalogoFilters = {}) {
   const busca = (f.busca ?? "").trim();
   if (!busca && !hasListas(f)) {
-    throw new XbzError(
-      400,
-      "Informe um termo de busca ou ao menos um filtro para consultar o catÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡logo XBZ",
-    );
+    throw new XbzError(400, "Informe um termo de busca ou ao menos um filtro para consultar o catálogo XBZ");
   }
   const result = await request<Array<Record<string, unknown>>>(
     buildUrl("/api/ruiz/mxbzConsultaEstoque", {
@@ -665,7 +631,7 @@ export async function xbzMxbzConsultaEstoque(
   return { ...result, data };
 }
 
-/** Endpoint pÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âºblico ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o exige autenticaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o. */
+/** Endpoint público — não exige autenticação. */
 export function xbzCores() {
   return request<Array<Record<string, unknown>>>(`${XBZ_BASE}/api/ruiz/produtosCores`);
 }
@@ -682,11 +648,7 @@ function carrinhoAuth(c: XbzPortalCredentials): Record<string, QueryValue> {
   return { _usuario: c.user, _senha: c.password };
 }
 
-function carrinhoUrl(
-  action: string,
-  c: XbzPortalCredentials,
-  extra: Record<string, QueryValue> = {},
-) {
+function carrinhoUrl(action: string, c: XbzPortalCredentials, extra: Record<string, QueryValue> = {}) {
   return buildUrl(`/api/carrinho/${action}`, { ...carrinhoAuth(c), ...extra });
 }
 
@@ -719,7 +681,7 @@ export function xbzCarrinhoWrite<T = unknown>(
 export interface XbzPortadorInput {
   MotoristaNome: string;
   MotoristaRg: string;
-  /** SÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³ dÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­gitos (11). */
+  /** Só dígitos (11). */
   MotoristaCpf: string;
   /** Normalizada: ABC1234 (antiga) ou ABC1D23 (Mercosul). */
   VeiculoPlaca: string;
@@ -741,7 +703,7 @@ function expedicaoUrl(acao: string, c: XbzPortalCredentials) {
   return buildUrl(`/api/expedicaoautorizacao/${acao}`, carrinhoAuth(c));
 }
 
-/** 200 com o portador ativo ou 204 (ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ `data: null`) quando nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o hÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡ nenhum. */
+/** 200 com o portador ativo ou 204 (→ `data: null`) quando não há nenhum. */
 export function xbzPortadorCarregar(c: XbzPortalCredentials) {
   return request<XbzPortadorRecord | null>(expedicaoUrl("Carregar", c), {}, { loose: true });
 }
@@ -754,21 +716,17 @@ export function xbzPortadorAutorizar(c: XbzPortalCredentials, p: XbzPortadorInpu
   );
 }
 
-/** Revoga todas as autorizaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âµes do cliente; a XBZ responde texto. */
+/** Revoga todas as autorizações do cliente; a XBZ responde texto. */
 export function xbzPortadorRevogar(c: XbzPortalCredentials) {
-  return request<{ message?: string } | null>(expedicaoUrl("Revogar", c), { method: "DELETE" }, {
-    loose: true,
-  });
+  return request<{ message?: string } | null>(expedicaoUrl("Revogar", c), { method: "DELETE" }, { loose: true });
 }
 
-/** Cancela um pedido. Desde nov/2026 o portal usa **PUT** (v5 documentava GET ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ 405). */
+/** Cancela um pedido. Desde nov/2026 o portal usa **PUT** (v5 documentava GET → 405). */
 export function xbzCancelarPedido(c: XbzPortalCredentials, pedidoNumero: string) {
-  return xbzCarrinhoWrite<unknown>("CancelarPedido", "PUT", c, undefined, {
-    _pedido_numero: pedidoNumero,
-  });
+  return xbzCarrinhoWrite<unknown>("CancelarPedido", "PUT", c, undefined, { _pedido_numero: pedidoNumero });
 }
 
-// ------------------------------------------------------------- normalizaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o
+// ------------------------------------------------------------- normalização
 
 /**
  * Data/hora do XBZ em ISO UTC.
@@ -812,7 +770,7 @@ export function toText(value: unknown): string | null {
 }
 
 /**
- * Converte recursivamente chaves camelCase ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ PascalCase (`idProduto` ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ `IdProduto`),
+ * Converte recursivamente chaves camelCase → PascalCase (`idProduto` → `IdProduto`),
  * como o portal faz (`chavesEmPascalCase`) com o retorno do `mxbzConsultaEstoque`.
  * Arrays e primitivos passam intactos.
  */
