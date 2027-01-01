@@ -3,11 +3,12 @@
 // `pedido.prazo_iniciado` do Promo Champions e grava o `data_previsao` da OC.
 // `ocorrencia.aberta` do Estoki e retém o saldo enquanto a divergência estiver aberta (RN-34);
 // `pedido.formalizado` v2 (e `pedido.criado`, de reserva) do Champions e `os.fechada` do Promo Design
-// viram tarefa em Compras; `cotacao.solicitada` e `cotacao.cancelada` do Gifts, pedido de custo. Deploy
-// com verify_jwt = false (supabase/config.toml): quem chama é o despachante de cada sistema, sem
-// JWT do Supply; a autenticação é a assinatura HMAC-SHA256 do kit promo-tarefas
+// viram tarefa em Compras; `cotacao.solicitada` e `cotacao.cancelada` do Gifts, pedido de custo, e
+// `compra.aviso_recusado` do Finance mostra a Compras o que ele recusou. Deploy
+// com verify_jwt = false (supabase/config.toml): quem chama e o despachante de cada sistema, sem
+// JWT do Supply; a autenticacao e a assinatura HMAC-SHA256 do kit promo-tarefas
 // (`x-webhook-signature` + `x-timestamp`, janela de 5 min). Cada emissor tem o seu segredo:
-// PROMO_EVENTOS_SUPPLY (Finance, `pagamento.efetuado`, e Promo Champions, `pedido.prazo_iniciado`)
+// PROMO_EVENTOS_SUPPLY (Finance, `pagamento.efetuado` e `compra.aviso_recusado`, e Promo Champions, `pedido.prazo_iniciado`)
 // PROMO_EVENTOS_SUPPLY_ESTOKI (Estoki, `triagem.ok`), PROMO_EVENTOS_SUPPLY_DESIGN (Promo Design,
 // `os.fechada`) e PROMO_EVENTOS_SUPPLY_GIFTS (Gifts, `cotacao.*`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
 // tudo (500). Compartilhar um segredo so deixava o Finance assinar triagem e vice-versa.
@@ -35,6 +36,12 @@ import {
   type BancoOcorrencia,
   type ResultadoOcorrencia,
 } from './ocorrenciaAberta.ts';
+import {
+  criarHandlerAvisoRecusado,
+  RECUSAS as RECUSAS_AVISO,
+  type BancoRecusa,
+  type ResultadoRecusa,
+} from './avisoRecusado.ts';
 import { criarHandlerTarefaDeCompras, type BancoDeCompras } from './tarefaDeCompras.ts';
 import { criarHandlerCotacaoDoGifts, RECUSAS as RECUSAS_COTACAO, type BancoCotacao } from './cotacaoDoGifts.ts';
 import { anotarFalha, fecharErro, gerarTarefaDeCompras, guardarTratado } from '../_shared/tarefasDeCompras.ts';
@@ -157,6 +164,24 @@ const bancoOcorrencia: BancoOcorrencia = {
   },
 };
 
+const bancoAvisoRecusado: BancoRecusa = {
+  async registrar(e) {
+    const { data, error } = await supabase.rpc('registrar_aviso_recusado', {
+      p_evento_id: e.evento_id,
+      p_origem: e.origem,
+      p_ocorrido_em: e.ocorrido_em,
+      p_ids: e.ids,
+      p_dados: e.dados,
+    });
+    if (error) {
+      const codigo = RECUSAS_AVISO.find((r) => error.message?.startsWith(r));
+      if (codigo) throw new RecusaDeNegocio(codigo, error.message);
+      throw new Error(error.message);
+    }
+    return data as ResultadoRecusa;
+  },
+};
+
 const bancoCompras: BancoDeCompras = {
   gerar: (e) => gerarTarefaDeCompras(supabase, e),
   guardar: (e, motivo) => guardarTratado(supabase, e, motivo),
@@ -207,6 +232,7 @@ Deno.serve(criarRoteadorDeEventos({
     // destino `supply` do Estoki (o mesmo de `pedido.prazo_iniciado`), como diz ocorrenciaAberta.ts:
     // usar segredosEstoki aqui fazia o evento morrer em 401 sem a variavel PROMO_EVENTOS_SUPPLY_ESTOKI.
     'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos: segredosFinance, banco: bancoOcorrencia }),
+    'compra.aviso_recusado': criarHandlerAvisoRecusado({ segredos: segredosFinance, banco: bancoAvisoRecusado }),
     'pedido.formalizado': criarHandlerTarefaDeCompras({ tipo: 'pedido.formalizado', segredos: segredosFinance, banco: bancoCompras }),
     'pedido.criado': criarHandlerTarefaDeCompras({ tipo: 'pedido.criado', segredos: segredosFinance, banco: bancoCompras }),
     'os.fechada': criarHandlerTarefaDeCompras({ tipo: 'os.fechada', segredos: segredosDesign, banco: bancoCompras }),
