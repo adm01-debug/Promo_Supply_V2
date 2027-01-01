@@ -120,8 +120,12 @@ async function downloadBody(reqId: number, length: number): Promise<string> {
       _len: Math.min(XBZ_BODY_CHUNK, length - offset),
     });
     if (error) throw new XbzError(502, `Transporte XBZ indisponivel: ${error.message}`);
-    if (typeof data !== "string") break;
-    out += data;
+    const dataOut = data as unknown;
+    const pedaco = typeof dataOut === "object" && dataOut !== null && "data" in (dataOut as object)
+      ? (dataOut as { data: unknown }).data
+      : dataOut;
+    if (typeof pedaco !== "string") break;
+    out += pedaco;
   }
   return out;
 }
@@ -246,7 +250,15 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
   if (esperou && rodadaEsgotada()) {
     throw new XbzError(504, `Orcamento da rodada esgotado no meio da chamada XBZ (req ${reqId})`);
   }
-  const text = decodificaCorpo(payload.body ?? (await downloadBody(reqId, payload.length ?? 0)));
+  // O supabase-js do runtime entrega o retorno da RPC embrulhado em `{data, error}`;
+  // o acesso direto ao PostgREST entrega o valor solto. `body` do resultado e'
+  // sempre texto (o JSON da XBZ): desembrulha uma camada quando vier objeto.
+  const bodyBruto = payload.body ?? (await downloadBody(reqId, payload.length ?? 0));
+  const bodyOut = bodyBruto as unknown;
+  const bodyTxt = typeof bodyOut === "object" && bodyOut !== null && "data" in (bodyOut as object)
+    ? (bodyOut as { data: unknown }).data
+    : bodyOut;
+  const text = decodificaCorpo(typeof bodyTxt === "string" ? bodyTxt : String(bodyTxt ?? ""));
   return { status: payload.status, text, ok: payload.status >= 200 && payload.status < 300 };
 }
 
