@@ -383,14 +383,14 @@ async function corrida(rodadas: number, enviar: () => Promise<{ data: { status: 
   let compras = 0;
   for (let i = 0; i < rodadas; i++) {
     const a = novoBanco();
-    await new Promise((r) => setTimeout(r, 80));
+    await new Promise((r) => setTimeout(r, 250));
     const b = novoBanco();
     const [ra, rb] = await Promise.allSettled([
       gerarPedidosComTrava(a, params(), enviar, t),
       gerarPedidosComTrava(b, params(), enviar, t),
     ]);
     compras += [ra, rb].filter((r) => r.status === "fulfilled").length;
-    resultados.push(`${ra.status}/${rb.status}`);
+    resultados.push(`${ra.status}/${rb.status}${ra.status === "rejected" && i === 0 ? ":" + String((ra as PromiseRejectedResult).reason).slice(0, 120) : ""}`);
   }
   return { compras, resultados };
 }
