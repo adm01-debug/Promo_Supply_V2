@@ -99,8 +99,33 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao, compras = 
     });
   }, [getEntregaTipos, getPagamentoTipos, getEmpresasGrupo]);
 
-  useEffect(() => { void load(); }, [load, versao]);
-  useEffect(() => { void loadOpcoes(); }, [loadOpcoes]);
+  // As respostas chegam depois do efeito; o estado muda no then, não no corpo.
+  useEffect(() => {
+    let vivo = true;
+    void Promise.all([getCarrinhoResumo(), getCarrinhoItens()]).then(([r, lista]) => {
+      if (!vivo) return;
+      setResumo(r);
+      setItens(lista);
+    });
+    return () => { vivo = false; };
+  }, [versao, getCarrinhoResumo, getCarrinhoItens]);
+  useEffect(() => {
+    let vivo = true;
+    void Promise.all([getEntregaTipos(), getPagamentoTipos(), getEmpresasGrupo()]).then(([entregas, pagamentos, empresas]) => {
+      if (!vivo) return;
+      setOpcoes({
+        entregas: Array.isArray(entregas) ? entregas : null,
+        pagamentos: Array.isArray(pagamentos) ? pagamentos : null,
+        empresas: Array.isArray(empresas)
+          ? empresas.map((e) => ({
+            id: positivo(e.id),
+            nome: String(e.textoCombo || e.razaoSocialNome || e.nomeFantasia || `Código ${e.id}`),
+          })).filter((e) => e.id > 0)
+          : null,
+      });
+    });
+    return () => { vivo = false; };
+  }, [getEntregaTipos, getPagamentoTipos, getEmpresasGrupo]);
 
   const descartar = useCallback((chave: string) => {
     setEdicoes(({ [chave]: _descartada, ...resto }) => resto);

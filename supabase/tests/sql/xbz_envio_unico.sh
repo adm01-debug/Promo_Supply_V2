@@ -14,13 +14,27 @@
 set -euo pipefail
 AQUI="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 RAIZ="$(cd "$AQUI/../../.." && pwd)"
-: "${DATABASE_URL:?defina DATABASE_URL com o banco descart?vel (pg-descartavel url <nome>)}"
+if [ -z "${DATABASE_URL:-}" ]; then
+  # Sem DATABASE_URL: sobe um Postgres DESCARTAVEL proprio (como as demais provas SQL do CI).
+  if [ -z "${PGBIN:-}" ]; then
+    for d in $(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -rV); do
+      [ -x "$d/initdb" ] && { PGBIN="$d"; break; }
+    done
+  fi
+  [ -x "${PGBIN:-/nao/existe}/initdb" ] || { echo "sem initdb (defina PGBIN ou DATABASE_URL)"; exit 2; }
+  PG_DIR="$(mktemp -d)"
+  chmod 711 "$PG_DIR"
+  "$PGBIN/initdb" -D "$PG_DIR/dados" -A trust -U postgres >/dev/null
+  "$PGBIN/pg_ctl" -D "$PG_DIR/dados" -o "-c listen_addresses='' -c unix_socket_directories='$PG_DIR'" -w -l "$PG_DIR/log" start >/dev/null
+  export PATH="$PGBIN:$PATH"
+  export DATABASE_URL="postgresql://postgres@/postgres?host=$PG_DIR"
+fi
 BASE="${E630_BASE_SQL:-$AQUI/xbz_envio_unico.base.sql}"
 XBZ="$RAIZ/supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
 MIG="$RAIZ/supabase/migrations/20270117090000_xbz_envio_reservas_e_compra.sql"
 ROLLBACK="$RAIZ/supabase/rollbacks/20270117090000_revert_xbz_envio_reservas_e_compra.sql"
 TMP="$(mktemp -d)"
-trap 'if [ -n "${E630_DEBUG:-}" ]; then mkdir -p "$E630_DEBUG" && cp -r "$TMP/conexoes" "$E630_DEBUG/" 2>/dev/null || true; cp -f "$TMP"/*.log "$E630_DEBUG/" 2>/dev/null || true; fi; rm -rf "$TMP"' EXIT
+trap 'if [ -n "${E630_DEBUG:-}" ]; then mkdir -p "$E630_DEBUG" && cp -r "$TMP/conexoes" "$E630_DEBUG/" 2>/dev/null || true; cp -f "$TMP"/*.log "$E630_DEBUG/" 2>/dev/null || true; fi; rm -rf "$TMP"; if [ -n "${PG_DIR:-}" ]; then "$PGBIN/pg_ctl" -D "$PG_DIR/dados" -m immediate stop >/dev/null 2>&1 || true; rm -rf "$PG_DIR"; fi' EXIT
 
 export PGOPTIONS="-c client_min_messages=warning"
 unset T_SQL

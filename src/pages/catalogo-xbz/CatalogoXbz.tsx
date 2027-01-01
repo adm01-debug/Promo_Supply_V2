@@ -32,7 +32,14 @@ const CatalogoXbz = () => {
     setStatus(data ?? null);
   }, [getCredentialStatus]);
 
-  useEffect(() => { void loadStatus(); }, [loadStatus]);
+  // A resposta chega depois do efeito; o estado muda no then, não no corpo.
+  useEffect(() => {
+    let vivo = true;
+    void getCredentialStatus().then((data) => {
+      if (vivo) setStatus(data ?? null);
+    });
+    return () => { vivo = false; };
+  }, [getCredentialStatus]);
 
   const configured = Boolean(status?.pessoa_id) && status?.is_active !== false;
   const permissions = status?.permissions;
@@ -47,11 +54,11 @@ const CatalogoXbz = () => {
   // escolhe qual delas o pedido atende.
   const [comprasAprovadas, setComprasAprovadas] = useState<XbzCompraOpcao[]>([]);
   useEffect(() => {
-    if (!canGenerateOrders) {
-      setComprasAprovadas([]);
-      return;
-    }
     let vivo = true;
+    if (!canGenerateOrders) {
+      void Promise.resolve().then(() => { if (vivo) setComprasAprovadas([]); });
+      return () => { vivo = false; };
+    }
     void (async () => {
       const { data } = await supabase
         .from('approval_workflows')
@@ -200,7 +207,7 @@ const CatalogoXbz = () => {
         </>
       )}
 
-      <XbzCredenciaisDialog open={dialogOpen} onOpenChange={setDialogOpen} onSaved={loadStatus} />
+      <XbzCredenciaisDialog open={dialogOpen} onOpenChange={setDialogOpen} onSaved={() => { void loadStatus(); }} />
     </div>
   );
 };

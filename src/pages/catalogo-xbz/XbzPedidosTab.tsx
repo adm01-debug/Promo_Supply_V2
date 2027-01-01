@@ -30,12 +30,15 @@ export function XbzPedidosTab({ showPrices, canManagePortador = false }: XbzPedi
   const [statusFinanceiro, setStatusFinanceiro] = useState(0);
   const [numero, setNumero] = useState('');
 
-  const load = useCallback(async () => {
-    const result = await getPedidos({ periodo, statusFinanceiro, numeroPedido: numero.trim() });
-    setPedidos(Array.isArray(result) ? result : []);
+  const load = useCallback(() => {
+    let vivo = true;
+    void getPedidos({ periodo, statusFinanceiro, numeroPedido: numero.trim() }).then((result) => {
+      if (vivo) setPedidos(Array.isArray(result) ? result : []);
+    });
+    return () => { vivo = false; };
   }, [getPedidos, periodo, statusFinanceiro, numero]);
 
-  useEffect(() => { void load(); }, [load]);
+  useEffect(() => load(), [load]);
 
   const totais = useMemo(() => {
     const pagos = pedidos.filter((p) => pagamentoStatusPedido(p) === 'pago').length;
