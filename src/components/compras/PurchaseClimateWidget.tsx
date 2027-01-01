@@ -1,8 +1,6 @@
 import { useState, useMemo, forwardRef } from "react";
 import { 
   Thermometer, 
-  TrendingUp, 
-  TrendingDown,
   AlertTriangle,
   CheckCircle2,
   Clock,
@@ -17,6 +15,7 @@ import {
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
+import { TrendIndicator } from "@/components/ui/indicators/ProgressAndTrend";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 import { isPastDay } from "@/lib/dateUtils";
@@ -267,14 +266,13 @@ export const PurchaseClimateWidget = forwardRef<HTMLDivElement>((_props, ref) =>
               {climateData.trendValue === null ? (
                 <span className="ml-2 text-xs text-muted-foreground">sem histórico p/ comparar</span>
               ) : (
-              <div className={cn(
-                "flex items-center gap-1 ml-2 text-sm",
-                climateData.trendValue > 0 && "text-success",
-                climateData.trendValue < 0 && "text-destructive",
-              )}>
-                {climateData.trendValue > 0 ? <TrendingUp className="w-4 h-4" /> : climateData.trendValue < 0 ? <TrendingDown className="w-4 h-4" /> : null}
-                <span>{climateData.trendValue > 0 ? "+" : ""}{climateData.trendValue.toFixed(1)} pts vs. 30 dias</span>
-              </div>
+              <TrendIndicator
+                value={climateData.overallScore}
+                previousValue={climateData.overallScore - climateData.trendValue}
+                suffix=" pts vs. 30 dias"
+                size="lg"
+                className="ml-2"
+              />
               )}
             </div>
             <p className="text-sm text-muted-foreground mt-1">{config.message}</p>

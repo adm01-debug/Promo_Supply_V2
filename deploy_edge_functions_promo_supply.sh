@@ -115,9 +115,6 @@ FUNCTIONS=(
   # Esvazia `outbox_entregas` do kit, chamada pelo cron `eventos-despachante-1min`.
   # Sem esta linha o `--only` a recusa e o deploy manual nunca a republica.
   "eventos-despachante"
-  # Portal do fornecedor (PR3): convite com proposta. `aceitar` e anonimo (o fornecedor
-  # ainda nao tem senha); `criar` e `revogar` exigem sessao interna.
-  "portal-fornecedor-convite"
   # promo-tarefas (E076): api de tarefas e inbox de eventos, ambas com HMAC proprio.
   "tarefas-api"
   "tarefas-inbox"
@@ -131,6 +128,9 @@ FUNCTIONS=(
   # Publicada a mao em 12/12/2026; sem esta linha o `--only` a recusava e
   # qualquer mudanca nela nunca era republicada.
   "security-event"
+
+  # Portal do fornecedor: gerar, aceitar e revogar o link de acesso.
+  "portal-fornecedor-convite"
 )
 
 # Nunca publicar, nem por --only. `migrate-helper` devolve a service_role e a URL

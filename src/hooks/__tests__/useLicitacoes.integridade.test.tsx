@@ -187,7 +187,9 @@ const LINHA_LICITACAO: Linha = {
   tipo: 'menor_preco',
   data_publicacao: null,
   data_abertura: '2026-12-01T00:00:00Z',
-  data_encerramento: '2027-01-01T00:00:00Z',
+  // Prazo no futuro de verdade: com data fixa, o caso 'registra a proposta quando a licitacao
+  // esta aberta' virava falha na virada do ano (o hook recusa proposta depois de data_encerramento).
+  data_encerramento: '2099-12-31T23:59:59Z',
   valor_estimado: 1000,
   valor_vencedor: null,
   current_best_bid: 900,

@@ -89,3 +89,26 @@ Deno.test('toda acao do historico pertence ao CHECK de approval_history', () => 
   }
   assert(acoes.includes('escalated'), 'a escalada automatica precisa gravar acao escalated');
 });
+// O gatilho b_guard_autoaprovacao_etapa troca o aprovador quando o destinatario criou a
+// solicitacao: avisar `rule.escalacao_para` avisaria quem nao pode decidir.
+Deno.test('a escalada avisa e registra quem ficou na etapa, nao o destinatario da regra', () => {
+  const src = codigo();
+  assert(/\.select\('aprovador_id'\)\s*\.single\(\)/.test(src), 'o insert da etapa devolve o aprovador gravado');
+  assert(/destinatario:\s*string\s*=\s*novaEtapa\?\.aprovador_id/.test(src));
+  assert(/user_id:\s*destinatario,\s*type:\s*'escalation'/.test(src), 'o aviso vai para quem ficou na etapa');
+  assert(/\.update\(\{\s*escalado_para:\s*destinatario\s*\}\)/.test(src), 'escalado_para segue o substituto');
+  assert(/escalado_para:\s*destinatario,\s*aprovador_original/.test(src), 'o historico segue o substituto');
+});
+
+// DD-135 (E369): a subida por prazo sai de alcada_deve_subir (papel do destino lido na hora),
+// nunca do destino gravado na regra. Acima de 50 mil nao sobe; destino igual ao aprovador nao sobe.
+Deno.test('a subida por prazo pergunta ao banco para quem subir (alcada_deve_subir)', () => {
+  const src = codigo();
+  assert(
+    /supabase\.rpc\('alcada_deve_subir',\s*\{[^}]*p_rule_id:\s*rule\.id,[^}]*p_prazo_limite:\s*step\.prazo_limite,[^}]*p_aprovador:\s*step\.aprovador_id,/.test(src),
+    'a edge chama alcada_deve_subir(rule, prazo, aprovador) e usa o destino por papel',
+  );
+  assert(/escalado_para:\s*destino,/.test(src), 'escalado_para grava o destino devolvido pelo banco');
+  assert(/aprovador_id:\s*destino,/.test(src), 'a etapa nova vai para o destino devolvido pelo banco');
+  assert(!/rule\?\.escalacao_para/.test(src), 'o destino gravado na regra nao decide mais a subida');
+});

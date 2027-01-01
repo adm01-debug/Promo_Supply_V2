@@ -4,6 +4,7 @@ import { useAuth } from '@/features/auth';
 import { resolverTenantId } from '@/lib/tenant';
 import { toast } from '@/lib/feedbackToast';
 import { logger } from '@/lib/logger';
+import { motivoOrcamento } from '@/lib/motivoOrcamento';
 import { useWorkflowDLQ } from './useWorkflowDLQ';
 import { resolverAprovadoresRegra } from './approvalAprovadores';
 import { useCallbackSemAlcada } from './useAlcadaSemRegra';
@@ -458,6 +459,9 @@ async function anexarSolicitantes(
         const { data: current } = await supabase.from('approval_workflows').select('status').eq('id', step.workflow_id).single();
         if (current?.status === 'pending') {
           await supabase.from('approval_workflows').update({ status: 'approved', updated_at: new Date().toISOString() }).eq('id', step.workflow_id);
+        }
+        // 'approved': o banco ja fechou o fluxo na transacao da ultima etapa.
+        if (current?.status === 'pending' || current?.status === 'approved') {
           toast.success('Aprovação finalizada! Solicitação liberada.');
         }
       } else {
@@ -483,7 +487,11 @@ async function anexarSolicitantes(
     } catch (error) {
       const errMsg = error instanceof Error ? error.message : String(error);
       logger.error('Error approving step', { error });
-      if (!fromDLQ) {
+      // Sem saldo a recusa e definitiva: reprocessar pela DLQ nao adianta.
+      const semSaldo = motivoOrcamento(error);
+      if (semSaldo) {
+        toast.error(semSaldo);
+      } else if (!fromDLQ) {
         pushToDLQ('approve_step', { stepId, comentario, userId: user?.id }, errMsg);
         toast.error('Erro ao aprovar — salvo para reprocessamento');
       }
@@ -495,8 +503,29 @@ async function anexarSolicitantes(
     try {
       setLoading(true);
       const { data: step, error: stepError } = await supabase.from('approval_steps')
-        .select('*').eq('id', stepId).single();
+        .select('*, approval_workflows(solicitacao_id)').eq('id', stepId).single();
       if (stepError) throw stepError;
+
+      // Segregacao de funcao, como em approveStep: quem criou tambem nao rejeita.
+      const solicitacaoId = step.approval_workflows?.solicitacao_id;
+      if (solicitacaoId) {
+        const { data: solicitacao } = await supabase.from('solicitacoes')
+          .select('solicitante_id').eq('id', solicitacaoId).single();
+        if (solicitacao?.solicitante_id && solicitacao.solicitante_id === user?.id) {
+          logger.error('Rejeicao recusada por segregacao de funcao', { stepId });
+          toast.error('Segregação de funções: a solicitação não pode ser rejeitada por quem a criou.');
+          // `await`: o builder do PostgREST so envia a requisicao quando alguem o aguarda.
+          await supabase.from('audit_logs').insert({
+            action_type: 'block',
+            entity_type: 'configuracao',
+            entity_description: 'SoD Violation: tentativa de rejeitar a propria solicitacao',
+            entity_id: stepId,
+            metadata: { origem: 'useApprovalWorkflow', workflow_id: step.workflow_id, solicitacao_id: solicitacaoId },
+            tenant_id: resolverTenantId(tenantId, organizationId),
+          });
+          return false;
+        }
+      }
 
       const { data: stepRejeitado, error: rejectUpdateError } = await supabase.from('approval_steps').update({
         status: 'rejected', aprovador_efetivo_id: user?.id, comentario,

@@ -9,6 +9,13 @@
 -- que existe depois da migration.
 -- Prova final: o scanner volta a devolver as 87 FK de nivel HIGH.
 
+-- TRANSACAO: recusa que nao para nao recusa. RAISE EXCEPTION dentro de DO
+-- aborta so o bloco, e sem transacao o psql segue e executa os DROP da linha
+-- seguinte (aconteceu: o desfazer "recusava" e apagava tudo do mesmo jeito).
+-- Por isso este arquivo abre BEGIN e fecha COMMIT. Rode com
+-- psql -v ON_ERROR_STOP=1 --single-transaction.
+begin;
+
 delete from public.security_definer_baseline
  where approved_by = 'owner_authorization_20261208'
    and function_signature in (
@@ -147,3 +154,5 @@ begin
   raise notice 'reversao conferida: lista de FK de volta a NO ACTION e baseline como antes';
 end
 $prova$;
+
+commit;

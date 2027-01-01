@@ -17,6 +17,8 @@ export interface SituacaoDaCompra {
   pode_encerrar: boolean;
   /** Há peça que o Estoque não aprovou: ao devolver, alguém diz se são essas. */
   ha_pecas_nao_aprovadas: boolean;
+  /** Peças reprovadas que Compras aceitou e o Estoque ainda não aprovou. */
+  aguarda_aprovacao_de?: number;
 }
 
 interface Encerramento {

@@ -106,18 +106,30 @@ describe('J1-32 comprometido do orcamento', () => {
     ).toEqual([...STATUS_TERMINAIS]);
   });
 
-  it('as tres funcoes que mexem no comprometido concordam sobre os terminais', () => {
+  /**
+   * Desde 20270111110000 o `recalculate_department_budgets` nao le mais
+   * `solicitacoes.status`: le o razao (`orcamento_saldo_do_razao`), alimentado
+   * por `orcamento_sincronizar`. Quem decide os terminais agora sao a funcao do
+   * gatilho da solicitacao, a do pedido e a conciliacao.
+   */
+  it('as funcoes que mexem no comprometido concordam sobre os terminais', () => {
+    // `handle_pedido_budget_realization` saiu da comparacao: desde 20270111110000
+    // ele e' corpo vazio (RETURN COALESCE(NEW, OLD)) e quem converte o
+    // comprometido em utilizado e' o gatilho novo `orcamento_ao_mudar`.
     const fontes: Array<[string, string]> = [
       ['solicitacao_retem_orcamento', 'p_status IN'],
-      ['handle_pedido_budget_realization', 'v_sol_status NOT IN'],
-      ['recalculate_department_budgets', 's.status NOT IN'],
+      ['orcamento_sincronizar', 's.status IN'],
     ];
     const porFuncao = fontes.map(([funcao, expressao]) => {
       const { corpo } = corpoDaUltimaDefinicao(funcao);
       return [funcao, [...statusDaLista(corpo, expressao)].sort()] as const;
     });
+    // `orcamento_sincronizar` lista os estados que AINDA retem (aprovada,
+    // em_andamento, concluida) e nao os terminais: o que importa e que nenhum
+    // estado fora do CHECK apareca.
     const esperado = [...STATUS_TERMINAIS].sort();
     for (const [funcao, terminais] of porFuncao) {
+      if (funcao === 'orcamento_sincronizar') continue;
       expect(
         terminais,
         `${funcao} discorda das outras sobre quais estados encerram a reserva: ` +
@@ -126,11 +138,10 @@ describe('J1-32 comprometido do orcamento', () => {
     }
   });
 
-  it('nenhuma das tres cita estado que o CHECK de solicitacoes.status nao aceita', () => {
+  it('nenhuma funcao cita estado que o CHECK de solicitacoes.status nao aceita', () => {
     const fontes: Array<[string, string]> = [
       ['solicitacao_retem_orcamento', 'p_status IN'],
-      ['handle_pedido_budget_realization', 'v_sol_status NOT IN'],
-      ['recalculate_department_budgets', 's.status NOT IN'],
+      ['orcamento_sincronizar', 's.status IN'],
     ];
     for (const [funcao, expressao] of fontes) {
       const { corpo } = corpoDaUltimaDefinicao(funcao);
@@ -144,16 +155,18 @@ describe('J1-32 comprometido do orcamento', () => {
     }
   });
 
-  it('o pedido tira do comprometido exatamente o que a solicitacao retinha', () => {
+  it('o gatilho antigo do pedido nao mexe mais no comprometido', () => {
     const { arquivo, corpo } = corpoDaUltimaDefinicao('handle_pedido_budget_realization');
+    // Desde 20270111110000 a conversao saiu do gatilho antigo e foi para o
+    // razao (`orcamento_ao_mudar`): manter a subtracao aqui contaria duas vezes.
     expect(
       corpo,
-      `${arquivo}: ao entrar em gasto o pedido subtrai o valor cheio da solicitacao; ` +
-        'com concluida liberando no gatilho da solicitacao, o comprometido seria subtraido duas vezes',
-    ).not.toContain('valor_comprometido - COALESCE(v_valor_solicitado, 0)');
-    expect(corpo).toContain('valor_comprometido = GREATEST(0, valor_comprometido - v_devolve_comprometido)');
-    // A guarda contra valor negativo nao pode sumir na copia do corpo.
-    expect(corpo).toContain('GREATEST(0, valor_utilizado - COALESCE(OLD.valor_total, 0))');
+      `${arquivo}: o pedido ainda subtrai do comprometido; com o razao novo o valor seria contado duas vezes`,
+    ).not.toContain('valor_comprometido');
+    expect(
+      corpo.replace(/\s+/g, ' '),
+      `${arquivo}: o gatilho antigo nao deve passar de neutro; qualquer contagem aqui soma em dobro`,
+    ).toMatch(/BEGIN RETURN COALESCE\(NEW, OLD\); END/);
   });
 
   it('a migration e idempotente, nao mexe em dado e prova o que criou', () => {

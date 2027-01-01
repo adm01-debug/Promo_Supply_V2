@@ -2,6 +2,7 @@ import { useState, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import { logger } from '@/lib/logger';
 import { mensagemDeErroDaEdge } from '@/lib/invokeEdge';
+import { motivoOrcamento } from '@/lib/motivoOrcamento';
 import { 
   Sheet, 
   SheetContent, 
@@ -37,6 +38,7 @@ import { ptBR } from "date-fns/locale";
 import { toast } from "@/lib/feedbackToast";
 import { useAuth } from "@/features/auth";
 import { resolverTenantId } from "@/lib/tenant";
+import { MENSAGEM_AUTOAPROVACAO } from "@/features/aprovacoes/decidirSolicitacao";
 
 interface UrgencyDetailsSheetProps {
   itemId: string | null;
@@ -169,6 +171,10 @@ export const UrgencyDetailsSheet = ({
         .eq('id', itemId)
         .select('id');
 
+      if (error?.message?.startsWith('autoaprovacao')) {
+        toast.error(MENSAGEM_AUTOAPROVACAO);
+        return;
+      }
       // `guard_solicitacao_escrita` recusa com 42501 quem não pode alterar a linha.
       if (error && (error as { code?: string }).code === '42501') {
         toast.error("Sem permissão para alterar esta solicitação.");
@@ -200,7 +206,7 @@ export const UrgencyDetailsSheet = ({
       onStatusUpdate?.(itemId, newStatus);
     } catch (error) {
       logger.error('Unexpected error', { error });
-      toast.error("Erro ao atualizar status.");
+      toast.error(motivoOrcamento(error) ?? "Erro ao atualizar status.");
     }
   };
 

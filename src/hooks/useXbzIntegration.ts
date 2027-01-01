@@ -599,8 +599,11 @@ export function useXbzIntegration() {
 
   /** ⚠️ Emite pedidos reais na XBZ — exige confirmação explícita. */
   const gerarPedidos = useCallback(
-    async (): Promise<XbzPedidoGerado[] | null> => {
-      const envelope = await runEnvelope<unknown>('gerarPedidos', { confirm: true });
+    async (solicitacaoId?: string): Promise<XbzPedidoGerado[] | null> => {
+      const envelope = await runEnvelope<unknown>('gerarPedidos', {
+        confirm: true,
+        ...(solicitacaoId ? { solicitacaoId } : {}),
+      });
       if (!envelope) return null;
       const linhas = Array.isArray(envelope.data) ? (envelope.data.filter(Boolean) as XbzPedidoGerado[]) : [];
       if (linhas.some((p) => positivo(p.pedidoId))) toast.success('Pedidos gerados na XBZ');
