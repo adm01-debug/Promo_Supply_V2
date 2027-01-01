@@ -415,6 +415,19 @@ test('rls: isenção é pelo PAPEL, não pelo nome (antes: bastava a política s
   assert.deepEqual(comExcecao.excecoesObsoletas.map((e) => e.table), ['zzz']);
 });
 
+test('rls: papel externo supplier com qualquer acesso é achado; sem o papel não há achado', () => {
+  const base = { tables: [tabela('a')], policies: [] };
+  assert.deepEqual(rls.avaliar({ ...base, supplier: { relacoes: [], funcoes: [] } }).achados, []);
+  const r = rls.avaliar({ ...base, supplier: { relacoes: ['public.profiles'], funcoes: ['public.f(a uuid)'] } });
+  assert.deepEqual(r.achados.map((a) => `${a.tipo}:${a.tabela}`), [
+    'supplier_com_acesso:public.profiles',
+    'supplier_com_acesso:public.f(a uuid)',
+  ]);
+  // A consulta parte de pg_roles: antes do apply o papel não existe e has_*_privilege por nome daria erro.
+  assert.match(rls.SQL_AUDITORIA, /r\.rolname = 'supplier'/);
+  assert.doesNotMatch(rls.SQL_AUDITORIA, /_privilege\('supplier'/);
+});
+
 test('rls: allowlist versionada é válida; malformada e snapshot sem tabela são erro (fail-closed)', () => {
   assert.ok(Array.isArray(rls.lerExcecoes(rls.ALLOWLIST_PADRAO)));
   assert.deepEqual(rls.lerExcecoes('/nao/existe.json'), []);

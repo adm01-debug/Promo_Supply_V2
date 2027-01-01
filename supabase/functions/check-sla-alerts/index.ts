@@ -1,4 +1,5 @@
 import { verifyCronSecret, getAuthUser, buildCorsHeaders } from "../_shared/security.ts";
+import { ehSessaoInterna } from "../_shared/sessao_interna.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { EdgeLogger } from "../_shared/logger.ts";
 import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
@@ -106,7 +107,7 @@ Deno.serve(async (req) => {
     authorized = true;
   } else {
     const { user } = await getAuthUser(req);
-    if (user) authorized = true;
+    if (ehSessaoInterna(user)) authorized = true;
   }
   if (!authorized) {
     // `cronDenied` e sempre uma Response neste ramo; o fallback garante que o

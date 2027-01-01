@@ -53,7 +53,7 @@ vi.mock('@/components/compras/OrderPreviewModal', () => ({ OrderPreviewModal: ()
 vi.mock('@/pages/devolucoes/DevolucoesModals', () => ({ NovaDevolucaoModal: () => <div /> }));
 vi.mock('@/components/pedidos/SolicitarPagamentoDialog', () => ({ PedirPagamentoBotao: () => <div /> }));
 vi.mock('@/components/pedidos/ComprovantesPagamentoPedido', () => ({ ComprovantesPagamentoPedido: () => <div /> }));
-vi.mock('@/components/pedidos/TriagemRecebimentoCard', () => ({ TriagemRecebimentoCard: () => <div /> }));
+vi.mock('@/components/pedidos/SituacaoDaCompra', () => ({ SituacaoDaCompra: () => <div /> }));
 vi.mock('@/components/pedidos/OcorrenciasFornecedorPedido', () => ({ OcorrenciasFornecedorPedido: () => <div /> }));
 
 let itemDoPedido: Record<string, unknown> = {};

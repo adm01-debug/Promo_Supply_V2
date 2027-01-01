@@ -80,6 +80,12 @@ Credenciais vigentes: CNPJ `36835552000167` / token `<token-clientes>` (API clie
 
 Datas nulas = `"2000-01-01T00:00:00"`; `ReposicaoDataPrevista` nula = `"0001-01-01T00:00:00"` (/clientes).
 
+### 2.2 Como o Promo Supply chama (desde 27/12/2026)
+Quem faz o HTTP é o banco: o `fetch` da edge recebe `Id: 0` (`_shared/xbz_client.ts`).
+- **GET**: pg_net, em duas etapas (`xbz_api_enqueue` / `xbz_api_result`).
+- **POST, PUT, DELETE**: extensão `http` (o pg_net não tem PUT), pela RPC `public.xbz_api_write` — só `service_role`, host e as 8 operações de `/carrinho` e `/expedicaoautorizacao` fixos, teto de 30 s, **sem repetição automática**. Sem resposta, a edge devolve 504 "resultado desconhecido": conferir carrinho/pedidos na XBZ antes de repetir.
+- A escrita com a XBZ de verdade ainda não foi executada (ver §9).
+
 ---
 
 ## 3. Mapa completo de endpoints (44)

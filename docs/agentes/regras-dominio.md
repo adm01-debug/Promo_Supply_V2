@@ -27,6 +27,24 @@ estado `enabled` no snapshot de produção); e o Kanban de acompanhamento grava 
 A lição segue valendo ao mexer em qualquer um deles: verifique o efeito **no banco** (`SELECT` no registro
 depois da ação), não na UI — o sintoma original era a interface confirmar o que o banco não recebia.
 
+## Orçamento por centro de custo: reserva na aprovação, consumo no pagamento
+
+Regra do dono (27/12/2026), migration `20270111110000`. Quem faz a conta é o banco:
+`orcamento_sincronizar` compara o que cada solicitação (ou pagamento avulso) deveria ter reservado e
+consumido com o razão `budget_transactions`, grava só a diferença, e o razão soma em `cost_centers` e
+`department_budgets`. Não escreva nesses saldos por outro caminho.
+
+- Pendente ou em cotação não reserva. Aprovada ou em andamento reserva o `valor_estimado`; havendo pedido,
+  o valor dos pedidos menos o já pago. Concluída mantém reservado o que os pedidos ainda não tiveram pago.
+  Rejeitada, cancelada ou pedido cancelado libera; o que foi pago continua consumido.
+- O consumo depende de `pagamentos.status` pago/parcial, que só o Financeiro grava
+  (`registrar_pagamento_efetuado`).
+- Compra encerrada com menos peças: a reserva passa a seguir `pedidos.valor_devido` (não `valor_total`) e a
+  sobra volta ao centro de custo na hora (`20270113090000`).
+- A trava (`orcamento_insuficiente`) vale ao criar, aprovar (tela, fluxo ou cotação vencedora), trocar de
+  centro e aumentar o valor. Urgente, `service_role` e centro sem orçamento passam.
+- Reserva e consumo ficam no ano/mês de criação da solicitação. `valor_aprovado` não entra na conta.
+
 ## Segurança com data marcada
 
 - **Passkey** (`webauthn-*`): a auditoria de 16/08/2026 dizia que o bypass "se arma sozinho no primeiro
