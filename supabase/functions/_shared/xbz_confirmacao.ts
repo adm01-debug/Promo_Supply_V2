@@ -32,10 +32,10 @@ export async function confirmarCancelamento(
 ): Promise<EstadoCancelamento> {
   let estado: EstadoCancelamento = "a_confirmar";
   try {
-    const { data } = await xbzConsultaPedidos(portal, { numeroPedido });
-    estado = statusDoCancelamento(data);
+    const consulta = await xbzConsultaPedidos(portal, { numeroPedido });
+    estado = statusDoCancelamento(consulta.data ?? consulta);
     if (estado === "a_confirmar") return estado;
-    const rows = normalizePedidos(tenantId, data);
+    const rows = normalizePedidos(tenantId, consulta.data ?? []);
     if (rows.length > 0) {
       const { error } = await admin.from("xbz_pedidos").upsert(rows, { onConflict: "tenant_id,pedido_numero" });
       if (error) logger.warn("falha ao gravar o status do cancelamento no espelho XBZ", { message: error.message });
