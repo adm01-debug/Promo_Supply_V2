@@ -194,9 +194,10 @@ Deno.test("E593: teto da rodada estourado no meio da espera encerra com 504 e na
       c.st.consultas <= 4,
       `polling deveria parar ao estourar a rodada, foi ate ${c.st.consultas} consultas`,
     );
+    const falha = err as XbzError;
     assert(
-      (err as XbzError).status === 504 && /orcamento da rodada esgotado/i.test(err.message),
-      `esperado 504 de orcamento, veio: ${err.status} ${err.message}`,
+      falha.status === 504 && /orcamento da rodada esgotado/i.test(err.message),
+      `esperado 504 de orcamento, veio: ${falha.status} ${err.message}`,
     );
   } finally {
     globalThis.fetch = originalFetch;
