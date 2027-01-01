@@ -76,6 +76,23 @@ echo "    depois do desfazer: xbz_envio_reservas: $(contar "select count(*) from
 psql_ -f "$MIG"
 echo "    reaplicada: xbz_envio_reservas: $(contar "select count(*) from information_schema.tables where table_name='xbz_envio_reservas'")"
 
+# O desfazer nao pode apagar a trava com dado gravado: e' ela que impede pedir a
+# mesma compra duas vezes na XBZ. Com reserva ou com vinculo pedido-compra, recusa
+# e nao mexe em nada; sem dado, desfaz e o comando e' repetivel.
+echo "--- o desfazer recusa quando ha dado da trava"
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -c "insert into public.xbz_pedidos (tenant_id, pedido_numero, compra_solicitacao_id) values ('11111111-1111-4111-8111-111111111111','SEM-RESERVA','CMP-1')" >/dev/null
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -c "insert into public.xbz_envio_reservas (tenant_id, acao, chave, status) values ('11111111-1111-4111-8111-111111111111','gerarPedidos','SEM-RESERVA','enviado')" >/dev/null
+if psql_ -f "$ROLLBACK" >/dev/null 2>&1; then
+  echo "FALHOU: o desfazer apagou a trava com reserva gravada"; exit 1
+fi
+echo "    reserva gravada -> desfazer recusado; xbz_envio_reservas: $(contar "select count(*) from information_schema.tables where table_name='xbz_envio_reservas'") | reservas: $(contar "select count(*) from public.xbz_envio_reservas")"
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -c "delete from public.xbz_envio_reservas" >/dev/null
+if psql_ -f "$ROLLBACK" >/dev/null 2>&1; then
+  echo "FALHOU: o desfazer apagou a trava com vinculo pedido-compra gravado"; exit 1
+fi
+echo "    vinculo pedido-compra gravado -> desfazer recusado; compra_solicitacao_id: $(contar "select count(*) from information_schema.columns where table_name='xbz_pedidos' and column_name='compra_solicitacao_id'") | vinculos: $(contar "select count(*) from public.xbz_pedidos where compra_solicitacao_id is not null")"
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -c "delete from public.xbz_pedidos where pedido_numero='SEM-RESERVA'" >/dev/null
+
 echo "--- semeando alçada e compras (3 compras distintas)"
 cat > "$TMP/SEMEIA.sql" <<'SQL'
 insert into public.tenants (id, name, slug, empresa_codigo)
