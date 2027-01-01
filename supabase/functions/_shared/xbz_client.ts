@@ -42,6 +42,22 @@ function admin() {
  *  aberto mesmo com o dado chegando a cada 30 min. */
 const XBZ_RPC_WAIT_MS = 100_000;
 const XBZ_RPC_POLL_MS = 250;
+/**
+ * Ritmo do polling depois das primeiras consultas. A consulta de pedidos da
+ * XBZ responde entre 52,7s e 53,8s depois de sair (12 de 12 respostas de
+ * 328.392 B medidas em 01/01/2027); consultar de 250 em 250 ms ate o fim
+ * sao ~320 RPCs por chamada, ~640 por rodada, sem ganho nenhum depois dos
+ * primeiros segundos.
+ */
+const XBZ_RPC_POLL_RAPIDO_VEZES = 8;
+const XBZ_RPC_POLL_LENTO_MS = 2_000;
+/**
+ * Evento que zera o orcamento de uma rodada de cron (`xbz-sync-pedidos`).
+ * Fica numa chave de `globalThis` (e nao num modulo) porque cada edge e
+ * embarcada com a sua copia de `_shared`: o handler so enxerga o sinal se
+ * as duas copias olharem para o mesmo objeto.
+ */
+const EVENTO_ORCAMENTO = "__xbzOrcamentoEsgotado";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -134,13 +150,24 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
   // repetir meses de "sem resposta" quando o problema e' o transporte.
   let lastError = "";
   let polls = 0;
+  let esperou = false;
 
+  try {
   while (Date.now() < deadline) {
+    // Orcamento da rodada (quando ha): uma sync que enfileira a consulta
+    // seguinte depois de o teto da rodada estourar nunca teria a resposta lida.
+    if (rodadaEsgotada()) {
+      lastError = "orcamento da rodada esgotado";
+      break;
+    }
+    // Espera curta nas primeiras consultas (resposta imediata nao paga 2s) e
+    // ritmo lento depois: a XBZ so responde a consulta de pedidos por volta
+    // dos 53s, entao 250 ms ate o fim so gasta RPC.    const ritmo = polls < XBZ_RPC_POLL_RAPIDO_VEZES ? XBZ_RPC_POLL_MS : XBZ_RPC_POLL_LENTO_MS;
     const res = await admin().rpc("xbz_api_result", { _req_id: reqId });
     polls++;
     if (res.error) {
       lastError = res.error.message;
-      await sleep(XBZ_RPC_POLL_MS);
+      await sleep(ritmo);
       continue;
     }
     const current = res.data as Result | null;
@@ -159,20 +186,24 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
         const gravado = await persistBody(reqId);
         if (!gravado) {
           lastError = "resposta nao gravada no cache (xbz_api_cache_put)";
-          await sleep(XBZ_RPC_POLL_MS);
+          await sleep(ritmo);
           continue;
         }
         const confirm = await admin().rpc("xbz_api_result", { _req_id: reqId });
         if (confirm.error) {
           lastError = confirm.error.message;
-          await sleep(XBZ_RPC_POLL_MS);
+          await sleep(ritmo);
           continue;
         }
         payload = (confirm.data as Result | null) ?? current;
       }
       break;
     }
-    await sleep(XBZ_RPC_POLL_MS);
+    esperou = true;
+    await sleep(ritmo);
+  }
+  } finally {
+    // nada a liberar: o estado da rodada pertence ao chamador
   }
 
   if (!payload) {
@@ -181,6 +212,13 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
   }
   if (payload.error || payload.status == null) {
     throw new XbzError(502, `Falha de rede na XBZ: ${payload.error ?? "sem resposta"}`);
+  }
+  // Pedido dado como vencido pelo pg_net mas que a XBZ respondeu: 12 de 12
+  // respostas grandes de 01/01/2027 chegaram 52,7s-53,8s depois do `Date`, com
+  // 200 e 328.392 B. O que nao pode acontecer e' a rodada seguir para a
+  // proxima chamada depois de o orcamento estourar.
+  if (esperou && rodadaEsgotada()) {
+    throw new XbzError(504, `Orcamento da rodada esgotado no meio da chamada XBZ (req ${reqId})`);
   }
   const text = decodificaCorpo(payload.body ?? (await downloadBody(reqId, payload.length ?? 0)));
   return { status: payload.status, text, ok: payload.status >= 200 && payload.status < 300 };
