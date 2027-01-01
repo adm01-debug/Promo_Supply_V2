@@ -3019,6 +3019,11 @@
       "sha256": "fcf83da6a2a7651cd37192cd310bc139bd0dd1abf7a0c52198f0f43ed62cb36b"
     },
     {
+      "arquivo": "20270115110000_alcada_escalacao_por_papel_dd135.sql",
+      "aplicada_em": null,
+      "sha256": "8d1005085ca8877cbf3debf05690c672fc27172fe72a08e22e440132942e68f8"
+    },
+    {
       "arquivo": "20270115120000_alcada_dd135_faixas_e_subida.sql",
       "aplicada_em": null,
       "sha256": "24fdd2b6a41276f124df747e1ce16291b65b174700dba10c26077269146fe367"
