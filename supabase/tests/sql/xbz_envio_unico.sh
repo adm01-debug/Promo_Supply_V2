@@ -113,14 +113,14 @@ echo ""
 # (stdin = SQL em E630_SQL, stdout = JSON). `zerar_banco` zera e semeia.
 cat > "$TMP/run_psql.sh" <<'SH'
 #!/usr/bin/env bash
-printf '%s\n' "$E630_SQL" | psql "$DATABASE_URL" -tA -X -q -v ON_ERROR_STOP=0 2>"$E630_ERRO_LOG"; echo "SQL: $E630_SQL" >> "$E630_ERRO_LOG"
+printf '%s\n' "$E630_SQL" | psql "$DATABASE_URL" -tA -X -q -v ON_ERROR_STOP=0 2>"$E630_ERRO_LOG"
 SH
 chmod +x "$TMP/run_psql.sh"
 cat > "$TMP/zerar_banco.sh" <<'SH'
 #!/usr/bin/env bash
 set -e
-psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_ZERAR" 2>>"$E630_ERRO_LOG" >/dev/null
-psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_SEMEIA" 2>>"$E630_ERRO_LOG" >/dev/null
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_ZERAR" 2>/dev/null >/dev/null
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_SEMEIA" 2>/dev/null >/dev/null
 SH
 chmod +x "$TMP/zerar_banco.sh"
 export E630_PSQL="$TMP/run_psql.sh"

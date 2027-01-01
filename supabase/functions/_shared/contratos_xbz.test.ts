@@ -73,7 +73,9 @@ const DO_FRONT: Array<Record<string, unknown>> = [
   { action: "itemRemover", itemId: 7 },
   { action: "entregaTipos" },
   { action: "pagamentoTipos" },
-  { action: "gerarPedidos", confirm: true },
+  // solicitacaoId vai no payload (useXbzIntegration.ts `gerarPedidos`): sem ela o
+  // proxy recusa a compra antes de falar com a XBZ, por nao ter alcada a conferir.
+  { action: "gerarPedidos", confirm: true, solicitacaoId: "aaaaaaaa-0000-4000-8000-000000000001" },
 ];
 
 for (const corpo of DO_FRONT) {
@@ -142,8 +144,14 @@ Deno.test("xbz-proxy: item vazio em itemAlterar reprova", () => {
 });
 
 Deno.test("xbz-proxy: gerarPedidos sem confirm reprova -- pedido real na XBZ", () => {
-  assertEquals(campos(recusa({ action: "gerarPedidos" })), ["confirm"]);
-  assertEquals(campos(recusa({ action: "gerarPedidos", confirm: "true" })), ["confirm"]);
+  const compra = { solicitacaoId: "aaaaaaaa-0000-4000-8000-000000000001" };
+  assertEquals(campos(recusa({ action: "gerarPedidos", ...compra })), ["confirm"]);
+  assertEquals(campos(recusa({ action: "gerarPedidos", confirm: "true", ...compra })), ["confirm"]);
+});
+
+Deno.test("xbz-proxy: gerarPedidos sem solicitacaoId reprova -- sem compra nao ha alcada", () => {
+  assertEquals(campos(recusa({ action: "gerarPedidos", confirm: true })), ["solicitacaoId"]);
+  assertEquals(campos(recusa({ action: "gerarPedidos", confirm: true, solicitacaoId: "  " })), ["solicitacaoId"]);
 });
 
 Deno.test("xbz-proxy: saveCredentials com usuario curto reprova sem vazar valor", async () => {
