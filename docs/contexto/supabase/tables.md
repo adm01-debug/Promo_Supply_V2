@@ -10,6 +10,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.acesso_papeis](tables/public/acesso_papeis.md) | table | sim | 1 | 9 | não |  |
 | [public.acesso_usuario](tables/public/acesso_usuario.md) | table | sim | 1 | 14 | não |  |
 | [public.active_sessions](tables/public/active_sessions.md) | table | sim | 7 | 10 | não |  |
+| [public.alcada_dd135_regras_copia](tables/public/alcada_dd135_regras_copia.md) | table | sim | 0 | 7 | não |  |
 | [public.alert_subscriptions](tables/public/alert_subscriptions.md) | table | sim | 1 | 13 | não |  |
 | [public.allowed_countries](tables/public/allowed_countries.md) | table | sim | 2 | 6 | não |  |
 | [public.approval_delegations](tables/public/approval_delegations.md) | table | sim | 6 | 13 | não |  |

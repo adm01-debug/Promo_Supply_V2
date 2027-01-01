@@ -2,6 +2,18 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-01 09:13 UTC
+
+- **colunas** adicionado (7): `public.alcada_dd135_regras_copia.ativo_antes`, `public.alcada_dd135_regras_copia.ativo_depois`, `public.alcada_dd135_regras_copia.escalacao_automatica_antes`, `public.alcada_dd135_regras_copia.escalacao_automatica_depois`, `public.alcada_dd135_regras_copia.escalacao_para_antes`, `public.alcada_dd135_regras_copia.escalacao_para_depois`, `public.alcada_dd135_regras_copia.id`
+- **constraints** adicionado (1): `public.alcada_dd135_regras_copia.alcada_dd135_regras_copia_pkey`
+- **edge functions** alterado (1): `check-approval-escalations`
+- **functions** adicionado (5): `public.alcada_destino_por_papel(p_papel app_role)`, `public.alcada_destino_por_papel(p_papel text)`, `public.alcada_deve_subir(p_rule_id uuid, p_prazo_limite timestamp with time zone, p_aprovador uuid)`, `public.alcada_papel_da_faixa(p_min numeric, p_max numeric)`, `public.alcada_papel_do_destino(p_min numeric, p_max numeric)`
+- **grants** adicionado (1): `public.alcada_dd135_regras_copia:service_role`
+- **indexes** adicionado (1): `public.alcada_dd135_regras_copia_pkey`
+- **lints** adicionado (1): `rls_no_policies:public.alcada_dd135_regras_copia`
+- **migrations** adicionado (2): `20270115110000_alcada_escalacao_por_papel_dd135`, `20270115120000_alcada_dd135_faixas_e_subida`
+- **tabelas** adicionado (1): `public.alcada_dd135_regras_copia`
+
 ## 2027-01-01 07:12 UTC
 
 - **edge functions** alterado (18): `dependency-health`, `eventos-despachante`, `eventos-inbox`, `portal-fornecedor-convite`, `process-outbox`, `punchout-receive`, `receive-os-sync`, `run-audit`, `scim-v2`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `system-simulation`, `tarefas-api`, `tarefas-inbox`, `telemetry`, `webauthn-authenticate`, `webauthn-register`

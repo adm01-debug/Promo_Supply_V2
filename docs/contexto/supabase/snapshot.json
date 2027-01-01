@@ -371,9 +371,9 @@
         "name": "check-approval-escalations",
         "slug": "check-approval-escalations",
         "status": "ACTIVE",
-        "updated_at": 1798677952324,
+        "updated_at": 1798791794981,
         "verify_jwt": true,
-        "version": 80
+        "version": 81
       },
       {
         "created_at": 1785935872814,
@@ -1816,6 +1816,97 @@
         "position": 10,
         "schema": "public",
         "table": "active_sessions",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "alcada_dd135_regras_copia",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo_antes",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "alcada_dd135_regras_copia",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalacao_automatica_antes",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "alcada_dd135_regras_copia",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalacao_para_antes",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "alcada_dd135_regras_copia",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ativo_depois",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "alcada_dd135_regras_copia",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalacao_automatica_depois",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "alcada_dd135_regras_copia",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "escalacao_para_depois",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "alcada_dd135_regras_copia",
         "type": "uuid"
       },
       {
@@ -31556,6 +31647,23 @@
       },
       {
         "columns": [
+          "id"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id)",
+        "name": "alcada_dd135_regras_copia_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "alcada_dd135_regras_copia",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
           "channel"
         ],
         "deferrable": false,
@@ -46183,6 +46291,195 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_papel app_role",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.alcada_deve_subir"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DD-135: primeiro usuario ativo (com perfil) do papel informado. NULL quando o papel ainda nao tem ninguem - a faixa entao apenas lembra, nunca escala para aprovador inventado nem para o proprio aprovador da etapa.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "dca4ab7540ca4df0",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "alcada_destino_por_papel",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_papel text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
+              "hits": 5
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.alcada_deve_subir"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DD-135: primeiro usuario com perfil do papel informado. NULL quando o papel esta vazio: a faixa apenas lembra, nunca escala para pessoa inventada.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "2901965a33941539",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "alcada_destino_por_papel",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_rule_id uuid, p_prazo_limite timestamp with time zone, p_aprovador uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/check-approval-escalations/index.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DD-135: para quem subir a faixa vencida (rule, prazo_limite, aprovador atual). NULL = nao sobe (sem subida acima de 50 mil, prazo no futuro, ou destino igual ao aprovador).",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "8cc084d94b78bcb5",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "alcada_deve_subir",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "p_min numeric, p_max numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DD-135: quem decide a faixa. Ate R$ 2.500 passa sozinha (NULL); 2.500-50.000 coordinator; acima de 50.000 finance (Diretora Financeira).",
+        "config": null,
+        "definition": null,
+        "definition_sha": "72b853c750e3a7cd",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "alcada_papel_da_faixa",
+        "owner": "postgres",
+        "returns": "app_role",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
+      },
+      {
+        "args": "p_min numeric, p_max numeric",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
+              "hits": 8
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.alcada_deve_subir"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "DD-135: destino da subida por prazo. 2.500-10.000: diretor. 10.000-50.000: finance (socios). Acima de 50 mil: NULL, sem subida.",
+        "config": null,
+        "definition": null,
+        "definition_sha": "9f32c77c015c4a2d",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "alcada_papel_do_destino",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "immutable"
       },
       {
         "args": "",
@@ -63971,6 +64268,12 @@
           "table": "active_sessions"
         },
         {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "alcada_dd135_regras_copia"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, UPDATE",
           "schema": "public",
@@ -66647,6 +66950,20 @@
         "predicate": null,
         "schema": "public",
         "table": "active_sessions"
+      },
+      {
+        "columns": [
+          "id"
+        ],
+        "definition": "CREATE UNIQUE INDEX alcada_dd135_regras_copia_pkey ON public.alcada_dd135_regras_copia USING btree (id)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "alcada_dd135_regras_copia_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "alcada_dd135_regras_copia"
       },
       {
         "columns": [
@@ -76318,6 +76635,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.alcada_dd135_regras_copia",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.audit_logs_ancora",
         "severity": "MÉDIA"
       },
@@ -79967,6 +80290,18 @@
         "statements": 2,
         "statements_sha": "8c00216fbb6c6372",
         "version": "20270113090000"
+      },
+      {
+        "name": "alcada_escalacao_por_papel_dd135",
+        "statements": 13,
+        "statements_sha": "6a5d17d8dbc061b8",
+        "version": "20270115110000"
+      },
+      {
+        "name": "alcada_dd135_faixas_e_subida",
+        "statements": 25,
+        "statements_sha": "d7fec3d2c0f7d047",
+        "version": "20270115120000"
       }
     ],
     "policies": [
@@ -85803,6 +86138,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "active_sessions",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "alcada_dd135_regras_copia",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,

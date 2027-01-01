@@ -34,6 +34,7 @@ Uso e tamanho em `stats.md`.
 | public.active_sessions | active_sessions_session_token_key | btree | session_token | sim | sim |  |
 | public.active_sessions | idx_active_sessions_tenant | btree | tenant_id | não | sim |  |
 | public.active_sessions | idx_active_sessions_user | btree | user_id | não | sim |  |
+| public.alcada_dd135_regras_copia | alcada_dd135_regras_copia_pkey | btree | id | sim | sim |  |
 | public.alert_subscriptions | alert_subscriptions_pkey | btree | id | sim | sim |  |
 | public.alert_subscriptions | alert_subscriptions_user_id_alert_type_channel_key | btree | user_id, alert_type, channel | sim | sim |  |
 | public.alert_subscriptions | idx_alert_subs_type | btree | alert_type | não | sim | `(alert_type IS NOT NULL)` |

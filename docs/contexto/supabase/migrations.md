@@ -607,3 +607,5 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270112090000 | [cotacao_de_item_fora_do_catalogo](migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql) | 21 |
 | 20270112110000 | [sla_config_por_empresa](migrations/20270112110000_sla_config_por_empresa.sql) | 18 |
 | 20270113090000 | [orcamento_devolve_sobra_da_compra_encerrada](migrations/20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql) | 2 |
+| 20270115110000 | [alcada_escalacao_por_papel_dd135](migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql) | 13 |
+| 20270115120000 | [alcada_dd135_faixas_e_subida](migrations/20270115120000_alcada_dd135_faixas_e_subida.sql) | 25 |
