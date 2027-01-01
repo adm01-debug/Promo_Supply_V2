@@ -106,4 +106,18 @@ psql_ -d com_gatilho -c "alter view public.evento_fila_saude set (security_invok
 psql_ -d com_gatilho -f "$CARIMBO"
 psql_ -d com_gatilho -f "$CARIMBO"
 psql_ -d com_gatilho -f "$DIR/e076_tarefas_compras.test.sql"
+echo "== a saude da agenda vigia o robo de prazos, mesmo depois de subir o kit"
+# A subida do kit 0.23.1 recriou a funcao sem o job do Supply: a ultima definicao tem de te-lo.
+ULTIMA="$(grep -liE 'create or replace function public\.promo_tarefas_agenda_saude' "$RAIZ"/supabase/migrations/*.sql | sort | tail -1)"
+grep -qE "v_jobs constant.*'tarefas-varrer-prazos'" "$ULTIMA" || {
+  echo "ERRO: $(basename "$ULTIMA") recria promo_tarefas_agenda_saude sem o job tarefas-varrer-prazos." >&2; exit 1; }
+VIGIA="$RAIZ/supabase/migrations/20270113100000_vigia_o_robo_de_prazos_das_tarefas.sql"
+vigia_() { psql_ -At -c "select count(*) from public.promo_tarefas_agenda_saude() where nome = 'tarefas-varrer-prazos' and agendado and ativo"; }
+# colunas do pg_cron de verdade que o stub nao traz e a funcao le
+psql_ -c "alter table cron.job add column if not exists database text not null default current_database()"
+psql_ -f "$RAIZ/supabase/rollbacks/20270113100000_revert_vigia_o_robo_de_prazos_das_tarefas.sql"
+[ "$(vigia_)" = 0 ] || { echo "ERRO: o desfazer nao devolveu a lista do kit." >&2; exit 1; }
+psql_ -f "$VIGIA"
+psql_ -f "$VIGIA"
+[ "$(vigia_)" = 1 ] || { echo "ERRO: o robo de prazos ficou fora da vigilancia." >&2; exit 1; }
 echo "OK e076_tarefas_compras"
