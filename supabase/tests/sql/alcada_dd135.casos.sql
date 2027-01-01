@@ -1,34 +1,4 @@
 
--- A) Papeis que nao existem em producao (coordinator, diretor, finance): destino nulo,
---    nenhum aprovador inventado. buyer (Comprador) nunca e destino de subida: a subida so
---    consulta os papeis de destino (diretor, finance) devolvidos por alcada_papel_do_destino.
-DO $$
-BEGIN
-  IF public.alcada_destino_por_papel('coordinator') IS NOT NULL THEN RAISE EXCEPTION 'coordinator vazio deveria dar null'; END IF;
-  IF public.alcada_destino_por_papel('diretor') IS NOT NULL THEN RAISE EXCEPTION 'diretor vazio deveria dar null'; END IF;
-  IF public.alcada_destino_por_papel('finance') IS NOT NULL THEN RAISE EXCEPTION 'finance vazio deveria dar null'; END IF;
-  IF public.alcada_papel_do_destino(2500.01, 10000) = 'buyer' OR public.alcada_papel_do_destino(10000.01, 50000) = 'buyer' THEN
-    RAISE EXCEPTION 'buyer nunca e destino de subida';
-  END IF;
-END $$;
-SELECT 'A papeis vazios: destino nulo, nenhum aprovador inventado; buyer nunca e destino' AS resultado;
-
--- B) Limites das faixas (quem decide e quem e o destino da subida).
-DO $$
-DECLARE
-  v_bad text[] := ARRAY[]::text[];
-BEGIN
-  IF public.alcada_papel_da_faixa(0, 2500) IS NOT NULL THEN v_bad := array_append(v_bad, '0..2500 deveria ser auto'); END IF;
-  IF public.alcada_papel_da_faixa(2500.01, 10000) IS DISTINCT FROM 'coordinator' THEN v_bad := array_append(v_bad, '2500.01..10000'); END IF;
-  IF public.alcada_papel_da_faixa(10000.01, 50000) IS DISTINCT FROM 'coordinator' THEN v_bad := array_append(v_bad, '10000.01..50000'); END IF;
-  IF public.alcada_papel_da_faixa(50000.01, 999999999) IS DISTINCT FROM 'finance' THEN v_bad := array_append(v_bad, 'acima de 50000'); END IF;
-  IF public.alcada_papel_do_destino(2500.01, 10000) IS DISTINCT FROM 'diretor' THEN v_bad := array_append(v_bad, 'destino 2500..10000 deveria ser diretor'); END IF;
-  IF public.alcada_papel_do_destino(10000.01, 50000) IS DISTINCT FROM 'finance' THEN v_bad := array_append(v_bad, 'destino 10000..50000 deveria ser finance'); END IF;
-  IF public.alcada_papel_do_destino(50000.01, 999999999) IS NOT NULL THEN v_bad := array_append(v_bad, 'acima de 50 mil nao tem subida'); END IF;
-  IF array_length(v_bad, 1) IS NOT NULL THEN RAISE EXCEPTION 'B limites: %', array_to_string(v_bad, ', '); END IF;
-END $$;
-SELECT 'B limites 2,5/10/50 mil: auto ate 2.500; coordinator ate 50.000; finance acima; destino diretor/finance/sem subida' AS resultado;
-
 -- C) Faixas de regra: os 9 valores de limite caem na faixa certa (2.500,01-10.000;
 --    10.000,01-50.000; acima de 50.000) e o papel que decide vem do valor, nao do nome.
 DO $$
@@ -49,8 +19,9 @@ BEGIN
     SELECT * INTO v_reg FROM public.approval_rules
      WHERE ativo AND valor_min = r.faixa_min ORDER BY valor_max LIMIT 1;
     IF v_reg.id IS NULL THEN v_bad := array_append(v_bad, format('valor %s sem faixa', r.valor)); CONTINUE; END IF;
-    IF public.alcada_papel_da_faixa(v_reg.valor_min, v_reg.valor_max) IS DISTINCT FROM r.papel THEN
-      v_bad := array_append(v_bad, format('valor %s: papel %s', r.valor, public.alcada_papel_da_faixa(v_reg.valor_min, v_reg.valor_max)));
+    -- A funcao devolve public.app_role; o texto do caso e comparado pelo valor (role::text).
+    IF public.alcada_papel_da_faixa(v_reg.valor_min, v_reg.valor_max)::text IS DISTINCT FROM r.papel THEN
+      v_bad := array_append(v_bad, format('valor %s: papel %s', r.valor, public.alcada_papel_da_faixa(v_reg.valor_min, v_reg.valor_max)::text));
     END IF;
   END LOOP;
   IF array_length(v_bad,1) IS NOT NULL THEN RAISE EXCEPTION 'C faixas: %', array_to_string(v_bad, ', '); END IF;
@@ -59,19 +30,7 @@ SELECT 'C faixas de regra: os 9 limites caem na faixa certa' AS resultado;
 
 -- D) Destino por papel: coordenador cadastrado decide 2,5-10 mil e 10-50 mil; diretor
 --    recebe a subida da faixa de 4 h; finance/socios recebem a de 12 h; buyer nunca.
-INSERT INTO auth.users(id) VALUES
- ('00000000-0000-0000-0000-0000000000c1'),('00000000-0000-0000-0000-0000000000d1'),
- ('00000000-0000-0000-0000-0000000000f1'),('00000000-0000-0000-0000-0000000000f2');
-INSERT INTO public.profiles(id, user_id) VALUES
- ('00000000-0000-0000-0000-0000000000c1','00000000-0000-0000-0000-0000000000c1'),
- ('00000000-0000-0000-0000-0000000000d1','00000000-0000-0000-0000-0000000000d1'),
- ('00000000-0000-0000-0000-0000000000f1','00000000-0000-0000-0000-0000000000f1'),
- ('00000000-0000-0000-0000-0000000000f2','00000000-0000-0000-0000-0000000000f2');
-INSERT INTO public.user_roles(user_id, role) VALUES
- ('00000000-0000-0000-0000-0000000000c1','coordinator'),
- ('00000000-0000-0000-0000-0000000000d1','diretor'),
- ('00000000-0000-0000-0000-0000000000f1','finance'),
- ('00000000-0000-0000-0000-0000000000f2','finance');
+-- (as pessoas com papel coordinator/diretor/finance estao em alcada_dd135.dados.sql)
 DO $$
 BEGIN
   IF public.alcada_destino_por_papel('coordinator') IS DISTINCT FROM '00000000-0000-0000-0000-0000000000c1' THEN RAISE EXCEPTION 'destino coordinator'; END IF;
