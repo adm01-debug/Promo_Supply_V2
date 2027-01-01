@@ -25,6 +25,7 @@ PGBIN="${PGBIN:-/usr/lib/postgresql/17/bin}"
 TMP="$(mktemp -d)"
 trap 'if [ -n "${E630_DEBUG:-}" ]; then mkdir -p "$E630_DEBUG" && cp -r "$TMP/conexoes" "$E630_DEBUG/" 2>/dev/null || true; fi; rm -rf "$TMP"' EXIT
 
+export PGOPTIONS="-c client_min_messages=warning"
 unset T_SQL
 psql_() { psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q "$@"; }
 contar() { psql "$DATABASE_URL" -tAc "$1" | tr -d ' '; }
@@ -93,7 +94,7 @@ ZERAR="$TMP/zerar.sql"
   psql "$DATABASE_URL" -tAc "select 'truncate table public.'||table_name||' cascade;' from information_schema.tables where table_schema='public' and table_type='BASE TABLE' and table_name not like 'xbz_%'"
   echo "set session_replication_role = origin;"
 } > "$ZERAR"
-rm_() { psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$ZERAR" >/dev/null; }
+rm_() { psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$ZERAR" 2>/dev/null || return 1; }
 reset_() {
   rm_
   psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$TMP/SEMEIA.sql" >/dev/null
@@ -126,7 +127,8 @@ export E630_CONEXAO=1
 
 aplica_comando() {
   local chave="$1"
-  psql "$DATABASE_URL" -v ON_ERROR_STOP=0 -f "$CONEXOES/ped-$chave.sql" > "$CONEXOES/saida-$chave.txt" 2> "$CONEXOES/erro-$chave.txt" || true
+  psql "$DATABASE_URL" -tA -v ON_ERROR_STOP=0 -f "$CONEXOES/ped-$chave.sql" > "$CONEXOES/saida-$chave.txt" 2> "$CONEXOES/erro-$chave.txt" || true
+  echo "[$(date +%s.%N)] $chave" >> "$CONEXOES/ordem.txt"
   python3 - "$CONEXOES/saida-$chave.txt" "$CONEXOES/leitura-$chave" <<'PYPY'
 import sys, json
 saida, prefixo = sys.argv[1], sys.argv[2]
