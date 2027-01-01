@@ -1,3 +1,4 @@
+do $r$ begin if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon; end if; if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated; end if; if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role; end if; end $r$;
 -- Stub minimo da prova DD-135: so as tabelas/funcoes que a migration e os casos leem.
 CREATE TYPE public.app_role AS ENUM ('admin', 'coordinator', 'buyer', 'finance', 'viewer', 'diretor', 'assistente');
 CREATE SCHEMA IF NOT EXISTS auth;
