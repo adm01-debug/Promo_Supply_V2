@@ -41,6 +41,19 @@ const itemDoPedido = z.object({
   gravacao_externa: z.boolean().nullish(),
 }).passthrough();
 
+/**
+ * O Champions publica o pedido.formalizado v2 com origem `promo_champions`, mas os
+ * eventos antigos e os testes trazem `champions`. Aceitar as duas formas deixa o
+ * contrato novo entrar e conserva o que ja funcionava.
+ */
+function origemConfere(origem: string | null, contrato: { origem: string }): origem is string {
+  if (!origem) return false;
+  if (origem === contrato.origem) return true;
+  if (contrato.origem !== 'champions') return false;
+  const normalizada = origem.toLowerCase().replace(/[^a-z0-9]/g, '');
+  return normalizada.startsWith('champions') || normalizada.startsWith('promochampions');
+}
+
 const CONTRATOS = {
   'pedido.formalizado': {
     versao: 2,
@@ -139,7 +152,7 @@ export function criarHandlerTarefaDeCompras(opts: {
 
     if (e.tipo !== opts.tipo) return json({ erro: 'tipo_nao_suportado', tipo: e.tipo }, 422);
     if (e.versao !== contrato.versao) return recusaDeVersao(opts.tipo, e.versao, contrato.versao);
-    if (e.origem !== contrato.origem || !e.ocorrido_em) return json({ erro: 'origem_invalida' }, 422);
+    if (!origemConfere(e.origem, contrato) || !e.ocorrido_em) return json({ erro: 'origem_invalida' }, 422);
 
     const ids = contrato.ids.safeParse(normalizarIds(e.ids));
     const dados = contrato.dados.safeParse(e.dados);
