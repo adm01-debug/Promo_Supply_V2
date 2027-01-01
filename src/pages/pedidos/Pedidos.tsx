@@ -2,9 +2,9 @@ import { useState, useMemo, useCallback, useEffect } from "react";
 import { cn, formatCurrency } from "@/lib/utils";
 import { formatDateBR } from "@/lib/dateUtils";
 import {
-  FileText, Search, Download, Building2, Calendar, Clock,
-  CheckCircle2, Truck, Package, X, ArrowUpDown, ChevronDown, RefreshCw, Trash2, BarChart3,
-  Filter, MoreHorizontal, Copy, List, Zap, Activity, AlertTriangle, type LucideIcon
+  FileText, Search, Download, Building2, Clock,
+  CheckCircle2, Truck, X, ChevronDown, RefreshCw,
+  Filter, MoreHorizontal, Zap, Activity, AlertTriangle, type LucideIcon
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { TableSkeleton, KPICardSkeleton } from "@/components/ui/contextual-skeletons";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { PedidoMobileCard } from "@/components/pedidos/PedidoMobileCard";
@@ -25,15 +24,13 @@ import { EnhancedBulkActionsBar, defaultBulkActions } from "@/components/compras
 import { type BulkItem, type BulkAction } from "@/components/compras/BulkOperationsPreview";
 import { toast } from "@/lib/feedbackToast";
 import { saudeDoPrazo } from "@/pages/pedidos/pedidosHelpers";
-import { selecaoTemExclusaoBloqueada } from "@/features/pedidos/exclusaoPedido";
-import { format } from "date-fns/format";
 import { usePedidos, usePedidosKPIs, type Pedido } from "@/features/pedidos";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { idsDoMesmoCaminho } from "@/features/layout/destinoNotificacao";
 import { useEmpresaFilter } from "@/features/empresas/hooks/useEmpresaFilter";
 import { useFornecedores } from "@/hooks/useFornecedores";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { exportToCSV, pedidoColumns } from "@/lib/exportData";
+import { usePedidoExportacao } from "@/features/exportacao/estadoPedidoExportacao";
 import { ElitePageWrapper } from "@/components/organisms/ElitePageWrapper";
 import { EliteButton } from "@/components/atoms/EliteButton";
 import { OnboardingTour, useOnboardingTour, pedidosTourSteps } from "@/components/onboarding/OnboardingTour";
@@ -55,6 +52,7 @@ const statusConfig: Record<string, { label: string; color: string; icon: LucideI
 const PEDIDOS_PAGE_SIZE = 50;
 
 const Pedidos = () => {
+  const pedirExportacao = usePedidoExportacao((s) => s.pedir);
   const { isOpen: tourAberto, complete: concluirTour, skip: pularTour } = useOnboardingTour('pedidos');
   const [search, setSearch] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
@@ -95,7 +93,7 @@ const Pedidos = () => {
     // os entregues que coubessem na pagina atual. `search` segue local porque o
     // termo tambem casa com a razao social do fornecedor, que o `.or` do hook nao
     // consulta (so' `numero`).
-    const { pedidos, totalCount, loading, error, refetch, bulkUpdateStatus, bulkDelete } = usePedidos({
+    const { pedidos, totalCount, loading, error, refetch, bulkUpdateStatus, bulkArquivar } = usePedidos({
     empresaIds,
     page,
     pageSize: PEDIDOS_PAGE_SIZE,
@@ -124,10 +122,9 @@ const Pedidos = () => {
       }));
   }, [pedidos, selectedIds]);
 
-  const acoesPedido = useMemo(() => {
-    const acoes = defaultBulkActions.pedidos ?? [];
-    return selecaoTemExclusaoBloqueada(bulkItems) ? acoes.filter(a => a.id !== 'delete') : acoes;
-  }, [bulkItems]);
+  // Etapa E181: a barra nao apaga mais nada. Arquivar vale para qualquer status
+  // -- o pedido sai da lista sem perder itens, checklist, devolucao ou motivo.
+  const acoesPedido = useMemo(() => defaultBulkActions.pedidos ?? [], []);
 
   const handleBulkExecute = async (action: BulkAction, itemIds: string[], options?: Record<string, unknown>) => {
     if (action.id === 'change-status' || action.targetStatus) {
@@ -139,8 +136,8 @@ const Pedidos = () => {
         return success;
       }
     }
-    if (action.id === 'delete') {
-      const success = await bulkDelete(itemIds);
+    if (action.id === 'archive') {
+      const success = await bulkArquivar(itemIds);
       if (success) setSelectedIds([]);
       return success;
     }
@@ -223,20 +220,19 @@ const Pedidos = () => {
     }
   };
 
-  const handleExportPDF = () => {
+  // Etapa E181: pedido nao sai por botao. O botao abre o pedido de exportacao,
+  // que registra recorte e motivo na trilha de auditoria.
+  const handlePedirExportacao = () => {
     if (filteredPedidos.length === 0) {
-      toast.info("Nenhum pedido para exportar.");
+      toast.info("Nenhum pedido no recorte para pedir exportação.");
       return;
     }
-    const exportData = filteredPedidos.map(p => ({
-      numero: p.numero, status: statusConfig[p.status]?.label || p.status,
-      fornecedor: p.fornecedor?.razao_social || '', valor_total: p.valor_total,
-      data_emissao: p.data_emissao, data_previsao: p.data_previsao, data_entrega: p.data_entrega,
-      condicao_pagamento: p.condicao_pagamento, observacoes: p.observacoes,
-    }));
-    // Sem a lista de colunas o CSV saia so com linhas em branco e o toast anunciava sucesso (QA 104).
-    exportToCSV(exportData, pedidoColumns, 'pedidos');
-    toast.success(`${exportData.length} pedido(s) exportado(s)`);
+    pedirExportacao({
+      origem: 'pedidos',
+      entidade: 'pedido',
+      quantidade: filteredPedidos.length,
+      filtros: { busca: search, status: statusFilter, fornecedor: fornecedorFilter },
+    });
   };
 
   if (loading) {
@@ -307,8 +303,8 @@ const Pedidos = () => {
               <EliteButton variant="outline" size="sm" onClick={() => refetch()} className="h-11 px-5 rounded-xl border-white/10 hover:bg-white/5 font-black text-[10px] tracking-widest uppercase text-zinc-400">
                 <RefreshCw className="w-4 h-4 mr-2" /> ATUALIZAR
               </EliteButton>
-              <EliteButton variant="default" size="sm" onClick={handleExportPDF} className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
-                <Download className="w-4 h-4 mr-2" /> EXPORTAR DADOS
+              <EliteButton variant="default" size="sm" onClick={handlePedirExportacao} className="h-11 px-8 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 border-none shadow-lg shadow-violet-500/20 font-black text-[10px] tracking-widest uppercase">
+                <Download className="w-4 h-4 mr-2" /> PEDIR EXPORTACAO
               </EliteButton>
             </div>
           </div>

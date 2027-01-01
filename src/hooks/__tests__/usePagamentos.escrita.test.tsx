@@ -146,28 +146,6 @@ describe('usePagamentos - escrita negada pelo RLS nao vira sucesso', () => {
     expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Transição inválida'));
   });
 
-  it('deletePagamento com 0 linhas afetadas retorna false e nao anuncia sucesso', async () => {
-    const result = await montar();
-
-    let ok: boolean | undefined;
-    await act(async () => { ok = await result.current.deletePagamento('pg1'); });
-
-    expect(ok).toBe(false);
-    expect(h.toast.success).not.toHaveBeenCalled();
-    expect(h.toast.error).toHaveBeenCalledWith(expect.stringContaining('Nada foi excluído'));
-  });
-
-  it('bulkDelete com 0 linhas afetadas retorna false e nao anuncia exclusao', async () => {
-    const result = await montar();
-
-    let ok: boolean | undefined;
-    await act(async () => { ok = await result.current.bulkDelete(['pg1']); });
-
-    expect(ok).toBe(false);
-    expect(h.toast.success).not.toHaveBeenCalled();
-    expect(h.toast.warning).toHaveBeenCalledWith(expect.stringContaining('0 de 1'));
-  });
-
   it('bulkUpdateStatus com 0 linhas afetadas retorna false e nao anuncia atualizacao', async () => {
     const result = await montar();
 

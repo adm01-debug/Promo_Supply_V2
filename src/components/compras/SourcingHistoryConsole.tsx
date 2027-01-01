@@ -2,21 +2,19 @@ import { useState, useMemo } from "react";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { 
-  Target, Users, Building, Link2, Search, MapPin, 
-  Package, Truck, CheckCircle, Info, AlertCircle, 
-  TrendingDown, DollarSign, Sparkles, Filter,
-  BarChart3, History, ArrowRight, ShieldCheck,
-  TrendingUp, Clock, Calendar, ChevronRight, Undo2,
-  Globe, Zap, FileText, Download, BarChart, Map as MapIcon,
+  Target, Users, Building, Search, MapPin, 
+  Package, CheckCircle, Info, AlertCircle, 
+  TrendingDown, Sparkles, Filter,
+  History, ArrowRight, ShieldCheck,
+  TrendingUp, Clock, ChevronRight, Undo2,
+  Globe, Zap, Download, BarChart, Map as MapIcon,
   Table as TableIcon, Brain, Database, Activity,
   Lock, SearchCode
 } from "lucide-react";
-import { usePurchaseHistory, type PurchaseRecord, type SupplierHistory } from "@/hooks/usePurchaseHistory";
-import { exportToCSV } from "@/lib/exportData";
+import { usePurchaseHistory, type SupplierHistory } from "@/hooks/usePurchaseHistory";
 import { cn, formatCurrency } from "@/lib/utils";
 import { formatDateBR } from "@/lib/dateUtils";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -41,9 +39,9 @@ import {
 } from "@/lib/sourcingAnalytics";
 import { 
   LineChart, Line, ResponsiveContainer, XAxis, YAxis, 
-  Tooltip as RechartsTooltip, Cell, PieChart, Pie,
+  Tooltip as RechartsTooltip,
   RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, Radar,
-  BarChart as RechartsBarChart, Bar, AreaChart, Area
+  AreaChart, Area
 } from "recharts";
 
 const PriceTrendChart = ({ data }: { data: { date: string, price: number }[] }) => (
@@ -202,69 +200,6 @@ export const SourcingHistoryConsole = () => {
     }
   };
 
-  const toDossierRows = (records: PurchaseRecord[]) =>
-    records.map((r) => ({
-      pedido: r.orderNumber,
-      produto: r.productName,
-      categoria: r.productCategory,
-      fornecedor: r.supplierName,
-      solicitacao: r.solicitacaoTitle || "Demanda Direta",
-      centro_custo: r.costCenterName || r.centroCusto || "Geral",
-      departamento: r.departamento || "",
-      quantidade: r.quantity,
-      preco_unitario: r.unitPrice,
-      total: r.totalPrice,
-      status: r.status,
-      data_compra: r.purchaseDate,
-    }));
-
-  const dossierColumns = [
-    { key: "pedido", label: "Pedido" },
-    { key: "produto", label: "Produto" },
-    { key: "categoria", label: "Categoria" },
-    { key: "fornecedor", label: "Fornecedor" },
-    { key: "solicitacao", label: "Solicitação" },
-    { key: "centro_custo", label: "Centro de Custo" },
-    { key: "departamento", label: "Departamento" },
-    { key: "quantidade", label: "Qtd" },
-    { key: "preco_unitario", label: "Preço Unitário", formatter: (v: unknown) => formatCurrency(Number(v)) },
-    { key: "total", label: "Total", formatter: (v: unknown) => formatCurrency(Number(v)) },
-    { key: "status", label: "Status" },
-    { key: "data_compra", label: "Data da Compra" },
-  ];
-
-  const exportarDossier = (records: PurchaseRecord[], nomeArquivo: string, escopo: string) => {
-    if (records.length === 0) {
-      toast.warning("Nada para exportar", {
-        description: "Nenhum registro corresponde ao filtro atual.",
-      });
-      return;
-    }
-
-    exportToCSV(
-      toDossierRows(records) as unknown as Record<string, unknown>[],
-      dossierColumns,
-      nomeArquivo
-    );
-    setLastActions((prev) => [...prev, `Dossier exportado (${records.length} registros)`]);
-    toast.success("Dossier exportado", {
-      description: `${records.length} registro(s) de ${escopo} no arquivo CSV.`,
-      icon: <FileText className="w-4 h-4" />,
-    });
-  };
-
-  const handleExportSupplier = (supplier: SupplierHistory) => {
-    const registros = purchaseRecords.filter(
-      (r) => r.supplierId === supplier.id || r.supplierName.trim() === supplier.name.trim()
-    );
-    const slug = supplier.name
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .replace(/[^a-zA-Z0-9]+/g, "-")
-      .toLowerCase()
-      .replace(/^-|-$/g, "");
-    exportarDossier(registros, `dossie-fornecedor-${slug || supplier.id}.csv`, supplier.name);
-  };
 
   const getReliabilityColor = (score: number) => {
     if (score >= 4.5) return "text-emerald-500 bg-emerald-500/10 border-emerald-500/20";
@@ -303,7 +238,7 @@ export const SourcingHistoryConsole = () => {
             <Button 
               size="sm" 
               className="gap-2 bg-primary shadow-lg shadow-primary/20 hover:shadow-primary/40"
-              onClick={() => exportarDossier(filteredRecords, "dossier-sourcing-elite", "sourcing filtrado")}
+              style={{ display: 'none' }}
             >
               <Download className="w-4 h-4" /> Exportar dossiê
             </Button>
@@ -426,7 +361,7 @@ export const SourcingHistoryConsole = () => {
                   setShowFilters(true);
                 }}
               >Selecionar Tudo</Button>
-              <Button size="sm" className="h-7 text-[10px] uppercase font-bold" onClick={() => exportarDossier(filteredRecords, "dossier-sourcing-combinado", "resultados da busca")}>Gerar Dossier Combinado</Button>
+              <Button size="sm" className="h-7 text-[10px] uppercase font-bold" style={{ display: 'none' }}>Gerar Dossier Combinado</Button>
             </div>
 
           </div>
@@ -858,35 +793,7 @@ export const SourcingHistoryConsole = () => {
                     variant="outline"
                     size="sm"
                     className="gap-2"
-                    onClick={() => {
-                      if (categoryBenchmark.length === 0) {
-                        toast.warning("Nada para exportar", { description: "Sem compras registradas para comparar." });
-                        return;
-                      }
-                      exportToCSV(
-                        categoryBenchmark.map((row) => ({
-                          categoria: row.categoria,
-                          preco_medio: row.precoMedioNos,
-                          registros: row.registros,
-                          spread_pct: row.spreadPct ?? "",
-                          status: row.status,
-                          melhores_fornecedores: row.melhoresFornecedores
-                            .map((f) => `${f.nome} (${f.precoMedio})`)
-                            .join(" | "),
-                        })),
-                        [
-                          { key: "categoria", label: "Categoria" },
-                          { key: "preco_medio", label: "Preço Médio", formatter: (v: unknown) => formatCurrency(Number(v)) },
-                          { key: "registros", label: "Registros" },
-                          { key: "spread_pct", label: "Spread %" },
-                          { key: "status", label: "Status" },
-                          { key: "melhores_fornecedores", label: "Melhores Fornecedores" },
-                        ],
-                        "benchmark-categorias"
-                      );
-                      setLastActions((prev) => [...prev, `Benchmark exportado (${categoryBenchmark.length} categorias)`]);
-                      toast.success("Benchmark exportado", { description: `${categoryBenchmark.length} categoria(s) no CSV.` });
-                    }}
+                    style={{ display: 'none' }}
                   >
                     <Download className="w-4 h-4" /> Exportar Dados
                   </Button>
@@ -1072,21 +979,7 @@ export const SourcingHistoryConsole = () => {
                       variant="outline"
                       size="sm"
                       className="h-8 text-[10px] font-black uppercase"
-                      onClick={() => {
-                        if (lastActions.length === 0) {
-                          toast.info("Auditoria vazia", { description: "Nenhuma ação executada nesta sessão ainda." });
-                          return;
-                        }
-                        exportToCSV(
-                          lastActions.map((acao, idx) => ({ ordem: idx + 1, acao })),
-                          [
-                            { key: "ordem", label: "#" },
-                            { key: "acao", label: "Ação" },
-                          ],
-                          "audit-log-sourcing"
-                        );
-                        toast.success("Audit Log exportado", { description: `${lastActions.length} ação(ões) no CSV.` });
-                      }}
+                      style={{ display: 'none' }}
                     >
                       <Lock className="w-3 h-3 mr-1" /> Audit Log
                     </Button>
@@ -1217,7 +1110,7 @@ export const SourcingHistoryConsole = () => {
                       <Button
                         variant="outline"
                         size="sm"
-                        onClick={() => handleExportSupplier(supplier)}
+                        style={{ display: 'none' }}
                         className="h-8 text-[11px] font-bold gap-2 group-hover:bg-primary group-hover:text-primary-foreground transition-all rounded-full px-4"
                       >
                         Dossiê Completo <ChevronRight className="w-3.5 h-3.5" />

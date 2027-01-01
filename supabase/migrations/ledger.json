@@ -3027,6 +3027,10 @@
       "arquivo": "20270115120000_alcada_dd135_faixas_e_subida.sql",
       "aplicada_em": null,
       "sha256": "9577f3146ad4a3ea9a1575b3db4ceb81937835498f68a6e1ef7964dbc224205a"
+    },
+    {
+      "arquivo": "20270116090000_arquivar_em_vez_de_apagar.sql",
+      "sha256": "f5df3e03ea60fba0a129f07b2f66582b99d69c50e1eeaf559cc52df269bda29c"
     }
   ]
 }

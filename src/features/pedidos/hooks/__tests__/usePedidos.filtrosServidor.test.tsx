@@ -11,7 +11,7 @@ const criarBuilder = () => {
   const builder: Record<string, unknown> = {};
   const encadear = () => builder;
   builder.select = encadear;
-  builder.order = builder.range = builder.or = builder.in = builder.gte = builder.lte = encadear;
+  builder.order = builder.range = builder.or = builder.in = builder.gte = builder.lte = builder.is = encadear;
   builder.eq = (coluna: string, valor: unknown) => {
     eqs.push([coluna, valor]);
     return builder;

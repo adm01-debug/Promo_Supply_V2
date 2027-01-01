@@ -21,13 +21,14 @@ import {
 import { format } from "date-fns/format";
 import { cn } from '@/lib/utils';
 import { toast } from "@/lib/feedbackToast";
-import { exportToCSV } from "@/lib/exportData";
+import { usePedidoExportacao } from "@/features/exportacao/estadoPedidoExportacao";
 import { useAuth } from "@/features/auth";
 import { RlsCompliancePanel } from "@/components/auditoria/RlsCompliancePanel";
 import { AuditIntegrityPanel } from "@/components/auditoria/AuditIntegrityPanel";
 import { SecurityDefinerPanel } from "@/components/auditoria/SecurityDefinerPanel";
 
 const Auditoria = () => {
+  const pedirExportacao = usePedidoExportacao((s) => s.pedir);
   const { isAdmin } = useAuth();
   const [logs, setLogs] = useState<AuditLog[]>([]);
   const [loading, setLoading] = useState(true);
@@ -69,28 +70,21 @@ const Auditoria = () => {
     loadLogs();
   };
 
-  const handleExport = () => {
-    const exportColumns = [
-      { key: 'created_at', label: 'Data/Hora', formatter: (val: unknown) => format(new Date(val as string), "dd/MM/yyyy HH:mm:ss") },
-      { key: 'user_name', label: 'Usuário', formatter: (val: unknown) => String(val ?? '') || 'Sistema' },
-      { key: 'user_email', label: 'Email', formatter: (val: unknown) => String(val ?? '') || 'N/A' },
-      { key: 'action_type', label: 'Ação', formatter: (val: unknown) => actionTypeLabels[val as AuditActionType] || String(val ?? '') },
-      { key: 'entity_type', label: 'Entidade', formatter: (val: unknown) => entityTypeLabels[val as AuditEntityType] || String(val ?? '') },
-      { key: 'entity_id', label: 'ID', formatter: (val: unknown) => String(val ?? '') || 'N/A' },
-      { key: 'entity_description', label: 'Descrição', formatter: (val: unknown) => String(val ?? '') || 'N/A' },
-    ];
-
-    exportToCSV(logs as unknown as Record<string, unknown>[], exportColumns, 'auditoria');
-
-    // Log export action
-    auditHelpers.logExport('relatorio', 'Exportação de logs de auditoria', { 
-      total_records: logs.length,
-      filters: { entityFilter, actionFilter, search }
+  // Etapa E181: a trilha inteira nao sai por botao. Antes este botao baixava
+  // usuario, e-mail e descricao de cada acao num CSV -- a propria trilha virando
+  // copia sem controle. Agora o pedido fica registrado, com os filtros usados.
+  const handlePedirExportacao = () => {
+    if (logs.length === 0) {
+      toast.info('Nenhum registro no recorte para pedir exporta??o.');
+      return;
+    }
+    pedirExportacao({
+      origem: 'auditoria',
+      entidade: 'relatorio',
+      quantidade: logs.length,
+      filtros: { entidade: entityFilter, acao: actionFilter, busca: search },
     });
-
-    toast.success('Relatório exportado com sucesso');
   };
-
   const totalPages = Math.ceil(totalCount / pageSize);
 
   // Stats
@@ -116,9 +110,9 @@ const Auditoria = () => {
               Histórico completo de ações realizadas no sistema
             </p>
           </div>
-          <Button onClick={handleExport} className="gap-2">
+          <Button onClick={handlePedirExportacao} className="gap-2">
             <Download className="h-4 w-4" />
-            Exportar CSV
+            Pedir exporta??o
           </Button>
         </div>
 

@@ -69,7 +69,6 @@ vi.mock("@/features/solicitacoes", () => ({
     loading: estado.loading,
     error: estado.error,
     updateStatus: vi.fn(),
-    bulkDelete: vi.fn(),
     bulkUpdateStatus: vi.fn(),
     refetch: estado.refetch,
   }),
