@@ -83,31 +83,17 @@ type Conexao = Canal & { fim: () => void; atual: () => number };
  * `.then` de um comando) espera o JSON que o harness grava.
  */
 function novaConexao(id: number): Conexao {
-  const comandos: string[] = [];
-  let leituras = 0;
-  let encerrada = false;
+  let n = 0;
   const c: Conexao = {
     queue: (s: string, leitura?: boolean) => {
-      if (encerrada) throw new Error(`conexao ${id} ja encerrada`);
-      comandos.push(s);
-      if (!leitura) {
-        // escrita: fecha a sessao e espera o harness gravar tudo (leitura falsa
-        // ainda segue o fluxo normal do then, que resolve logo em seguida)
-        c.fim();
-        return Promise.resolve({ data: null as unknown });
-      }
-      const n = leituras++;
-      return new Promise((resolve) => {
-        c.fim();
-        espera(`${CONEXOES}/leitura-${id}-${n}.txt`).then((txt) => resolve({ data: JSON.parse(txt) as unknown }));
-      });
+      if (!leitura) return Promise.resolve({ data: null as unknown });
+      const txt = s.trim();
+      const k = n++;
+      Deno.writeTextFileSync(`${CONEXOES}/ped-${id}-${k}.sql`, txt.endsWith(";") ? txt : txt + ";");
+      Deno.writeTextFileSync(`${CONEXOES}/ok-${id}-${k}`, "");
+      return espera(`${CONEXOES}/leitura-${id}-${k}.txt`).then((lido) => ({ data: JSON.parse(lido) as unknown }));
     },
-    fim: () => {
-      if (encerrada) return;
-      encerrada = true;
-      Deno.writeTextFileSync(`${CONEXOES}/ped-${id}.sql`, comandos.join("\n"));
-      Deno.writeTextFileSync(`${CONEXOES}/ok-${id}`, "");
-    },
+    fim: () => {},
     atual: () => id,
   };
   return c;

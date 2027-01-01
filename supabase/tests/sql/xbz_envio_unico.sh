@@ -123,11 +123,10 @@ mkdir -p "$CONEXOES"
 export CONEXOES
 export E630_CONEXAO=1
 
-aplica_conexao() {
-  local id="$1"
-  reset_
-  psql "$DATABASE_URL" -v ON_ERROR_STOP=0 -f "$CONEXOES/ped-$id.sql" > "$CONEXOES/saida-$id.txt" 2> "$CONEXOES/erro-$id.txt" || true
-  python3 - "$CONEXOES/saida-$id.txt" "$CONEXOES/leitura-$id" <<'PY'
+aplica_comando() {
+  local chave="$1"
+  psql "$DATABASE_URL" -v ON_ERROR_STOP=0 -f "$CONEXOES/ped-$chave.sql" > "$CONEXOES/saida-$chave.txt" 2> "$CONEXOES/erro-$chave.txt" || true
+  python3 - "$CONEXOES/saida-$chave.txt" "$CONEXOES/leitura-$chave" <<'PYPY'
 import sys, json
 saida, prefixo = sys.argv[1], sys.argv[2]
 linhas = open(saida, encoding="utf-8", errors="replace").read().splitlines()
@@ -141,16 +140,21 @@ for l in linhas:
             continue
         open(f"{prefixo}-{n}.txt", "w", encoding="utf-8").write(json.dumps(v))
         n += 1
-PY
+PYPY
   return 0
 }
 
 espera_conexoes() {
+  local ultima="" arq chave id
   while true; do
-    for id in $(ls "$CONEXOES"/ok-* 2>/dev/null | sed 's/.*ok-//' | sort -n); do
-      if [ ! -f "$CONEXOES/aplicada-$id" ]; then
-        aplica_conexao "$id"
-        : > "$CONEXOES/aplicada-$id"
+    for arq in $(ls "$CONEXOES"/ped-*.sql 2>/dev/null); do
+      chave="${arq##*/ped-}"; chave="${chave%.sql}"
+      id="${chave%-*}"
+      if [ ! -f "$CONEXOES/aplicada-$chave" ]; then
+        [ "$id" != "$ultima" ] && reset_
+        ultima="$id"
+        aplica_comando "$chave"
+        : > "$CONEXOES/aplicada-$chave"
       fi
     done
     if [ -f "$CONEXOES/pronto" ]; then
