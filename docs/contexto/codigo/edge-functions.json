@@ -363,7 +363,7 @@
    "nome": "check-approval-escalations",
    "entrada": "supabase/functions/check-approval-escalations/index.ts",
    "arquivos": 1,
-   "linhas": 354,
+   "linhas": 376,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -374,7 +374,9 @@
     "approval_workflows",
     "solicitacoes"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "alcada_deve_subir"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"

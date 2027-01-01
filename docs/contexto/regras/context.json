@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "d8a2d28abb4d4e05fa517212df9c4aa8dc7ca30a",
+  "sha": "01b6a2eda759f801ba1dc19237768bf5ac75e3fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2027-01-01 06:32 UTC",
-  "files_total": 2818,
-  "code_files": 2535,
-  "code_lines": 429789,
+  "generated_at": "2027-01-01 08:22 UTC",
+  "files_total": 2828,
+  "code_files": 2544,
+  "code_lines": 430472,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "4ad870524f0c0be8",
+ "facts_hash": "3763e39060790839",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 868,
+   ".sql": 877,
    ".ts": 860,
    ".tsx": 713,
    ".mjs": 85,
@@ -4793,77 +4793,77 @@
     "columns": [
      {
       "name": "id",
-      "type": "UUID NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY",
+      "type": "uuid PRIMARY KEY DEFAULT gen_random_uuid()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/alcada_dd135.stub.sql"
      },
      {
       "name": "workflow_id",
-      "type": "UUID REFERENCES public.approval_workflows(id) ON DELETE SET NULL",
-      "fk": "approval_workflows.id ON DELETE SET NULL",
+      "type": "uuid",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "solicitacao_id",
-      "type": "UUID REFERENCES public.solicitacoes(id) ON DELETE SET NULL",
-      "fk": "solicitacoes.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "step_id",
-      "type": "UUID REFERENCES public.approval_steps(id) ON DELETE SET NULL",
-      "fk": "approval_steps.id ON DELETE SET NULL",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/alcada_dd135.stub.sql"
      },
      {
       "name": "acao",
-      "type": "TEXT NOT NULL CHECK (acao IN ('created', 'approved', 'rejected', 'escalated', 'delegated', 'reminder_sent', 'cancelled'))",
+      "type": "text",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/alcada_dd135.stub.sql"
      },
      {
       "name": "usuario_id",
-      "type": "UUID",
+      "type": "uuid",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "usuario_nome",
-      "type": "TEXT",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
-     },
-     {
-      "name": "detalhes",
-      "type": "JSONB",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/alcada_dd135.stub.sql"
      },
      {
       "name": "created_at",
-      "type": "TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT now()",
+      "type": "timestamptz DEFAULT now()",
       "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql"
+      "src": "supabase/tests/sql/alcada_dd135.stub.sql"
+     },
+     {
+      "name": "detalhes",
+      "type": "Json | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "solicitacao_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "step_id",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      },
      {
       "name": "tenant_id",
-      "type": "UUID REFERENCES public.tenants(id) DEFAULT '00000000-0000-0000-0000-000000000000' not null",
-      "fk": "tenants.id",
+      "type": "string not null",
+      "fk": "",
       "generated": "",
-      "src": "supabase/migrations/20260513165732_bc77e691-6a3d-4549-b31b-33a4799f2bd5.sql"
+      "src": "src/integrations/supabase/types.ts"
+     },
+     {
+      "name": "usuario_nome",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [],
-    "src": "supabase/migrations/20260111025047_ef19eb03-bc15-4917-87a8-f230df328ef2.sql",
+    "src": "supabase/tests/sql/alcada_dd135.stub.sql",
     "comment": "",
     "origin": "migration"
    },
@@ -17317,28 +17317,6 @@
     "comment": "",
     "origin": "migration"
    },
-   "storage.objects": {
-    "columns": [
-     {
-      "name": "id",
-      "type": "uuid PRIMARY KEY",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
-     },
-     {
-      "name": "name",
-      "type": "text",
-      "fk": "",
-      "generated": "",
-      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
-     }
-    ],
-    "constraints": [],
-    "src": "supabase/tests/sql/portal_isolamento.stub.sql",
-    "comment": "",
-    "origin": "migration"
-   },
    "auth.users": {
     "columns": [
      {
@@ -17428,6 +17406,28 @@
      {
       "name": "is_sso_user",
       "type": "boolean NOT NULL DEFAULT false",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+     }
+    ],
+    "constraints": [],
+    "src": "supabase/tests/sql/portal_isolamento.stub.sql",
+    "comment": "",
+    "origin": "migration"
+   },
+   "storage.objects": {
+    "columns": [
+     {
+      "name": "id",
+      "type": "uuid PRIMARY KEY",
+      "fk": "",
+      "generated": "",
+      "src": "supabase/tests/sql/portal_isolamento.stub.sql"
+     },
+     {
+      "name": "name",
+      "type": "text",
       "fk": "",
       "generated": "",
       "src": "supabase/tests/sql/portal_isolamento.stub.sql"
@@ -30199,6 +30199,17 @@
      "v_pedidos"
     ]
    },
+   "alcada_papel_da_faixa": {
+    "args": "p_min numeric, p_max numeric",
+    "returns": "public.app_role",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select case when p_min >= 2500.01 and p_max <= 10000 then 'coordinator'::public.app_role when p_min > 10000 and p_max <= 50000 then 'coordinator'::public.app_role when p_min > 50000 then 'admin'::public.app_role end",
+    "raises": [],
+    "tables": []
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -38082,6 +38093,8 @@
    "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
    "supabase/migrations/20270112110000_sla_config_por_empresa.sql",
    "supabase/migrations/20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql",
+   "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
+   "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -38243,6 +38256,13 @@
    "supabase/rollbacks/20270112090000_revert_cotacao_de_item_fora_do_catalogo.sql",
    "supabase/rollbacks/20270112110000_revert_sla_config_por_empresa.sql",
    "supabase/rollbacks/20270113090000_revert_orcamento_devolve_sobra_da_compra_encerrada.sql",
+   "supabase/rollbacks/20270115110000_revert_alcada_escalacao_por_papel_dd135.sql",
+   "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql",
+   "supabase/tests/sql/alcada_dd135.casos.sql",
+   "supabase/tests/sql/alcada_dd135.dados.sql",
+   "supabase/tests/sql/alcada_dd135.final.sql",
+   "supabase/tests/sql/alcada_dd135.stub.sql",
+   "supabase/tests/sql/alcada_dd135.test.sql",
    "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "supabase/tests/sql/anexos_da_solicitacao.test.sql",
    "supabase/tests/sql/autoaprovacao.stub.sql",
@@ -49437,6 +49457,118 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_papel_do_destino",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_papel_do_destino",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_deve_subir",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_deve_subir",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_dd135_regras_copia",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -51689,6 +51821,22 @@
     "objkind": "function",
     "roles": "authenticated",
     "src": "supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql"
    },
    {
     "kind": "grant",
@@ -58503,7 +58651,7 @@
   {
    "module": "src/hooks",
    "files": 173,
-   "lines": 28001,
+   "lines": 28003,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -59419,7 +59567,7 @@
   {
    "module": "supabase/functions",
    "files": 274,
-   "lines": 48029,
+   "lines": 48064,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -59622,8 +59770,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 603,
-   "lines": 89514,
+   "files": 605,
+   "lines": 89842,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59731,8 +59879,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 156,
-   "lines": 13056,
+   "files": 158,
+   "lines": 13133,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59823,14 +59971,19 @@
   },
   {
    "module": "supabase/tests",
-   "files": 70,
-   "lines": 12027,
+   "files": 75,
+   "lines": 12268,
    "tables": [],
    "exports": [],
    "docs": [],
    "deps": [],
    "imports_modules": [],
    "file_list": [
+    "supabase/tests/sql/alcada_dd135.casos.sql",
+    "supabase/tests/sql/alcada_dd135.dados.sql",
+    "supabase/tests/sql/alcada_dd135.final.sql",
+    "supabase/tests/sql/alcada_dd135.stub.sql",
+    "supabase/tests/sql/alcada_dd135.test.sql",
     "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
     "supabase/tests/sql/anexos_da_solicitacao.test.sql",
     "supabase/tests/sql/autoaprovacao.stub.sql",
@@ -63738,6 +63891,9 @@
    "admin_scan_runs_sla_status": [
     "src/lib/supabaseRpc.ts",
     "src/pages/admin/ScanRunsSlaCard.tsx"
+   ],
+   "alcada_deve_subir": [
+    "supabase/functions/check-approval-escalations/index.ts"
    ],
    "alert_subscribers_for": [
     "supabase/functions/alert-dispatcher/index.ts"
@@ -72629,6 +72785,14 @@
    },
    {
     "file": "supabase/functions/check-approval-escalations/index.ts",
+    "text": "DD-135 (E369): a subida por prazo so existe nas faixas ate R$ 50 mil e vai para o"
+   },
+   {
+    "file": "supabase/functions/check-approval-escalations/index.ts",
+    "text": "etapa: nesse caso a faixa apenas lembra. Tudo isso mora em alcada_deve_subir."
+   },
+   {
+    "file": "supabase/functions/check-approval-escalations/index.ts",
     "text": "Check for steps approaching deadline (send warning)"
    },
    {
@@ -74886,33 +75050,13 @@
    },
    {
     "table": "approval_history",
-    "column": "workflow_id",
-    "rule": "FK → approval_workflows.id ON DELETE SET NULL"
-   },
-   {
-    "table": "approval_history",
-    "column": "solicitacao_id",
-    "rule": "FK → solicitacoes.id ON DELETE SET NULL"
-   },
-   {
-    "table": "approval_history",
-    "column": "step_id",
-    "rule": "FK → approval_steps.id ON DELETE SET NULL"
-   },
-   {
-    "table": "approval_history",
-    "column": "acao",
-    "rule": "obrigatório; CHECK acao IN ('created', 'approved', 'rejected', 'escalated', 'delegated', 'reminder_sent', 'cancelled')"
-   },
-   {
-    "table": "approval_history",
     "column": "created_at",
     "rule": "default now()"
    },
    {
     "table": "approval_history",
     "column": "tenant_id",
-    "rule": "default '00000000-0000-0000-0000-000000000000'; FK → tenants.id"
+    "rule": "obrigatório"
    },
    {
     "table": "spot_sessions",
@@ -80690,11 +80834,6 @@
     "rule": "default now()"
    },
    {
-    "table": "storage.objects",
-    "column": "id",
-    "rule": "PK"
-   },
-   {
     "table": "auth.users",
     "column": "id",
     "rule": "PK"
@@ -80713,6 +80852,11 @@
     "table": "auth.users",
     "column": "is_sso_user",
     "rule": "default false"
+   },
+   {
+    "table": "storage.objects",
+    "column": "id",
+    "rule": "PK"
    },
    {
     "table": "_fx",
@@ -122415,6 +122559,10 @@
     "name": "a escalada avisa e registra quem ficou na etapa, nao o destinatario da regra"
    },
    {
+    "file": "supabase/functions/check-approval-escalations/index.test.ts",
+    "name": "a subida por prazo pergunta ao banco para quem subir (alcada_deve_subir)"
+   },
+   {
     "file": "supabase/functions/dependency-health/audit.test.ts",
     "name": "grava audit_logs com tenant_id do tenant padrao do usuario"
    },
@@ -134272,6 +134420,17 @@
      "v_cc",
      "v_pedidos"
     ]
+   },
+   "alcada_papel_da_faixa": {
+    "args": "p_min numeric, p_max numeric",
+    "returns": "public.app_role",
+    "lang": "sql",
+    "src": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql",
+    "security_definer": false,
+    "search_path": false,
+    "body": "select case when p_min >= 2500.01 and p_max <= 10000 then 'coordinator'::public.app_role when p_min > 10000 and p_max <= 50000 then 'coordinator'::public.app_role when p_min > 50000 then 'admin'::public.app_role end",
+    "raises": [],
+    "tables": []
    },
    "uid": {
     "args": "",
@@ -154095,6 +154254,118 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "anon",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "public",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_destino_por_papel",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_papel_do_destino",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_papel_do_destino",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_deve_subir",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_deve_subir",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_dd135_regras_copia",
+    "objkind": "table",
+    "roles": "public, anon, authenticated",
+    "src": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -156349,6 +156620,22 @@
     "src": "supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "public, anon",
+    "src": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "alcada_papel_da_faixa",
+    "objkind": "function",
+    "roles": "authenticated, service_role",
+    "src": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
@@ -158259,11 +158546,11 @@
    "workflow_tasks": [
     "created_at"
    ],
-   "storage.objects": [],
    "auth.users": [
     "created_at",
     "updated_at"
    ],
+   "storage.objects": [],
    "_fx": [],
    "vault.secrets": [
     "created_at"
@@ -159754,6 +160041,13 @@
      "src/components/compras/scorecard/supplierScorecardData.ts",
      "src/hooks/useSupplierQualification.ts",
      "src/pages/portal-fornecedor/portalFornecedorData.ts"
+    ]
+   },
+   {
+    "kind": "rpc",
+    "msg": "RPC `alcada_deve_subir` chamada mas não definida nas migrations/types",
+    "where": [
+     "supabase/functions/check-approval-escalations/index.ts"
     ]
    },
    {
@@ -181756,7 +182050,7 @@
   },
   "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx": {
    "path": "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
-   "lines": 198,
+   "lines": 200,
    "is_test": true,
    "params": [
     {
@@ -203990,11 +204284,13 @@
   },
   "supabase/functions/check-approval-escalations/index.test.ts": {
    "path": "supabase/functions/check-approval-escalations/index.test.ts",
-   "lines": 102,
+   "lines": 115,
    "is_test": true,
    "rule_comments": [
     "QA J3-17: o workflow NAO pode ir para 'escalated'. `approveStep` recusa decidir",
-    "solicitacao: avisar `rule.escalacao_para` avisaria quem nao pode decidir."
+    "solicitacao: avisar `rule.escalacao_para` avisaria quem nao pode decidir.",
+    "DD-135 (E369): a subida por prazo sai de alcada_deve_subir (papel do destino lido na hora),",
+    "nunca do destino gravado na regra. Acima de 50 mil nao sobe; destino igual ao aprovador nao sobe."
    ],
    "tests": [
     "nenhum status em portugues e usado como filtro ou como valor gravado",
@@ -204002,12 +204298,13 @@
     "o guarda do workflow usa pending",
     "todo status gravado pertence aos CHECK de approval_steps/approval_workflows",
     "toda acao do historico pertence ao CHECK de approval_history",
-    "a escalada avisa e registra quem ficou na etapa, nao o destinatario da regra"
+    "a escalada avisa e registra quem ficou na etapa, nao o destinatario da regra",
+    "a subida por prazo pergunta ao banco para quem subir (alcada_deve_subir)"
    ]
   },
   "supabase/functions/check-approval-escalations/index.ts": {
    "path": "supabase/functions/check-approval-escalations/index.ts",
-   "lines": 354,
+   "lines": 376,
    "tables": [
     {
      "table": "approval_steps",
@@ -204069,6 +204366,9 @@
      "status"
     ]
    },
+   "rpc": [
+    "alcada_deve_subir"
+   ],
    "env": [
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -204112,6 +204412,8 @@
    ],
    "rule_comments": [
     "Get pending steps that have exceeded their deadline",
+    "DD-135 (E369): a subida por prazo so existe nas faixas ate R$ 50 mil e vai para o",
+    "etapa: nesse caso a faixa apenas lembra. Tudo isso mora em alcada_deve_subir.",
     "Check for steps approaching deadline (send warning)",
     "4 hours before deadline"
    ],
@@ -213489,6 +213791,14 @@
    "path": "supabase/migrations/20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql",
    "lines": 130
   },
+  "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql": {
+   "path": "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
+   "lines": 113
+  },
+  "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql": {
+   "path": "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
+   "lines": 215
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -214306,6 +214616,51 @@
    "path": "supabase/rollbacks/20270113090000_revert_orcamento_devolve_sobra_da_compra_encerrada.sql",
    "lines": 104
   },
+  "supabase/rollbacks/20270115110000_revert_alcada_escalacao_por_papel_dd135.sql": {
+   "path": "supabase/rollbacks/20270115110000_revert_alcada_escalacao_por_papel_dd135.sql",
+   "lines": 28
+  },
+  "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql": {
+   "path": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql",
+   "lines": 49
+  },
+  "supabase/tests/sql/alcada_dd135.casos.sql": {
+   "path": "supabase/tests/sql/alcada_dd135.casos.sql",
+   "lines": 74,
+   "is_test": true,
+   "temporal": [
+    "IF public.alcada_deve_subir(v_r30, now() + interval '1 hour', '00000000-0000-0000-0000-0000000000c1') IS NOT NULL THEN RAISE EXCEPTION '30.000 antes do prazo na …",
+    "IF public.alcada_deve_subir(v_r6, now() + interval '1 hour', '00000000-0000-0000-0000-0000000000c1') IS NOT NULL THEN RAISE EXCEPTION '6.000 antes do prazo nao …",
+    "IF public.alcada_deve_subir(v_r60, now() - interval '2 days', '00000000-0000-0000-0000-0000000000c1') IS NOT NULL THEN RAISE EXCEPTION '60.000 nao pode subir'; …",
+    "v_dest := public.alcada_deve_subir(v_r30, now() - interval '1 minute', '00000000-0000-0000-0000-0000000000c1');",
+    "v_dest := public.alcada_deve_subir(v_r6, now() - interval '1 minute', '00000000-0000-0000-0000-0000000000c1');"
+   ]
+  },
+  "supabase/tests/sql/alcada_dd135.dados.sql": {
+   "path": "supabase/tests/sql/alcada_dd135.dados.sql",
+   "lines": 54,
+   "is_test": true
+  },
+  "supabase/tests/sql/alcada_dd135.final.sql": {
+   "path": "supabase/tests/sql/alcada_dd135.final.sql",
+   "lines": 36,
+   "is_test": true,
+   "temporal": [
+    "IF public.alcada_deve_subir((SELECT id FROM public.approval_rules WHERE ativo AND valor_max = 50000 ORDER BY valor_min DESC LIMIT 1), now() - interval '1 minute …",
+    "IF public.alcada_deve_subir((SELECT id FROM public.approval_rules WHERE ativo AND valor_min > 50000 ORDER BY valor_min LIMIT 1), now() - interval '2 days', '000 …",
+    "v_dest := public.alcada_deve_subir((SELECT id FROM public.approval_rules WHERE ativo AND valor_max = 50000 ORDER BY valor_min DESC LIMIT 1), now() - interval '1 …"
+   ]
+  },
+  "supabase/tests/sql/alcada_dd135.stub.sql": {
+   "path": "supabase/tests/sql/alcada_dd135.stub.sql",
+   "lines": 18,
+   "is_test": true
+  },
+  "supabase/tests/sql/alcada_dd135.test.sql": {
+   "path": "supabase/tests/sql/alcada_dd135.test.sql",
+   "lines": 59,
+   "is_test": true
+  },
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql": {
    "path": "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
    "lines": 142,
@@ -215008,10 +215363,32 @@
   }
  },
  "git": {
-  "sha": "d8a2d28abb4d4e05fa517212df9c4aa8dc7ca30a",
+  "sha": "01b6a2eda759f801ba1dc19237768bf5ac75e3fd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "01b6a2e",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e369): alcada por papel renumerada e faixas DD-135 sobre a juncao da #1595 (#1621)",
+    "files": [
+     "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
+     "supabase/functions/check-approval-escalations/index.test.ts",
+     "supabase/functions/check-approval-escalations/index.ts",
+     "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
+     "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270115110000_revert_alcada_escalacao_por_papel_dd135.sql",
+     "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql",
+     "supabase/tests/sql/alcada_dd135.casos.sql",
+     "supabase/tests/sql/alcada_dd135.dados.sql",
+     "supabase/tests/sql/alcada_dd135.final.sql",
+     "supabase/tests/sql/alcada_dd135.sh",
+     "supabase/tests/sql/alcada_dd135.stub.sql",
+     "supabase/tests/sql/alcada_dd135.test.sql"
+    ]
+   },
    {
     "sha": "d8a2d28",
     "date": "2027-01-01",
@@ -215471,23 +215848,12 @@
      "supabase/tests/sql/uma_compra_por_item.stub.sql",
      "supabase/tests/sql/uma_compra_por_item.test.sql"
     ]
-   },
-   {
-    "sha": "481458e",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "test: prova E384 do fluxo solicitacao -> aprovacao -> compra em banco descartavel (#1563)",
-    "files": [
-     "supabase/tests/sql/e384_fluxo_compra.sh",
-     "supabase/tests/sql/e384_fluxo_compra.stub.sql",
-     "supabase/tests/sql/e384_fluxo_compra.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    11
+    12
    ],
    [
     "docs/auditoria-branches-261231.md",
@@ -215500,6 +215866,14 @@
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     3
+   ],
+   [
+    "supabase/functions/check-approval-escalations/index.test.ts",
+    2
+   ],
+   [
+    "supabase/functions/check-approval-escalations/index.ts",
+    2
    ],
    [
     "supabase/functions/xbz-proxy/index.ts",
@@ -215546,23 +215920,15 @@
     2
    ],
    [
-    "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
     1
    ],
    [
-    "DOCS/INTEGRACOES/XBZ.md",
+    "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
     1
    ],
    [
-    "docs/agentes/servicos-externos.md",
-    1
-   ],
-   [
-    "supabase/functions/_shared/xbz_carrinho.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/xbz_client.ts",
+    "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
     1
    ]
   ]

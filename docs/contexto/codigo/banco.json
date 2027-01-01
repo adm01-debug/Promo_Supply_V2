@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 603,
+ "migrations": 605,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -193,6 +193,10 @@
   "admin_fila_eventos_travadas",
   "admin_outbox_reenfileirar",
   "admin_scan_runs_sla_status",
+  "alcada_destino_por_papel",
+  "alcada_deve_subir",
+  "alcada_papel_da_faixa",
+  "alcada_papel_do_destino",
   "alert_on_outbox_dead",
   "alert_subscribers_for",
   "alerts_mttr_by_type",
@@ -3078,6 +3082,69 @@
    ],
    "sem_rls": false,
    "nao_usada": false
+  },
+  "alcada_dd135_regras_copia": {
+   "colunas": {
+    "ativo_antes": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "ativo_depois": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "escalacao_automatica_antes": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "escalacao_automatica_depois": {
+     "tipo": "boolean",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "escalacao_para_antes": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "escalacao_para_depois": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": false,
+     "default": null,
+     "ref": null
+    },
+    "id": {
+     "tipo": "uuid",
+     "nn": false,
+     "pk": true,
+     "default": null,
+     "ref": null
+    }
+   },
+   "rls": true,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": "20270115120000_alcada_dd135_faixas_e_subida.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
   },
   "alert_subscriptions": {
    "colunas": {
@@ -29509,6 +29576,11 @@
    "nome": "admin_scan_runs_sla_status",
    "definida": true,
    "usada_em": 2
+  },
+  {
+   "nome": "alcada_deve_subir",
+   "definida": true,
+   "usada_em": 1
   },
   {
    "nome": "alert_subscribers_for",

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d8a2d28abb` · branch `main` · 2027-01-01 06:32 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `01b6a2eda7` · branch `main` · 2027-01-01 08:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -739,7 +739,7 @@ Middleware matcher (Next.js): nenhum
 | grant | authenticated | update | `system_alerts` |
 | grant | authenticated | update, delete, truncate | `budget_audit_logs`, `financial_audit_logs`, `qualification_history` |
 | grant | authenticated | usage, select | `controle_intocada_seq` |
-| grant | authenticated, service_role | execute | `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group`, `tenants_in_my_group`, `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group` … +175 |
+| grant | authenticated, service_role | execute | `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group`, `tenants_in_my_group`, `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group` … +182 |
 | grant | authenticated, service_role | select | `cron_job_staleness`, `prazo_aceite_por_fornecedor`, `pedidos_de_cotacao`, `produtos` |
 | grant | ci_snapshot | execute | `_invoke_edge_function`, `_invoke_edge_function`, `_invoke_spot_sync`, `_invoke_xbz_sync`, `_invoke_sincronizar_singu`, `_invoke_sincronizar_produtos_gifts` |
 | grant | postgres | select | `mv_dashboard_kpis` |
@@ -764,7 +764,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | PUBLIC, anon, authenticated | all | `exec_sql`, `scan_stale_statistics`, `scan_cache_hit_ratio`, `xbz_cron_key_get`, `verify_xbz_cron_key`, `_invoke_xbz_sync`, `xbz_sync_watchdog`, `exec_sql`, `xbz_cron_key_get`, `verify_xbz_cron_key`, `_invoke_edge_function`, `_invoke_xbz_sync`, `_invoke_spot_sync`, `xbz_sync_watchdog`, `cron_watchdog` … +75 |
 | revoke | PUBLIC, anon, authenticated | execute | `apply_penalty_escalation`, `calc_checklist_overall_score`, `check_telemetry_alerts`, `cleanup_old_telemetry`, `mask_sensitive_data`, `cleanup_expired_challenges`, `cleanup_old_query_telemetry`, `audit_user_roles_changes`, `scan_dangerous_statements`, `pg_activity_watchdog`, `scan_unused_indexes`, `scan_table_bloat`, `scan_sequence_exhaustion`, `scan_fk_without_cascade`, `scan_duplicate_indexes` … +37 |
 | revoke | PUBLIC, anon, authenticated | insert, update, delete | `fiscal_events` |
-| revoke | anon | all | `exec_sql`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `supplier_compliance_summary`, `v_system_health_overview`, `signature_requests`, `signature_records`, `workflow_dlq`, `get_db_health_snapshot`, `perfil_no_meu_grupo`, `audit_logs_sequencia_seq`, `checkpoint_snapshots_id_seq`, `deadlock_snapshots_id_seq`, `temp_file_snapshots_id_seq` … +8 |
+| revoke | anon | all | `exec_sql`, `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `supplier_compliance_summary`, `v_system_health_overview`, `signature_requests`, `signature_records`, `workflow_dlq`, `get_db_health_snapshot`, `perfil_no_meu_grupo`, `audit_logs_sequencia_seq`, `checkpoint_snapshots_id_seq`, `deadlock_snapshots_id_seq`, `temp_file_snapshots_id_seq` … +9 |
 | revoke | anon | all privileges | `public` |
 | revoke | anon | execute | `log_security_event`, `log_audit_event`, `check_rate_limit`, `get_user_grupo_id`, `get_user_role`, `grant_tenant_access_on_insert`, `has_permission`, `has_role`, `is_ip_blocked`, `tenant_in_my_group`, `tenants_in_my_group` |
 | revoke | anon | insert | `audit_logs` |
@@ -782,12 +782,12 @@ Middleware matcher (Next.js): nenhum
 | revoke | authenticated, anon | execute | `log_security_event`, `log_audit_event` |
 | revoke | authenticated, anon | select | `mv_dashboard_kpis` |
 | revoke | authenticated, anon | truncate, trigger, references, maintain | `fornecedor_homologacao`, `fornecedor_homologacao_checklist` |
-| revoke | public | all | `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `scan_fk_without_cascade_listar`, `scan_fk_without_cascade_listar`, `scan_fk_orfaos_listar`, `fk_tenant_zero_movidas`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar` … +26 |
+| revoke | public | all | `audit_logs`, `produto_fornecedores`, `repurchase_suggestions`, `scan_fk_without_cascade_listar`, `scan_fk_without_cascade_listar`, `scan_fk_orfaos_listar`, `fk_tenant_zero_movidas`, `tarefas_pode_configurar`, `tarefas_regra_salvar`, `tarefas_regra_remover`, `tarefas_robo_salvar`, `tarefas_robo_ligar`, `tarefas_pode_configurar_algum`, `tarefas_pode_aprovar_aviso`, `tarefas_modelo_aviso_salvar` … +28 |
 | revoke | public | execute | `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics`, `get_pedidos_kpis`, `get_solicitacoes_kpis`, `log_security_event`, `log_audit_event` |
 | revoke | public | insert | `audit_logs` |
-| revoke | public, anon | all | `admin_fila_eventos_saude`, `admin_fila_eventos_travadas`, `admin_fila_eventos_reenfileirar`, `admin_outbox_reenfileirar`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis` … +73 |
+| revoke | public, anon | all | `admin_fila_eventos_saude`, `admin_fila_eventos_travadas`, `admin_fila_eventos_reenfileirar`, `admin_outbox_reenfileirar`, `tarefas_meu_colaborador_id`, `tarefas_pode`, `tarefas_pode_mudar_prazo`, `tarefas_eh_dia_util`, `tarefas_prazo_horas_uteis`, `tarefas_horas_uteis_entre`, `tarefas_feriados_do_espelho`, `tarefas_dia_util`, `tarefas_proximo_dia_util`, `tarefas_ultimo_dia_util_ate`, `tarefas_andar_dias_uteis` … +78 |
 | revoke | public, anon | execute | `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics`, `get_pedidos_kpis`, `get_solicitacoes_kpis`, `update_estoque_saldo` |
-| revoke | public, anon, authenticated | all | `fill_tenant_id_from_profile`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos` … +245 |
+| revoke | public, anon, authenticated | all | `fill_tenant_id_from_profile`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos` … +246 |
 | revoke | public, anon, authenticated | execute | `scan_rollback_rate`, `scan_connection_saturation`, `scan_cache_hit_ratio`, `scan_long_running_queries`, `scan_unindexed_fks`, `sla_minutos_do_job`, `aprovador_pode_decidir_etapa`, `scan_pagamento_xbz_pendente`, `registrar_alerta_pagamento_xbz`, `scan_fk_without_cascade`, `scan_schema_hygiene`, `scan_slow_query_hotspots`, `scan_slow_query_hotspots` |
 | revoke | public, anon, authenticated, service_role | all | `saldo_do_fabricado_atualizar`, `compra_guardar_retrato`, `compra_fechar`, `compra_recalcular`, `compra_guardar_retrato`, `ocorrencia_publicar_resolvida`, `pedidos_de_cotacao`, `pedido_de_cotacao_fechar_tarefa` |
 | revoke | public, anon, service_role | all | `responder_pedido_de_cotacao` |

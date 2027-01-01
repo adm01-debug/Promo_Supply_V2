@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `d8a2d28abb` · branch `main` · 2027-01-01 06:32 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `01b6a2eda7` · branch `main` · 2027-01-01 08:22 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -720,7 +720,7 @@ _Nenhum arquivo em `manual/`. Copie `manual/TEMPLATE-regras-de-negocio.md` para 
 | `user_tour_preferences` | `skipped` | default false |
 | `user_tour_preferences` | `created_at` | default now() |
 | `user_tour_preferences` | `updated_at` | default now() |
-| … +1363 linhas — lista completa em `context.json` | | |
+| … +1359 linhas — lista completa em `context.json` | | |
 
 ## D. Automações no banco (triggers e funções — regras que rodam sozinhas)
 
@@ -3970,7 +3970,7 @@ _nenhum item encontrado_
 | `coordinator` | `supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql` |
 | `finance` | `supabase/rollbacks/20270111190000_revert_ocorrencia_resolvida.sql` |
 
-## K. Testes como especificação (7190 testes em 657 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (7191 testes em 657 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -4624,4 +4624,4 @@ _nenhum item encontrado_
 | casa os dois lados -- inventar aqui um limite de atraso daria numero | `src/pages/admin/cronHeartbeats.ts` |
 | passou do prazo dela. Ultimo status diferente de 'success' tambem. Erro | `src/pages/admin/cronHeartbeats.ts` |
 | - ligada e última sync acima do limite -> `degraded` | `src/pages/admin/erpSaudeConexoes.ts` |
-| … +386 linhas — lista completa em `context.json` | |
+| … +388 linhas — lista completa em `context.json` | |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "d8a2d28abb4d4e05fa517212df9c4aa8dc7ca30a",
+  "commit": "01b6a2eda759f801ba1dc19237768bf5ac75e3fd",
   "branch": "main",
-  "data_commit": "2027-01-01T03:31:38-03:00",
+  "data_commit": "2027-01-01T05:22:17-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "01b6a2e",
+    "data": "2027-01-01",
+    "assunto": "fix(e369): alcada por papel renumerada e faixas DD-135 sobre a juncao da #1595 (#1621)"
+   },
    {
     "sha": "d8a2d28",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "b92919a",
     "data": "2026-12-30",
     "assunto": "feat(sla): limites de prazo configurados por empresa (#1575)"
-   },
-   {
-    "sha": "ce90a10",
-    "data": "2026-12-30",
-    "assunto": "docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)"
    }
   ],
-  "arquivos_mudados_7d": 634,
+  "arquivos_mudados_7d": 632,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 124
+    "mudancas": 130
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 91
+    "mudancas": 92
    },
    {
     "pasta": "src/pages/admin",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "supabase/functions/eventos-inbox",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2816,
+  "arquivos_total": 2826,
   "arquivos_codigo": 1666,
-  "linhas_codigo": 306452,
+  "linhas_codigo": 306489,
   "rotas": 68,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -325,10 +325,10 @@
   "componentes": 392,
   "hooks": 122,
   "edge_functions": 51,
-  "tabelas": 191,
-  "migrations": 603,
+  "tabelas": 192,
+  "migrations": 605,
   "cron_jobs": 98,
-  "testes": 825,
+  "testes": 830,
   "workflows": 21,
   "scripts": 62,
   "docs_md": 164
@@ -452,7 +452,7 @@
   },
   "src/hooks": {
    "arquivos": 173,
-   "linhas": 28001
+   "linhas": 28003
   },
   "src/i18n": {
    "arquivos": 4,
@@ -504,7 +504,7 @@
   },
   "supabase/functions": {
    "arquivos": 274,
-   "linhas": 48029
+   "linhas": 48064
   },
   "tailwind.config.ts": {
    "arquivos": 1,

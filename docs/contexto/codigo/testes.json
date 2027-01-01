@@ -5,7 +5,7 @@
   "vitest",
   "playwright"
  ],
- "total": 825,
+ "total": 830,
  "por_tipo": {
   "contrato": 7,
   "e2e": 10,
@@ -2486,7 +2486,7 @@
   {
    "arquivo": "src/hooks/__tests__/useApprovalWorkflow.escalation.test.tsx",
    "tipo": "unit",
-   "linhas": 198,
+   "linhas": 200,
    "testa": [
     "src/hooks/useApprovalWorkflow.ts"
    ],
@@ -6225,9 +6225,9 @@
   {
    "arquivo": "supabase/functions/check-approval-escalations/index.test.ts",
    "tipo": "unit",
-   "linhas": 102,
+   "linhas": 115,
    "testa": [],
-   "casos": 13
+   "casos": 18
   },
   {
    "arquivo": "supabase/functions/check-cotacao-followup/cotacaoFollowUp_test.ts",
@@ -6931,6 +6931,11 @@
   }
  ],
  "sql": [
+  "supabase/tests/sql/alcada_dd135.casos.sql",
+  "supabase/tests/sql/alcada_dd135.dados.sql",
+  "supabase/tests/sql/alcada_dd135.final.sql",
+  "supabase/tests/sql/alcada_dd135.stub.sql",
+  "supabase/tests/sql/alcada_dd135.test.sql",
   "supabase/tests/sql/anexos_da_solicitacao.stub.sql",
   "supabase/tests/sql/anexos_da_solicitacao.test.sql",
   "supabase/tests/sql/autoaprovacao.stub.sql",
