@@ -3017,6 +3017,10 @@
       "arquivo": "20270113090000_orcamento_devolve_sobra_da_compra_encerrada.sql",
       "aplicada_em": null,
       "sha256": "fcf83da6a2a7651cd37192cd310bc139bd0dd1abf7a0c52198f0f43ed62cb36b"
+    },
+    {
+      "arquivo": "20270114090000_orcamento_centro_e_linha_anual.sql",
+      "sha256": "03d657e8105df012d83095260038486bbe57668033a0bc2b84958b29a1b4b8da"
     }
   ]
 }

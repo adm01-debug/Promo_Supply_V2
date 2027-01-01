@@ -61,11 +61,19 @@ DECLARE v record;
 BEGIN
   SELECT b.valor_comprometido AS linha_res, b.valor_utilizado AS linha_con,
          c.committed_amount AS cc_res, c.used_amount AS cc_con,
-         r.reservado AS razao_res, r.consumido AS razao_con
+         COALESCE((SELECT sum(CASE t.type WHEN 'commitment' THEN t.amount
+                                          WHEN 'release' THEN -t.amount
+                                          WHEN 'actual' THEN -t.amount ELSE 0 END)
+                     FROM public.budget_transactions t
+                    WHERE t.cost_center_id = p_cc AND t.competencia >= date_trunc('year', CURRENT_DATE)::date
+                      AND t.competencia < (date_trunc('year', CURRENT_DATE) + interval '1 year')::date), 0) AS razao_res,
+         COALESCE((SELECT sum(t.amount) FROM public.budget_transactions t
+                    WHERE t.cost_center_id = p_cc AND t.competencia >= date_trunc('year', CURRENT_DATE)::date
+                      AND t.competencia < (date_trunc('year', CURRENT_DATE) + interval '1 year')::date
+                      AND t.type = 'actual'), 0) AS razao_con
     INTO v
     FROM public.department_budgets b
     JOIN public.cost_centers c ON c.id = b.cost_center_id
-    CROSS JOIN LATERAL public.orcamento_saldo_do_razao(p_cc, NULL, NULL) r
    WHERE b.cost_center_id = p_cc AND b.mes IS NULL;
   IF (v.linha_res, v.linha_con, v.cc_res, v.cc_con, v.razao_res, v.razao_con)
      IS DISTINCT FROM (p_res, p_con, p_res, p_con, p_res, p_con) THEN
@@ -94,13 +102,20 @@ BEGIN
   RAISE EXCEPTION 'FALHOU %: deveria ter recusado', p_passo;
 END $$;
 
-\echo '== conversao do que a regra antiga somou (migration aplicada 2x)'
-SELECT t.exige('legado: sai a reserva da pendente e o consumo por pedido/avulso reentra pelo razao',
-  (SELECT (valor_comprometido, valor_utilizado) = (450, 170) FROM public.department_budgets
-    WHERE cost_center_id = '30000000-0000-0000-0000-000000000001'));
 SELECT t.exige('legado: colunas do centro = razao (400 reservado, 100 consumido)',
   (SELECT (committed_amount, used_amount) = (400, 100) FROM public.cost_centers
     WHERE id = '30000000-0000-0000-0000-000000000001'));
+SELECT t.exige('legado: sobra vira saldo_sem_origem no razao do ano (50 reserva, 70 consumo)',
+  (SELECT (COALESCE(sum(amount) FILTER (WHERE type = 'commitment'), 0),
+           COALESCE(sum(amount) FILTER (WHERE type = 'actual'), 0)) = (120, 70)
+         FROM public.budget_transactions
+        WHERE cost_center_id = '30000000-0000-0000-0000-000000000001'
+          AND reference_type = 'saldo_sem_origem'
+          AND competencia >= date_trunc('year', CURRENT_DATE)::date
+          AND competencia < (date_trunc('year', CURRENT_DATE) + interval '1 year')::date)
+  AND (SELECT (valor_comprometido, valor_utilizado) = (450, 170) FROM public.department_budgets
+        WHERE cost_center_id = '30000000-0000-0000-0000-000000000001' AND mes IS NULL));
+
 -- mesma comparacao de scan_security_definer_drift(), nos dois sentidos
 WITH vivas AS (
   SELECT 'public.' || proname || '(' || pg_get_function_identity_arguments(oid) || ')' AS assinatura
