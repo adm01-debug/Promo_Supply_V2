@@ -63,14 +63,14 @@ const CatalogoXbz = () => {
       if (!vivo) return;
       const linhas = (data ?? []) as Array<{ solicitacao_id: string | null; valor: number | null; created_at: string }>;
       const ids = [...new Set(linhas.map((r) => r.solicitacao_id).filter((v): v is string => Boolean(v)))];
-      const porId = new Map<string, { item_number: number | null; produto: string | null; quantidade: number | null }>();
+      const porId = new Map<string, { numero: string | null; titulo: string | null; quantidade: number | null }>();
       if (ids.length > 0) {
         const { data: sols } = await supabase
           .from('solicitacoes')
-          .select('id, item_number, produto, quantidade')
+          .select('id, numero, titulo, quantidade')
           .in('id', ids)
           .limit(100);
-        for (const s of (sols ?? []) as Array<{ id: string; item_number: number | null; produto: string | null; quantidade: number | null }>) {
+        for (const s of (sols ?? []) as Array<{ id: string; numero: string | null; titulo: string | null; quantidade: number | null }>) {
           porId.set(s.id, s);
         }
       }
@@ -79,7 +79,7 @@ const CatalogoXbz = () => {
         .filter((r): r is { solicitacao_id: string; valor: number | null; created_at: string } => Boolean(r.solicitacao_id))
         .map((r) => {
           const s = porId.get(r.solicitacao_id);
-          const rotulo = `#${r.solicitacao_id.slice(0, 8)} · ${s?.produto ?? 'compra'} · ${s?.quantidade ?? '?'} un` +
+          const rotulo = `${s?.numero ?? r.solicitacao_id.slice(0, 8)} · ${s?.titulo ?? 'compra'} · ${s?.quantidade ?? '?'} un` +
             (r.valor ? ` · ${formatBRL(r.valor)}` : '');
           return { id: r.solicitacao_id, rotulo };
         });

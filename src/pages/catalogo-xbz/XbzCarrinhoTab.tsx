@@ -136,7 +136,7 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao, compras = 
       startCooldown();
     }
     await load();
-  }, [gerarPedidos, load, startCooldown]);
+  }, [compraId, gerarPedidos, load, startCooldown]);
 
   const marcados = (itens ?? []).filter(marcadoParaEnvio);
   const bloqueio = itens ? motivoBloqueio(itens, edicoes) : null;
