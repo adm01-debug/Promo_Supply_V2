@@ -78,11 +78,19 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 async function persistBody(reqId: number): Promise<boolean> {
   const res = await admin().rpc("xbz_api_cache_put", { _req_id: reqId });
   if (res.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${res.error.message}`);
-  return res.data === true;
+  const putOut = res.data as { data?: unknown } | boolean | null;
+  return res.data === true ||
+    (putOut && typeof putOut === "object" ? putOut.data : putOut) === true;
 }
 
 /** Normaliza o id devolvido por `xbz_api_enqueue` (bigint pode chegar como string). */
 export function toRequestId(value: unknown): number | null {
+  // O supabase-js do runtime entrega res.data como o corpo inteiro da RPC ({data, error});
+  // o acesso direto ao PostgREST entrega o valor solto. Desembrulha uma camada.
+  if (value && typeof value === "object" && "data" in value) {
+    return toRequestId((value as { data: unknown }).data);
+  }
+
   if (typeof value === "number") return Number.isSafeInteger(value) && value > 0 ? value : null;
   if (typeof value === "string" && /^\d+$/.test(value.trim())) {
     const n = Number(value.trim());
@@ -133,11 +141,11 @@ async function downloadBody(reqId: number, length: number): Promise<string> {
  */
 async function xbzGet(url: string): Promise<{ status: number; text: string; ok: boolean }> {
   const enq = await admin().rpc("xbz_api_enqueue", { _url: url });
+  // Resposta do PostgREST: direto (fetch cru: {data: 140019}) ou embrulhada pelo
+  // supabase-js ({data: {data: 140019}, error: null}).
   if (enq.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${enq.error.message}`);
-  // O pg_net devolve bigint; dependendo do codificador, chega como string e
-  // `_req_id: "140019"` deixa de casar com `id = 140019` no WHERE.
-  const reqOut = enq.data as { data?: unknown } | null;
-  const reqId = toRequestId(reqOut && typeof reqOut === 'object' && 'data' in reqOut ? reqOut.data : enq.data);
+  // O pg_net devolve bigint; dependendo do codificador, chega como string e `_req_id: "140019"` deixa de casar com `id = 140019` no WHERE.
+  const reqId = toRequestId(enq.data);
   if (!reqId) throw new XbzError(502, "Transporte XBZ indisponivel: pedido nao enfileirado");
 
   type Result = {
@@ -159,63 +167,74 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
   let esperou = false;
 
   try {
-  while (Date.now() < deadline) {
-    // Orcamento da rodada (quando ha): uma sync que enfileira a consulta
-    // seguinte depois de o teto da rodada estourar nunca teria a resposta lida.
-    if (rodadaEsgotada()) {
-      lastError = "orcamento da rodada esgotado";
-      break;
-    }
-    // Espera curta nas primeiras consultas (resposta imediata nao paga 2s) e
-    // ritmo lento depois: a XBZ so responde a consulta de pedidos por volta
-    // dos 53s, entao 250 ms ate o fim so gasta RPC.
-    const ritmo = polls < XBZ_RPC_POLL_RAPIDO_VEZES ? XBZ_RPC_POLL_MS : XBZ_RPC_POLL_LENTO_MS;
-    const res = await admin().rpc("xbz_api_result", { _req_id: reqId });
-    polls++;
-    if (res.error) {
-      lastError = res.error.message;
-      await sleep(ritmo);
-      continue;
-    }
-    const current = res.data as Result | null;
-    if (current && !current.pending) {
-      payload = current;
-      // `length` zero sem erro significa resposta publicada e ainda fora do
-      // cache: grava antes de ler. (204 legitimo volta como `body` vazio.)
-      //
-      // Nao exigir `status != null` aqui: o ramo "publicado e ainda nao
-      // gravado" de `xbz_api_result` devolve justamente `status: null` com
-      // `length: 0`. Exigindo status, a gravacao nunca era chamada e toda sync
-      // caia no throw 502 "sem resposta" com a XBZ tendo respondido 200
-      // (medido em 06/12/2026: 14 respostas 200 em 48h, 0 gravadas).
-      const semCorpoNoCache = current.body == null && !current.length && !current.error;
-      if (semCorpoNoCache) {
-        const gravado = await persistBody(reqId);
-        if (!gravado) {
-          lastError = "resposta nao gravada no cache (xbz_api_cache_put)";
-          await sleep(ritmo);
-          continue;
-        }
-        const confirm = await admin().rpc("xbz_api_result", { _req_id: reqId });
-        if (confirm.error) {
-          lastError = confirm.error.message;
-          await sleep(ritmo);
-          continue;
-        }
-        payload = (confirm.data as Result | null) ?? current;
+    while (Date.now() < deadline) {
+      // Orcamento da rodada (quando ha): uma sync que enfileira a consulta
+      // seguinte depois de o teto da rodada estourar nunca teria a resposta lida.
+      if (rodadaEsgotada()) {
+        lastError = "orcamento da rodada esgotado";
+        break;
       }
-      break;
+      // Espera curta nas primeiras consultas (resposta imediata nao paga 2s) e
+      // ritmo lento depois: a XBZ so responde a consulta de pedidos por volta
+      // dos 53s, entao 250 ms ate o fim so gasta RPC.
+      const ritmo = polls < XBZ_RPC_POLL_RAPIDO_VEZES ? XBZ_RPC_POLL_MS : XBZ_RPC_POLL_LENTO_MS;
+      const res = await admin().rpc("xbz_api_result", { _req_id: reqId });
+      polls++;
+      if (res.error) {
+        lastError = res.error.message;
+        await sleep(ritmo);
+        continue;
+      }
+      const resOut = res.data as (Result & { data?: unknown }) | null;
+      const current = (resOut && typeof resOut === "object" && "data" in resOut && resOut.data &&
+          typeof resOut.data === "object"
+        ? resOut.data
+        : resOut) as Result | null;
+      if (current && !current.pending) {
+        payload = current;
+        // `length` zero sem erro significa resposta publicada e ainda fora do
+        // cache: grava antes de ler. (204 legitimo volta como `body` vazio.)
+        //
+        // Nao exigir `status != null` aqui: o ramo "publicado e ainda nao
+        // gravado" de `xbz_api_result` devolve justamente `status: null` com
+        // `length: 0`. Exigindo status, a gravacao nunca era chamada e toda sync
+        // caia no throw 502 "sem resposta" com a XBZ tendo respondido 200
+        // (medido em 06/12/2026: 14 respostas 200 em 48h, 0 gravadas).
+        const semCorpoNoCache = current.body == null && !current.length && !current.error;
+        if (semCorpoNoCache) {
+          const gravado = await persistBody(reqId);
+          if (!gravado) {
+            lastError = "resposta nao gravada no cache (xbz_api_cache_put)";
+            await sleep(ritmo);
+            continue;
+          }
+          const confirm = await admin().rpc("xbz_api_result", { _req_id: reqId });
+          if (confirm.error) {
+            lastError = confirm.error.message;
+            await sleep(ritmo);
+            continue;
+          }
+          const confOut = confirm.data as (Result & { data?: unknown }) | null;
+          payload = ((confOut && typeof confOut === "object" && "data" in confOut && confOut.data &&
+              typeof confOut.data === "object"
+            ? confOut.data
+            : confOut) as Result | null) ?? current;
+        }
+        break;
+      }
+      esperou = true;
+      await sleep(ritmo);
     }
-    esperou = true;
-    await sleep(ritmo);
-  }
   } finally {
     // nada a liberar: o estado da rodada pertence ao chamador
   }
 
   if (!payload) {
     const motivo = lastError ? `; ultima falha: ${lastError}` : `; ${polls} consultas sem resposta`;
-    throw new XbzError(504, `XBZ sem resposta em ${Math.round(XBZ_RPC_WAIT_MS / 1000)}s (req ${reqId}${motivo})`);
+    throw new XbzError(
+      504,
+      `XBZ sem resposta em ${Math.round(XBZ_RPC_WAIT_MS / 1000)}s (req ${reqId}${motivo})`,
+    );
   }
   if (payload.error || payload.status == null) {
     throw new XbzError(502, `Falha de rede na XBZ: ${payload.error ?? "sem resposta"}`);
@@ -282,13 +301,20 @@ async function xbzWrite(
   method: string,
   body: string | null,
 ): Promise<{ status: number; text: string; ok: boolean }> {
-  const { data, error } = await admin().rpc("xbz_api_write", { _metodo: method, _url: url, _corpo: body });
+  const { data, error } = await admin().rpc("xbz_api_write", {
+    _metodo: method,
+    _url: url,
+    _corpo: body,
+  });
   if (error) {
     // Só o código: a mensagem do banco pode trazer a URL, que leva a senha.
     if (XBZ_ESCRITA_NAO_ENVIADA.has(error.code)) {
       throw new XbzError(502, `Escrita não enviada à XBZ (transporte ${error.code})`);
     }
-    throw new XbzError(504, `${XBZ_RESULTADO_DESCONHECIDO} (${error.code || "sem resposta do banco"})`);
+    throw new XbzError(
+      504,
+      `${XBZ_RESULTADO_DESCONHECIDO} (${error.code || "sem resposta do banco"})`,
+    );
   }
   const res = data as { status: number | null; body: string | null; error: string | null } | null;
   if (!res || res.status == null) {
@@ -338,7 +364,9 @@ function buildUrl(path: string, params: Record<string, QueryValue | QueryValue[]
     if (value === undefined || value === null) continue;
     // Listas (`lista_cores_id=1&lista_cores_id=2`) são repetidas, como o portal faz.
     if (Array.isArray(value)) {
-      for (const v of value) if (v !== undefined && v !== null) url.searchParams.append(key, String(v));
+      for (const v of value) {
+        if (v !== undefined && v !== null) url.searchParams.append(key, String(v));
+      }
       continue;
     }
     url.searchParams.set(key, String(value));
@@ -411,7 +439,9 @@ async function request<T>(
     try {
       data = JSON.parse(text) as T;
     } catch {
-      if (!opts.loose && !escrita) throw new XbzError(502, "Resposta da XBZ não é JSON válido", text.slice(0, 300));
+      if (!opts.loose && !escrita) {
+        throw new XbzError(502, "Resposta da XBZ não é JSON válido", text.slice(0, 300));
+      }
       data = { message: text.trim().slice(0, 500) } as T;
     }
     if (escrita && (data === null || data === "")) data = { ok: true } as T;
@@ -518,7 +548,10 @@ export const XBZ_BUSCA_MIN = 3;
 export function xbzConsultaEstoque(c: XbzPortalCredentials, f: XbzCatalogoFilters = {}) {
   const busca = (f.busca ?? "").trim();
   if (busca.length < XBZ_BUSCA_MIN) {
-    throw new XbzError(400, `Informe ao menos ${XBZ_BUSCA_MIN} caracteres para buscar no catálogo XBZ`);
+    throw new XbzError(
+      400,
+      `Informe ao menos ${XBZ_BUSCA_MIN} caracteres para buscar no catálogo XBZ`,
+    );
   }
   return request<Array<Record<string, unknown>>>(
     buildUrl("/api/ruiz/consultaEstoque", {
@@ -560,7 +593,9 @@ export interface XbzMxbzCatalogoFilters extends XbzCatalogoListas {
 }
 
 function hasListas(f: XbzCatalogoListas): boolean {
-  return Object.entries(f).some(([k, v]) => k.startsWith("lista_") && Array.isArray(v) && v.length > 0);
+  return Object.entries(f).some(([k, v]) =>
+    k.startsWith("lista_") && Array.isArray(v) && v.length > 0
+  );
 }
 
 /**
@@ -571,10 +606,16 @@ function hasListas(f: XbzCatalogoListas): boolean {
  * Regras observadas em 21/11/2026: `busca=a` varre o catálogo inteiro;
  * `busca=` vazio só devolve dados quando há algum `lista_*_id`.
  */
-export async function xbzMxbzConsultaEstoque(c: XbzPortalCredentials, f: XbzMxbzCatalogoFilters = {}) {
+export async function xbzMxbzConsultaEstoque(
+  c: XbzPortalCredentials,
+  f: XbzMxbzCatalogoFilters = {},
+) {
   const busca = (f.busca ?? "").trim();
   if (!busca && !hasListas(f)) {
-    throw new XbzError(400, "Informe um termo de busca ou ao menos um filtro para consultar o catálogo XBZ");
+    throw new XbzError(
+      400,
+      "Informe um termo de busca ou ao menos um filtro para consultar o catálogo XBZ",
+    );
   }
   const result = await request<Array<Record<string, unknown>>>(
     buildUrl("/api/ruiz/mxbzConsultaEstoque", {
@@ -619,7 +660,11 @@ function carrinhoAuth(c: XbzPortalCredentials): Record<string, QueryValue> {
   return { _usuario: c.user, _senha: c.password };
 }
 
-function carrinhoUrl(action: string, c: XbzPortalCredentials, extra: Record<string, QueryValue> = {}) {
+function carrinhoUrl(
+  action: string,
+  c: XbzPortalCredentials,
+  extra: Record<string, QueryValue> = {},
+) {
   return buildUrl(`/api/carrinho/${action}`, { ...carrinhoAuth(c), ...extra });
 }
 
@@ -689,12 +734,16 @@ export function xbzPortadorAutorizar(c: XbzPortalCredentials, p: XbzPortadorInpu
 
 /** Revoga todas as autorizações do cliente; a XBZ responde texto. */
 export function xbzPortadorRevogar(c: XbzPortalCredentials) {
-  return request<{ message?: string } | null>(expedicaoUrl("Revogar", c), { method: "DELETE" }, { loose: true });
+  return request<{ message?: string } | null>(expedicaoUrl("Revogar", c), { method: "DELETE" }, {
+    loose: true,
+  });
 }
 
 /** Cancela um pedido. Desde nov/2026 o portal usa **PUT** (v5 documentava GET → 405). */
 export function xbzCancelarPedido(c: XbzPortalCredentials, pedidoNumero: string) {
-  return xbzCarrinhoWrite<unknown>("CancelarPedido", "PUT", c, undefined, { _pedido_numero: pedidoNumero });
+  return xbzCarrinhoWrite<unknown>("CancelarPedido", "PUT", c, undefined, {
+    _pedido_numero: pedidoNumero,
+  });
 }
 
 // ------------------------------------------------------------- normalização

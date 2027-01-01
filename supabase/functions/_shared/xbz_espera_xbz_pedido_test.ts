@@ -16,7 +16,7 @@
  *    sem enfileirar outro pedido.
  */
 import { assert, assertEquals, assertRejects } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { XbzError, type XbzPortalCredentials, xbzConsultaPedidos } from "./xbz_client.ts";
+import { xbzConsultaPedidos, XbzError, type XbzPortalCredentials } from "./xbz_client.ts";
 
 const CRED: XbzPortalCredentials = { user: "compras@empresa.com", password: "S3nh@ secreta&1" };
 
@@ -25,7 +25,10 @@ const CRED: XbzPortalCredentials = { user: "compras@empresa.com", password: "S3n
 // funcao. Os wrappers deste teste aceitam os dois formatos.
 function lerRpc(res: any): unknown {
   const v = res?.data;
-  return v && typeof v === "object" && !Array.isArray(v) && "data" in v && "error" in v && Object.keys(v).length === 2 ? v.data : v;
+  return v && typeof v === "object" && !Array.isArray(v) && "data" in v && "error" in v &&
+      Object.keys(v).length === 2
+    ? v.data
+    : v;
 }
 
 function rpcOk(retorno: unknown) {
@@ -42,10 +45,26 @@ interface Cenario {
 }
 
 function instalar(cenario: Cenario) {
-  const st = { consultas: 0, enfileirados: 0, ora: [] as number[], rodada: null as null | (() => boolean) };
-  const cache = new Map<number, { status: number | null; body: string | null; error: string | null; length: number; pending: boolean }>();
+  const st = {
+    consultas: 0,
+    enfileirados: 0,
+    ora: [] as number[],
+    rodada: null as null | (() => boolean),
+  };
+  const cache = new Map<
+    number,
+    {
+      status: number | null;
+      body: string | null;
+      error: string | null;
+      length: number;
+      pending: boolean;
+    }
+  >();
   const fetchFalso = (input: string | URL | Request, init?: RequestInit) => {
-    const url = String(typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url);
+    const url = String(
+      typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url,
+    );
     const args = init?.body ? JSON.parse(String(init.body)) : {};
     if (url.endsWith("/rpc/xbz_api_enqueue")) {
       st.enfileirados++;
@@ -67,15 +86,36 @@ function instalar(cenario: Cenario) {
       if (slot.pending && st.consultas >= cenario.publicaNaConsulta) {
         slot.pending = false;
       }
-      return Promise.resolve(rpcOk({ status: slot.status, body: slot.body, error: slot.error, length: slot.length, pending: slot.pending }));
+      return Promise.resolve(
+        rpcOk({
+          status: slot.status,
+          body: slot.body,
+          error: slot.error,
+          length: slot.length,
+          pending: slot.pending,
+        }),
+      );
     }
     if (url.endsWith("/rpc/xbz_api_cache_put")) {
       const slot = cache.get(Number(args._req_id));
       if (!slot || slot.pending) return Promise.resolve(rpcOk(null));
-      Object.assign(slot, { status: 200, body: "OK", length: 2, error: null });
+      const corpo = JSON.stringify("OK");
+      Object.assign(slot, { status: 200, body: corpo, length: corpo.length, error: null });
       return Promise.resolve(rpcOk(true));
     }
-    return Promise.resolve(new Response(JSON.stringify({ code: "PGRST202", message: `rpc inesperada ${url.slice(-40)}` }), { status: 404, headers: { "content-type": "application/json" } }));
+    if (url.endsWith("/rpc/xbz_api_body")) {
+      const slot = cache.get(Number(args._req_id));
+      if (!slot || slot.body == null) return Promise.resolve(rpcOk(null));
+      const from = Number(args._from ?? 0);
+      const len = Number(args._len ?? slot.body.length);
+      return Promise.resolve(rpcOk(slot.body.slice(from, from + len)));
+    }
+    return Promise.resolve(
+      new Response(
+        JSON.stringify({ code: "PGRST202", message: `rpc inesperada ${url.slice(-40)}` }),
+        { status: 404, headers: { "content-type": "application/json" } },
+      ),
+    );
   };
   return { st, fetchFalso };
 }
@@ -93,10 +133,26 @@ Deno.test("E593: polling rapido no inicio, lento depois (2s) e a resposta public
     assertEquals(c.st.enfileirados, 1);
     assertEquals(c.st.consultas, 46);
     const gaps = c.st.ora.slice(1).map((t, i) => t - c.st.ora[i]);
-    console.log("gaps(ms):", gaps.slice(0, 3).join(","), "...", gaps.slice(8, 12).join(","), "...", gaps.slice(-3).join(","));
-    assert(gaps.slice(0, 5).every((g) => g >= 180 && g < 700), `primeiros intervalos deveriam ser ~250ms: ${gaps.slice(0, 5)}`);
-    assert(gaps.slice(10, 14).every((g) => g >= 1700), `intervalos depois das primeiras deveriam ser ~2s: ${gaps.slice(10, 14)}`);
-    assert(gaps.every((g) => g < 3000), `nenhum intervalo deveria passar de 2s: ${Math.max(...gaps)}`);
+    console.log(
+      "gaps(ms):",
+      gaps.slice(0, 3).join(","),
+      "...",
+      gaps.slice(8, 12).join(","),
+      "...",
+      gaps.slice(-3).join(","),
+    );
+    assert(
+      gaps.slice(0, 5).every((g) => g >= 180 && g < 700),
+      `primeiros intervalos deveriam ser ~250ms: ${gaps.slice(0, 5)}`,
+    );
+    assert(
+      gaps.slice(10, 14).every((g) => g >= 1700),
+      `intervalos depois das primeiras deveriam ser ~2s: ${gaps.slice(10, 14)}`,
+    );
+    assert(
+      gaps.every((g) => g < 3000),
+      `nenhum intervalo deveria passar de 2s: ${Math.max(...gaps)}`,
+    );
   } finally {
     globalThis.fetch = originalFetch;
     delete (globalThis as Record<string, unknown>).__xbzRodadaXbz;
@@ -112,7 +168,10 @@ Deno.test("E593: teto da rodada estourado no meio da espera encerra com 504 e na
   try {
     const err = await assertRejects(() => xbzConsultaPedidos(CRED), XbzError);
     assertEquals(c.st.enfileirados, 1);
-    assert(c.st.consultas <= 4, `polling deveria parar ao estourar a rodada, foi ate ${c.st.consultas} consultas`);
+    assert(
+      c.st.consultas <= 4,
+      `polling deveria parar ao estourar a rodada, foi ate ${c.st.consultas} consultas`,
+    );
     assert((err as XbzError).status === 504, `esperado 504, veio: ${err.message}`);
   } finally {
     globalThis.fetch = originalFetch;
