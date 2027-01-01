@@ -38,20 +38,23 @@ const COMPRA_SEM_ALCADA = "aaaaaaaa-0000-4000-8000-000000000003";
 
 /** Toda ida ao servidor sai por aqui: UM processo psql novo por chamada. */
 function psql(sql: string): unknown {
-  const r = new Deno.Command("bash", {
-    args: ["-c", RESET_CMD],
-    env: { T_SQL: sql },
-    stdout: "piped",
-    stderr: "piped",
-  }).outputSync();
-  if (!r.success) {
-    throw new Error(`psql: ${new TextDecoder().decode(r.stderr).trim().slice(0, 300)}`);
+  if (!T_SQL_EMIT) {
+    const r = new Deno.Command("bash", {
+      args: ["-c", RESET_CMD],
+      env: { T_SQL: sql },
+      stdout: "piped",
+      stderr: "piped",
+    }).outputSync();
+    if (!r.success) {
+      throw new Error(`psql: ${new TextDecoder().decode(r.stderr).trim().slice(0, 300)}`);
+    }
+    const saida = new TextDecoder().decode(r.stdout).trim();
+    if (!saida) return null;
+    const linhas = saida.split("\n");
+    const json = linhas.find((l) => l.startsWith("[") || l.startsWith("{"));
+    return json ? JSON.parse(json) : null;
   }
-  const saida = new TextDecoder().decode(r.stdout).trim();
-  if (!saida) return null;
-  const linhas = saida.split("\n");
-  const json = linhas.find((l) => l.startsWith("[") || l.startsWith("{"));
-  return json ? JSON.parse(json) : null;
+  // (o modo conexao passa por `conn.queue`)
 }
 
 const valor = (v: unknown): string => {
@@ -67,6 +70,8 @@ const valoresDe = (o: Record<string, unknown>) => "(" + Object.values(o).map(val
  * Mesmo formato de uso do supabase-js que `xbz_pedidos.ts` chama, mas cada comando
  * vira um `psql`. `agrupar()` junta tudo que foi pedido num so SQL.
  */
+const conn = (globalThis as unknown as { __e630Conn?: { queue: (sql: string) => Promise<{ data: unknown }> } }).__e630Conn ?? { queue: () => Promise.resolve({ data: null }) };
+
 function conexao() {
   type Operacao = {
     tabela: string;
@@ -84,6 +89,7 @@ function conexao() {
   const estado = {
     atual: null as Operacao | null,
     todas: [] as Operacao[],
+    fila: [] as string[],
   };
   const nova = (tabela: string): Operacao => ({
     tabela, tipo: "select", filtros: [], colunas: "*", limite: null,
@@ -153,7 +159,22 @@ function conexao() {
       return devolver();
     };
     encadeavel.then = (ok: (r: { data: unknown; error: { message: string } | null }) => unknown) => {
-      let dados: unknown = psql(estado.todas.map(sqlDa).join(";\n")) as unknown;
+      const sql = estado.todas.map(sqlDa).join(";\n");
+      if (T_SQL_EMIT) {
+        return conn.queue(sql).then((r) => {
+          let dados: unknown = r.data;
+          const unica = estado.todas.length === 1 && estado.todas[0].unico;
+          let erro: { message: string } | null = null;
+          if (unica) {
+            const linhasD = dados as unknown[] | null;
+            if (linhasD === null || linhasD.length === 0) dados = null;
+            else if (linhasD.length === 1) dados = linhasD[0];
+            else erro = { message: "JSON object requested, multiple (or no) rows returned" };
+          }
+          return ok({ data: dados, error: erro });
+        });
+      }
+      let dados: unknown = psql(sql) as unknown;
       // maybeSingle(): zero linha -> null; mais de uma -> erro (como no supabase-js).
       const unica = estado.todas.length === 1 && estado.todas[0].unico;
       let erro: { message: string } | null = null;
@@ -220,29 +241,31 @@ type Resposta = { status: number; data: unknown[] };
 /** XBZ simulada: `compras` conta cada GerarPedidos que chegou ao fornecedor. */
 function xbzSimulada(opcoes: { demora?: boolean; erro?: number; pedido?: string } = {}) {
   const estado = { compras: 0 };
-  const enviarCru = async (): Promise<Resposta> => {
-    if (opcoes.demora) {
-      // A XBZ registra a compra e a resposta nao chega: pior caso do double-submit.
+  // `xbzCarrinhoWrite` devolve `XbzResult` = { status, data: [...] }.
+  return {
+    estado,
+    enviar: async (): Promise<{ data: { status: number; data: unknown[] } }> => {
+      if (opcoes.demora) {
+        estado.compras += 1;
+        const erro = new Error("tempo esgotado") as Error & { status?: number };
+        erro.status = 504;
+        throw erro;
+      }
+      if (opcoes.erro) {
+        const erro = new Error(`XBZ ${opcoes.erro}`) as Error & { status?: number };
+        erro.status = opcoes.erro;
+        throw erro;
+      }
       estado.compras += 1;
-      const erro = new Error("tempo esgotado") as Error & { status?: number };
-      erro.status = 504;
-      throw erro;
-    }
-    if (opcoes.erro) {
-      const erro = new Error(`XBZ ${opcoes.erro}`) as Error & { status?: number };
-      erro.status = opcoes.erro;
-      throw erro;
-    }
-    estado.compras += 1;
-    return { status: 200, data: [{ pedidoNumero: opcoes.pedido ?? `XBZ-${estado.compras}` }] };
+      return { data: { status: 200, data: [{ pedidoId: estado.compras, pedidoNumero: opcoes.pedido ?? `XBZ-${estado.compras}` }] } };
+    },
   };
-  return { estado, enviar: async (): Promise<{ data: Resposta }> => ({ data: await enviarCru() }) };
 }
 
 const params = (solicitacaoId = COMPRA) => ({ tenantId: TENANT, userId: USER, solicitacaoId });
 
 /** Dois envios ao mesmo tempo, em conexoes distintas, repetidos `rodadas` vezes. */
-async function corrida(rodadas: number, enviar: () => Promise<{ data: Resposta }>, t = Date.now()) {
+async function corrida(rodadas: number, enviar: () => Promise<{ data: { status: number; data: unknown[] } }>, t = Date.now()) {
   const resultados: string[] = [];
   let compras = 0;
   for (let i = 0; i < rodadas; i++) {

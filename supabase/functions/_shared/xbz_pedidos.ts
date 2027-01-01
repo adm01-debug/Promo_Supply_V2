@@ -289,10 +289,14 @@ export async function gerarPedidosComTrava<T>(
 
 /** Numero do primeiro pedido que a XBZ devolveu (o espelho casa por ele). */
 export function pedidoNumeroGerado(data: unknown): string | null {
-  // A XBZ devolve { status, data: [...] } (o mesmo envelope que `algumPedidoGerado` le).
-  const lista = Array.isArray(data)
-    ? data
-    : (data && typeof data === "object" && Array.isArray((data as { data?: unknown }).data) ? (data as { data: unknown[] }).data : null);
+  if (!data || typeof data !== "object") return null;
+  // A XBZ devolve { status, data: [...] }; se vier { data: { status, data } }, abre o envelope.
+  let env = data as { status?: unknown; data?: unknown };
+  if (env.status === undefined && env.data && typeof env.data === "object" && !Array.isArray(env.data)) {
+    const interno = env.data as { status?: unknown; data?: unknown };
+    if (interno.status !== undefined || interno.data !== undefined) env = interno;
+  }
+  const lista = Array.isArray(env.data) ? env.data as unknown[] : null;
   if (!lista) return null;
   for (const linha of lista as Array<{ pedidoNumero?: unknown; PedidoNumero?: unknown } | null>) {
     if (!linha) continue;
@@ -302,11 +306,6 @@ export function pedidoNumeroGerado(data: unknown): string | null {
   return null;
 }
 
-/**
- * Status logístico da XBZ que significa cancelado: `0` -- "PEDIDO CANCELADO" /
- * "PEDIDO/WEB CANCELADO" `DOCS/INTEGRACOES/XBZ.md` 4.2. `null` quando o campo
- * veio vazio: vazio nao e' cancelado.
- */
 export function statusDoCancelamento(raw: unknown): "cancelado" | "nao_cancelado" | "a_confirmar" {
   if (raw === null || raw === undefined) return "a_confirmar";
   if (!Array.isArray(raw)) return "a_confirmar";
