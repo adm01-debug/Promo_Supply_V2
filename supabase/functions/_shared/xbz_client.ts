@@ -260,10 +260,6 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
     ? (bodyOut as { data: unknown }).data
     : bodyOut;
   const text = decodificaCorpo(typeof bodyTxt === "string" ? bodyTxt : String(bodyTxt ?? ""));
-  console.error(
-    "XBZDEC",
-    JSON.stringify({ bodyBruto, payloadBody: payload.body, payloadLen: payload.length, text: text.slice(0, 20), textLen: text.length }),
-  );
   return { status: payload.status, text, ok: payload.status >= 200 && payload.status < 300 };
 }
 
@@ -326,7 +322,10 @@ async function xbzWrite(
   if (error) {
     // SÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³ o cÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â³digo: a mensagem do banco pode trazer a URL, que leva a senha.
     if (XBZ_ESCRITA_NAO_ENVIADA.has(error.code)) {
-      throw new XbzError(502, `Escrita nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o enviada ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â  XBZ (transporte ${error.code})`);
+      throw new XbzError(
+        502,
+        `Escrita nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o enviada ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â  XBZ (transporte ${error.code})`,
+      );
     }
     throw new XbzError(
       504,
@@ -356,7 +355,10 @@ export class XbzError extends Error {
 
 export class XbzCircuitOpenError extends XbzError {
   constructor() {
-    super(503, "IntegraÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o XBZ temporariamente indisponÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­vel (circuit breaker aberto)");
+    super(
+      503,
+      "IntegraÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o XBZ temporariamente indisponÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â­vel (circuit breaker aberto)",
+    );
     this.name = "XbzCircuitOpenError";
   }
 }
@@ -393,7 +395,7 @@ function buildUrl(path: string, params: Record<string, QueryValue | QueryValue[]
 
 interface RequestOptions {
   /**
-   * Tolerante a corpo vazio (HTTP 204 ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ `null`) e a texto puro (vira `{ message }`).
+   * Tolerante a corpo vazio (HTTP 204 → `null`) e a texto puro (vira `{ message }`).
    * Usado pelo controller `expedicaoautorizacao`, que devolve 204 sem portador e
    * texto no `Revogar`.
    */
@@ -422,7 +424,7 @@ async function request<T>(
     throw new XbzError(502, `Falha de rede na XBZ: ${(err as Error).message}`);
   }
 
-  const text = res.text; console.error("XBZREQ", JSON.stringify({ st: res.status, ok: res.ok, t: text.slice(0, 60), len: text.length, stack: String(new Error().stack).split("|").join(" | ") }));
+  const text = res.text;
 
   // 425 = conflito de estoque; o corpo ainda traz o item corrigido.
   const stockConflict = res.status === 425;
@@ -432,13 +434,13 @@ async function request<T>(
     else breaker.recordSuccess();
 
     const message = res.status === 403
-      ? "Conta XBZ bloqueada por excesso de requisiÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âµes (limite de 36/dia da API /clientes)"
+      ? "Conta XBZ bloqueada por excesso de requisições (limite de 36/dia da API /clientes)"
       : res.status === 401
-      ? "Credenciais XBZ invÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡lidas ou token revogado"
+      ? "Credenciais XBZ inválidas ou token revogado"
       : `XBZ respondeu ${res.status}`;
     if (!escrita) throw new XbzError(res.status, message, text.slice(0, 500));
     // Na escrita a resposta explica a recusa. A do portador pode trazer CPF e
-    // RG: nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â© anexada. Mascara antes de cortar, para nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o sobrar pedaÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§o.
+    // RG: não é anexada. Mascara antes de cortar, para não sobrar pedaço.
     const anexo = url.includes("/api/expedicaoautorizacao/")
       ? ""
       : mascarar(text, url).trim().slice(0, 200);
@@ -448,16 +450,17 @@ async function request<T>(
   breaker.recordSuccess();
 
   // Escrita aceita texto puro (CancelarPedido, Revogar) e corpo vazio, que vira
-  // `{ ok: true }`: as telas tratam `data: null` como "nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o confirmado".
+  // `{ ok: true }`: as telas tratam `data: null` como "não confirmado".
   let data: T;
   if (!text.trim()) {
     data = (escrita ? { ok: true } : opts.loose ? null : {}) as T;
   } else {
     try {
       data = JSON.parse(text) as T;
-    } catch {
+    } catch (e) {
+      console.error("XBZPARSE", String(e), "res.text=" + JSON.stringify(res.text));
       if (!opts.loose && !escrita) {
-        throw new XbzError(502, "Resposta da XBZ nÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â£o ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â© JSON vÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡lido", text.slice(0, 300));
+        throw new XbzError(502, "Resposta da XBZ não é JSON válido", text.slice(0, 300));
       }
       data = { message: text.trim().slice(0, 500) } as T;
     }
@@ -509,7 +512,10 @@ export async function xbzLogin(c: XbzPortalCredentials): Promise<XbzLoginRespons
   );
   // ÃƒÆ’Ã‚Â¢Ãƒâ€¦Ã‚Â¡Ãƒâ€šÃ‚Â ÃƒÆ’Ã‚Â¯Ãƒâ€šÃ‚Â¸Ãƒâ€šÃ‚Â A XBZ devolve 200 mesmo com credenciais erradas ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â validar por Id.
   if (!data || typeof data.Id !== "number" || data.Id <= 0) {
-    throw new XbzError(401, "Login XBZ recusado: usuÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡rio ou senha invÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡lidos");
+    throw new XbzError(
+      401,
+      "Login XBZ recusado: usuÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡rio ou senha invÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¡lidos",
+    );
   }
   return data;
 }
