@@ -1,14 +1,17 @@
 
 -- A) Papeis que nao existem em producao (coordinator, diretor, finance): destino nulo,
---    nenhum aprovador inventado. buyer nunca e destino, mesmo com gente no papel.
+--    nenhum aprovador inventado. buyer (Comprador) nunca e destino de subida: a subida so
+--    consulta os papeis de destino (diretor, finance) devolvidos por alcada_papel_do_destino.
 DO $$
 BEGIN
   IF public.alcada_destino_por_papel('coordinator') IS NOT NULL THEN RAISE EXCEPTION 'coordinator vazio deveria dar null'; END IF;
   IF public.alcada_destino_por_papel('diretor') IS NOT NULL THEN RAISE EXCEPTION 'diretor vazio deveria dar null'; END IF;
   IF public.alcada_destino_por_papel('finance') IS NOT NULL THEN RAISE EXCEPTION 'finance vazio deveria dar null'; END IF;
-  IF public.alcada_destino_por_papel('buyer') IS NOT NULL THEN RAISE EXCEPTION 'buyer nunca e destino'; END IF;
+  IF public.alcada_papel_do_destino(2500.01, 10000) = 'buyer' OR public.alcada_papel_do_destino(10000.01, 50000) = 'buyer' THEN
+    RAISE EXCEPTION 'buyer nunca e destino de subida';
+  END IF;
 END $$;
-SELECT 'A papeis vazios: destino nulo, nenhum aprovador inventado' AS resultado;
+SELECT 'A papeis vazios: destino nulo, nenhum aprovador inventado; buyer nunca e destino' AS resultado;
 
 -- B) Limites das faixas (quem decide e quem e o destino da subida).
 DO $$
@@ -56,6 +59,14 @@ SELECT 'C faixas de regra: os 9 limites caem na faixa certa' AS resultado;
 
 -- D) Destino por papel: coordenador cadastrado decide 2,5-10 mil e 10-50 mil; diretor
 --    recebe a subida da faixa de 4 h; finance/socios recebem a de 12 h; buyer nunca.
+INSERT INTO auth.users(id) VALUES
+ ('00000000-0000-0000-0000-0000000000c1'),('00000000-0000-0000-0000-0000000000d1'),
+ ('00000000-0000-0000-0000-0000000000f1'),('00000000-0000-0000-0000-0000000000f2');
+INSERT INTO public.profiles(id, user_id) VALUES
+ ('00000000-0000-0000-0000-0000000000c1','00000000-0000-0000-0000-0000000000c1'),
+ ('00000000-0000-0000-0000-0000000000d1','00000000-0000-0000-0000-0000000000d1'),
+ ('00000000-0000-0000-0000-0000000000f1','00000000-0000-0000-0000-0000000000f1'),
+ ('00000000-0000-0000-0000-0000000000f2','00000000-0000-0000-0000-0000000000f2');
 INSERT INTO public.user_roles(user_id, role) VALUES
  ('00000000-0000-0000-0000-0000000000c1','coordinator'),
  ('00000000-0000-0000-0000-0000000000d1','diretor'),

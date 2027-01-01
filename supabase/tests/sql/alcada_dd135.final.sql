@@ -2,7 +2,10 @@
 -- I) Sem permissao: quem nao tem o papel de destino nao e' escolhido. Comprador (buyer) nunca.
 DO $$
 BEGIN
-  IF public.alcada_destino_por_papel('buyer') IS NOT NULL THEN RAISE EXCEPTION 'buyer nao pode ser destino de alcada'; END IF;
+  IF public.alcada_papel_do_destino(2500.01, 10000) IS DISTINCT FROM 'diretor'
+     OR public.alcada_papel_do_destino(10000.01, 50000) IS DISTINCT FROM 'finance' THEN
+    RAISE EXCEPTION 'a subida so consulta diretor e finance; buyer (Comprador) nunca e destino';
+  END IF;
   IF public.alcada_papel_do_destino(60000, 999999999) IS NOT NULL THEN RAISE EXCEPTION 'acima de 50 mil nao tem subida'; END IF;
   IF public.alcada_deve_subir((SELECT id FROM public.approval_rules WHERE ativo AND valor_min > 50000), now() - interval '2 days', '00000000-0000-0000-0000-0000000000a1') IS NOT NULL THEN
     RAISE EXCEPTION 'acima de 50 mil nunca sobe';
