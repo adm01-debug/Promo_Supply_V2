@@ -12,7 +12,9 @@
  *
  *   bash supabase/tests/sql/xbz_envio_unico.sh
  *
- * Sem o banco do ensaio o arquivo nao roda: teste pulado nao conta como prova.
+ * Sem o banco do ensaio o arquivo importa sem erro e registra 0 testes: o
+ * comando `deno test supabase/functions/` do CI coleta *_test.ts sem o
+ * Postgres descartavel; a prova E630 so vale com o banco e o `.sh` acima.
  */
 import { assert, assertRejects, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
 import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4";
@@ -27,8 +29,10 @@ import { cancelarComStatus, type EstadoCancelamento } from "./xbz_confirmacao.ts
 
 const PSQL = Deno.env.get("E630_PSQL") ?? "";
 const RESET_CMD = Deno.env.get("E630_RESET_CMD") ?? "";
-if (!PSQL || !RESET_CMD) {
-  throw new Error("defina E630_PSQL e E630_RESET_CMD -- rode por supabase/tests/sql/xbz_envio_unico.sh");
+const SEM_BANCO = !PSQL || !RESET_CMD;
+function ensaio(nome: string, fn: () => Promise<void>): void {
+  if (SEM_BANCO) return;
+  Deno.test(nome, fn);
 }
 
 const TENANT = "11111111-1111-4111-8111-111111111111";
@@ -217,7 +221,7 @@ async function gerar(admin: SupabaseClient, compra: string, x: Cenario, agoraMs?
 }
 
 // ---------- testes ----------
-Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
+ensaio("E630/3 envio repetido em sequencia compra uma vez", async () => {
   contagem.compras = 0;
   zerarBanco();
   const admin = conexao();
@@ -237,7 +241,7 @@ Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
   assertEquals((res.data as Array<Record<string, unknown>>)[0].pedido_numero, "XBZ-PED-0001");
 });
 
-Deno.test("E630/4 dois envios ao mesmo tempo (20 rodadas) compram uma vez", async () => {
+ensaio("E630/4 dois envios ao mesmo tempo (20 rodadas) compram uma vez", async () => {
   for (let rodada = 1; rodada <= 20; rodada++) {
     contagem.compras = 0;
     zerarBanco();
@@ -256,7 +260,7 @@ Deno.test("E630/4 dois envios ao mesmo tempo (20 rodadas) compram uma vez", asyn
   }
 });
 
-Deno.test("E630/5 erro no envio: falha registrada e retry pode tentar de novo", async () => {
+ensaio("E630/5 erro no envio: falha registrada e retry pode tentar de novo", async () => {
   contagem.compras = 0;
   zerarBanco();
   const admin = conexao();
@@ -272,7 +276,7 @@ Deno.test("E630/5 erro no envio: falha registrada e retry pode tentar de novo", 
   assertEquals((res2.data as Array<Record<string, unknown>>)[0].status, "enviado");
 });
 
-Deno.test("E630/6 demora sem resposta (504): fica a confirmar e o reenvio nao compra", async () => {
+ensaio("E630/6 demora sem resposta (504): fica a confirmar e o reenvio nao compra", async () => {
   contagem.compras = 0;
   zerarBanco();
   const admin = conexao();
@@ -289,7 +293,7 @@ Deno.test("E630/6 demora sem resposta (504): fica a confirmar e o reenvio nao co
   assertEquals((res2.data as Array<Record<string, unknown>>)[0].status, "a_confirmar");
 });
 
-Deno.test("E630/12 sem permissao: usuario sem acesso e sem alçada e recusado no servidor", async () => {
+ensaio("E630/12 sem permissao: usuario sem acesso e sem alçada e recusado no servidor", async () => {
   zerarBanco();
   const admin = conexao();
   // papel: viewer/buyer nao podem gerar nem cancelar (ORDER_ROLES)
@@ -313,7 +317,7 @@ Deno.test("E630/12 sem permissao: usuario sem acesso e sem alçada e recusado no
   assertEquals(semVinculo.ok, false, "usuario sem vinculo bloqueado");
 });
 
-Deno.test("E630/13 compras distintas geram dois pedidos; outra empresa nao herda a trava", async () => {
+ensaio("E630/13 compras distintas geram dois pedidos; outra empresa nao herda a trava", async () => {
   contagem.compras = 0;
   zerarBanco();
   const admin = conexao();
@@ -332,7 +336,7 @@ Deno.test("E630/13 compras distintas geram dois pedidos; outra empresa nao herda
   assert(outra.dona, "outra empresa tem reserva propria");
 });
 
-Deno.test("E630/11 pedido sem itens aprovados: espelho com pedido impede gerar de novo", async () => {
+ensaio("E630/11 pedido sem itens aprovados: espelho com pedido impede gerar de novo", async () => {
   contagem.compras = 0;
   zerarBanco();
   const admin = conexao();
@@ -373,7 +377,7 @@ async function cancela(
   return { ...r, envios: envios.n };
 }
 
-Deno.test("E630/2 cancelamento normal: XBZ confirma cancelado -> pedido vira cancelado", async () => {
+ensaio("E630/2 cancelamento normal: XBZ confirma cancelado -> pedido vira cancelado", async () => {
   zerarBanco();
   const admin = conexao();
   const r = await cancela(admin, "XBZ-PED-0001", { estado: "cancelado" });
@@ -386,7 +390,7 @@ Deno.test("E630/2 cancelamento normal: XBZ confirma cancelado -> pedido vira can
   assertEquals((res.data as Array<Record<string, unknown>>)[0].pedido_numero, "XBZ-PED-0001");
 });
 
-Deno.test("E630/7 erro no cancelamento: nao vira cancelado e libera nova tentativa", async () => {
+ensaio("E630/7 erro no cancelamento: nao vira cancelado e libera nova tentativa", async () => {
   zerarBanco();
   const admin = conexao();
   // o erro do fornecedor sobe para quem chamou (o proxy devolve 5xx); a reserva nao trava
@@ -401,7 +405,7 @@ Deno.test("E630/7 erro no cancelamento: nao vira cancelado e libera nova tentati
   assertEquals(r2.envios, 1, "segunda tentativa envia de novo");
 });
 
-Deno.test("E630/8 silencio da XBZ no cancelamento: fica a confirmar, nao cancela e nao reenvia", async () => {
+ensaio("E630/8 silencio da XBZ no cancelamento: fica a confirmar, nao cancela e nao reenvia", async () => {
   zerarBanco();
   const admin = conexao();
   const r = await cancela(admin, "XBZ-PED-0003", { estado: "a_confirmar" });
@@ -414,7 +418,7 @@ Deno.test("E630/8 silencio da XBZ no cancelamento: fica a confirmar, nao cancela
   assertEquals(r2.envios, 0, "sem nova chamada a XBZ");
 });
 
-Deno.test("E630/9 status diferente/desconhecido: nao cancela e libera nova tentativa", async () => {
+ensaio("E630/9 status diferente/desconhecido: nao cancela e libera nova tentativa", async () => {
   zerarBanco();
   const admin = conexao();
   const r = await cancela(admin, "XBZ-PED-0004", { estado: "nao_cancelado" });
@@ -424,7 +428,7 @@ Deno.test("E630/9 status diferente/desconhecido: nao cancela e libera nova tenta
   assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "liberado");
 });
 
-Deno.test("E630/10 cancelamento repetido: estado coerente e sem nova compra nem novo envio", async () => {
+ensaio("E630/10 cancelamento repetido: estado coerente e sem nova compra nem novo envio", async () => {
   contagem.compras = 0;
   zerarBanco();
   const admin = conexao();

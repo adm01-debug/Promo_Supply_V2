@@ -25,12 +25,23 @@ interface XbzCarrinhoTabProps {
   canWrite: boolean;
   /** Muda quando algo foi incluído fora desta aba: relê os itens sem perder edições. */
   versao?: number;
+  /**
+   * Compras aprovadas do Supply que podem virar pedido na XBZ. O backend confere a
+   * alçada da compra escolhida e a trava é por compra: sem ela não há pedido.
+   */
+  compras?: XbzCompraOpcao[];
 }
 
 interface Opcoes {
   entregas: XbzOpcao[] | null;
   pagamentos: XbzOpcao[] | null;
   empresas: XbzOpcao[] | null;
+}
+
+/** Compra aprovada do Supply que autoriza o pedido ao fornecedor. */
+export interface XbzCompraOpcao {
+  id: string;
+  rotulo: string;
 }
 
 /** Por que não dá para gerar pedido agora; `null` = pode. */
@@ -50,7 +61,7 @@ function motivoBloqueio(itens: XbzCarrinhoItem[], edicoes: Record<string, XbzIte
 const nomeDaOpcao = (opcoes: XbzOpcao[] | null, id: unknown): string =>
   opcoes?.find((o) => o.id === positivo(id))?.nome ?? `Código ${positivo(id)}`;
 
-export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao }: XbzCarrinhoTabProps) {
+export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao, compras = [] }: XbzCarrinhoTabProps) {
   const {
     loading, getCarrinhoResumo, getCarrinhoItens, salvarItem, removerItem, gerarPedidos,
     getEntregaTipos, getPagamentoTipos, getEmpresasGrupo,
@@ -62,6 +73,7 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao }: XbzCarri
   const [edicoes, setEdicoes] = useState<Record<string, XbzItemEdicao>>({});
   const [gerados, setGerados] = useState<XbzPedidoGerado[] | null>(null);
   const [confirmOpen, setConfirmOpen] = useState(false);
+  const [compraId, setCompraId] = useState<string>('');
   const { remaining: cooldown, active: cooldownActive, start: startCooldown } = useCooldown(30);
 
   const load = useCallback(async () => {
@@ -110,13 +122,13 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao }: XbzCarri
   const handlePedirConfirmacao = useCallback(async () => {
     // O carrinho é o mesmo do portal: relê antes de listar o que será emitido.
     const atuais = await load();
-    if (atuais && !motivoBloqueio(atuais, edicoes)) setConfirmOpen(true);
-  }, [load, edicoes]);
+    if (atuais && !motivoBloqueio(atuais, edicoes) && compraId) setConfirmOpen(true);
+  }, [load, edicoes, compraId]);
 
   const handleGenerate = useCallback(async () => {
     setConfirmOpen(false);
     setGerados(null);
-    const result = await gerarPedidos();
+    const result = compraId ? await gerarPedidos(compraId) : null;
     // Espelha a janela de deduplicação do backend (30s): novo clique nesse
     // intervalo seria rejeitado com 409, então bloqueamos o botão antes.
     if (result !== null) {
@@ -124,7 +136,7 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao }: XbzCarri
       startCooldown();
     }
     await load();
-  }, [gerarPedidos, load, startCooldown]);
+  }, [compraId, gerarPedidos, load, startCooldown]);
 
   const marcados = (itens ?? []).filter(marcadoParaEnvio);
   const bloqueio = itens ? motivoBloqueio(itens, edicoes) : null;
@@ -247,7 +259,7 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao }: XbzCarri
             </Alert>
             <Button
               onClick={() => void handlePedirConfirmacao()}
-              disabled={loading || !itens || bloqueio !== null || cooldownActive}
+              disabled={loading || !itens || bloqueio !== null || !compraId || cooldownActive}
               aria-label="Gerar pedidos na XBZ"
             >
               {cooldownActive ? `Aguarde ${cooldown}s…` : 'Gerar pedidos na XBZ'}
@@ -255,6 +267,30 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao }: XbzCarri
             {bloqueio && itens && (itens.length > 0 || COMPRA_XBZ_PAUSADA) ? (
               <p className="text-sm text-muted-foreground">{bloqueio}</p>
             ) : null}
+            <div className="space-y-1">
+              <label htmlFor="xbz-compra" className="text-sm font-medium">
+                Compra que autoriza o pedido
+              </label>
+              <select
+                id="xbz-compra"
+                className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
+                value={compraId}
+                onChange={(e) => setCompraId(e.target.value)}
+                disabled={compras.length === 0}
+              >
+                <option value="">
+                  {compras.length === 0 ? 'Nenhuma compra aprovada para pedir' : 'Escolha a compra aprovada'}
+                </option>
+                {compras.map((c) => (
+                  <option key={c.id} value={c.id}>{c.rotulo}</option>
+                ))}
+              </select>
+              {!compraId && compras.length > 0 ? (
+                <p className="text-sm text-muted-foreground">
+                  O pedido ao fornecedor precisa apontar a compra que o autorizou: é a alçada conferida antes de enviar.
+                </p>
+              ) : null}
+            </div>
           </>
         ) : null}
 
@@ -265,6 +301,7 @@ export function XbzCarrinhoTab({ canGenerateOrders, canWrite, versao }: XbzCarri
               <AlertDialogDescription>
                 Os itens abaixo serão convertidos em pedidos reais na XBZ, um pedido por item.
                 Esta operação não pode ser desfeita automaticamente.
+                {compras.find((c) => c.id === compraId) ? ` Compra: ${compras.find((c) => c.id === compraId)!.rotulo}.` : ''}
               </AlertDialogDescription>
             </AlertDialogHeader>
             <ul aria-label="Itens que serão pedidos" className="max-h-64 space-y-2 overflow-y-auto text-sm">
