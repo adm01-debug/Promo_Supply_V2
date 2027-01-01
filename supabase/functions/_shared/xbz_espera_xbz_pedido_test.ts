@@ -115,7 +115,7 @@ function instalar(cenario: Cenario) {
       if (!slot || slot.body == null) return Promise.resolve(rpcOk(null));
       const from = Number(args._from ?? 0);
       const len = Number(args._len ?? slot.body.length);
-      return Promise.resolve(rpcOk(slot.body.slice(from, from + len)));
+      return Promise.resolve(rpcOk({ data: slot.body.slice(from, from + len), error: null }));
     }
     return Promise.resolve(
       new Response(
