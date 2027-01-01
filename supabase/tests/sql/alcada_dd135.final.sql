@@ -18,9 +18,9 @@ SELECT 'I sem permissao: buyer nao e destino; acima de 50 mil nunca sobe' AS res
 DO $$
 DECLARE v_dest uuid;
 BEGIN
-  v_dest := public.alcada_deve_subir((SELECT id FROM public.approval_rules WHERE ativo AND valor_max = 50000 ORDER BY valor_min LIMIT 1), now() - interval '1 minute', '00000000-0000-0000-0000-0000000000a1');
+  v_dest := public.alcada_deve_subir((SELECT id FROM public.approval_rules WHERE ativo AND valor_max = 50000 ORDER BY valor_min DESC LIMIT 1), now() - interval '1 minute', '00000000-0000-0000-0000-0000000000a1');
   IF v_dest IS DISTINCT FROM '00000000-0000-0000-0000-0000000000f1' THEN RAISE EXCEPTION '30.000 deveria subir para o primeiro socio (f1), veio %', v_dest; END IF;
-  IF public.alcada_deve_subir((SELECT id FROM public.approval_rules WHERE ativo AND valor_max = 50000 ORDER BY valor_min LIMIT 1), now() - interval '1 minute', '00000000-0000-0000-0000-0000000000f1') IS NOT NULL THEN
+  IF public.alcada_deve_subir((SELECT id FROM public.approval_rules WHERE ativo AND valor_max = 50000 ORDER BY valor_min DESC LIMIT 1), now() - interval '1 minute', '00000000-0000-0000-0000-0000000000f1') IS NOT NULL THEN
     RAISE EXCEPTION 'se o socio ja aprova, a subida nao pode ir para ele mesmo';
   END IF;
 END $$;

@@ -35,8 +35,8 @@ SELECT 'B limites 2,5/10/50 mil: auto ate 2.500; coordinator ate 50.000; finance
 INSERT INTO public.approval_rules(nome, ativo, valor_min, valor_max, aprovadores, tempo_limite_horas, escalacao_automatica, escalacao_para)
 VALUES
  ('Compra de zero a 999.999.999 (legado que aprova sozinho)', false, 0, 999999999, jsonb_build_array(jsonb_build_object('user_id','00000000-0000-0000-0000-0000000000a1')), 24, false, null),
- ('Faixa 2.500,01 a 10.000: Coordenador de Compras', true, 2500.01, 10000, jsonb_build_array(jsonb_build_object('user_id','00000000-0000-0000-0000-0000000000a1')), 4, false, null),
- ('Faixa 10.000,01 a 50.000: Coordenador e Diretor', true, 10000.01, 50000, jsonb_build_array(jsonb_build_object('user_id','00000000-0000-0000-0000-0000000000a1')), 12, false, null),
+ ('Faixa 2.500,01 a 10.000: Coordenador de Compras', true, 2500.01, 10000, jsonb_build_array(jsonb_build_object('user_id','00000000-0000-0000-0000-0000000000a1')), 4, true, null),
+ ('Faixa 10.000,01 a 50.000: Coordenador e Diretor', true, 10000.01, 50000, jsonb_build_array(jsonb_build_object('user_id','00000000-0000-0000-0000-0000000000a1')), 12, true, null),
  ('Faixa acima de 50.000: Diretora Financeira', true, 50000.01, 999999999, jsonb_build_array(jsonb_build_object('user_id','00000000-0000-0000-0000-0000000000a1')), 24, false, null);
 INSERT INTO auth.users(id) VALUES
  ('00000000-0000-0000-0000-0000000000c1'),('00000000-0000-0000-0000-0000000000d1'),

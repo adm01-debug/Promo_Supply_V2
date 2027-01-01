@@ -30,23 +30,52 @@ sed -e '/^begin;$/d' -e '/^commit;$/d' "$MIG_ANTES" > "$MIG_ANTES_SEM_TX"
 echo "--- aplicando a migration (situacao real de producao: 3 faixas ativas, escalacao off)"
 psql_ -v MIG_ANTES="$MIG_ANTES_SEM_TX" -v MIG="$MIG" -v CASOS="$AQUI/alcada_dd135.casos.sql" -v FINAL="$AQUI/alcada_dd135.final.sql" -f "$AQUI/alcada_dd135.test.sql"
 echo "--- conferindo o desfazer"
-psql_ -c "select count(*) as faixas_ativas from public.approval_rules where ativo" >/dev/null
+# 1) Estado da copia e acessos ja conferidos no caso L (dentro da transacao do teste).
+# 2) "Mexidas feitas por pessoas DEPOIS da migration" foram confirmadas no fim do teste.
 psql_ -f "$ROLLBACK"
+echo "--- conferindo o da 20270115110000 depois do desfazer (destino admin reconhecido)"
+grep -v '^begin;$' "$RAIZ/supabase/rollbacks/20270115110000_revert_alcada_escalacao_por_papel_dd135.sql" | grep -v '^commit;$' > "$TMP/revert_1511.sql"
+psql_ -f "$TMP/revert_1511.sql"
 psql_ -c "DO \$do\$ BEGIN
-  -- alcada_destino_por_papel e alcada_papel_da_faixa nasceram na 20270115110000 e o desfazer dela cuida das duas;
-  -- aqui sobra o que esta migration criou.
+  IF to_regclass('public.alcada_dd135_regras_copia') IS NOT NULL THEN
+    RAISE EXCEPTION 'rollback: tabela de copia sobrou';
+  END IF;
   IF EXISTS (SELECT 1 FROM pg_proc WHERE pronamespace='public'::regnamespace AND proname IN ('alcada_deve_subir','alcada_papel_do_destino')) THEN
     RAISE EXCEPTION 'rollback: funcoes desta migration ainda existem';
   END IF;
-  IF EXISTS (SELECT 1 FROM public.approval_rules WHERE escalacao_automatica OR escalacao_para IS NOT NULL) THEN
-    RAISE EXCEPTION 'rollback: sobrou escalacao ligada';
+  IF EXISTS (SELECT 1 FROM public.approval_rules WHERE nome LIKE 'Faixa %' AND escalacao_para IS NOT NULL
+               AND nome NOT LIKE 'Faixa 2.500,01%' AND nome NOT LIKE 'Faixa 10.000,01%') THEN
+    RAISE EXCEPTION 'rollback: sobrou destino gravado pela migration';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.approval_rules WHERE nome LIKE 'Faixa 2.500,01%' AND ativo AND escalacao_para='00000000-0000-0000-0000-0000000000d1') THEN
+    RAISE EXCEPTION 'rollback: apagou destino escolhido na tela';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.approval_rules WHERE nome LIKE 'Faixa 10.000,01%' AND ativo AND escalacao_para='00000000-0000-0000-0000-0000000000a1') THEN
+    RAISE EXCEPTION 'rollback: apagou destino trocado na tela';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.approval_rules WHERE nome='Regra da tela desativada' AND ativo IS FALSE) THEN
+    RAISE EXCEPTION 'rollback: religou regra desativada na tela';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.approval_rules WHERE nome='Compra de zero a 999.999.999 (legado que aprova sozinho)' AND ativo IS FALSE) THEN
+    RAISE EXCEPTION 'rollback: religou regra legada que a migration nao mexeu';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.approval_rules WHERE nome LIKE 'Faixa acima de 50.000%' AND ativo) THEN
+    RAISE EXCEPTION 'rollback: mexeu na faixa acima de 50 mil sem mudanca';
   END IF;
 END \$do\$;"
-echo "--- reaplicando a migration depois do desfazer (idempotencia: 2a vez nao muda nada)"
-# A 1a rodada terminou em rollback: o cluster esta como antes do teste (stub, migrations
-# aplicadas, nenhuma pessoa/regra). Reaplica as duas migrations e roda os mesmos casos
-# sobre os mesmos dados (dados.sql), tambem em transacao desfeita no fim.
+echo "--- reaplicando as migrations a partir do estado desfeito (idempotencia)"
+psql_ -q -c "delete from public.approval_rules; delete from public.profiles; delete from public.user_roles; delete from auth.users;"
 psql_ -f "$MIG_ANTES_SEM_TX"
 psql_ -f "$MIG"
-( echo "begin;"; cat "$AQUI/alcada_dd135.dados.sql" "$AQUI/alcada_dd135.casos.sql" "$AQUI/alcada_dd135.final.sql"; echo "select 'idempotencia: 2a rodada verde' as resultado;"; echo "rollback;" ) | psql_ -f -
+( echo "begin;"; cat "$AQUI/alcada_dd135.dados.sql" "$AQUI/alcada_dd135.casos.sql" "$AQUI/alcada_dd135.final.sql"; echo "select 'idempotencia: 2a rodada verde' as resultado;"; echo "rollback;" ) | psql_
+# Desfazer de novo depois da reaplicacao: estado de producao conforme, sem invencao.
+psql_ -f "$ROLLBACK"
+psql_ -c "DO \$do\$ BEGIN
+  IF EXISTS (SELECT 1 FROM public.approval_rules WHERE nome LIKE 'Faixa %' AND (escalacao_automatica OR escalacao_para IS NOT NULL)) THEN
+    RAISE EXCEPTION 'rollback 2: sobrou escalacao ligada';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM public.approval_rules WHERE nome LIKE 'Faixa 2.500,01%' AND ativo) OR NOT EXISTS (SELECT 1 FROM public.approval_rules WHERE nome LIKE 'Faixa 10.000,01%' AND ativo) THEN
+    RAISE EXCEPTION 'rollback 2: faixa ativa deveria voltar ativa';
+  END IF;
+END \$do\$;"
 echo "OK"
