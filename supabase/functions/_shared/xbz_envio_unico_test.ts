@@ -91,24 +91,21 @@ function novaConexao(id: number): Conexao {
   const espera = new Int32Array(new SharedArrayBuffer(4));
   const c: Conexao = {
     queue: (s: string, leitura?: boolean) => {
-      if (Deno.env.get("E630_TRACE") === "1") console.error("E630Q", id, n, leitura ? "L" : "W", s.replace(/\s+/g, " ").slice(0, 160));
       if (!leitura) return Promise.resolve({ data: null as unknown });
-      Deno.writeTextFileSync(`${CONEXOES}/trace-${id}-${
-        [...Array(0)].length
-      }-q.txt`, `${n} ${leitura ? "L" : "W"} ${s.replace(/\s+/g, " ").slice(0, 120)}\n`);
       if (estadoDaConexao.encerrada) return Promise.reject(new Error("conexao encerrada"));
       const txt = s.trim();
       const k = n++;
       Deno.writeTextFileSync(`${CONEXOES}/ped-${id}-${k}.sql`, txt.endsWith(";") ? txt : txt + ";");
-      if (Deno.env.get("E630_TRACE") === "1") console.error("E630PED", id, k, txt.slice(0, 180).replace(/\s+/g, " "));
       Deno.writeTextFileSync(`${CONEXOES}/ok-${id}-${k}`, "");
+      // O harness grava uma leitura por comando: leitura-<id>-<k>-<n>.txt, onde k e' o
+      // ordinal do pedido e n o ordinal da leitura naquela conexao. O comando k pede a
+      // leitura de indice k da mesma conexao (o harness processa os pedidos de uma
+      // conexao em ordem), entao e' esse arquivo que devolvemos.
       for (;;) {
-        const caminho = `${CONEXOES}/leitura-${id}-${k}.txt`;
+        const caminho = `${CONEXOES}/leitura-${id}-${k}-${k}.txt`;
         try {
           const lido = Deno.readTextFileSync(caminho);
-          if (lido.length > 0) Deno.writeTextFileSync(`${CONEXOES}/trace-$id-$k.txt`, lido);
           if (lido.length > 0) {
-            if (Deno.env.get("E630_TRACE") === "1") console.error("E630R", id, k, lido.slice(0, 160));
             return Promise.resolve({ data: JSON.parse(lido) as unknown });
           }
         } catch { /* ainda nao existe */ }
