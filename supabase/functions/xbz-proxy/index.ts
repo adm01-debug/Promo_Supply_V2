@@ -28,9 +28,13 @@ import type { SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.4
 import { mascararPortador, montarPortador } from "../_shared/xbz_portador.ts";
 import { recusaDaChave } from "../_shared/xbz_travas.ts";
 import {
+  conferirAlcada,
+  gerarPedidosComTrava,
+  SolicitacaoJaGeradaError,
+} from "../_shared/xbz_pedidos.ts";
+import { confirmarCancelamento, sincronizarPedidoAgora } from "../_shared/xbz_confirmacao.ts";
+import {
   algumPedidoGerado,
-  bloqueioGerarPedidos,
-  DEDUP_INCERTO_SEGUNDOS,
   itemConfirmado,
   listaDoCarrinho,
 } from "../_shared/xbz_carrinho.ts";
@@ -46,6 +50,7 @@ import {
   xbzCarrinhoGet,
   xbzCarrinhoWrite,
   xbzConsultaPedidos,
+  type XbzPortalCredentials,
   xbzDashboard,
   xbzLogin,
   xbzPessoaToken,
@@ -104,32 +109,6 @@ const DEFAULT_LIMIT = { maxRequests: 60, windowSeconds: 60 };
 
 /** Janela de deduplicação para geração de pedidos (double-submit / retry). */
 const GERAR_PEDIDOS_DEDUP_SECONDS = 30;
-
-/**
- * Compra so vai ao fornecedor com aprovacao de alcada registrada. A verdade e a
- * tabela `approval_workflows`: `solicitacao_id` = solicitacao, `status` = approved.
- */
-async function compraAprovadaPelaAlcada(
-  admin: SupabaseClient,
-  tenantId: string,
-  solicitacaoId: string,
-): Promise<{ ok: true } | { ok: false; motivo: string }> {
-  const { data, error } = await admin
-    .from("approval_workflows")
-    .select("status")
-    .eq("tenant_id", tenantId)
-    .eq("solicitacao_id", solicitacaoId)
-    .eq("status", "approved")
-    .limit(1);
-  if (error) return { ok: false, motivo: `Falha ao conferir a alcada: ${error.message}` };
-  if (!data || data.length === 0) {
-    return {
-      ok: false,
-      motivo: "A compra ainda nao tem aprovacao de alcada registrada. Pedido ao fornecedor fica bloqueado.",
-    };
-  }
-  return { ok: true };
-}
 
 interface Body {
   action?: string;
@@ -379,7 +358,26 @@ async function handleAction(
         if (recusa) throw new XbzError(403, recusa);
         const numero = String(body.numeroPedido ?? "").trim().slice(0, 30);
         if (!numero) throw new XbzError(400, "numeroPedido é obrigatório");
+        // Cancelado só com o status do fornecedor: a resposta de `CancelarPedido`
+        // é texto, então "cancelado" vem do espelho (`id_status = 0`) confirmado
+        // junto da XBZ; erro, demora ou silêncio viram "a confirmar".
         result = await xbzCancelarPedido(portal, numero);
+        const estadoCancelamento = await confirmarCancelamento(admin, caller.tenantId, numero, logger, portal);
+        if (estadoCancelamento !== "cancelado") {
+          return json(
+            {
+              data: result.data,
+              cancelamento: estadoCancelamento,
+              error: estadoCancelamento === "a_confirmar"
+                ? "A XBZ ainda não confirmou o cancelamento. O pedido não foi marcado como cancelado; confira no portal antes de repetir."
+                : "A XBZ recebeu o pedido de cancelamento, mas o status do pedido ainda não é o de cancelado. O Supply atualiza na sincronização seguinte.",
+              requestId,
+            },
+            cors,
+            409,
+            headersDeContrato(contrato),
+          );
+        }
         break;
       }
       case "portadorAutorizar": {
@@ -416,28 +414,34 @@ async function handleAction(
             "Informe a solicitacao de compra (solicitacaoId): pedido ao fornecedor sem compra identificada nao tem como conferir a alcada.",
           );
         }
-        const alcada = await compraAprovadaPelaAlcada(admin, caller.tenantId, solicitacaoId);
+        const alcada = await conferirAlcada(admin, caller.tenantId, solicitacaoId);
         if (!alcada.ok) {
           throw new XbzError(403, alcada.motivo);
         }
         // Deduplicação: evita que double-click / retry de rede gere o pedido
         // duas vezes na XBZ (operação sem idempotency key do lado deles).
-        const since = new Date(Date.now() - DEDUP_INCERTO_SEGUNDOS * 1000).toISOString();
-        const { data: recent } = await admin
-          .from("xbz_carrinho_log")
-          .select("success, response_status, created_at")
-          .eq("tenant_id", caller.tenantId)
-          .eq("action", "gerarPedidos")
-          .gte("created_at", since);
-        const bloqueio = bloqueioGerarPedidos(recent ?? [], Date.now());
-        if (bloqueio) throw new XbzError(409, bloqueio);
-        result = await xbzCarrinhoWrite("GerarPedidos", "PUT", portal);
+        // A trava é por compra (empresa + solicitação), reservada ANTES da
+        // chamada: repetir, duplo clique ou chamada em paralelo não compra de
+        // novo, e demora sem resposta fica "a confirmar" em vez de reenviar.
+        let gerado: { data: unknown; pedidoNumero: string | null };
+        try {
+          gerado = await gerarPedidosComTrava(
+            admin,
+            { tenantId: caller.tenantId, userId: caller.userId, solicitacaoId },
+            () => xbzCarrinhoWrite("GerarPedidos", "PUT", portal),
+          );
+        } catch (err) {
+          if (err instanceof SolicitacaoJaGeradaError) throw new XbzError(409, err.message);
+          throw err;
+        }
+        result = gerado.data as XbzResult<unknown>;
         if (!algumPedidoGerado(result.data)) {
           throw new XbzError(
             502,
             "A XBZ não confirmou nenhum pedido gerado. Confira a aba Pedidos e o carrinho antes de repetir.",
           );
         }
+        if (gerado.pedidoNumero) void sincronizarPedidoAgora(admin, caller.tenantId, logger);
         break;
       }
 
