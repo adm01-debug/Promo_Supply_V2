@@ -25,8 +25,8 @@ PGBIN="${PGBIN:-/usr/lib/postgresql/17/bin}"
 TMP="$(mktemp -d)"
 trap 'if [ -n "${E630_DEBUG:-}" ]; then mkdir -p "$E630_DEBUG" && cp -r "$TMP/conexoes" "$E630_DEBUG/" 2>/dev/null || true; fi; rm -rf "$TMP"' EXIT
 
+unset T_SQL
 psql_() { psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q "$@"; }
-export PGOPTIONS="-c client_min_messages=warning"
 contar() { psql "$DATABASE_URL" -tAc "$1" | tr -d ' '; }
 
 echo "--- limpando schemas do ensaio (banco descartavel, nada de producao)"
@@ -145,18 +145,18 @@ PYPY
   return 0
 }
 
-# O deno e' o dono do zero: antes de abrir cada sessao (um `novoBanco()`), ele
-# chama ele mesmo o `reset_` do banco pelo `E630_RESET_CMD`; ao abrir a primeira
-# sessao do ensaio o banco ja' e' `rm_` (so' esquema, sem semente). O harness so'
-# atende os pedidos em ordem de conexao e nunca mexe no banco.
 espera_conexoes() {
-  local arq chave
+  local ultima="" arq chave id
   while true; do
     for arq in $(ls "$CONEXOES"/ped-*.sql 2>/dev/null); do
       chave="${arq##*/ped-}"; chave="${chave%.sql}"
-      [ -f "$CONEXOES/aplicada-$chave" ] && continue
-      echo "[$(date +%s.%N)] inicio $chave" >> "$CONEXOES/ordem.txt"; aplica_comando "$chave"; echo "[$(date +%s.%N)] fim $chave" >> "$CONEXOES/ordem.txt"
-      : > "$CONEXOES/aplicada-$chave"
+      id="${chave%-*}"
+      if [ ! -f "$CONEXOES/aplicada-$chave" ]; then
+        [ "$id" != "$ultima" ] && reset_
+        ultima="$id"
+        aplica_comando "$chave"
+        : > "$CONEXOES/aplicada-$chave"
+      fi
     done
     if [ -f "$CONEXOES/pronto" ]; then
       return 0
