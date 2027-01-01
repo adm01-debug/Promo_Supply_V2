@@ -1,4 +1,4 @@
-﻿/**
+/**
  * xbz-proxy — proxy seguro para a API XBZ Brindes.
  *
  * Regras:
@@ -32,7 +32,7 @@ import {
   gerarPedidosComTrava,
   SolicitacaoJaGeradaError,
 } from "../_shared/xbz_pedidos.ts";
-import { confirmarCancelamento, sincronizarPedidoAgora } from "../_shared/xbz_confirmacao.ts";
+import { cancelarComStatus, sincronizarPedidoAgora, type CancelamentoComTrava } from "../_shared/xbz_confirmacao.ts";
 import {
   algumPedidoGerado,
   itemConfirmado,
@@ -317,6 +317,7 @@ async function handleAction(
 
   try {
     let result: XbzResult<unknown>;
+    let cancelamento: CancelamentoComTrava | null = null;
 
     switch (action) {
       case "itemLancar": {
@@ -361,8 +362,19 @@ async function handleAction(
         // Cancelado só com o status do fornecedor: a resposta de `CancelarPedido`
         // é texto, então "cancelado" vem do espelho (`id_status = 0`) confirmado
         // junto da XBZ; erro, demora ou silêncio viram "a confirmar".
-        result = await xbzCancelarPedido(portal, numero);
-        const estadoCancelamento = await confirmarCancelamento(admin, caller.tenantId, numero, logger, portal);
+        // Trava por pedido (E630): duplo clique/retry no mesmo pedido nao
+        // dispara dois CancelarPedido na XBZ. O envio e a confirmacao ficam
+        // dentro da reserva; so 'cancelado' (status do fornecedor) fecha.
+        cancelamento = await cancelarComStatus(
+          admin,
+          caller.tenantId,
+          numero,
+          logger,
+          portal,
+          () => xbzCancelarPedido(portal, numero),
+        );
+        result = { data: cancelamento.estado, status: 200, stockConflict: false };
+        const estadoCancelamento = cancelamento.estado;
         if (estadoCancelamento !== "cancelado") {
           return json(
             {
@@ -457,7 +469,7 @@ async function handleAction(
       action,
       payload: auditPayload,
       status: result.status,
-      success: true,
+      success: cancelamento === null || cancelamento.estado === "cancelado",
     });
 
     return ok(result, requestId, cors);

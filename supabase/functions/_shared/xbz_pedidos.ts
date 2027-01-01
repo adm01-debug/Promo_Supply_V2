@@ -119,25 +119,26 @@ interface ReservaRow {
  */
 export async function reservarCompra(
   admin: SupabaseClient,
-  params: { tenantId: string; solicitacaoId: string; userId: string },
+  params: { tenantId: string; solicitacaoId: string; userId: string | null; acao?: "gerarPedidos" | "cancelarPedido" },
   agoraMs = Date.now(),
 ): Promise<ReservaCompra> {
   const { tenantId, solicitacaoId, userId } = params;
+  const acao = params.acao ?? "gerarPedidos";
   const agora = new Date(agoraMs).toISOString();
   const jaGerada = { dona: false, criadaAgora: false, motivo: jaTemPedido(solicitacaoId), resultadoAConfirmar: false };
 
   // 1. O pedido ja pode estar no espelho sem passar por esta reserva.
-  if (await pedidoJaEspelhado(admin, tenantId, solicitacaoId)) return jaGerada;
+  if (acao === "gerarPedidos" && await pedidoJaEspelhado(admin, tenantId, solicitacaoId)) return jaGerada;
 
   const { data: existente, error: erroLeitura } = await admin
     .from("xbz_envio_reservas")
     .select("status, reservado_por, reservado_em")
     .eq("tenant_id", tenantId)
-    .eq("acao", "gerarPedidos")
+    .eq("acao", acao)
     .eq("chave", solicitacaoId)
     .maybeSingle();
   if (erroLeitura) {
-    return { dona: false, criadaAgora: false, motivo: `Falha ao reservar o envio: ${erroLeitura.message}`, resultadoAConfirmar: false };
+    return { dona: false, criadaAgora: false, motivo: "Falha ao reservar o envio: o banco recusou a reserva", resultadoAConfirmar: false };
   }
 
   if (existente) {
@@ -163,13 +164,13 @@ export async function reservarCompra(
     }
   }
 
-  // 2. Tenta gravar a reserva. `ignoreDuplicates` faz o banco recusar a corrida.
+  // 2. Tenta gravar a reserva. \ignoreDuplicates\ faz o banco recusar a corrida.
   const { data: criada, error: erroInsert } = await admin
     .from("xbz_envio_reservas")
     .upsert(
       {
         tenant_id: tenantId,
-        acao: "gerarPedidos",
+        acao,
         chave: solicitacaoId,
         status: "reservado",
         reservado_por: userId,
@@ -181,20 +182,21 @@ export async function reservarCompra(
     )
     .select("id");
   if (erroInsert) {
-    return { dona: false, criadaAgora: false, motivo: `Falha ao reservar o envio: ${erroInsert.message}`, resultadoAConfirmar: false };
+    console.error("[xbz] falha ao reservar o envio:", erroInsert.message);
+    return { dona: false, criadaAgora: false, motivo: "Falha ao reservar o envio: o banco recusou a reserva", resultadoAConfirmar: false };
   }
-  if (criada && criada.length > 0) return { dona: true, criadaAgora: true, motivo: null, resultadoAConfirmar: false };
+  if (criada && (criada as unknown[]).length > 0) return { dona: true, criadaAgora: true, motivo: null, resultadoAConfirmar: false };
 
   // 3. Ja existia e estava velha: a troca so vale se ninguem mexeu no meio.
   const { data: trocada } = await admin
     .from("xbz_envio_reservas")
     .update({ status: "reservado", reservado_por: userId, reservado_em: agora, erro: null })
     .eq("tenant_id", tenantId)
-    .eq("acao", "gerarPedidos")
+    .eq("acao", acao)
     .eq("chave", solicitacaoId)
     .in("status", ["falhou", "liberado"])
     .select("id");
-  if (trocada && trocada.length > 0) return { dona: true, criadaAgora: false, motivo: null, resultadoAConfirmar: false };
+  if (trocada && (trocada as unknown[]).length > 0) return { dona: true, criadaAgora: false, motivo: null, resultadoAConfirmar: false };
 
   return {
     dona: false,
@@ -204,10 +206,11 @@ export async function reservarCompra(
   };
 }
 
-/** Fecha a reserva. `a_confirmar` = a chamada nao voltou: pode ter comprado. */
+/** Fecha a reserva. \_confirmar\ = a chamada nao voltou: pode ter comprado. */
 export async function fecharReserva(
   admin: SupabaseClient,
-  params: { tenantId: string; solicitacaoId: string; status: "enviado" | "falhou" | "a_confirmar"; pedidoNumero?: string | null; erro?: string | null },
+  params: { tenantId: string; solicitacaoId: string; acao?: "gerarPedidos" | "cancelarPedido"; status: "enviado" | "falhou" | "a_confirmar" | "liberado"; pedidoNumero?: string | null; erro?: string | null },
+  agoraMs = Date.now(),
 ): Promise<void> {
   const { error } = await admin
     .from("xbz_envio_reservas")
@@ -215,9 +218,10 @@ export async function fecharReserva(
       status: params.status,
       pedido_numero: params.pedidoNumero ?? null,
       erro: params.erro ?? null,
+      reservado_em: new Date(agoraMs).toISOString(),
     })
     .eq("tenant_id", params.tenantId)
-    .eq("acao", "gerarPedidos")
+    .eq("acao", params.acao ?? "gerarPedidos")
     .eq("chave", params.solicitacaoId);
   if (error) console.error("[xbz] falha ao fechar a reserva do envio:", error.message);
 }
@@ -291,10 +295,16 @@ export async function gerarPedidosComTrava<T>(
 export function pedidoNumeroGerado(data: unknown): string | null {
   if (!data || typeof data !== "object") return null;
   // A XBZ devolve { status, data: [...] }; se vier { data: { status, data } }, abre o envelope.
+  // A XBZ responde { status: 200, data: [...] }; o transporte pode embrulhar
+  // essa resposta em { status, data: { status, data: [...] } } (envelope duplo).
   let env = data as { status?: unknown; data?: unknown };
-  if (env.status === undefined && env.data && typeof env.data === "object" && !Array.isArray(env.data)) {
-    const interno = env.data as { status?: unknown; data?: unknown };
+  for (let nivel = 0; nivel < 3; nivel++) {
+    if (!env || typeof env !== "object" || Array.isArray(env)) break;
+    if (Array.isArray(env.data)) break;
+    const interno = env.data as { status?: unknown; data?: unknown } | null;
+    if (!interno || typeof interno !== "object") break;
     if (interno.status !== undefined || interno.data !== undefined) env = interno;
+    else break;
   }
   const lista = Array.isArray(env.data) ? env.data as unknown[] : null;
   if (!lista) return null;
