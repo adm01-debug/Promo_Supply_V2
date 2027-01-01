@@ -112,6 +112,8 @@ describe('usePedidos - checklist de recebimento barra o arquivamento (E181)', ()
     let ok = true;
     await act(async () => { ok = await result.current.bulkArquivar(['p1', 'p2']); });
 
+    // parcial: nem tudo foi arquivado, entao a acao nao anuncia sucesso
+    expect(ok).toBe(false);
     // o que tem checklist fica onde esta; o outro e arquivado (nao apagado)
     expect(estado.arquivados).toEqual(['p1']);
     expect(estado.apagados).toEqual([]);

@@ -1,4 +1,4 @@
--- Desfaz 20270114090000_arquivar_em_vez_de_apagar.sql (etapa E181).
+-- Desfaz 20270116090000_arquivar_em_vez_de_apagar.sql (etapa E181).
 --
 -- Fica em supabase/rollbacks, e nao em supabase/migrations, porque em migrations
 -- ele viraria a proxima mudanca e anularia o arquivamento (regra do coordenador,
