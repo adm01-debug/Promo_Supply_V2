@@ -49,6 +49,7 @@ function instalar(cenario: Cenario) {
     consultas: 0,
     enfileirados: 0,
     ora: [] as number[],
+    rpcAtual: 0,
     rodada: null as null | (() => boolean),
   };
   const cache = new Map<
@@ -65,16 +66,22 @@ function instalar(cenario: Cenario) {
     const url = String(
       typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url,
     );
-    const args = init?.body ? JSON.parse(String(init.body)) : {};
+    let args: Record<string, unknown> = {};
+    try {
+      args = init?.body ? JSON.parse(String(init.body)) : {};
+    } catch {
+      console.error("BODYNAOJSON", JSON.stringify(init?.body));
+    }
     if (url.endsWith("/rpc/xbz_api_enqueue")) {
       st.enfileirados++;
       const reqId = 9000 + st.enfileirados;
+      st.rpcAtual = reqId;
       cache.set(reqId, { status: null, body: null, error: null, length: 0, pending: true });
       // Dois formatos aceitos pelo xbzGet: numero direto (producao) ou objeto
       // embrulhado (o que o supabase-js 2.49.4 desta maquina entrega em `.data`).
       return Promise.resolve(rpcOk(reqId));
     }
-    if (url.endsWith("/rpc/xbz_api_result")) {
+    if (url.endsWith("/rpc/xbz_api_result") && Number(args._req_id) === st.rpcAtual) {
       st.consultas++;
       st.ora.push(Date.now());
       if (cenario.esgotaNaConsulta && st.consultas >= cenario.esgotaNaConsulta && !st.rodada) {
@@ -123,6 +130,7 @@ function instalar(cenario: Cenario) {
 Deno.test("E593: polling rapido no inicio, lento depois (2s) e a resposta publicada aos ~53s e devolvida", async () => {
   Deno.env.set("SUPABASE_URL", "https://fake.supabase.co");
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "fake-service-role");
+  delete (globalThis as Record<string, unknown>).__xbzRodadaXbz;
   const c = instalar({ publicaNaConsulta: 46 });
   const originalFetch = globalThis.fetch;
   globalThis.fetch = c.fetchFalso as typeof fetch;
@@ -162,6 +170,7 @@ Deno.test("E593: polling rapido no inicio, lento depois (2s) e a resposta public
 Deno.test("E593: teto da rodada estourado no meio da espera encerra com 504 e nao enfileira outro pedido", async () => {
   Deno.env.set("SUPABASE_URL", "https://fake.supabase.co");
   Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", "fake-service-role");
+  delete (globalThis as Record<string, unknown>).__xbzRodadaXbz;
   const c = instalar({ publicaNaConsulta: 99, esgotaNaConsulta: 3 });
   const originalFetch = globalThis.fetch;
   globalThis.fetch = c.fetchFalso as typeof fetch;
