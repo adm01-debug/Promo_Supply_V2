@@ -23,7 +23,7 @@ MIG="$RAIZ/supabase/migrations/20270117090000_xbz_envio_reservas_e_compra.sql"
 ROLLBACK="$RAIZ/supabase/rollbacks/20270117090000_revert_xbz_envio_reservas_e_compra.sql"
 PGBIN="${PGBIN:-/usr/lib/postgresql/17/bin}"
 TMP="$(mktemp -d)"
-trap 'rm -rf "$TMP"' EXIT
+trap 'if [ -n "${E630_DEBUG:-}" ]; then mkdir -p "$E630_DEBUG" && cp -r "$TMP/conexoes" "$E630_DEBUG/" 2>/dev/null || true; fi; rm -rf "$TMP"' EXIT
 
 psql_() { psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q "$@"; }
 contar() { psql "$DATABASE_URL" -tAc "$1" | tr -d ' '; }
@@ -113,37 +113,59 @@ export E630_SCHEMA_SQL="$(psql "$DATABASE_URL" -tAc "
   select 'CREATE TABLE public.xbz_envio_reservas'")"
 echo ""
 
-# As conexoes do ensaio rodam UMA POR VEZ, cada uma sobre um banco zerado
-# (o reset so' acontece entre conexoes, nunca no meio). O deno so' pede o SQL;
-# quem aplica e' este harness.
+# O ensaio fala com o banco por CONEXOES: cada `novoBanco()` e' uma conexao
+# propria. Elas rodam UMA POR VEZ, cada uma sobre um banco zerado, ate o
+# `fecharConexoes()` do caso de teste. O deno so' escreve ped-<id>.sql e marca
+# ok-<id>; quem zera o banco, aplica o SQL e devolve o JSON de cada leitura
+# (leitura-<id>-<n>.txt) e' o laco abaixo.
 CONEXOES="$TMP/conexoes"
 mkdir -p "$CONEXOES"
 export CONEXOES
-cat > "$TMP/limite" <<'HARNESS'
-#!/usr/bin/env bash
-# Arruma o banco para a conexao pedida pelo deno e responde a ordem de andar.
-set -euo pipefail
-id="$1"
-mkdir -p "$CONEXOES/feito"
-sync
-while true; do
-  if [ -f "$CONEXOES/ped-$id.sql" ] && [ ! -f "$CONEXOES/feito/$id" ]; then
-    mv "$CONEXOES/ped-$id.sql" "$CONEXOES/rodando-$id.sql"
-    reset_
-    psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$CONEXOES/rodando-$id.sql" > "$CONEXOES/saida-$id.txt" 2> "$CONEXOES/erro-$id.txt" || true
-    : > "$CONEXOES/feito/$id"
-  fi
-  if [ -f "$CONEXOES/ok-$id" ]; then
-    echo ok
-    exit 0
-  fi
-  if [ -f "$CONEXOES/erro-$id.fatal" ]; then
-    cat "$CONEXOES/erro-$id.fatal"
-    exit 1
-  fi
-  sleep 0.01
-done
-HARNESS
-chmod +x "$TMP/limite"
-deno test --allow-net --allow-env --allow-read --allow-sys --allow-run \
-  "$RAIZ/supabase/functions/_shared/xbz_envio_unico_test.ts"
+export E630_CONEXAO=1
+
+aplica_conexao() {
+  local id="$1"
+  reset_
+  psql "$DATABASE_URL" -v ON_ERROR_STOP=0 -f "$CONEXOES/ped-$id.sql" > "$CONEXOES/saida-$id.txt" 2> "$CONEXOES/erro-$id.txt" || true
+  python3 - "$CONEXOES/saida-$id.txt" "$CONEXOES/leitura-$id" <<'PY'
+import sys, json
+saida, prefixo = sys.argv[1], sys.argv[2]
+linhas = open(saida, encoding="utf-8", errors="replace").read().splitlines()
+n = 0
+for l in linhas:
+    l = l.strip()
+    if l.startswith("[") or l.startswith("{"):
+        try:
+            v = json.loads(l)
+        except Exception:
+            continue
+        open(f"{prefixo}-{n}.txt", "w", encoding="utf-8").write(json.dumps(v))
+        n += 1
+PY
+  return 0
+}
+
+espera_conexoes() {
+  while true; do
+    for id in $(ls "$CONEXOES"/ok-* 2>/dev/null | sed 's/.*ok-//' | sort -n); do
+      if [ ! -f "$CONEXOES/aplicada-$id" ]; then
+        aplica_conexao "$id"
+        : > "$CONEXOES/aplicada-$id"
+      fi
+    done
+    if [ -f "$CONEXOES/pronto" ]; then
+      return 0
+    fi
+    sleep 0.01
+  done
+}
+
+espera_conexoes &
+HARNESS_BG=$!
+
+DENO_RC=0
+deno test --allow-net --allow-env --allow-read --allow-sys --allow-run --allow-write \
+  "$RAIZ/supabase/functions/_shared/xbz_envio_unico_test.ts" || DENO_RC=$?
+touch "$CONEXOES/pronto"
+wait "$HARNESS_BG" 2>/dev/null || true
+exit ${DENO_RC}

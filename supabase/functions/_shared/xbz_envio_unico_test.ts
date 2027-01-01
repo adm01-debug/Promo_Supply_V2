@@ -24,6 +24,7 @@ import {
 } from "./xbz_pedidos.ts";
 
 const RESET_CMD = Deno.env.get("E630_RESET_CMD") ?? "";
+const T_SQL_EMIT = Deno.env.get("E630_CONEXAO") === "1";
 const SCHEMA_SQL = Deno.env.get("E630_SCHEMA_SQL") ?? "";
 if (!RESET_CMD || !SCHEMA_SQL) {
   throw new Error("defina E630_RESET_CMD e E630_SCHEMA_SQL -- rode por supabase/tests/sql/xbz_envio_unico.sh");
@@ -73,28 +74,64 @@ const valoresDe = (o: Record<string, unknown>) => "(" + Object.values(o).map(val
 const CONEXOES = Deno.env.get("CONEXOES") ?? "";
 let proximaConexao = 0;
 
-/** Uma conexao ao banco do ensaio: o harness zera o banco e aplica o SQL dela. */
-function novaConexao(): { queue: (sql: string) => Promise<{ data: unknown }>; fim: () => void } {
-  const id = String(++proximaConexao);
-  const arquivo = `${CONEXOES}/ped-${id}.sql`;
-  let sql = "";
-  return {
-    queue: (s) => {
-      sql += s + ";\n";
-      Deno.writeTextFileSync(arquivo + ".tmp", sql);
-      Deno.renameSync(arquivo + ".tmp", arquivo);
-      return Promise.resolve({ data: null as unknown });
+type Conexao = Canal & { fim: () => void; atual: () => number };
+
+/**
+ * Sessao do ensaio: um `novoBanco()` abre a conexao `id` quando o codigo fala
+ * com o banco. O harness atende as conexoes em ordem de id; cada comando e'
+ * encerrado (`fim`) assim que a proxima conexao e' aberta, e cada leitura (o
+ * `.then` de um comando) espera o JSON que o harness grava.
+ */
+function novaConexao(id: number): Conexao {
+  const comandos: string[] = [];
+  let leituras = 0;
+  let encerrada = false;
+  const c: Conexao = {
+    queue: (s: string, leitura?: boolean) => {
+      if (encerrada) throw new Error(`conexao ${id} ja encerrada`);
+      comandos.push(s);
+      if (!leitura) {
+        // escrita: fecha a sessao e espera o harness gravar tudo (leitura falsa
+        // ainda segue o fluxo normal do then, que resolve logo em seguida)
+        c.fim();
+        return Promise.resolve({ data: null as unknown });
+      }
+      const n = leituras++;
+      return new Promise((resolve) => {
+        c.fim();
+        espera(`${CONEXOES}/leitura-${id}-${n}.txt`).then((txt) => resolve({ data: JSON.parse(txt) as unknown }));
+      });
     },
     fim: () => {
+      if (encerrada) return;
+      encerrada = true;
+      Deno.writeTextFileSync(`${CONEXOES}/ped-${id}.sql`, comandos.join("\n"));
       Deno.writeTextFileSync(`${CONEXOES}/ok-${id}`, "");
     },
+    atual: () => id,
   };
+  return c;
 }
 
-const conn = { queue: (_sql: string) => Promise.resolve({ data: null as unknown }) };
+/** Espera o arquivo aparecer (o harness e' outro processo). */
+async function espera(caminho: string): Promise<string> {
+  for (;;) {
+    try {
+      const txt = Deno.readTextFileSync(caminho);
+      if (txt.length > 0) return txt;
+    } catch {
+      // ainda nao existe
+    }
+    await new Promise((r) => setTimeout(r, 5));
+  }
+}
 
-function conexao(real?: { queue: (sql: string) => Promise<{ data: unknown }> }) {
-  const canal = real ?? conn;
+type Canal = { queue: (sql: string, leitura?: boolean) => Promise<{ data: unknown }> };
+
+const conn: Canal = { queue: (_sql: string) => Promise.resolve({ data: null as unknown }) };
+
+function conexao(real?: Canal) {
+  const canal: Canal = real ?? conn;
   type Operacao = {
     tabela: string;
     tipo: "select" | "insert" | "upsert" | "update" | "delete";
@@ -182,25 +219,26 @@ function conexao(real?: { queue: (sql: string) => Promise<{ data: unknown }> }) 
     };
     encadeavel.then = (ok: (r: { data: unknown; error: { message: string } | null }) => unknown) => {
       const sql = estado.todas.map(sqlDa).join(";\n");
+      const unica = estado.todas.length === 1 && estado.todas[0].unico;
       if (T_SQL_EMIT) {
-        return canal.queue(sql).then((r) => {
-          let dados: unknown = r.data;
-          const unica = estado.todas.length === 1 && estado.todas[0].unico;
+        const sqls = estado.todas.map(sqlDa);
+        const temLeitura = estado.todas.length > 0;
+        estado.todas = [];
+        estado.atual = null;
+        return canal.queue(sqls.map((s) => s + ";").join("\n"), temLeitura).then((r) => {
+          let d: unknown = r.data;
           let erro: { message: string } | null = null;
-          if (unica) {
-            const linhasD = dados as unknown[] | null;
-            if (linhasD === null || linhasD.length === 0) dados = null;
-            else if (linhasD.length === 1) dados = linhasD[0];
+          if (temLeitura && unica) {
+            const linhasD = d as unknown[] | null;
+            if (linhasD === null || linhasD.length === 0) d = null;
+            else if (linhasD.length === 1) d = linhasD[0];
             else erro = { message: "JSON object requested, multiple (or no) rows returned" };
           }
-          estado.todas = [];
-          estado.atual = null;
-          return ok({ data: dados, error: erro });
+          return ok({ data: d, error: erro });
         });
       }
       let dados: unknown = psql(sql) as unknown;
       // maybeSingle(): zero linha -> null; mais de uma -> erro (como no supabase-js).
-      const unica = estado.todas.length === 1 && estado.todas[0].unico;
       let erro: { message: string } | null = null;
       if (unica) {
         const linhasD = dados as unknown[] | null;
@@ -253,24 +291,12 @@ function conexao(real?: { queue: (sql: string) => Promise<{ data: unknown }> }) 
 }
 
 /** Banco no zero, como o script deixou: so' o esquema. */
-const conexoesAbertas: { fim: () => void }[] = [];
-
 function bancoLimpo(segundos = 0): { banco: SupabaseClient; t: number } {
   return { banco: novoBanco(), t: Date.parse("1970-01-01T00:00:00Z") + segundos * 1000 };
 }
 
 function novoBanco() {
-  const c = novaConexao();
-  conexoesAbertas.push(c);
-  return conexao(c);
-}
-
-/** Fecha todas as conexoes abertas: o harness zera o banco e aplica o SQL de cada uma, em ordem. */
-async function fecharConexoes() {
-  while (conexoesAbertas.length) {
-    const c = conexoesAbertas.shift()!;
-    c.fim();
-  }
+  return conexao(novaConexao(++proximaConexao));
 }
 
 type Resposta = { status: number; data: unknown[] };
