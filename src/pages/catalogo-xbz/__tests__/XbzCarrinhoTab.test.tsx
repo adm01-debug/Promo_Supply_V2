@@ -55,13 +55,21 @@ beforeEach(() => {
   };
 });
 
-const tela = () => render(<XbzCarrinhoTab canGenerateOrders canWrite />);
+const COMPRA_XBZ = { id: 'aaaaaaaa-0000-4000-8000-000000000001', rotulo: 'SC-0001 · Caneta · 50 un' };
+const tela = (compras = [COMPRA_XBZ]) => render(<XbzCarrinhoTab canGenerateOrders canWrite compras={compras} />);
 const botaoGerar = () => screen.getByRole('button', { name: 'Gerar pedidos na XBZ' });
 const linha = () => screen.findByRole('listitem', { name: 'Caneta' });
 
 async function escolher(user: ReturnType<typeof userEvent.setup>, onde: HTMLElement, campo: string, opcao: string) {
   await user.click(within(onde).getByRole('combobox', { name: campo }));
   await user.click(await screen.findByRole('option', { name: opcao }));
+}
+
+/** Escolhe a compra aprovada no seletor nativo que autoriza o pedido no proxy. */
+async function escolherCompra(user: ReturnType<typeof userEvent.setup>, indice = 0) {
+  const combo = screen.getAllByRole('combobox', { name: 'Compra que autoriza o pedido' })[indice];
+  await waitFor(() => expect(combo).toBeEnabled());
+  await user.selectOptions(combo, COMPRA_XBZ.id);
 }
 
 describe('XbzCarrinhoTab', () => {
@@ -146,6 +154,10 @@ describe('XbzCarrinhoTab', () => {
     respostas.carrinhoListar = [completo];
     tela();
     await linha();
+
+    // Sem a compra aprovada escolhida o pedido não sai: a alçada é conferida no proxy.
+    expect(botaoGerar()).toBeDisabled();
+    await escolherCompra(user);
     await waitFor(() => expect(botaoGerar()).toBeEnabled());
 
     await user.click(botaoGerar());
@@ -153,20 +165,46 @@ describe('XbzCarrinhoTab', () => {
     const lista = within(dialogo).getByRole('list', { name: 'Itens que serão pedidos' });
     expect(lista).toHaveTextContent('50 × Caneta');
     expect(lista).toHaveTextContent('Transportadora · PIX · Empresa Matriz');
+    expect(dialogo).toHaveTextContent('SC-0001 · Caneta · 50 un');
     expect(corpos('gerarPedidos')).toHaveLength(0);
 
     await user.click(within(dialogo).getByRole('button', { name: 'Confirmar e gerar' }));
 
-    const resultado = await screen.findByRole('list', { name: 'Resultado da geração de pedidos' });
+    await waitFor(() => expect(corpos('gerarPedidos')).toHaveLength(1));
+    const resultado = await screen.findByRole('list', { name: 'Resultado da geração de pedidos' }, { timeout: 3000 });
     expect(resultado).toHaveTextContent('Pedido P77 gerado — Caneta');
     expect(resultado).toHaveTextContent('possível pedido duplicado');
-    expect(corpos('gerarPedidos')).toEqual([{ action: 'gerarPedidos', confirm: true }]);
+    expect(corpos('gerarPedidos')).toEqual([{
+      action: 'gerarPedidos',
+      confirm: true,
+      solicitacaoId: COMPRA_XBZ.id,
+    }]);
+  });
+
+  it('sem compra aprovada escolhida não há como gerar pedido', async () => {
+    const user = userEvent.setup();
+    respostas.carrinhoListar = [completo];
+    const primeiro = tela([]);
+    await linha();
+    const comboVazio = screen.getByRole('combobox', { name: 'Compra que autoriza o pedido' });
+    expect(comboVazio).toBeDisabled();
+    expect(comboVazio).toHaveTextContent('Nenhuma compra aprovada para pedir');
+    expect(botaoGerar()).toBeDisabled();
+    primeiro.unmount();
+    // Com a compra aprovada escolhida o botão é liberado.
+    tela();
+    await linha();
+    expect(botaoGerar()).toBeDisabled();
+    await escolherCompra(user);
+    await waitFor(() => expect(botaoGerar()).toBeEnabled());
   });
 
   it('relê o carrinho antes de confirmar: item que mudou no portal não abre a confirmação', async () => {
     const user = userEvent.setup();
     respostas.carrinhoListar = [completo];
     tela();
+    await linha();
+    await escolherCompra(user);
     await waitFor(() => expect(botaoGerar()).toBeEnabled());
 
     respostas.carrinhoListar = [{ ...completo, gerarPedido: 0 }];

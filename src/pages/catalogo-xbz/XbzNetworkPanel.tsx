@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -40,33 +40,40 @@ export interface XbzNetworkPanelProps {
 /** Painel de eficiência da camada de rede XBZ (cache TTL + coalescing). */
 export const XbzNetworkPanel = ({ statsOverride }: XbzNetworkPanelProps) => {
   const [stats, setStats] = useState<XbzNetworkStats>(() => statsOverride ?? getXbzNetworkStats());
-  const trendWindow = useRef<XbzTrendSample[]>([]);
+  // A janela de tendência nasce com a leitura e cresce no then de cada leitura (fora do render).
+  const [trendWindow, setTrendWindow] = useState<XbzTrendSample[]>(() => {
+    const health = evaluateXbzNetworkHealth(statsOverride ?? getXbzNetworkStats());
+    return [{ ratio: health.ratio, total: health.total }];
+  });
 
   useEffect(() => {
     if (statsOverride) {
-      setStats(statsOverride);
-      return;
+      // Amostra do pai injetado no próximo ciclo, fora do corpo do efeito.
+      const id = window.setTimeout(() => {
+        setStats(statsOverride);
+        const health = evaluateXbzNetworkHealth(statsOverride);
+        setTrendWindow((janela) => pushTrendSample(janela, { ratio: health.ratio, total: health.total }));
+      }, 0);
+      return () => window.clearTimeout(id);
     }
-    const id = window.setInterval(() => setStats(getXbzNetworkStats()), REFRESH_MS);
+    const id = window.setInterval(() => {
+      const atual = getXbzNetworkStats();
+      setStats(atual);
+      const health = evaluateXbzNetworkHealth(atual);
+      setTrendWindow((janela) => pushTrendSample(janela, { ratio: health.ratio, total: health.total }));
+    }, REFRESH_MS);
     return () => window.clearInterval(id);
   }, [statsOverride]);
 
   const handleReset = useCallback(() => {
     resetXbzNetworkStats();
-    trendWindow.current = [];
+    setTrendWindow([]);
     setStats(getXbzNetworkStats());
   }, []);
 
   const health = evaluateXbzNetworkHealth(stats);
   const badge = LEVEL_BADGE[health.level];
-
-  // Amostragem da tendência durante a renderização é segura: `pushTrendSample`
-  // é idempotente para leituras com o mesmo total (polling sem novas chamadas).
-  trendWindow.current = pushTrendSample(trendWindow.current, {
-    ratio: health.ratio,
-    total: health.total,
-  });
-  const trend = evaluateXbzNetworkTrend(trendWindow.current);
+  const trend = evaluateXbzNetworkTrend(trendWindow);
   const TrendIcon = TREND_ICON[trend.direction];
 
 
