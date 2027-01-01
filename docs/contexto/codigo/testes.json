@@ -2751,7 +2751,7 @@
   {
    "arquivo": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
    "tipo": "unit",
-   "linhas": 502,
+   "linhas": 504,
    "testa": [
     "src/hooks/useLicitacoes.ts"
    ],

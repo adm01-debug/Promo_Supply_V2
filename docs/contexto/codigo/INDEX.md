@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7830fb2dd76cbbba57087b28cec61aad6e47eaac` (2026-12-31T17:25:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d8a2d28abb4d4e05fa517212df9c4aa8dc7ca30a` (2027-01-01T03:31:38-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2816 |
 | arquivos_codigo | 1666 |
-| linhas_codigo | 306450 |
+| linhas_codigo | 306452 |
 | rotas | 68 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -469,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-01 `d8a2d28` fix(test): prazo da licitacao no fixture vira futuro de verdade (#1620)
 - 2026-12-31 `7830fb2` feat(xbz): escreve na API da XBZ com carrinho proprio e recusa mascarada (#1573) (#1588)
 - 2026-12-31 `0b86fe4` fix(compras): meta de economia so muda por coordenador ou direcao (#1608)
 - 2026-12-31 `57b20b6` fix(orcamento): compra encerrada com menos peças devolve a sobra ao centro (#1604)
@@ -483,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `3e02a13` docs(auditoria): registra a prova de cada branch remota excluida ou mantida (#1598)
 - 2026-12-31 `19922ed` fix(plano): devolve o status de 18 etapas que a #1424 apagou por base antiga (#1597)
 - 2026-12-31 `dcd0ed2` fix(rollbacks): 18 desfazers abrem transacao para a recusa parar de verdade (#1594)
-- 2026-12-31 `8131c0f` docs(garimpo): prova dos 256 apagados por simbolo vivo, nao por texto de commit (#1593)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

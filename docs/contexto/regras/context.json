@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "7830fb2dd76cbbba57087b28cec61aad6e47eaac",
+  "sha": "d8a2d28abb4d4e05fa517212df9c4aa8dc7ca30a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2026-12-31 20:42 UTC",
+  "generated_at": "2027-01-01 06:32 UTC",
   "files_total": 2818,
   "code_files": 2535,
-  "code_lines": 429787,
+  "code_lines": 429789,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "ea822a577d33eab0",
+ "facts_hash": "4ad870524f0c0be8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -58503,7 +58503,7 @@
   {
    "module": "src/hooks",
    "files": 173,
-   "lines": 27999,
+   "lines": 28001,
    "tables": [
     "account_lockouts",
     "active_sessions",
@@ -182221,8 +182221,11 @@
   },
   "src/hooks/__tests__/useLicitacoes.integridade.test.tsx": {
    "path": "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
-   "lines": 502,
+   "lines": 504,
    "is_test": true,
+   "rule_comments": [
+    "Prazo no futuro de verdade: com data fixa, o caso 'registra a proposta quando a licitacao"
+   ],
    "doc": "Pacote P1 (J11-17, J11-23, J11-24, J11-25) de `src/hooks/useLicitacoes.ts`. O mock do supabase aqui PROJETA a linha pelas colunas realmente pedidas no `select` (ver `projetar`), igual ao PostgREST: coluna fora do select nao chega ao componente. Por isso os testes de J11-17 sao de comportamento, nao …",
    "tests": [
     "J11-17 - colunas que as telas de licitacoes leem",
@@ -215005,10 +215008,19 @@
   }
  },
  "git": {
-  "sha": "7830fb2dd76cbbba57087b28cec61aad6e47eaac",
+  "sha": "d8a2d28abb4d4e05fa517212df9c4aa8dc7ca30a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "d8a2d28",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(test): prazo da licitacao no fixture vira futuro de verdade (#1620)",
+    "files": [
+     "src/hooks/__tests__/useLicitacoes.integridade.test.tsx"
+    ]
+   },
    {
     "sha": "7830fb2",
     "date": "2026-12-31",
@@ -215470,35 +215482,6 @@
      "supabase/tests/sql/e384_fluxo_compra.stub.sql",
      "supabase/tests/sql/e384_fluxo_compra.test.sql"
     ]
-   },
-   {
-    "sha": "3ae2680",
-    "date": "2026-12-29",
-    "author": "adm01-debug",
-    "subject": "fix(datas): prazo conta por dia do calendário em pagamentos, contratos, pedidos e entregas (#1553)",
-    "files": [
-     "src/components/compras/ContractDetailsModal.tsx",
-     "src/components/compras/ContractModal.tsx",
-     "src/components/compras/DeliveryCalendar.tsx",
-     "src/components/compras/EnhancedPedidoTimeline.tsx",
-     "src/components/compras/SolicitacaoCard.tsx",
-     "src/components/compras/SolicitacaoKanban.tsx",
-     "src/components/compras/SupplierBonificationsPanel.tsx",
-     "src/components/compras/__tests__/contratoCamposRotulos.test.tsx",
-     "src/components/compras/delivery-calendar/deliveryCalendarHelpers.ts",
-     "src/components/pagamentos/PagamentoAdvancedKPIs.tsx",
-     "src/components/pagamentos/PagamentoMobileCard.tsx",
-     "src/components/pagamentos/PagamentoNotificationsWidget.tsx",
-     "src/components/pagamentos/__tests__/vencimentoNoDiaCerto.test.tsx",
-     "src/pages/acompanhamento/AcompanhamentoHelpers.ts",
-     "src/pages/buyer/BuyerPerformanceDashboard.tsx",
-     "src/pages/contratos/Contratos.tsx",
-     "src/pages/pagamentos/Pagamentos.tsx",
-     "src/pages/portal-fornecedor/PortalFornecedor.tsx",
-     "src/pages/recompra/RecompraInteligente.tsx",
-     "src/pages/solicitacoes/Solicitacoes.tsx",
-     "src/pages/solicitacoes/__tests__/solicitacoesFiltroAvancado.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -215551,10 +215534,6 @@
     2
    ],
    [
-    "src/pages/portal-fornecedor/PortalFornecedor.tsx",
-    2
-   ],
-   [
     "supabase/rollbacks/20270111100500_revert_bloqueia_autoaprovacao.sql",
     2
    ],
@@ -215565,6 +215544,10 @@
    [
     "src/integrations/supabase/types.ts",
     2
+   ],
+   [
+    "src/hooks/__tests__/useLicitacoes.integridade.test.tsx",
+    1
    ],
    [
     "DOCS/INTEGRACOES/XBZ.md",

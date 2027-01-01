@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7830fb2dd76cbbba57087b28cec61aad6e47eaac",
+  "commit": "d8a2d28abb4d4e05fa517212df9c4aa8dc7ca30a",
   "branch": "main",
-  "data_commit": "2026-12-31T17:25:22-03:00",
+  "data_commit": "2027-01-01T03:31:38-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "d8a2d28",
+    "data": "2027-01-01",
+    "assunto": "fix(test): prazo da licitacao no fixture vira futuro de verdade (#1620)"
+   },
    {
     "sha": "7830fb2",
     "data": "2026-12-31",
@@ -126,14 +131,9 @@
     "sha": "ce90a10",
     "data": "2026-12-30",
     "assunto": "docs(garimpo): inventario do trabalho descartado (onda 3, primeira varredura) (#1580)"
-   },
-   {
-    "sha": "64ce6c8",
-    "data": "2026-12-30",
-    "assunto": "security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)"
    }
   ],
-  "arquivos_mudados_7d": 642,
+  "arquivos_mudados_7d": 634,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 90
+    "mudancas": 91
    },
    {
     "pasta": "src/pages/admin",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2816,
   "arquivos_codigo": 1666,
-  "linhas_codigo": 306450,
+  "linhas_codigo": 306452,
   "rotas": 68,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -452,7 +452,7 @@
   },
   "src/hooks": {
    "arquivos": 173,
-   "linhas": 27999
+   "linhas": 28001
   },
   "src/i18n": {
    "arquivos": 4,
