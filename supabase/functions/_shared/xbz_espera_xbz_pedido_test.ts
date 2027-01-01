@@ -75,6 +75,7 @@ function instalar(cenario: Cenario) {
     if (url.endsWith("/rpc/xbz_api_enqueue")) {
       st.enfileirados++;
       const reqId = 9000 + st.enfileirados;
+      console.error("ENQ", reqId + 164010, JSON.stringify(cache.size));
       st.rpcAtual = reqId;
       cache.set(reqId, { status: null, body: null, error: null, length: 0, pending: true });
       // Dois formatos aceitos pelo xbzGet: numero direto (producao) ou objeto
@@ -104,9 +105,11 @@ function instalar(cenario: Cenario) {
       );
     }
     if (url.endsWith("/rpc/xbz_api_cache_put")) {
-      const slot = cache.get(Number(args._req_id));
+      const reqIdPut = Number(args._req_id);
+      const slot = cache.get(reqIdPut);
       if (!slot || slot.pending) return Promise.resolve(rpcOk(null));
       const corpo = JSON.stringify("OK");
+      console.error("CACHEPUT", reqId, JSON.stringify(slot));
       Object.assign(slot, { status: 200, body: corpo, length: corpo.length, error: null });
       return Promise.resolve(rpcOk(true));
     }
@@ -115,6 +118,7 @@ function instalar(cenario: Cenario) {
       if (!slot || slot.body == null) return Promise.resolve(rpcOk(null));
       const from = Number(args._from ?? 0);
       const len = Number(args._len ?? slot.body.length);
+      console.error("BODY", reqId, JSON.stringify(args), JSON.stringify(slot));
       return Promise.resolve(rpcOk(slot.body.slice(from, from + len)));
     }
     return Promise.resolve(
