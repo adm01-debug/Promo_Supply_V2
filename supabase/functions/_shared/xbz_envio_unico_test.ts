@@ -87,11 +87,19 @@ function novaConexao(id: number): Conexao {
   const c: Conexao = {
     queue: (s: string, leitura?: boolean) => {
       if (!leitura) return Promise.resolve({ data: null as unknown });
+      // Comando que nao veio pelo `then` (ex.: `await` direto) -- grava e sai.
       const txt = s.trim();
       const k = n++;
       Deno.writeTextFileSync(`${CONEXOES}/ped-${id}-${k}.sql`, txt.endsWith(";") ? txt : txt + ";");
       Deno.writeTextFileSync(`${CONEXOES}/ok-${id}-${k}`, "");
-      return espera(`${CONEXOES}/leitura-${id}-${k}.txt`).then((lido) => ({ data: JSON.parse(lido) as unknown }));
+      for (;;) {
+        const caminho = `${CONEXOES}/leitura-${id}-${k}.txt`;
+        try {
+          const lido = Deno.readTextFileSync(caminho);
+          if (lido.length > 0) return Promise.resolve({ data: JSON.parse(lido) as unknown });
+        } catch { /* ainda nao existe */ }
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 5);
+      }
     },
     fim: () => {},
     atual: () => id,
