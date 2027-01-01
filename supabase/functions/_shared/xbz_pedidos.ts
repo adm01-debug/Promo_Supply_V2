@@ -119,7 +119,7 @@ interface ReservaRow {
  */
 export async function reservarCompra(
   admin: SupabaseClient,
-  params: { tenantId: string; solicitacaoId: string; userId: string; acao?: "gerarPedidos" | "cancelarPedido" },
+  params: { tenantId: string; solicitacaoId: string; userId: string | null; acao?: "gerarPedidos" | "cancelarPedido" },
   agoraMs = Date.now(),
 ): Promise<ReservaCompra> {
   const { tenantId, solicitacaoId, userId } = params;
@@ -138,7 +138,7 @@ export async function reservarCompra(
     .eq("chave", solicitacaoId)
     .maybeSingle();
   if (erroLeitura) {
-    return { dona: false, criadaAgora: false, motivo: `Falha ao reservar o envio: ${(erroLeitura as { message?: string }).message}`, resultadoAConfirmar: false };
+    return { dona: false, criadaAgora: false, motivo: "Falha ao reservar o envio: o banco recusou a reserva", resultadoAConfirmar: false };
   }
 
   if (existente) {
@@ -182,7 +182,8 @@ export async function reservarCompra(
     )
     .select("id");
   if (erroInsert) {
-    return { dona: false, criadaAgora: false, motivo: `Falha ao reservar o envio: ${(erroLeitura as { message?: string }).message}`, resultadoAConfirmar: false };
+    console.error("[xbz] falha ao reservar o envio:", erroInsert.message);
+    return { dona: false, criadaAgora: false, motivo: "Falha ao reservar o envio: o banco recusou a reserva", resultadoAConfirmar: false };
   }
   if (criada && (criada as unknown[]).length > 0) return { dona: true, criadaAgora: true, motivo: null, resultadoAConfirmar: false };
 
@@ -209,6 +210,7 @@ export async function reservarCompra(
 export async function fecharReserva(
   admin: SupabaseClient,
   params: { tenantId: string; solicitacaoId: string; acao?: "gerarPedidos" | "cancelarPedido"; status: "enviado" | "falhou" | "a_confirmar" | "liberado"; pedidoNumero?: string | null; erro?: string | null },
+  agoraMs = Date.now(),
 ): Promise<void> {
   const { error } = await admin
     .from("xbz_envio_reservas")
@@ -216,6 +218,7 @@ export async function fecharReserva(
       status: params.status,
       pedido_numero: params.pedidoNumero ?? null,
       erro: params.erro ?? null,
+      reservado_em: new Date(agoraMs).toISOString(),
     })
     .eq("tenant_id", params.tenantId)
     .eq("acao", params.acao ?? "gerarPedidos")

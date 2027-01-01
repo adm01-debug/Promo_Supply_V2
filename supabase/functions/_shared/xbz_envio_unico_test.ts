@@ -39,7 +39,7 @@ const COMPRA_2 = "aaaaaaaa-0000-4000-8000-000000000002";
 const COMPRA_SEM_ALCADA = "aaaaaaaa-0000-4000-8000-000000000003";
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const logger = { info() {}, warn() {}, error() {}, debug() {} } as unknown as Parameters<typeof gerarPedidosComTrava>[3];
+const logger = { info() {}, warn() {}, error() {}, debug() {} } as unknown as Parameters<typeof cancelarComStatus>[3];
 
 // ---------- banco (uma chamada por ida ao banco) ----------
 function zerarBanco(): void {
@@ -123,7 +123,7 @@ function conexao(): SupabaseClient {
   let consulta: Consulta | null = null;
   let single: "single" | "maybeSingle" | null = null;
   const api: Record<string, unknown> = {};
-  const metodos: Record<string, (...a: unknown[]) => unknown> = {
+  const metodos: Record<string, (...a: never[]) => unknown> = {
     from: (tabela: unknown) => { consulta = { tipo: "select", tabela: String(tabela), colunas: "*", filtros: [], dados: null, conflito: null, ignorar: false, ordem: [], limite: null }; return api; },
     select: (colunas: unknown) => { if (consulta) consulta.colunas = String(colunas); return api; },
     eq: (col: unknown, v: unknown) => { consulta?.filtros.push([String(col), "eq", v]); return api; },
@@ -226,9 +226,9 @@ Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
   assertEquals(contagem.compras, 1, "tres cliques = uma compra no fornecedor");
   const res = await admin.from("xbz_envio_reservas").select("status, pedido_numero").eq("tenant_id", TENANT).eq("chave", COMPRA);
   assertEquals(res.error, null);
-  assertEquals(res.data.length, 1);
-  assertEquals((res.data[0] as { status: string }).status, "enviado");
-  assertEquals((res.data[0] as { pedido_numero: string }).pedido_numero, "XBZ-PED-0001");
+  assertEquals((res.data as unknown[] | null)!.length, 1);
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "enviado");
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].pedido_numero, "XBZ-PED-0001");
 });
 
 Deno.test("E630/4 dois envios ao mesmo tempo (20 rodadas) compram uma vez", async () => {
@@ -258,12 +258,12 @@ Deno.test("E630/5 erro no envio: falha registrada e retry pode tentar de novo", 
   assertEquals(r.ok, false);
   assertEquals(contagem.compras, 1);
   const res = await admin.from("xbz_envio_reservas").select("status, erro").eq("tenant_id", TENANT).eq("chave", COMPRA);
-  assertEquals((res.data[0] as { status: string }).status, "falhou");
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "falhou");
   const retry = await gerar(admin, COMPRA, base());
   assertEquals(retry.ok, true, "retry depois de falha tenta de novo");
   assertEquals(contagem.compras, 2);
   const res2 = await admin.from("xbz_envio_reservas").select("status").eq("tenant_id", TENANT).eq("chave", COMPRA);
-  assertEquals((res2.data[0] as { status: string }).status, "enviado");
+  assertEquals((res2.data as Array<Record<string, unknown>>)[0].status, "enviado");
 });
 
 Deno.test("E630/6 demora sem resposta (504): fica a confirmar e o reenvio nao compra", async () => {
@@ -274,13 +274,13 @@ Deno.test("E630/6 demora sem resposta (504): fica a confirmar e o reenvio nao co
   assertEquals(r1.ok, false);
   assertEquals(contagem.compras, 1);
   const res = await admin.from("xbz_envio_reservas").select("status").eq("tenant_id", TENANT).eq("chave", COMPRA);
-  assertEquals((res.data[0] as { status: string }).status, "a_confirmar");
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "a_confirmar");
   const r2 = await gerar(admin, COMPRA, base());
   assertEquals(r2.ok, false, "reenvio apos a_confirmar recusado");
   assert(!r2.ok && r2.e instanceof SolicitacaoJaGeradaError);
   assertEquals(contagem.compras, 1, "nao compra de novo");
   const res2 = await admin.from("xbz_envio_reservas").select("status").eq("tenant_id", TENANT).eq("chave", COMPRA);
-  assertEquals((res2.data[0] as { status: string }).status, "a_confirmar");
+  assertEquals((res2.data as Array<Record<string, unknown>>)[0].status, "a_confirmar");
 });
 
 Deno.test("E630/12 sem permissao: usuario sem acesso e sem alçada e recusado no servidor", async () => {
@@ -318,7 +318,7 @@ Deno.test("E630/13 compras distintas geram dois pedidos; outra empresa nao herda
   assertEquals(r2.ok, true);
   assertEquals(contagem.compras, 2, "duas compras distintas = dois pedidos");
   const res = await admin.from("xbz_envio_reservas").select("chave").eq("tenant_id", TENANT);
-  assertEquals(res.data.length, 2);
+  assertEquals((res.data as unknown[] | null)!.length, 2);
   // outra empresa: a reserva da primeira nao vale para ela
   const b = conexao();
   const outra = await reservarCompra(b, { tenantId: OUTRO_TENANT, solicitacaoId: COMPRA, userId: USER });
@@ -374,9 +374,9 @@ Deno.test("E630/2 cancelamento normal: XBZ confirma cancelado -> pedido vira can
   assertEquals(r.enviado, true);
   assertEquals(r.envios, 1, "um CancelarPedido no fornecedor");
   const res = await admin.from("xbz_envio_reservas").select("status, pedido_numero, acao").eq("tenant_id", TENANT).eq("acao", "cancelarPedido").eq("chave", "XBZ-PED-0001");
-  assertEquals(res.data.length, 1);
-  assertEquals((res.data[0] as { status: string }).status, "enviado");
-  assertEquals((res.data[0] as { pedido_numero: string }).pedido_numero, "XBZ-PED-0001");
+  assertEquals((res.data as unknown[] | null)!.length, 1);
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "enviado");
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].pedido_numero, "XBZ-PED-0001");
 });
 
 Deno.test("E630/7 erro no cancelamento: nao vira cancelado e libera nova tentativa", async () => {
@@ -386,7 +386,7 @@ Deno.test("E630/7 erro no cancelamento: nao vira cancelado e libera nova tentati
   assertEquals(r.estado, "a_confirmar");
   assertEquals(r.envios, 1);
   const res = await admin.from("xbz_envio_reservas").select("status").eq("tenant_id", TENANT).eq("acao", "cancelarPedido").eq("chave", "XBZ-PED-0002");
-  assertEquals((res.data[0] as { status: string }).status, "falhou");
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "falhou");
   // a nova tentativa pode enviar de novo (o pedido continua de pe')
   const r2 = await cancela(admin, "XBZ-PED-0002", { estado: "cancelado" });
   assertEquals(r2.estado, "cancelado");
@@ -400,7 +400,7 @@ Deno.test("E630/8 silencio da XBZ no cancelamento: fica a confirmar, nao cancela
   assertEquals(r.estado, "a_confirmar");
   assertEquals(r.envios, 1);
   const res = await admin.from("xbz_envio_reservas").select("status").eq("tenant_id", TENANT).eq("acao", "cancelarPedido").eq("chave", "XBZ-PED-0003");
-  assertEquals((res.data[0] as { status: string }).status, "a_confirmar");
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "a_confirmar");
   const r2 = await cancela(admin, "XBZ-PED-0003", { estado: "cancelado" });
   assertEquals(r2.enviado, false, "a confirmar nao reenvia");
   assertEquals(r2.envios, 0, "sem nova chamada a XBZ");
@@ -413,7 +413,7 @@ Deno.test("E630/9 status diferente/desconhecido: nao cancela e libera nova tenta
   assertEquals(r.estado, "nao_cancelado");
   assertEquals(r.envios, 1);
   const res = await admin.from("xbz_envio_reservas").select("status").eq("tenant_id", TENANT).eq("acao", "cancelarPedido").eq("chave", "XBZ-PED-0004");
-  assertEquals((res.data[0] as { status: string }).status, "liberado");
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "liberado");
 });
 
 Deno.test("E630/10 cancelamento repetido: estado coerente e sem nova compra nem novo envio", async () => {
@@ -435,6 +435,6 @@ Deno.test("E630/10 cancelamento repetido: estado coerente e sem nova compra nem 
   assertEquals(c3.envios, 0);
   assertEquals(contagem.compras, 1, "cancelar repetido nao gera compra nova");
   const res = await admin.from("xbz_envio_reservas").select("status").eq("tenant_id", TENANT).eq("acao", "cancelarPedido").eq("chave", "XBZ-PED-0001");
-  assertEquals(res.data.length, 1);
-  assertEquals((res.data[0] as { status: string }).status, "enviado");
+  assertEquals((res.data as unknown[] | null)!.length, 1);
+  assertEquals((res.data as Array<Record<string, unknown>>)[0].status, "enviado");
 });

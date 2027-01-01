@@ -51,13 +51,13 @@ export async function cancelarComStatus(
   confirmar: () => Promise<EstadoCancelamento> = () => confirmarCancelamento(admin, tenantId, numeroPedido, logger, portal),
 ): Promise<CancelamentoComTrava> {
   const { reservarCompra, fecharReserva } = await import("./xbz_pedidos.ts");
-  const reserva = await reservarCompra(admin, { tenantId, acao: "cancelarPedido", solicitacaoId: numeroPedido, userId: "cancelamento" }, agoraMs);
+  const reserva = await reservarCompra(admin, { tenantId, acao: "cancelarPedido", solicitacaoId: numeroPedido, userId: null }, agoraMs);
   if (!reserva.dona) {
     if (reserva.motivo && /ja esta sendo enviada|sem resposta|acabou de assumir/.test(reserva.motivo)) {
       return { estado: "a_confirmar", reserva: { dona: false, status: null, motivo: reserva.motivo }, enviado: false };
     }
     const estado = await confirmar();
-    return { estado, reserva: { dona: false, status: estado === "cancelado" ? "enviado" : null, motivo: reserva.motivo }, enviado: false };
+    return { estado, reserva: { dona: false, status: null, motivo: reserva.motivo }, enviado: false };
   }
   try {
     await enviar();
