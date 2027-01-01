@@ -70,9 +70,31 @@ const valoresDe = (o: Record<string, unknown>) => "(" + Object.values(o).map(val
  * Mesmo formato de uso do supabase-js que `xbz_pedidos.ts` chama, mas cada comando
  * vira um `psql`. `agrupar()` junta tudo que foi pedido num so SQL.
  */
-const conn = (globalThis as unknown as { __e630Conn?: { queue: (sql: string) => Promise<{ data: unknown }> } }).__e630Conn ?? { queue: () => Promise.resolve({ data: null }) };
+const CONEXOES = Deno.env.get("CONEXOES") ?? "";
+let proximaConexao = 0;
 
-function conexao() {
+/** Uma conexao ao banco do ensaio: o harness zera o banco e aplica o SQL dela. */
+function novaConexao(): { queue: (sql: string) => Promise<{ data: unknown }>; fim: () => void } {
+  const id = String(++proximaConexao);
+  const arquivo = `${CONEXOES}/ped-${id}.sql`;
+  let sql = "";
+  return {
+    queue: (s) => {
+      sql += s + ";\n";
+      Deno.writeTextFileSync(arquivo + ".tmp", sql);
+      Deno.renameSync(arquivo + ".tmp", arquivo);
+      return Promise.resolve({ data: null as unknown });
+    },
+    fim: () => {
+      Deno.writeTextFileSync(`${CONEXOES}/ok-${id}`, "");
+    },
+  };
+}
+
+const conn = { queue: (_sql: string) => Promise.resolve({ data: null as unknown }) };
+
+function conexao(real?: { queue: (sql: string) => Promise<{ data: unknown }> }) {
+  const canal = real ?? conn;
   type Operacao = {
     tabela: string;
     tipo: "select" | "insert" | "upsert" | "update" | "delete";
@@ -161,7 +183,7 @@ function conexao() {
     encadeavel.then = (ok: (r: { data: unknown; error: { message: string } | null }) => unknown) => {
       const sql = estado.todas.map(sqlDa).join(";\n");
       if (T_SQL_EMIT) {
-        return conn.queue(sql).then((r) => {
+        return canal.queue(sql).then((r) => {
           let dados: unknown = r.data;
           const unica = estado.todas.length === 1 && estado.todas[0].unico;
           let erro: { message: string } | null = null;
@@ -171,6 +193,8 @@ function conexao() {
             else if (linhasD.length === 1) dados = linhasD[0];
             else erro = { message: "JSON object requested, multiple (or no) rows returned" };
           }
+          estado.todas = [];
+          estado.atual = null;
           return ok({ data: dados, error: erro });
         });
       }
@@ -229,12 +253,25 @@ function conexao() {
 }
 
 /** Banco no zero, como o script deixou: so' o esquema. */
+const conexoesAbertas: { fim: () => void }[] = [];
+
 function bancoLimpo(segundos = 0): { banco: SupabaseClient; t: number } {
-  psql(`select 0`);
-  return { banco: conexao(), t: Date.parse("1970-01-01T00:00:00Z") + segundos * 1000 };
+  return { banco: novoBanco(), t: Date.parse("1970-01-01T00:00:00Z") + segundos * 1000 };
 }
 
-const novoBanco = () => conexao();
+function novoBanco() {
+  const c = novaConexao();
+  conexoesAbertas.push(c);
+  return conexao(c);
+}
+
+/** Fecha todas as conexoes abertas: o harness zera o banco e aplica o SQL de cada uma, em ordem. */
+async function fecharConexoes() {
+  while (conexoesAbertas.length) {
+    const c = conexoesAbertas.shift()!;
+    c.fim();
+  }
+}
 
 type Resposta = { status: number; data: unknown[] };
 

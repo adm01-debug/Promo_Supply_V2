@@ -113,5 +113,37 @@ export E630_SCHEMA_SQL="$(psql "$DATABASE_URL" -tAc "
   select 'CREATE TABLE public.xbz_envio_reservas'")"
 echo ""
 
+# As conexoes do ensaio rodam UMA POR VEZ, cada uma sobre um banco zerado
+# (o reset so' acontece entre conexoes, nunca no meio). O deno so' pede o SQL;
+# quem aplica e' este harness.
+CONEXOES="$TMP/conexoes"
+mkdir -p "$CONEXOES"
+export CONEXOES
+cat > "$TMP/limite" <<'HARNESS'
+#!/usr/bin/env bash
+# Arruma o banco para a conexao pedida pelo deno e responde a ordem de andar.
+set -euo pipefail
+id="$1"
+mkdir -p "$CONEXOES/feito"
+sync
+while true; do
+  if [ -f "$CONEXOES/ped-$id.sql" ] && [ ! -f "$CONEXOES/feito/$id" ]; then
+    mv "$CONEXOES/ped-$id.sql" "$CONEXOES/rodando-$id.sql"
+    reset_
+    psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$CONEXOES/rodando-$id.sql" > "$CONEXOES/saida-$id.txt" 2> "$CONEXOES/erro-$id.txt" || true
+    : > "$CONEXOES/feito/$id"
+  fi
+  if [ -f "$CONEXOES/ok-$id" ]; then
+    echo ok
+    exit 0
+  fi
+  if [ -f "$CONEXOES/erro-$id.fatal" ]; then
+    cat "$CONEXOES/erro-$id.fatal"
+    exit 1
+  fi
+  sleep 0.01
+done
+HARNESS
+chmod +x "$TMP/limite"
 deno test --allow-net --allow-env --allow-read --allow-sys --allow-run \
   "$RAIZ/supabase/functions/_shared/xbz_envio_unico_test.ts"
