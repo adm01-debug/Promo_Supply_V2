@@ -422,8 +422,7 @@ async function request<T>(
     throw new XbzError(502, `Falha de rede na XBZ: ${(err as Error).message}`);
   }
 
-  const text = res.text;
-  console.error("XBZREQ", JSON.stringify({ st: res.status, ok: res.ok, t: text, len: text.length }));
+  const text = res.text; console.error("XBZREQ", JSON.stringify({ st: res.status, ok: res.ok, t: text.slice(0, 60), len: text.length, stack: String(new Error().stack).split("|").join(" | ") }));
 
   // 425 = conflito de estoque; o corpo ainda traz o item corrigido.
   const stockConflict = res.status === 425;
