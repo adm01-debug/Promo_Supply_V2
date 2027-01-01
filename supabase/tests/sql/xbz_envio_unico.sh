@@ -146,20 +146,41 @@ PYPY
 }
 
 espera_conexoes() {
-  local ultima="" arq chave id
+  local zerado="" arq chave id
   while true; do
     for arq in $(ls "$CONEXOES"/ped-*.sql 2>/dev/null); do
       chave="${arq##*/ped-}"; chave="${chave%.sql}"
       id="${chave%-*}"
-      if [ ! -f "$CONEXOES/aplicada-$chave" ]; then
-        # O banco so' e' zerado na primeira conexao do caso: as conexoes seguintes
-        # (a corrida de duas conexoes reais) rodam sobre o mesmo banco, que e' o
-        # unico jeito de a corrida disputar a mesma linha.
-        [ -z "$ultima" ] && reset_
-        ultima="$id"
-        aplica_comando "$chave"
-        : > "$CONEXOES/aplicada-$chave"
+      [ -f "$CONEXOES/aplicada-$chave" ] && continue
+      # O banco e' zerado uma vez por "sessao": uma sessao e' uma conexao so' ou o
+      # par de conexoes de uma corrida (abertas juntas em `novoBanco`). O deno marca
+      # `fim-<id>` quando ABRE a conexao seguinte, ou seja, quando a anterior ja'
+      # terminou; enquanto ela nao terminou, o banco e' o mesmo (e' o que permite a
+      # corrida de duas conexoes disputar a mesma linha). Cada id e' zerado no
+      # maximo uma vez; id novo com a sessao ainda viva e' a outra perna da corrida.
+      if [ "$id" != "$zerado" ]; then
+        local anterior="" md=""
+        local prev="" _a
+        # descobre se E' uma sessao nova: existe fim-* de um id menor cuja sessao nao zerou ainda
+        if [ -f "$CONEXOES/reset-$id" ]; then
+          :
+        fi
+        # zera a sessao: a primeira conexao de uma sessao nova e' a que nao tem
+        # nenhuma conexao viva anterior sem `fim`.
+        local vivo=""
+        for _a in $(ls "$CONEXOES"/fim-* 2>/dev/null); do
+          prev="${_a##*/fim-}"
+          if [ -f "$CONEXOES/sessao-$prev" ]; then vivo="$prev"; fi
+        done
+        if [ -z "$vivo" ]; then
+          reset_
+          md="nova"
+        fi
+        : > "$CONEXOES/sessao-$id"
+        zerado="$id"
       fi
+      aplica_comando "$chave"
+      : > "$CONEXOES/aplicada-$chave"
     done
     if [ -f "$CONEXOES/pronto" ]; then
       return 0

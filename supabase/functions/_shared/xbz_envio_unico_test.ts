@@ -84,17 +84,10 @@ type Conexao = Canal & { fim: () => void; atual: () => number };
  */
 function novaConexao(id: number): Conexao {
   let n = 0;
-  // FIFO: cada comando pede um id; a leitura (espera) e' sincrona. O teste e'
-  // cooperativo: quando chama `await Promise.allSettled(...)`, o `await` do
-  // JS cede o controle e o outro comando da corrida entra na fila.
+  // Cada comando chama `queue` com o SQL montado (`then` do cliente falso): grava
+  // `ped-<id>-<k>.sql` e espera o harness gravar `leitura-<id>-<k>-<n>.txt`.
   const estadoDaConexao = { encerrada: false };
-  const espera = new Int32Array(new SharedArrayBuffer(4));
   const c: Conexao = {
-    // As leituras correm em microtask e nunca bloqueiam o thread: o teste INTEIRO
-    // (caso 3, depois caso 4 com a corrida, etc.) roda num unico evento. Um
-    // Atomics.wait aqui congela o laco de microtasks e o resultado da 2a leitura
-    // nunca e' entregue. Por isso o `then` do cliente falso faz polling assincrono
-    // (espera o arquivo com setTimeout e so depois devolve).
     queue: (s: string, leitura?: boolean) => {
       if (!leitura) return Promise.resolve({ data: null as unknown });
       if (estadoDaConexao.encerrada) return Promise.reject(new Error("conexao encerrada"));
@@ -153,10 +146,8 @@ async function esperaLeitura(id: number, k: number): Promise<unknown> {
 
 type Canal = { queue: (sql: string, leitura?: boolean) => Promise<{ data: unknown }> };
 
-const conn: Canal = { queue: (_sql: string) => Promise.resolve({ data: null as unknown }) };
-
-function conexao(real?: Canal) {
-  const canal: Canal = real ?? conn;
+function conexao(real: Canal) {
+  const canal: Canal = real;
   type Operacao = {
     tabela: string;
     tipo: "select" | "insert" | "upsert" | "update" | "delete";
@@ -322,8 +313,25 @@ function bancoLimpo(segundos = 0): { banco: SupabaseClient; t: number } {
   return { banco: novoBanco(), t: Date.parse("1970-01-01T00:00:00Z") + segundos * 1000 };
 }
 
+/** Cada caso de teste comeca com o banco no zero: abre uma sessao nova e fecha a anterior. */
+function bancoNovo() {
+  fecharConexoes();
+  return novoBanco();
+}
+
 function novoBanco() {
+  // Cada `novoBanco()` e' uma "sessao" do ensaio: avisa o harness que fecha a
+  // anterior (`fim-<id>`) para ele zerar o banco antes da primeira leitura da nova.
+  // As duas conexoes de uma corrida sao abertas juntas; o harness so' zera quando a
+  // sessao anterior terminou.
+  try { Deno.mkdirSync(CONEXOES, { recursive: true }); } catch { /* ja existe */ }
+  if (proximaConexao > 0) Deno.writeTextFileSync(`${CONEXOES}/fim-${proximaConexao}`, "");
   return conexao(novaConexao(++proximaConexao));
+}
+
+/** Encerra a sessao corrente (o harness zera o banco para a proxima). */
+export function fecharConexoes(): void {
+  if (proximaConexao > 0) Deno.writeTextFileSync(`${CONEXOES}/fim-${proximaConexao}`, "");
 }
 
 type Resposta = { status: number; data: unknown[] };
@@ -355,6 +363,11 @@ function xbzSimulada(opcoes: { demora?: boolean; erro?: number; pedido?: string 
 const params = (solicitacaoId = COMPRA) => ({ tenantId: TENANT, userId: USER, solicitacaoId });
 
 /** Dois envios ao mesmo tempo, em conexoes distintas, repetidos `rodadas` vezes. */
+/**
+ * Duas conexoes reais pedem o mesmo envio ao mesmo tempo. O horario e' o do relogio
+ * (o `reservado_em` gravado pelo banco tambem); com um `t` fixo a reserva nasceria
+ * "no futuro" e toda leitura a trataria como em voo.
+ */
 async function corrida(rodadas: number, enviar: () => Promise<{ data: { status: number; data: unknown[] } }>, t = Date.now()) {
   const resultados: string[] = [];
   let compras = 0;
@@ -371,6 +384,7 @@ async function corrida(rodadas: number, enviar: () => Promise<{ data: { status: 
 }
 
 Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
+  bancoNovo();
   const { t } = bancoLimpo(10_000);
   const xbz = xbzSimulada();
   const primeira = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
@@ -380,7 +394,7 @@ Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
 });
 
 Deno.test("E630/4 dois envios ao mesmo tempo, duas conexoes, 20 rodadas", async () => {
-  const { t } = bancoLimpo(60_000);
+  bancoNovo();
   const xbz = xbzSimulada();
   const { compras, resultados } = await corrida(20, async () => {
     await new Promise((r) => setTimeout(r, 30));
@@ -392,9 +406,11 @@ Deno.test("E630/4 dois envios ao mesmo tempo, duas conexoes, 20 rodadas", async 
 });
 
 Deno.test("E630/5 erro no envio nao consta como enviado", async () => {
-  const { t } = bancoLimpo(120_000);
   const quebrada = xbzSimulada({ erro: 500 });
-  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), quebrada.enviar, t));
+  // Relogio real: o banco grava `reservado_em` com now() e a leitura da reserva
+  // acontece em outra conexao, em outro instante.
+  bancoNovo();
+  await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), quebrada.enviar, Date.now()));
   assertEquals(quebrada.estado.compras, 0);
   const reserva = await novoBanco().from("xbz_envio_reservas").select("status")
     .eq("tenant_id", TENANT).eq("chave", COMPRA).maybeSingle();
@@ -403,7 +419,8 @@ Deno.test("E630/5 erro no envio nao consta como enviado", async () => {
 });
 
 Deno.test("E630/6 demora: XBZ registra, resposta nao chega, repetir nao compra de novo", async () => {
-  const { t } = bancoLimpo(180_000);
+  bancoNovo();
+  const t = Date.now();
   const lenta = xbzSimulada({ demora: true });
   await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), lenta.enviar, t));
   assertEquals(lenta.estado.compras, 1, "a XBZ chegou a registrar o pedido");
@@ -418,7 +435,7 @@ Deno.test("E630/6 demora: XBZ registra, resposta nao chega, repetir nao compra d
 });
 
 Deno.test("E630/12 sem aprovacao de alcada a XBZ nunca e' chamada", async () => {
-  bancoLimpo(240_000);
+  bancoNovo();
   const xbz = xbzSimulada();
   const banco = novoBanco();
   const alcada = await conferirAlcada(banco, TENANT, COMPRA_SEM_ALCADA, USER);
@@ -429,7 +446,8 @@ Deno.test("E630/12 sem aprovacao de alcada a XBZ nunca e' chamada", async () => 
 });
 
 Deno.test("E630/13 duas compras distintas compram duas vezes", async () => {
-  const { t } = bancoLimpo(300_000);
+  bancoNovo();
+  const t = Date.now();
   const xbz = xbzSimulada();
   const um = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
   const dois = await gerarPedidosComTrava(novoBanco(), params(COMPRA_2), xbz.enviar, t);
@@ -438,7 +456,8 @@ Deno.test("E630/13 duas compras distintas compram duas vezes", async () => {
 });
 
 Deno.test("E630/13 outra empresa nao herda a reserva da primeira", async () => {
-  const { t } = bancoLimpo(360_000);
+  bancoNovo();
+  const t = Date.now();
   const xbz = xbzSimulada();
   await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
   const outro = await gerarPedidosComTrava(
@@ -452,7 +471,8 @@ Deno.test("E630/13 outra empresa nao herda a reserva da primeira", async () => {
 });
 
 Deno.test("E630/3 espelho com o pedido desta compra impede gerar de novo", async () => {
-  const { t } = bancoLimpo(420_000);
+  bancoNovo();
+  const t = Date.now();
   await gerarPedidosComTrava(novoBanco(), params(), xbzSimulada().enviar, t);
   await novoBanco().from("xbz_pedidos").upsert(
     { tenant_id: TENANT, pedido_numero: "XBZ-1", compra_solicitacao_id: COMPRA, raw: { numero: "XBZ-1" } },
@@ -467,7 +487,7 @@ Deno.test("E630/3 espelho com o pedido desta compra impede gerar de novo", async
 });
 
 Deno.test("E630/11 compra sem itens aprovados e' recusada antes da XBZ", async () => {
-  bancoLimpo(240_000);
+  bancoNovo();
   const xbz = xbzSimulada();
   const alcada = await conferirAlcada(novoBanco(), TENANT, COMPRA_SEM_ALCADA, USER);
   assertEquals(alcada, { ok: false, motivo: alcada.ok ? "" : (alcada as { motivo: string }).motivo });
