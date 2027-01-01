@@ -31,7 +31,7 @@ vi.mock('@/integrations/supabase/client', () => {
   const estado = h.estado;
   const resultado = h.resultado;
   chain['update'] = vi.fn(() => { estado.atualizando = true; return chain; });
-  for (const metodo of ['eq', 'in', 'order', 'range', 'or', 'gte', 'lte', 'limit']) {
+  for (const metodo of ['eq', 'in', 'order', 'range', 'or', 'gte', 'lte', 'limit', 'is']) {
     chain[metodo] = vi.fn(() => chain);
   }
   chain['select'] = vi.fn(() => (estado.atualizando ? Promise.resolve(resultado) : chain));

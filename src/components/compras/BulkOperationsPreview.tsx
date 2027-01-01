@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
   X,
   Trash2,
-  FileDown,
   RefreshCw,
   CheckSquare,
   Square,
@@ -72,7 +71,6 @@ export function BulkOperationsPreview({
   statusOptions,
   onExecute,
   onClose,
-  onExport,
 }: BulkOperationsPreviewProps) {
   const [selectedAction, setSelectedAction] = useState<BulkAction | null>(null);
   const [targetStatus, setTargetStatus] = useState<string>('');
@@ -372,32 +370,6 @@ export function BulkOperationsPreview({
                   );
                 })}
               </div>
-
-              {/* Quick Export */}
-              {onExport && (
-                <>
-                  <Separator />
-                  <div className="flex items-center gap-2">
-                    <span className="text-sm text-muted-foreground">Exportar selecionados:</span>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => onExport('excel', selectedItems.map(i => i.id))}
-                    >
-                      <FileDown className="w-4 h-4 mr-1" />
-                      Excel
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={() => onExport('pdf', selectedItems.map(i => i.id))}
-                    >
-                      <FileDown className="w-4 h-4 mr-1" />
-                      PDF
-                    </Button>
-                  </div>
-                </>
-              )}
             </motion.div>
           )}
 

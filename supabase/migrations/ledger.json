@@ -3009,6 +3009,11 @@
       "sha256": "91893f08b373a68c441f0dea8a14fa4187ddf3e8edd0e8b7cc563ccc36ea1364"
     },
     {
+      "arquivo": "20270112100000_arquivar_em_vez_de_apagar.sql",
+      "aplicada_em": null,
+      "sha256": "e0a893fa5fe90b744e25b7f460341d4082bbb7918f762e39dec2482a6a6e15ce"
+    },
+    {
       "arquivo": "20270112110000_sla_config_por_empresa.sql",
       "aplicada_em": null,
       "sha256": "23361672b39037ede1aab4cd90c0d851016ef5e1e96c3597a5b445307783dd2f"

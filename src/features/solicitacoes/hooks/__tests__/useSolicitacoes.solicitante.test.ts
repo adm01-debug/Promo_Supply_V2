@@ -13,6 +13,7 @@ const criarBuilder = () => {
   builder.gte = encadear;
   builder.lte = encadear;
   builder.or = encadear;
+  builder.is = encadear;
   builder.eq = (coluna: string, valor: unknown) => {
     chamadas.eq.push([coluna, valor]);
     return builder;
