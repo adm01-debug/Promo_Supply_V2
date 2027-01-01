@@ -83,11 +83,7 @@ function instalar(cenario: Cenario) {
       // embrulhado (o que o supabase-js 2.49.4 desta maquina entrega em `.data`).
       return Promise.resolve(rpcOk(reqId));
     }
-    if (
-      url.endsWith("/rpc/xbz_api_result") && Number(args._req_id) === st.rpcAtual &&
-      (cenario.consultasAntesDaConfirmacao === undefined ||
-        st.consultas < cenario.consultasAntesDaConfirmacao)
-    ) {
+    if (url.endsWith("/rpc/xbz_api_result") && Number(args._req_id) === st.rpcAtual) {
       st.consultas++;
       st.ora.push(Date.now());
       if (cenario.esgotaNaConsulta && st.consultas >= cenario.esgotaNaConsulta && !st.rodada) {
@@ -114,7 +110,7 @@ function instalar(cenario: Cenario) {
       const slot = cache.get(reqIdPut);
       if (!slot || slot.pending) return Promise.resolve(rpcOk(null));
       // JSON valido: o cliente recusa texto puro na leitura (como a XBZ).
-      const corpo = JSON.stringify({ ok: true });
+      const corpo = JSON.stringify([{ ok: true }]);
       Object.assign(slot, { status: 200, body: corpo, length: corpo.length, error: null });
       return Promise.resolve(rpcOk(true));
     }
@@ -145,7 +141,7 @@ Deno.test("E593: polling rapido no inicio, lento depois (2s) e a resposta public
   try {
     const r = await xbzConsultaPedidos(CRED);
     assertEquals(r.status, 200);
-    assertEquals(r.data, { ok: true });
+    assertEquals(r.data, [{ ok: true }] as unknown as Record<string, unknown>[]);
     assertEquals(c.st.enfileirados, 1);
     assertEquals(c.st.consultas, 46);
     const gaps = c.st.ora.slice(1).map((t, i) => t - c.st.ora[i]);
@@ -183,14 +179,22 @@ Deno.test("E593: teto da rodada estourado no meio da espera encerra com 504 e na
   const originalFetch = globalThis.fetch;
   globalThis.fetch = c.fetchFalso as typeof fetch;
   try {
-    const err = await assertRejects(() => xbzConsultaPedidos(CRED), XbzError);
+    // Sem `assertRejects`: ele engole a falha de `rpc inesperada` do mock e a
+    // mensagem perdida esconde a causa. A falha esperada e` so` o teto.
+    let err: XbzError | null = null;
+    try {
+      await xbzConsultaPedidos(CRED);
+    } catch (e) {
+      err = e as XbzError;
+    }
+    if (!err) throw new Error("a chamada deveria falhar ao estourar o teto da rodada");
     assertEquals(c.st.enfileirados, 1);
     assert(
       c.st.consultas <= 4,
       `polling deveria parar ao estourar a rodada, foi ate ${c.st.consultas} consultas`,
     );
     assert(
-      (err as XbzError).status === 504 && /Orcamento da rodada/.test(err.message),
+      (err as XbzError).status === 504 && /orcamento da rodada esgotado/i.test(err.message),
       `esperado 504 de orcamento, veio: ${err.status} ${err.message}`,
     );
   } finally {
