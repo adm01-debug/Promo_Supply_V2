@@ -33,9 +33,16 @@ SECURITY DEFINER
 SET search_path = public
 AS $$
 BEGIN
-  IF NEW.arquivado_em IS DISTINCT FROM OLD.arquivado_em
-     AND NEW.arquivado_em IS NOT NULL THEN
+  IF TG_OP = 'INSERT' THEN
+    IF NEW.arquivado_em IS NOT NULL THEN
+      NEW.arquivado_por := auth.uid();
+    ELSE
+      NEW.arquivado_por := NULL;
+    END IF;
+  ELSIF NEW.arquivado_em IS DISTINCT FROM OLD.arquivado_em AND NEW.arquivado_em IS NOT NULL THEN
     NEW.arquivado_por := auth.uid();
+  ELSE
+    NEW.arquivado_por := OLD.arquivado_por;
   END IF;
   RETURN NEW;
 END;
@@ -47,12 +54,12 @@ REVOKE ALL ON FUNCTION public.registrar_autor_do_arquivamento() FROM PUBLIC, ano
 
 DROP TRIGGER IF EXISTS trg_pedidos_autor_arquivamento ON public.pedidos;
 CREATE TRIGGER trg_pedidos_autor_arquivamento
-  BEFORE UPDATE OF arquivado_em ON public.pedidos
+  BEFORE INSERT OR UPDATE ON public.pedidos
   FOR EACH ROW EXECUTE FUNCTION public.registrar_autor_do_arquivamento();
 
 DROP TRIGGER IF EXISTS trg_solicitacoes_autor_arquivamento ON public.solicitacoes;
 CREATE TRIGGER trg_solicitacoes_autor_arquivamento
-  BEFORE UPDATE OF arquivado_em ON public.solicitacoes
+  BEFORE INSERT OR UPDATE ON public.solicitacoes
   FOR EACH ROW EXECUTE FUNCTION public.registrar_autor_do_arquivamento();
 
 -- Lista padrao filtra arquivado_em IS NULL: indice parcial para nao varrer a tabela.
