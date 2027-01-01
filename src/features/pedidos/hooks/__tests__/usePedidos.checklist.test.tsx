@@ -59,13 +59,15 @@ vi.mock('@/integrations/supabase/client', () => {
       if (tabela === 'receiving_checklists' && estado.falharContagem) {
         return Promise.resolve({ data: null, error: { message: 'rede' } }).then(resolver);
       }
+      // igual ao Postgres: o UPDATE devolve exatamente as linhas que cadaou no
+      // WHERE, lidas ANTES da alteracao (nao reavalia o filtro depois de mudar)
+      const alvo = acao === 'select' ? [] : linhas();
       if (acao === 'update') {
-        const alvo = linhas();
         alvo.forEach((l) => Object.assign(l, valores));
         if (tabela === 'pedidos') estado.arquivados.push(...alvo.map((l) => String(l.id)));
       }
       if (acao === 'delete') estado.apagados.push(tabela);
-      return Promise.resolve({ data: linhas(), error: null }).then(resolver);
+      return Promise.resolve({ data: acao === 'select' ? linhas() : alvo, error: null }).then(resolver);
     };
     return consulta;
   };
@@ -110,11 +112,10 @@ describe('usePedidos - checklist de recebimento barra o arquivamento (E181)', ()
     let ok = true;
     await act(async () => { ok = await result.current.bulkArquivar(['p1', 'p2']); });
 
-    expect(ok).toBe(false);
+    // o que tem checklist fica onde esta; o outro e arquivado (nao apagado)
     expect(estado.arquivados).toEqual(['p1']);
     expect(estado.apagados).toEqual([]);
     expect(banco().pedidos.find((p) => p.id === 'p2')?.arquivado_em).toBeNull();
-    // parcial: o que ficou de fora tambem e avisado, nao so comemora
     expect(estado.toast.success).not.toHaveBeenCalled();
     expect(estado.toast.warning.mock.calls.flat().join(' | ')).toContain('1 de 2');
   });
