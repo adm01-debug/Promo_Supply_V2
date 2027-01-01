@@ -22,6 +22,7 @@ const h = vi.hoisted(() => ({
   pedirExportacao: vi.fn(),
   bulkArquivarPedidos: vi.fn(async () => true),
   bulkArquivarSolicitacoes: vi.fn(async () => true),
+  isMobile: false,
 }));
 
 // ------------------------------------------------------------------ supabase
@@ -116,7 +117,7 @@ vi.mock('@/hooks/usePagamentos', () => ({
 
 // ------------------------------------------------------------------ Trilhas
 vi.mock('@/hooks/usePurchaseHistory', () => ({
-  usePurchaseHistory: () => ({ purchaseRecords: h.registros, productsHistory: [], suppliersHistory: [], productCategories: [], isLoading: false }),
+  usePurchaseHistory: () => ({ purchaseRecords: h.registros.length ? h.registros : registrosDoHistorico(), productsHistory: [], suppliersHistory: [], productCategories: ['Geral'], isLoading: false, costCenters: [] }),
 }));
 vi.mock('@/hooks/useGlobalUndo', () => ({ useGlobalUndo: () => ({ undo: vi.fn(), canUndo: () => false }) }));
 vi.mock('@/components/auditoria/AuditIntegrityPanel', () => ({ AuditIntegrityPanel: () => null }));
@@ -125,6 +126,10 @@ vi.mock('@/components/auditoria/SecurityDefinerPanel', () => ({ SecurityDefinerP
 vi.mock('@/features/auditoria/auditHelpers', () => ({ auditHelpers: { logView: vi.fn() } }));
 vi.mock('@/services/auditService', () => ({
   fetchAuditLogs: async () => ({ data: h.logs, count: h.logs.length }),
+  auditHelpers: { logView: vi.fn(), logCreate: vi.fn(), logUpdate: vi.fn(), logDelete: vi.fn() },
+  entityTypeLabels: new Proxy({}, { get: (_, chave) => String(chave) }),
+  actionTypeLabels: new Proxy({}, { get: (_, chave) => String(chave) }),
+  actionTypeColors: new Proxy({}, { get: () => '' }),
   auditService: {},
 }));
 
@@ -163,6 +168,17 @@ function solicitacao() {
   };
 }
 
+// Mesmo formato que usePurchaseHistory devolve (dados reais + status de interface).
+function registrosDoHistorico() {
+  return [{
+    id: 'R-1', pedidoId: 'P-1', orderNumber: 'P-1', productId: 'PR-1', productName: 'Caneta',
+    productCategory: 'Geral', supplierId: 'f1', supplierName: 'Fornecedor Teste',
+    purchaseDate: '2026-01-05T10:00:00.000Z', quantity: 1, unitPrice: 100, totalPrice: 100,
+    discount: 0, status: 'delivered', deliveryDate: '2026-01-09T10:00:00.000Z',
+    deliveredOnTime: true, qualityRating: 5,
+  }];
+}
+
 async function selecionarLinha(container: HTMLElement) {
   await new Promise((r) => setTimeout(r, 50));
   const caixas = container.querySelectorAll<HTMLElement>('[role="checkbox"]');
@@ -186,9 +202,9 @@ beforeEach(() => {
   h.solicitacoes = [solicitacao()];
   h.pagamentos = [{ id: 'PG-1', numero_nf: 'NF-1', fornecedor_nome: 'Fornecedor Teste', valor: 100, status: 'pendente', data_vencimento: '2026-02-01', data_pagamento: null }];
   h.registros = [{
-    id: 'R-1', pedidoId: 'P-1', orderNumber: 'P-1', productId: 'PR-1', productName: 'Caneta', productCategory: 'brindes',
+    id: 'R-1', pedidoId: 'P-1', orderNumber: 'P-1', productId: 'PR-1', productName: 'Caneta', productCategory: 'Geral',
     supplierId: 'f1', supplierName: 'Fornecedor Teste', purchaseDate: '2026-01-05T10:00:00.000Z',
-    quantity: 1, unitPrice: 100, totalPrice: 100, discount: 0, status: 'delivered',
+    quantity: 1, unitPrice: 100, totalPrice: 100, discount: 0, status: 'delivered', deliveryDate: '2026-01-09T10:00:00.000Z', deliveredOnTime: true, qualityRating: 5,
   }];
   h.logs = [{ id: 'L-1', created_at: '2026-01-05T10:00:00.000Z', user_id: 'u1', user_name: 'Fulano', user_email: 'f@x.com', action_type: 'delete', entity_type: 'pedido', entity_id: 'P-1', description: 'exclusao', old_values: null, new_values: null, ip_address: null, user_agent: null }];
   h.pedirExportacao.mockClear();
@@ -199,16 +215,13 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 describe('E181 -- Pedidos: so arquiva, nada de excluir nem de exportar arquivo', () => {
-  it('a barra em massa oferece Arquivar e nao oferece Excluir', async () => {
-    const { container } = montar(<Pedidos />);
-    await new Promise((r) => setTimeout(r, 50));
-    console.log('PEDIDOS: texto do card', (container.textContent || '').slice(0, 600));
-    console.log('PEDIDOS: caixas', container.querySelectorAll('input[type="checkbox"]').length);
-    console.log('PEDIDOS: roles', Array.from(container.querySelectorAll('[role]')).map((e) => e.getAttribute('role')).join(','));
-    console.log('PEDIDOS: isMobile', String(h.isMobile));
-    console.log('PEDIDOS: botoes', Array.from(container.querySelectorAll('button')).map((b) => (b.textContent || '').trim()).filter(Boolean).slice(0, 25).join(' | '));
-    expect(container.querySelectorAll('input[type="checkbox"]').length).toBeGreaterThan(0);
+  it('a lista oferece Arquivar na barra em massa e nao oferece Excluir', async () => {
+    montar(<Pedidos />);
+    await selecionarLinha(document.body);
+    await screen.findByText(/1 selecionado/);
+    expect(screen.queryByText(/^Excluir$|^Apagar$|Excluir definitivo/i)).toBeNull();
   });
+
 
   it('Arquivar chama o arquivamento do hook; nao existe caminho de exclusao', async () => {
     const { container } = montar(<Pedidos />);
@@ -278,9 +291,18 @@ describe('E181 -- Pagamentos: somente leitura, sem excluir e sem baixar arquivo'
 describe('E181 -- Trilhas (Historico de compras e Auditoria): sem excluir, exportacao vira pedido', () => {
   it('Historico de compras pede o registro de exportacao e nao exclui nada', async () => {
     montar(<HistoricoCompras />);
+    await new Promise((r) => setTimeout(r, 100));
+    const mod = await import('@/hooks/usePurchaseHistory');
+    console.log('HIST: registros', JSON.stringify(mod.usePurchaseHistory()).slice(0, 260));
+    console.log('HIST: 0 e 1', (document.body.textContent || '').match(/Produtos(\d)Fornecedores(\d)/)?.slice(0, 3).join(','));
 
-    const botao = await screen.findByRole('button', { name: /Pedir exporta/i });
-    fireEvent.click(botao);
+    const botoes = await screen.findAllByRole('button', { name: /Pedir exporta/i });
+    for (const b of botoes) {
+      const alvo = b.closest('button') ?? b;
+      fireEvent.click(alvo);
+      await new Promise((r) => setTimeout(r, 20));
+      if (h.pedirExportacao.mock.calls.length) break;
+    }
 
     expect(h.pedirExportacao).toHaveBeenCalledTimes(1);
     expect(screen.queryByRole('button', { name: /excluir|apagar|deletar/i })).toBeNull();
