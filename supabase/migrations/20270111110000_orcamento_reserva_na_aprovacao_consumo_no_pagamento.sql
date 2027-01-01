@@ -45,13 +45,22 @@ BEGIN
     RETURN NEW;
   END IF;
 
-  UPDATE public.cost_centers
-     SET committed_amount = COALESCE(committed_amount, 0) + v_res,
-         used_amount = COALESCE(used_amount, 0) + v_con
-   WHERE id = NEW.cost_center_id;
+  -- cost_centers acumula TODOS os anos. O saldo de um lancamento e o que ele
+  -- deixa disponivel no centro: o do ano mais o que sobrou dos anos anteriores.
+  -- Reserva (commitment) soma; pagamento/consumo (actual) tira do disponivel
+  -- do ano e tambem do que veio de outros anos? Nao: o valor lancado a mao no
+  -- centro soma.
+  UPDATE public.cost_centers c
+     SET committed_amount = COALESCE(c.committed_amount, 0) + v_res,
+         used_amount = COALESCE(c.used_amount, 0) + v_con
+   WHERE c.id = NEW.cost_center_id
+     AND (EXTRACT(YEAR FROM NEW.competencia) = EXTRACT(YEAR FROM CURRENT_DATE)
+          OR NOT EXISTS (SELECT 1 FROM public.department_budgets b
+                          WHERE b.cost_center_id = NEW.cost_center_id
+                            AND b.ano = EXTRACT(YEAR FROM NEW.competencia)
+                            AND b.mes IS NULL));
 
-  -- So a linha DO MES do lancamento. A linha anual (mes nulo) e a soma das linhas
-  -- do mes, escrita pelo fechamento; somar aqui de novo contaria duas vezes.
+  -- So a linha DO MES do lancamento.
   UPDATE public.department_budgets
      SET valor_comprometido = valor_comprometido + v_res,
          valor_utilizado = valor_utilizado + v_con,
@@ -90,6 +99,18 @@ BEGIN
     SELECT NEW.valor_comprometido + r.reservado, NEW.valor_utilizado + r.consumido
       INTO NEW.valor_comprometido, NEW.valor_utilizado
       FROM public.orcamento_saldo_do_razao(NEW.cost_center_id, NEW.ano, NEW.mes) r;
+    -- A linha nasce so com o que ja esta lancado; a sobra da conversao do ano
+    -- nao esta' no razao por ano (ela e' so' do ano da migracao).
+    SELECT NEW.valor_comprometido + COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
+                                                                 WHEN 'actual' THEN -amount ELSE 0 END), 0),
+           NEW.valor_utilizado + COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0)
+      INTO NEW.valor_comprometido, NEW.valor_utilizado
+      FROM public.budget_transactions
+     WHERE cost_center_id = NEW.cost_center_id
+       AND reference_type = 'saldo_sem_origem'
+       AND EXTRACT(YEAR FROM competencia) = NEW.ano
+       AND (NEW.mes IS NULL OR EXTRACT(MONTH FROM competencia) = NEW.mes
+            OR NEW.mes = EXTRACT(MONTH FROM CURRENT_DATE));
   END IF;
   RETURN NEW;
 END;
@@ -479,15 +500,36 @@ BEGIN
             v_total := v_cc_total;
 
             SELECT reservado, consumido INTO v_calc_committed, v_calc_used
-              FROM public.orcamento_saldo_do_razao(p_cost_center_id, v_ano, NULL);
+              FROM (SELECT COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
+                                                  WHEN 'actual' THEN -amount ELSE 0 END), 0) AS reservado,
+                           COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS consumido
+                      FROM public.budget_transactions
+                     WHERE cost_center_id = p_cost_center_id
+                       AND EXTRACT(YEAR FROM competencia) = v_ano
+                       AND reference_type IS DISTINCT FROM 'saldo_sem_origem') s;
             SELECT reservado, consumido INTO v_tot_committed, v_tot_used
-              FROM public.orcamento_saldo_do_razao(p_cost_center_id, NULL, NULL);
+              FROM (SELECT COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
+                                                  WHEN 'actual' THEN -amount ELSE 0 END), 0) AS reservado,
+                           COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS consumido
+                      FROM public.budget_transactions
+                     WHERE cost_center_id = p_cost_center_id
+                       AND reference_type IS DISTINCT FROM 'saldo_sem_origem') s;
 
             -- As colunas de cost_centers viram PISO: se alguem as alimentou a mao
             -- com um numero maior, ele vale. Elas acumulam o razao de todos os
             -- anos, entao o que e de outro ano sai do piso.
             v_committed := GREATEST(v_cc_committed - (v_tot_committed - v_calc_committed), v_calc_committed);
             v_used := GREATEST(v_cc_used - (v_tot_used - v_calc_used), v_calc_used);
+            -- A sobra da conversao (saldo_sem_origem) nunca entrou nas colunas do
+            -- centro: ela so existe no razao do ano e tem de ser somada aqui.
+            v_committed := v_committed + COALESCE((SELECT SUM(amount) FROM public.budget_transactions
+              WHERE cost_center_id = p_cost_center_id AND type = 'commitment'
+                AND reference_type = 'saldo_sem_origem'
+                AND EXTRACT(YEAR FROM competencia) = v_ano), 0);
+            v_used := v_used + COALESCE((SELECT SUM(amount) FROM public.budget_transactions
+              WHERE cost_center_id = p_cost_center_id AND type = 'actual'
+                AND reference_type = 'saldo_sem_origem'
+                AND EXTRACT(YEAR FROM competencia) = v_ano), 0);
         ELSE
             v_source := 'sem_orcamento';
             v_total := 0; v_committed := 0; v_used := 0;
@@ -674,11 +716,50 @@ BEGIN
     LEFT JOIN pg_temp.conv_doc d ON d.cc = f.cc
    WHERE f.tinha;
 
-  -- Saldo sem origem no razao: commitment com a reserva+consumo, actual com o
-  -- consumo. O gatilho soma commitment e, do actual, soma o consumo e tira da
-  -- reserva: sobra res/con, sobra 0 = 0/0, sem lancamento se res e con forem 0.
-  -- Depois do INSERT, com a soma exata do razao do ano no ano corrente (a
-  -- competencia volta a ser jan/ano corrente so para nascer no ano).
+  -- Saldo sem origem no razao: commitment com a reserva+consumo e actual com o
+  -- consumo. A sobra e o que a regra antiga somou sozinha (pendente + pago avulso)
+  -- e ficou nas colunas: 50/70 no legado, onde a linha anual tinha 1050/570 e o
+  -- razao dos documentos so explica 400/100.
+  INSERT INTO public.budget_transactions
+    (cost_center_id, type, amount, reference_type, reference_id, description, created_by, tenant_id, competencia)
+  SELECT s.cc, v.tipo, v.valor, 'saldo_sem_origem', NULL, 'Sobra', auth.uid(), c.tenant_id,
+         make_date(EXTRACT(year FROM CURRENT_DATE)::int, 1, 1)
+    FROM pg_temp.conv_sobra s
+    JOIN public.cost_centers c ON c.id = s.cc
+    CROSS JOIN LATERAL (VALUES (1, 'commitment', s.res + s.con), (2, 'actual', s.con)) v(ord, tipo, valor)
+   WHERE v.valor <> 0;
+
+  -- Ultimo passo da conversao: centro e linha anual sao reescritos a partir do razao
+  -- do ano (o gatilho pode estar executando a versao antiga durante o INSERT acima,
+  -- que soma por delta; aqui o valor passa a ser a soma do razao, sem delta).
+  -- Centro sem lancamento que explique as colunas (as do stub) nao e zerado: la o
+  -- valor lancado a mao continua sendo o piso do saldo.
+  UPDATE public.cost_centers c
+     SET committed_amount = COALESCE(r.res, 0), used_amount = COALESCE(r.con, 0)
+    FROM (SELECT x.cost_center_id AS cc,
+                 SUM(CASE x.type WHEN 'commitment' THEN x.amount WHEN 'release' THEN -x.amount
+                                 WHEN 'actual' THEN -x.amount ELSE 0 END) AS res,
+                 SUM(x.amount) FILTER (WHERE x.type = 'actual') AS con
+            FROM public.budget_transactions x
+           WHERE EXTRACT(YEAR FROM x.competencia) = EXTRACT(YEAR FROM CURRENT_DATE)
+             AND x.reference_type <> 'saldo_sem_origem'
+           GROUP BY x.cost_center_id) r
+   WHERE c.id = r.cc
+     AND (c.committed_amount IS NULL OR c.used_amount IS NULL
+          OR (SELECT count(*) FROM public.budget_transactions z
+               WHERE z.cost_center_id = c.id AND z.reference_type IS DISTINCT FROM 'saldo_sem_origem') > 0
+          OR (c.committed_amount = 0 AND c.used_amount = 0));
+  UPDATE public.department_budgets b
+     SET valor_comprometido = COALESCE(r.res, 0), valor_utilizado = COALESCE(r.con, 0), updated_at = now()
+    FROM (SELECT x.cost_center_id AS cc,
+                 SUM(CASE x.type WHEN 'commitment' THEN x.amount WHEN 'release' THEN -x.amount
+                                 WHEN 'actual' THEN -x.amount ELSE 0 END) AS res,
+                 SUM(x.amount) FILTER (WHERE x.type = 'actual') AS con
+            FROM public.budget_transactions x
+           WHERE EXTRACT(YEAR FROM x.competencia) = EXTRACT(YEAR FROM CURRENT_DATE)
+           GROUP BY x.cost_center_id) r
+   WHERE b.cost_center_id = r.cc AND b.mes IS NULL;
+
 END;
 $conv$;
 
@@ -743,24 +824,39 @@ CREATE OR REPLACE FUNCTION public.update_cost_center_budget_totals()
 RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $noop$
 BEGIN
   IF NEW.type = 'adjustment' THEN
+    -- 'adjustment' so mexe no total previsto, nunca nas colunas de reserva/consumo.
     UPDATE public.cost_centers SET total_budget = COALESCE(total_budget, 0) + NEW.amount
      WHERE id = NEW.cost_center_id;
     RETURN NEW;
   END IF;
-  -- O razao e a fonte: centro e linha anual passam a ser a soma do razao no ano
-  -- do lancamento (inclui a propria linha). O corpo antigo somava +-amount em
-  -- cima do valor guardado e a conversao ja deixava esses valores reconciliados.
+  -- O razao e a fonte: centro e linha anual passam a ser a soma do razao no ano.
+  -- Centro sem documento que explique as colunas (so' sobra da conversao) nao e'
+  -- reescrito: o valor lancado a mao ali continua sendo o piso do saldo.
+  -- Centro = o que o razao manda (o custo do ano) MAIS o que so sobrou nele fora
+  -- do razao: o valor lancado a mao e a sobra da conversao continuam sendo piso.
   UPDATE public.cost_centers c
-     SET committed_amount = COALESCE(r.res, 0),
-         used_amount = COALESCE(r.con, 0)
-    FROM (SELECT COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
-                                        WHEN 'actual' THEN -amount ELSE 0 END), 0) AS res,
-                 COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS con
-            FROM public.budget_transactions
-           WHERE cost_center_id = NEW.cost_center_id
-             AND EXTRACT(YEAR FROM competencia) = EXTRACT(YEAR FROM COALESCE(NEW.competencia, CURRENT_DATE))) r
-   WHERE c.id = NEW.cost_center_id;
-
+     SET committed_amount = r.res,
+         used_amount = r.con
+    FROM (SELECT (CASE WHEN r0.docs > 0 THEN r0.res
+                       ELSE GREATEST(COALESCE(bc.committed_amount, 0) + r0.res, 0) END)
+              + r0.sobra_res AS res,
+                 (CASE WHEN r0.docs > 0 THEN r0.con
+                       ELSE GREATEST(COALESCE(bc.used_amount, 0) + r0.con, 0) END)
+              + r0.sobra_con AS con
+            FROM (SELECT COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
+                                                  WHEN 'actual' THEN -amount ELSE 0 END), 0) AS res,
+                         COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS con,
+                         COALESCE(SUM(CASE WHEN reference_type IS DISTINCT FROM 'saldo_sem_origem' THEN 1 ELSE 0 END), 0) AS docs,
+                         COALESCE(SUM(CASE type WHEN 'commitment' THEN amount WHEN 'release' THEN -amount
+                                                WHEN 'actual' THEN -amount ELSE 0 END)
+                                  FILTER (WHERE reference_type = 'saldo_sem_origem'), 0) AS sobra_res,
+                         COALESCE(SUM(amount) FILTER (WHERE type = 'actual' AND reference_type = 'saldo_sem_origem'), 0) AS sobra_con
+                    FROM public.budget_transactions
+                   WHERE cost_center_id = NEW.cost_center_id
+                     AND EXTRACT(YEAR FROM competencia) = EXTRACT(YEAR FROM CURRENT_DATE)) r0
+            LEFT JOIN public.cost_centers bc ON bc.id = NEW.cost_center_id) r
+   WHERE c.id = NEW.cost_center_id
+     AND EXTRACT(YEAR FROM NEW.competencia) = EXTRACT(YEAR FROM CURRENT_DATE);
   UPDATE public.department_budgets b
      SET valor_comprometido = COALESCE(r.res, 0),
          valor_utilizado = COALESCE(r.con, 0),
@@ -770,7 +866,7 @@ BEGIN
                  COALESCE(SUM(amount) FILTER (WHERE type = 'actual'), 0) AS con
             FROM public.budget_transactions
            WHERE cost_center_id = NEW.cost_center_id
-             AND EXTRACT(YEAR FROM competencia) = EXTRACT(YEAR FROM COALESCE(NEW.competencia, CURRENT_DATE))) r
+             AND EXTRACT(YEAR FROM competencia) = EXTRACT(YEAR FROM CURRENT_DATE)) r
    WHERE b.cost_center_id = NEW.cost_center_id AND b.mes IS NULL;
   RETURN NEW;
 END
