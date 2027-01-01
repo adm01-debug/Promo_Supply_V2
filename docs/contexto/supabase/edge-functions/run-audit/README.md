@@ -4,9 +4,9 @@
 |---|---|
 | nome | run-audit |
 | status | ACTIVE |
-| versão | 97 |
+| versão | 98 |
 | verify_jwt | sim |
-| entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/run-audit/index.ts |
+| entrypoint | file:///app/supabase/functions/run-audit/index.ts |
 | import_map |  |
 | URL | https://lmypcdfsrgfftzhxawao.supabase.co/functions/v1/run-audit |
 | fonte no repo | `supabase/functions/run-audit/` |
