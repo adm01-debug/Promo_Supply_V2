@@ -57,13 +57,13 @@ describe('useSolicitacoes — escrita negada pelo RLS', () => {
     expect(toastMock.error).toHaveBeenCalledWith(expect.stringContaining('sem permissão'));
   });
 
-  it('bulkUpdateStatus e bulkDelete com 0 linhas afetadas retornam false', async () => {
+  it('bulkUpdateStatus e bulkArquivar com 0 linhas afetadas retornam false', async () => {
     dbResult.data = [];
     const { result } = renderHook(() => useSolicitacoes(), { wrapper });
     let upd: unknown = true;
     let del = true;
     await act(async () => { upd = await result.current.bulkUpdateStatus(['a', 'b'], 'aprovada'); });
-    await act(async () => { del = await result.current.bulkDelete(['a', 'b']); });
+    await act(async () => { del = await result.current.bulkArquivar(['a', 'b']); });
     expect(upd).toBe(false);
     expect(del).toBe(false);
     expect(toastMock.success).not.toHaveBeenCalled();

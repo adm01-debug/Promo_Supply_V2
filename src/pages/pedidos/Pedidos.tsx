@@ -2,9 +2,9 @@ import { useState, useMemo, useCallback, useEffect } from "react";
 import { cn, formatCurrency } from "@/lib/utils";
 import { formatDateBR } from "@/lib/dateUtils";
 import {
-  FileText, Search, Download, Building2, Calendar, Clock,
-  CheckCircle2, Truck, Package, X, ArrowUpDown, ChevronDown, RefreshCw, Trash2, BarChart3,
-  Filter, MoreHorizontal, Copy, List, Zap, Activity, AlertTriangle, type LucideIcon
+  FileText, Search, Download, Building2, Clock,
+  CheckCircle2, Truck, X, ChevronDown, RefreshCw,
+  Filter, MoreHorizontal, Zap, Activity, AlertTriangle, type LucideIcon
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ModuleErrorBoundary } from "@/features/layout/components/ModuleErrorBoundary";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { TableSkeleton, KPICardSkeleton } from "@/components/ui/contextual-skeletons";
 import { IllustratedEmptyState } from "@/components/ui/illustrated-empty-state";
 import { PedidoMobileCard } from "@/components/pedidos/PedidoMobileCard";
@@ -25,8 +24,6 @@ import { EnhancedBulkActionsBar, defaultBulkActions } from "@/components/compras
 import { type BulkItem, type BulkAction } from "@/components/compras/BulkOperationsPreview";
 import { toast } from "@/lib/feedbackToast";
 import { saudeDoPrazo } from "@/pages/pedidos/pedidosHelpers";
-import { selecaoTemExclusaoBloqueada } from "@/features/pedidos/exclusaoPedido";
-import { format } from "date-fns/format";
 import { usePedidos, usePedidosKPIs, type Pedido } from "@/features/pedidos";
 import { useSearchParams, useNavigate } from "react-router-dom";
 import { idsDoMesmoCaminho } from "@/features/layout/destinoNotificacao";

@@ -13,7 +13,6 @@ vi.mock('@/features/pedidos', () => ({
     loading: false,
     refetch: vi.fn(),
     bulkUpdateStatus: vi.fn(async () => true),
-    bulkDelete: vi.fn(async () => true),
   }),
   usePedidosKPIs: () => ({
     kpis: { total: 1, pendentes: 1, emTransito: 0, entregues: 0, valorTotal: 100 },

@@ -8,34 +8,9 @@ import { auditHelpers } from '@/services/auditService';
 import { escapeIlike } from '@/lib/supabaseQuery';
 import { useRealtimeSubscription } from '@/hooks/useRealtimeSubscription';
 import type { Database } from '@/integrations/supabase/types';
-import {
-  STATUS_PEDIDO_EXCLUIVEL,
-  MOTIVO_EXCLUSAO_BLOQUEADA,
-  mensagemExclusaoParcial,
-  MOTIVO_EXCLUSAO_COM_CHECKLIST,
-} from '@/features/pedidos/exclusaoPedido';
 import { transicaoDeStatusPermitida } from '../statusTransitions';
 import { useEmpresaFilter } from '@/features/empresas/hooks/useEmpresaFilter';
 import { chamarRpcComEmpresas, type RespostaRpc } from '@/lib/rpcEmpresaFilter';
-
-/**
- * receiving_checklists.pedido_id esta em ON DELETE CASCADE: excluir o pedido
- * apagava a conferencia de recebimento (quantidade e divergencia recebidas).
- * O filtro por status ja barra pedido recebido; esta guarda cobre o caso de
- * checklist criado antes da transicao de status.
- */
-async function pedidosComChecklist(ids: string[]): Promise<Set<string>> {
-  const { data, error } = await supabase
-    .from('receiving_checklists')
-    .select('pedido_id')
-    .in('pedido_id', ids);
-  if (error) throw error;
-  return new Set(
-    ((data ?? []) as Array<{ pedido_id: string | null }>)
-      .map((linha) => linha.pedido_id)
-      .filter((id): id is string => Boolean(id)),
-  );
-}
 
 /**
  * QA J4-05: `generate_sequential_number` serializa geradores concorrentes com
@@ -391,8 +366,8 @@ export function usePedidos(filters?: PedidoFilters) {
       if (newStatus === 'cancelado') {
         (updates as typeof updates & { motivo_cancelamento?: string }).motivo_cancelamento = motivoCancelamento!.trim();
       }
-      // 0 linhas afetadas = RLS barrou: nunca comemorar sem gravar (mesmo criterio
-      // de bulkDelete). O parcial tambem precisa ser contado, nao presumido.
+      // 0 linhas afetadas = RLS barrou: nunca comemorar sem gravar. O parcial
+      // tambem precisa ser contado, nao presumido.
       const { data, error } = await supabase.from('pedidos').update(updates).in('id', idsPermitidos).select('id');
       if (error) throw error;
       const atualizados = data?.length ?? 0;
@@ -424,10 +399,27 @@ export function usePedidos(filters?: PedidoFilters) {
    */
   const bulkArquivar = useCallback(async (ids: string[]) => {
     try {
+      // E181: a conferencia de recebimento nao some escondida junto com o
+      // pedido. Antes de arquivar, os que tem checklist continuam onde estao.
+      const { data: comChecklist, error: erroChecklist } = await supabase
+        .from('receiving_checklists')
+        .select('pedido_id')
+        .in('pedido_id', ids);
+      if (erroChecklist) {
+        logger.error('Nao foi possivel conferir checklists de recebimento antes de arquivar', { erroChecklist, ids });
+        toast.error('Nao foi possivel conferir o checklist de recebimento. Nenhum pedido foi arquivado.');
+        return false;
+      }
+      const bloqueados = new Set((comChecklist ?? []).map((c) => c.pedido_id));
+      const liberados = ids.filter((id) => !bloqueados.has(id));
+      if (liberados.length === 0) {
+        toast.warning('Nenhum pedido arquivado: todos tem checklist de recebimento em andamento.');
+        return false;
+      }
       const { data, error } = await supabase
         .from('pedidos')
         .update({ arquivado_em: new Date().toISOString() } as Database['public']['Tables']['pedidos']['Update'])
-        .in('id', ids)
+        .in('id', liberados)
         .is('arquivado_em', null)
         .select('id');
       if (error) throw error;
@@ -439,7 +431,7 @@ export function usePedidos(filters?: PedidoFilters) {
         return false;
       }
       if (arquivados < ids.length) {
-        toast.warning(`${arquivados} de ${ids.length} pedido(s) arquivado(s). Os demais ja estavam arquivados ou fora do seu alcance.`);
+        toast.warning(`${arquivados} de ${ids.length} pedido(s) arquivado(s). Os demais tem checklist de recebimento, ja estavam arquivados ou fora do seu alcance.`);
         return false;
       }
       toast.success(`${arquivados} pedido(s) arquivado(s)!`);
@@ -450,89 +442,6 @@ export function usePedidos(filters?: PedidoFilters) {
       return false;
     }
   }, [queryClient]);
-  // Bulk delete
-  const bulkDelete = useCallback(async (ids: string[]) => {
-    let comChecklist: Set<string>;
-    try {
-      comChecklist = await pedidosComChecklist(ids);
-    } catch {
-      toast.error('Não foi possível conferir o recebimento dos pedidos. Exclusão cancelada.');
-      return false;
-    }
-    if (comChecklist.size > 0) {
-      toast.error(MOTIVO_EXCLUSAO_COM_CHECKLIST);
-      return false;
-    }
-    try {
-      const { data, error } = await supabase
-        .from('pedidos')
-        .delete()
-        .in('id', ids)
-        .in('status', [...STATUS_PEDIDO_EXCLUIVEL])
-        .select('id');
-      if (error) throw error;
-      const excluidos = data?.length ?? 0;
-      if (excluidos > 0) queryClient.invalidateQueries({ queryKey: ['pedidos'] });
-      if (excluidos === 0) {
-        toast.error(MOTIVO_EXCLUSAO_BLOQUEADA);
-        return false;
-      }
-      if (excluidos < ids.length) {
-        toast.warning(mensagemExclusaoParcial(excluidos, ids.length));
-        return false;
-      }
-      toast.success(`${excluidos} pedido(s) excluído(s)!`);
-      return true;
-    } catch (err: unknown) {
-      const msg = (err as { message?: string } | null)?.message || 'Erro desconhecido';
-      toast.error('Erro ao excluir pedidos: ' + msg);
-      return false;
-    }
-  }, [queryClient]);
-
-  // Delete pedido
-  const deletePedido = useCallback(async (id: string) => {
-    let comChecklist: Set<string>;
-    try {
-      comChecklist = await pedidosComChecklist([id]);
-    } catch {
-      toast.error('Não foi possível conferir o recebimento do pedido. Exclusão cancelada.');
-      return false;
-    }
-    if (comChecklist.has(id)) {
-      logger.warn('Exclusao de pedido bloqueada por checklist de recebimento', { id });
-      toast.error(MOTIVO_EXCLUSAO_COM_CHECKLIST);
-      return false;
-    }
-    try {
-      logger.info('Excluindo pedido', { id });
-      const { data, error } = await supabase
-        .from('pedidos')
-        .delete()
-        .eq('id', id)
-        .in('status', [...STATUS_PEDIDO_EXCLUIVEL])
-        .select('id');
-      if (error) {
-        logger.error('Erro ao excluir pedido no banco', { error, id });
-        throw error;
-      }
-      if (!data?.length) {
-        logger.warn('Exclusao de pedido bloqueada pelo status', { id });
-        toast.error(MOTIVO_EXCLUSAO_BLOQUEADA);
-        return false;
-      }
-      logger.info('Pedido excluído com sucesso', { id });
-      toast.success('Pedido excluído!');
-      queryClient.invalidateQueries({ queryKey: ['pedidos'] });
-      return true;
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Erro desconhecido';
-      logger.error('Erro fatal ao excluir pedido', { error: msg, id });
-      toast.error('Erro ao excluir: ' + msg);
-      return false;
-    }
-  }, [queryClient]);
-
   useRealtimeSubscription({
     tables: ['pedidos'],
     queryKeysToInvalidate: [['pedidos']],
@@ -550,8 +459,6 @@ export function usePedidos(filters?: PedidoFilters) {
     updateStatus,
     bulkUpdateStatus,
     bulkArquivar,
-    bulkDelete,
-    deletePedido,
   };
 }
 
