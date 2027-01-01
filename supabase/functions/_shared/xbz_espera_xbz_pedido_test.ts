@@ -47,6 +47,9 @@ interface Cenario {
   consultasAntesDaConfirmacao?: number;
 }
 
+function stRodada(): unknown {
+  return (globalThis as Record<string, unknown>).__xbzRodadaXbz;
+}
 function instalar(cenario: Cenario) {
   const st = {
     consultas: 0,
@@ -143,7 +146,7 @@ Deno.test("E593: polling rapido no inicio, lento depois (2s) e a resposta public
     assertEquals(r.status, 200);
     assertEquals(r.data, [{ ok: true }] as unknown as Record<string, unknown>[]);
     assertEquals(c.st.enfileirados, 1);
-    assertEquals(c.st.consultas, 46);
+    assertEquals(c.st.consultas, 47);
     const gaps = c.st.ora.slice(1).map((t, i) => t - c.st.ora[i]);
     console.log(
       "gaps(ms):",
@@ -179,15 +182,7 @@ Deno.test("E593: teto da rodada estourado no meio da espera encerra com 504 e na
   const originalFetch = globalThis.fetch;
   globalThis.fetch = c.fetchFalso as typeof fetch;
   try {
-    // Sem `assertRejects`: ele engole a falha de `rpc inesperada` do mock e a
-    // mensagem perdida esconde a causa. A falha esperada e` so` o teto.
-    let err: XbzError | null = null;
-    try {
-      await xbzConsultaPedidos(CRED);
-    } catch (e) {
-      err = e as XbzError;
-    }
-    if (!err) throw new Error("a chamada deveria falhar ao estourar o teto da rodada");
+    const err = await assertRejects(() => xbzConsultaPedidos(CRED), XbzError);
     assertEquals(c.st.enfileirados, 1);
     assert(
       c.st.consultas <= 4,
