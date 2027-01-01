@@ -5,6 +5,7 @@ import React from 'react';
 
 const h = vi.hoisted(() => ({
   pedidos: [] as Record<string, unknown>[],
+  bulkArquivar: vi.fn(async () => true),
 }));
 
 vi.mock('@/features/pedidos', () => ({
@@ -13,6 +14,7 @@ vi.mock('@/features/pedidos', () => ({
     loading: false,
     refetch: vi.fn(),
     bulkUpdateStatus: vi.fn(async () => true),
+    bulkArquivar: h.bulkArquivar,
   }),
   usePedidosKPIs: () => ({
     kpis: { total: 1, pendentes: 1, emTransito: 0, entregues: 0, valorTotal: 100 },
@@ -106,6 +108,7 @@ async function abrirAcoesEmMassa() {
 
 beforeEach(() => {
   h.pedidos = [];
+  h.bulkArquivar.mockClear();
 });
 
 afterEach(() => {
@@ -154,6 +157,26 @@ describe('acao de excluir na lista de pedidos', () => {
     await abrirAcoesEmMassa();
 
     expect(screen.getByText('Alterar Status')).toBeTruthy();
+    expect(screen.queryByText('Excluir')).toBeNull();
+  });
+});
+
+describe('acao de arquivar na lista de pedidos (E181)', () => {
+  async function arquivarSelecionado() {
+    marcarLinhas([1]);
+    await abrirAcoesEmMassa();
+    fireEvent.click(screen.getByText('Arquivar'));
+    const confirmar = await screen.findAllByRole('button', { name: /Arquivar|Confirmar/i });
+    fireEvent.click(confirmar[confirmar.length - 1]);
+  }
+
+  it('o botao Arquivar manda o pedido para bulkArquivar, sem apagar nada', async () => {
+    h.pedidos = [pedido('P-PENDENTE', 'pendente')];
+    renderPagina();
+
+    await arquivarSelecionado();
+
+    expect(h.bulkArquivar).toHaveBeenCalledWith(['P-PENDENTE']);
     expect(screen.queryByText('Excluir')).toBeNull();
   });
 });
