@@ -3019,10 +3019,6 @@
       "sha256": "fcf83da6a2a7651cd37192cd310bc139bd0dd1abf7a0c52198f0f43ed62cb36b"
     },
     {
-      "arquivo": "20270114090000_arquivar_em_vez_de_apagar.sql",
-      "sha256": "f5df3e03ea60fba0a129f07b2f66582b99d69c50e1eeaf559cc52df269bda29c"
-    },
-    {
       "arquivo": "20270115110000_alcada_escalacao_por_papel_dd135.sql",
       "aplicada_em": null,
       "sha256": "8d1005085ca8877cbf3debf05690c672fc27172fe72a08e22e440132942e68f8"
@@ -3031,6 +3027,10 @@
       "arquivo": "20270115120000_alcada_dd135_faixas_e_subida.sql",
       "aplicada_em": null,
       "sha256": "9577f3146ad4a3ea9a1575b3db4ceb81937835498f68a6e1ef7964dbc224205a"
+    },
+    {
+      "arquivo": "20270116090000_arquivar_em_vez_de_apagar.sql",
+      "sha256": "f5df3e03ea60fba0a129f07b2f66582b99d69c50e1eeaf559cc52df269bda29c"
     }
   ]
 }
