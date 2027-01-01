@@ -90,27 +90,23 @@ function novaConexao(id: number): Conexao {
   const estadoDaConexao = { encerrada: false };
   const espera = new Int32Array(new SharedArrayBuffer(4));
   const c: Conexao = {
+    // As leituras correm em microtask e nunca bloqueiam o thread: o teste INTEIRO
+    // (caso 3, depois caso 4 com a corrida, etc.) roda num unico evento. Um
+    // Atomics.wait aqui congela o laco de microtasks e o resultado da 2a leitura
+    // nunca e' entregue. Por isso o `then` do cliente falso faz polling assincrono
+    // (espera o arquivo com setTimeout e so depois devolve).
     queue: (s: string, leitura?: boolean) => {
       if (!leitura) return Promise.resolve({ data: null as unknown });
       if (estadoDaConexao.encerrada) return Promise.reject(new Error("conexao encerrada"));
       const txt = s.trim();
       const k = n++;
+      Deno.writeTextFileSync(`${CONEXOES}/dbg-${id}-${k}.txt`, txt.slice(0, 80));
       Deno.writeTextFileSync(`${CONEXOES}/ped-${id}-${k}.sql`, txt.endsWith(";") ? txt : txt + ";");
       Deno.writeTextFileSync(`${CONEXOES}/ok-${id}-${k}`, "");
-      // O harness grava uma leitura por comando: leitura-<id>-<k>-<n>.txt, onde k e' o
-      // ordinal do pedido e n o ordinal da leitura naquela conexao. O comando k pede a
-      // leitura de indice k da mesma conexao (o harness processa os pedidos de uma
-      // conexao em ordem), entao e' esse arquivo que devolvemos.
-      for (;;) {
-        const caminho = `${CONEXOES}/leitura-${id}-${k}-${k}.txt`;
-        try {
-          const lido = Deno.readTextFileSync(caminho);
-          if (lido.length > 0) {
-            return Promise.resolve({ data: JSON.parse(lido) as unknown });
-          }
-        } catch { /* ainda nao existe */ }
-        Atomics.wait(espera, 0, 0, 2);
-      }
+      return esperaArquivo(`${CONEXOES}/leitura-${id}-${k}-${k}.txt`).then((lido) => {
+        if (lido === null) throw new Error("conexao encerrada");
+        return { data: JSON.parse(lido) as unknown };
+      });
     },
     fim: () => { estadoDaConexao.encerrada = true; },
     atual: () => id,
@@ -127,6 +123,23 @@ async function espera(caminho: string): Promise<string> {
     } catch {
       // ainda nao existe
     }
+    await new Promise((r) => setTimeout(r, 5));
+  }
+}
+
+/** Espera assincrona do arquivo que o harness grava (nao bloqueia o thread). */
+async function esperaArquivo(caminho: string): Promise<string | null> {
+  for (;;) {
+    try {
+      const lido = Deno.readTextFileSync(caminho);
+      if (lido.length > 0) {
+        Deno.writeTextFileSync(`${CONEXOES}/tr-${caminho.split("/").pop()}.txt`, `LIDO ${lido.length}`);
+        return lido;
+      }
+    } catch (e) { Deno.writeTextFileSync(`${CONEXOES}/tr-${caminho.split("/").pop()}-e.txt`, String(e).slice(0, 100)); }
+    // `setTimeout` e' limitado pelo `setTimeout` do teste corrida (30ms no chao); um
+    // timer curto demais estoura o limite de 2 timers por rodada? Nao: aqui e' o
+    // proprio timer de poll -- mas o Deno aborta timer < 4ms (timer error). Usamos 5ms.
     await new Promise((r) => setTimeout(r, 5));
   }
 }
@@ -353,7 +366,12 @@ async function corrida(rodadas: number, enviar: () => Promise<{ data: { status: 
 Deno.test("E630/3 envio repetido em sequencia compra uma vez", async () => {
   const { t } = bancoLimpo(10_000);
   const xbz = xbzSimulada();
-  const primeira = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
+  Deno.writeTextFileSync(`${CONEXOES}/dbg.txt`, "A antes de gerarPedidos\n");
+  const primeira = await (async () => {
+    const r = await gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t);
+    Deno.writeTextFileSync(`${CONEXOES}/dbg.txt`, `B depois gerarPedidos ${JSON.stringify(r.pedidoNumero)}\n`);
+    return r;
+  })();
   assertEquals(primeira.pedidoNumero, "XBZ-1");
   await assertRejects(() => gerarPedidosComTrava(novoBanco(), params(), xbz.enviar, t + 1000), SolicitacaoJaGeradaError);
   assertEquals(xbz.estado.compras, 1, "a XBZ recebeu o pedido uma unica vez");
