@@ -83,6 +83,7 @@ type Conexao = Canal & { fim: () => void; atual: () => number };
  * `.then` de um comando) espera o JSON que o harness grava.
  */
 function novaConexao(id: number): Conexao {
+  const tid = id;
   let n = 0;
   // Cada comando chama `queue` com o SQL montado (`then` do cliente falso): grava
   // `ped-<id>-<k>.sql` e espera o harness gravar `leitura-<id>-<k>-<n>.txt`.
@@ -101,10 +102,11 @@ function novaConexao(id: number): Conexao {
       // de linhas era lido como envelope e virava `null`/`[]`.
       return esperaLeitura(id, k).then((lido) => {
         const ehEnvelope = lido !== null && typeof lido === "object" && !Array.isArray(lido) && "data" in (lido as object);
+        if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `queue id=${id} k=${k} lido=${JSON.stringify(lido).slice(0, 80)} t=${Date.now()}\n`, { append: true });
         return { data: ehEnvelope ? lido : { data: lido } } as { data: unknown };
       });
     },
-    fim: () => { estadoDaConexao.encerrada = true; if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `fim id=${id}\n`, { append: true }); if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `fim id=${id}\n`, { append: true }); },
+    fim: () => { estadoDaConexao.encerrada = true;  },
     atual: () => id,
   };
   return c;
@@ -242,9 +244,11 @@ function conexao(real: Canal) {
         const temLeitura = estado.todas.length > 0;
         estado.todas = [];
         estado.atual = null;
-        if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `then mu=${estado.todas.length} canal=${(canal as Conexao).atual?.() ?? "-"}\n`, { append: true });
+        if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `then mu=${estado.todas.length} canal=${(canal as Conexao).atual?.() ?? "-"} t=${Date.now()}\n`, { append: true });
         return canal.queue(sqls.map((s) => s + ";").join("\n"), temLeitura).then((r) => {
+          const cid = (canal as Conexao).atual?.() ?? "-";
           let d: unknown = r.data;
+          if (Deno.env.get("E630_TRACE") === "1") { try { Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `raw id=${cid} r.data=${JSON.stringify(r.data).slice(0, 200)} t=${Date.now()}\n`, { append: true }); } catch (e) { Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `rawerro ${e}\n`, { append: true }); } }
           let erro: { message: string } | null = null;
           const linha = d as { data?: unknown } | null;
           d = linha && typeof linha === "object" && "data" in linha ? linha.data : null;
@@ -254,7 +258,7 @@ function conexao(real: Canal) {
             else if (linhasD.length === 1) d = linhasD[0];
             else erro = { message: "JSON object requested, multiple (or no) rows returned" };
           }
-          if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `ok id=${(canal as Conexao).atual?.() ?? "-"} d=${JSON.stringify(d).slice(0, 60)}\n`, { append: true });
+          if (Deno.env.get("E630_TRACE") === "1") Deno.writeTextFileSync(`${CONEXOES}/trace.txt`, `ok id=${cid} sql=${JSON.stringify(sqls).replace(/\n/g, " ").slice(0, 160)} d=${JSON.stringify(d).slice(0, 60)}\n`, { append: true });
           return (ok as (r: unknown) => unknown)({ data: d, error: erro });
         });
       }
@@ -378,7 +382,9 @@ async function corrida(rodadas: number, enviar: () => Promise<{ data: { status: 
   const resultados: string[] = [];
   let compras = 0;
   for (let i = 0; i < rodadas; i++) {
-    const [a, b] = [novoBanco(), novoBanco()];
+    const a = novoBanco();
+    await new Promise((r) => setTimeout(r, 80));
+    const b = novoBanco();
     const [ra, rb] = await Promise.allSettled([
       gerarPedidosComTrava(a, params(), enviar, t),
       gerarPedidosComTrava(b, params(), enviar, t),

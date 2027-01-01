@@ -155,7 +155,7 @@ espera_conexoes() {
     for arq in $(ls "$CONEXOES"/ped-*.sql 2>/dev/null); do
       chave="${arq##*/ped-}"; chave="${chave%.sql}"
       [ -f "$CONEXOES/aplicada-$chave" ] && continue
-      aplica_comando "$chave"
+      echo "TRACEH $chave ===" >> "$CONEXOES/ordem.txt"; aplica_comando "$chave"
       : > "$CONEXOES/aplicada-$chave"
     done
     if [ -f "$CONEXOES/pronto" ]; then
