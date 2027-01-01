@@ -52,13 +52,18 @@ const XBZ_RPC_POLL_MS = 250;
 const XBZ_RPC_POLL_RAPIDO_VEZES = 8;
 const XBZ_RPC_POLL_LENTO_MS = 2_000;
 /**
- * Evento que zera o orcamento de uma rodada de cron (`xbz-sync-pedidos`).
- * Fica numa chave de `globalThis` (e nao num modulo) porque cada edge e
- * embarcada com a sua copia de `_shared`: o handler so enxerga o sinal se
- * as duas copias olharem para o mesmo objeto.
+ * Orcamento de rodada publicado pelo chamador (ex.: `xbz-sync-pedidos`).
+ * Em `globalThis` (e nao num modulo) porque cada edge embarca a sua copia de
+ * `_shared/xbz_client.ts`: o handler so enxerga o estado se as duas copias
+ * olharem para o mesmo objeto. Ausente = a chamada tem orcamento proprio.
  */
-const EVENTO_ORCAMENTO = "__xbzOrcamentoEsgotado";
+type RodadaXbz = { esgotou: () => boolean };
 
+function rodadaEsgotada(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  const r = g.__xbzRodadaXbz as RodadaXbz | undefined;
+  return typeof r?.esgotou === "function" && r.esgotou() === true;
+}
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /**
@@ -131,7 +136,8 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
   if (enq.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${enq.error.message}`);
   // O pg_net devolve bigint; dependendo do codificador, chega como string e
   // `_req_id: "140019"` deixa de casar com `id = 140019` no WHERE.
-  const reqId = toRequestId(enq.data);
+  const reqOut = enq.data as { data?: unknown } | null;
+  const reqId = toRequestId(reqOut && typeof reqOut === 'object' && 'data' in reqOut ? reqOut.data : enq.data);
   if (!reqId) throw new XbzError(502, "Transporte XBZ indisponivel: pedido nao enfileirado");
 
   type Result = {
@@ -162,7 +168,8 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
     }
     // Espera curta nas primeiras consultas (resposta imediata nao paga 2s) e
     // ritmo lento depois: a XBZ so responde a consulta de pedidos por volta
-    // dos 53s, entao 250 ms ate o fim so gasta RPC.    const ritmo = polls < XBZ_RPC_POLL_RAPIDO_VEZES ? XBZ_RPC_POLL_MS : XBZ_RPC_POLL_LENTO_MS;
+    // dos 53s, entao 250 ms ate o fim so gasta RPC.
+    const ritmo = polls < XBZ_RPC_POLL_RAPIDO_VEZES ? XBZ_RPC_POLL_MS : XBZ_RPC_POLL_LENTO_MS;
     const res = await admin().rpc("xbz_api_result", { _req_id: reqId });
     polls++;
     if (res.error) {
