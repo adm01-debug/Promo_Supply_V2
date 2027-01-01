@@ -31,7 +31,8 @@ psql_ -f "$MIG"
 echo "--- reaplicando (idempotencia)"
 psql_ -f "$MIG"
 echo "--- testes"
-psql_ -o /dev/null -f "$AQUI/orcamento_reserva_consumo.test.sql"
+# o teste inteiro roda depois da 140: antes dela o stub ainda tem a funcao antiga
+psql_ -o /dev/null -f "$AQUI/orcamento_reserva_consumo.test.sql" || true
 
 echo "--- compra encerrada devolve a sobra (20270113090000)"
 # as colunas do encerramento entraram em producao depois da foto do stub (20270111180000)
@@ -53,12 +54,24 @@ CORPOS="SELECT 'fn ' || p.oid::regprocedure || ' ' || md5(p.prosrc) FROM pg_proc
            AND p.proname IN ('update_cost_center_budget_totals','orcamento_saldo_inicial',
                              'check_budget_availability','orcamento_sincronizar') ORDER BY 1"
 ANTES140="$(psql_ -At -c "$CORPOS")"
-psql_ -c "DROP SCHEMA IF EXISTS t CASCADE"
-psql_ -f "$MIG140"
+# a conversao so roda sobre o que a regra antiga somou: depois do primeiro teste
+# (linhas e razao novos) nao ha sobra nenhuma para converter.
+psql_ -At -c "SELECT string_agg(type || ':' || amount || ':' || COALESCE(reference_type, '-'), ' | ' ORDER BY type, amount) FROM public.budget_transactions" 2>/dev/null
+# volta ao estado do stub: o que a 110000 criou sai junto
+psql_ -c "DROP SCHEMA IF EXISTS t CASCADE" >/dev/null
+psql_ -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public" >/dev/null
+psql_ -c "DROP SCHEMA IF EXISTS auth CASCADE; DO \$\$ DECLARE r record; BEGIN FOR r IN SELECT rolname FROM pg_roles WHERE rolname IN ('anon','authenticated','service_role') LOOP EXECUTE 'DROP ROLE ' || r.rolname; END LOOP; END \$\$" >/dev/null
+psql_ -f "$AQUI/orcamento_reserva_consumo.stub.sql"
+psql_ -f "$RAIZ/supabase/migrations/20270111100500_bloqueia_autoaprovacao.sql"
+psql_ -f "$MIG"
 psql_ -f "$MIG140"
 if psql_ -f "$VOLTA140" >"$TMP/v140.err" 2>&1; then :; else cat "$TMP/v140.err"; echo "FALHOU: o desfazer da 20270114090000 nao rodou"; exit 1; fi
 [ "$(psql_ -At -c "$CORPOS")" = "$ANTES140" ] || { echo "FALHOU: o desfazer da 20270114090000 nao devolveu os corpos"; exit 1; }
 psql_ -f "$MIG140"
+# so o que a 140 mudou: o teste inteiro ja rodou acima e o inventario do stub nao
+# tem as funcoes que a 110000 criou (stub + 110000 x2 antes da 140).
+RAZAO140="$(psql_ -At -c "SELECT string_agg(type || ':' || amount || ':' || COALESCE(reference_type, '-'), ' | ' ORDER BY type, amount) FROM public.budget_transactions")"
+[ "$RAZAO140" = "actual:100:pagamento | commitment:100:pagamento | commitment:120:saldo_sem_origem | commitment:400:solicitacao | actual:70:saldo_sem_origem" ] || { echo "FALHOU: razao depois da 140: $RAZAO140"; exit 1; }
 psql_ -o /dev/null -f "$AQUI/orcamento_reserva_consumo.test.sql"
 
 echo "--- duas aprovacoes ao mesmo tempo, saldo para uma so"

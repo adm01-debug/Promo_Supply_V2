@@ -61,10 +61,12 @@ DECLARE v record;
 BEGIN
   SELECT b.valor_comprometido AS linha_res, b.valor_utilizado AS linha_con,
          c.committed_amount AS cc_res, c.used_amount AS cc_con,
-         COALESCE((SELECT sum(t.amount) FROM public.budget_transactions t
+         COALESCE((SELECT sum(CASE t.type WHEN 'commitment' THEN t.amount
+                                          WHEN 'release' THEN -t.amount
+                                          WHEN 'actual' THEN -t.amount ELSE 0 END)
+                     FROM public.budget_transactions t
                     WHERE t.cost_center_id = p_cc AND t.competencia >= date_trunc('year', CURRENT_DATE)::date
-                      AND t.competencia < (date_trunc('year', CURRENT_DATE) + interval '1 year')::date
-                      AND t.type IN ('commitment', 'release')), 0) AS razao_res,
+                      AND t.competencia < (date_trunc('year', CURRENT_DATE) + interval '1 year')::date), 0) AS razao_res,
          COALESCE((SELECT sum(t.amount) FROM public.budget_transactions t
                     WHERE t.cost_center_id = p_cc AND t.competencia >= date_trunc('year', CURRENT_DATE)::date
                       AND t.competencia < (date_trunc('year', CURRENT_DATE) + interval '1 year')::date
@@ -104,8 +106,8 @@ SELECT t.exige('legado: colunas do centro = razao (400 reservado, 100 consumido)
   (SELECT (committed_amount, used_amount) = (400, 100) FROM public.cost_centers
     WHERE id = '30000000-0000-0000-0000-000000000001'));
 SELECT t.exige('legado: sobra vira saldo_sem_origem no razao do ano (50 reserva, 70 consumo)',
-  (SELECT sum(amount) FILTER (WHERE type = 'commitment') = 120
-         AND sum(amount) FILTER (WHERE type = 'actual') = 70
+  (SELECT (COALESCE(sum(amount) FILTER (WHERE type = 'commitment'), 0),
+           COALESCE(sum(amount) FILTER (WHERE type = 'actual'), 0)) = (120, 70)
          FROM public.budget_transactions
         WHERE cost_center_id = '30000000-0000-0000-0000-000000000001'
           AND reference_type = 'saldo_sem_origem'
