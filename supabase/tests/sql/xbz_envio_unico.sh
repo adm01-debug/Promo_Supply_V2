@@ -3,9 +3,7 @@
 #
 # XBZ SIMULADA (nenhuma chamada ao fornecedor) + Postgres DESCART?VEL
 # (`pg-descartavel`). O esquema sai das migrations do REPOSITORIO:
-#   1. base.sql   -- esquema ja montado neste banco pelo passo 1 do ensaio
-#                    (tabelas do Supply que a trava le: solicitacoes,
-#                    approval_workflows, tenants)  + stub minimo do Supabase
+#   1. base.sql   -- tabelas do Supply que a trava le + stub minimo do Supabase
 #   2. 20260726144435_*.sql -- schema XBZ
 #   3. 20270117090000_xbz_envio_reservas_e_compra.sql -- a trava da E630
 # O ensaio confere o desfazer da migration 3 e aplica de novo.
@@ -21,14 +19,13 @@ BASE="${E630_BASE_SQL:-$AQUI/xbz_envio_unico.base.sql}"
 XBZ="$RAIZ/supabase/migrations/20260726144435_a37d5b86-9ad7-4c72-abcb-fe538eaed177.sql"
 MIG="$RAIZ/supabase/migrations/20270117090000_xbz_envio_reservas_e_compra.sql"
 ROLLBACK="$RAIZ/supabase/rollbacks/20270117090000_revert_xbz_envio_reservas_e_compra.sql"
-PGBIN="${PGBIN:-/usr/lib/postgresql/17/bin}"
 TMP="$(mktemp -d)"
-trap 'if [ -n "${E630_DEBUG:-}" ]; then mkdir -p "$E630_DEBUG" && cp -r "$TMP/conexoes" "$E630_DEBUG/" 2>/dev/null || true; fi; rm -rf "$TMP"' EXIT
+trap 'if [ -n "${E630_DEBUG:-}" ]; then mkdir -p "$E630_DEBUG" && cp -r "$TMP/conexoes" "$E630_DEBUG/" 2>/dev/null || true; cp -f "$TMP"/*.log "$E630_DEBUG/" 2>/dev/null || true; fi; rm -rf "$TMP"' EXIT
 
 export PGOPTIONS="-c client_min_messages=warning"
 unset T_SQL
 psql_() { psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q "$@"; }
-contar() { psql "$DATABASE_URL" -tAc "$1" | tr -d ' '; }
+contar() { psql "$DATABASE_URL" -tAc "$1" 2>/dev/null | tr -d ' '; }
 
 echo "--- limpando schemas do ensaio (banco descartavel, nada de producao)"
 psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 <<'SQL'
@@ -86,24 +83,20 @@ values ('aaaaaaaa-0000-4000-8000-000000000001', 'approved', 1, 1, 100),
 on conflict do nothing;
 SQL
 
-
 echo "--- gerando o arquivo zerar.sql e conferindo o esquema"
 ZERAR="$TMP/zerar.sql"
 {
   echo "set session_replication_role = replica;"
   psql "$DATABASE_URL" -tAc "select 'truncate table public.'||table_name||' cascade;' from information_schema.tables where table_schema='public' and table_type='BASE TABLE' and table_name not like 'xbz_%'"
+  echo "truncate table public.xbz_pedidos, public.xbz_envio_reservas, public.xbz_carrinho_log cascade;"
   echo "set session_replication_role = origin;"
 } > "$ZERAR"
-rm_() { psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$ZERAR" 2>/dev/null || return 1; }
+rm_() { psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$ZERAR" >/dev/null 2>/dev/null; }
 reset_() {
   rm_
   psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$TMP/SEMEIA.sql" >/dev/null
-  if [ -n "${T_SQL:-}" ]; then
-    printf '%s\n' "$T_SQL" | psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -q -t -A
-  fi
 }
-export -f reset_
-export -f rm_
+export -f reset_ rm_
 export DATABASE_URL TMP
 export E630_RESET_CMD='reset_'
 export E630_SCHEMA_SQL="$(psql "$DATABASE_URL" -tAc "
@@ -115,64 +108,29 @@ export E630_SCHEMA_SQL="$(psql "$DATABASE_URL" -tAc "
   select 'CREATE TABLE public.xbz_envio_reservas'")"
 echo ""
 
-# O ensaio fala com o banco por CONEXOES: cada `novoBanco()` e' uma conexao
-# propria. Elas rodam UMA POR VEZ, cada uma sobre um banco zerado, ate o
-# `fecharConexoes()` do caso de teste. O deno so' escreve ped-<id>.sql e marca
-# ok-<id>; quem zera o banco, aplica o SQL e devolve o JSON de cada leitura
-# (leitura-<id>-<n>.txt) e' o laco abaixo.
-CONEXOES="$TMP/conexoes"
-mkdir -p "$CONEXOES"
-export CONEXOES
-export E630_CONEXAO=1
-
-aplica_comando() {
-  local chave="$1"
-  psql "$DATABASE_URL" -tA -v ON_ERROR_STOP=0 -f "$CONEXOES/ped-$chave.sql" > "$CONEXOES/saida-$chave.txt" 2> "$CONEXOES/erro-$chave.txt" || true
-  echo "[$(date +%s.%N)] $chave" >> "$CONEXOES/ordem.txt"
-  python3 - "$CONEXOES/saida-$chave.txt" "$CONEXOES/leitura-$chave" <<'PYPY'
-import sys, json
-saida, prefixo = sys.argv[1], sys.argv[2]
-linhas = open(saida, encoding="utf-8", errors="replace").read().splitlines()
-n = 0
-for l in linhas:
-    l = l.strip()
-    if l.startswith("[") or l.startswith("{"):
-        try:
-            v = json.loads(l)
-        except Exception:
-            continue
-        open(f"{prefixo}-{n}.txt", "w", encoding="utf-8").write(json.dumps(v))
-        n += 1
-PYPY
-  return 0
-}
-
-espera_conexoes() {
-  local ultima="" arq chave id
-  while true; do
-    for arq in $(ls "$CONEXOES"/ped-*.sql 2>/dev/null); do
-      chave="${arq##*/ped-}"; chave="${chave%.sql}"
-      id="${chave%-*}"
-      if [ ! -f "$CONEXOES/aplicada-$chave" ]; then
-        [ "$id" != "$ultima" ] && reset_
-        ultima="$id"
-        aplica_comando "$chave"
-        : > "$CONEXOES/aplicada-$chave"
-      fi
-    done
-    if [ -f "$CONEXOES/pronto" ]; then
-      return 0
-    fi
-    sleep 0.01
-  done
-}
-
-espera_conexoes &
-HARNESS_BG=$!
+# --- protocolo com o ensaio -------------------------------------------------
+# O ensaio fala com o banco por E630_PSQL: cada ida ao banco e' um psql novo
+# (stdin = SQL em E630_SQL, stdout = JSON). `zerar_banco` zera e semeia.
+cat > "$TMP/run_psql.sh" <<'SH'
+#!/usr/bin/env bash
+printf '%s\n' "$E630_SQL" | psql "$DATABASE_URL" -tA -X -q -v ON_ERROR_STOP=0 2>"$E630_ERRO_LOG"
+SH
+chmod +x "$TMP/run_psql.sh"
+cat > "$TMP/zerar_banco.sh" <<'SH'
+#!/usr/bin/env bash
+set -e
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_ZERAR" >/dev/null 2>&1
+psql "$DATABASE_URL" -q -v ON_ERROR_STOP=1 -f "$E630_SEMEIA" >/dev/null 2>&1
+SH
+chmod +x "$TMP/zerar_banco.sh"
+export E630_PSQL="$TMP/run_psql.sh"
+export E630_RESET_CMD="$TMP/zerar_banco.sh"
+export E630_ERRO_LOG="$TMP/erro.log"
+export E630_ZERAR="$ZERAR"
+export E630_SEMEIA="$TMP/SEMEIA.sql"
 
 DENO_RC=0
-deno test --allow-net --allow-env --allow-read --allow-sys --allow-run --allow-write \
+E630_DEBUG="${E630_DEBUG:-}" deno test --allow-net --allow-env --allow-read --allow-sys --allow-run --allow-write \
   "$RAIZ/supabase/functions/_shared/xbz_envio_unico_test.ts" || DENO_RC=$?
-touch "$CONEXOES/pronto"
-wait "$HARNESS_BG" 2>/dev/null || true
+if [ -n "${E630_DEBUG:-}" ]; then cp -f "$TMP/erro.log" "$E630_DEBUG/" 2>/dev/null || true; fi
 exit ${DENO_RC}

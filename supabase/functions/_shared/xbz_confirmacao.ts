@@ -20,6 +20,61 @@ import { syncTenant } from "../xbz-sync-pedidos/sync.ts";
 export type EstadoCancelamento = "cancelado" | "nao_cancelado" | "a_confirmar";
 
 /**
+ * Cancelamento com trava (E630): o mesmo pedido nao pode disparar dois
+ * `CancelarPedido` na XBZ por duplo clique ou retry. A trava e' a linha da
+ * reserva em `xbz_envio_reservas` (tenant, "cancelarPedido", numeroPedido).
+ *
+ * `confirmar` e' a funcao que le o status na XBZ e grava o espelho (em producao
+ * `confirmarCancelamento`); recebe-la como parametro deixa o ensaio trocar so'
+ * a consulta ao fornecedor, sem trocar o resto do codigo.
+ *
+ * - reserva em voo (< DEDUP_INCERTO_SEGUNDOS) ou status enviado/a_confirmar:
+ *   nao chama a XBZ de novo (enviado=false).
+ * - envia o cancelamento; depois confirma o status. So' "cancelado" fecha a
+ *   reserva como "enviado"; "a_confirmar" vira "a_confirmar" (nao reenvia
+ *   sozinho); "nao_cancelado" e erro liberam a reserva (pedido segue de pe').
+ */
+export interface CancelamentoComTrava {
+  estado: EstadoCancelamento;
+  reserva: { dona: boolean; status: string | null; motivo: string | null };
+  enviado: boolean;
+}
+
+export async function cancelarComStatus(
+  admin: SupabaseClient,
+  tenantId: string,
+  numeroPedido: string,
+  logger: EdgeLogger,
+  portal: XbzPortalCredentials,
+  enviar: () => Promise<unknown>,
+  agoraMs: number = Date.now(),
+  confirmar: () => Promise<EstadoCancelamento> = () => confirmarCancelamento(admin, tenantId, numeroPedido, logger, portal),
+): Promise<CancelamentoComTrava> {
+  const { reservarCompra, fecharReserva } = await import("./xbz_pedidos.ts");
+  const reserva = await reservarCompra(admin, { tenantId, acao: "cancelarPedido", solicitacaoId: numeroPedido, userId: "cancelamento" }, agoraMs);
+  if (!reserva.dona) {
+    if (reserva.motivo && /ja esta sendo enviada|sem resposta|acabou de assumir/.test(reserva.motivo)) {
+      return { estado: "a_confirmar", reserva: { dona: false, status: null, motivo: reserva.motivo }, enviado: false };
+    }
+    const estado = await confirmar();
+    return { estado, reserva: { dona: false, status: estado === "cancelado" ? "enviado" : null, motivo: reserva.motivo }, enviado: false };
+  }
+  try {
+    await enviar();
+  } catch (err) {
+    await fecharReserva(admin, { tenantId, acao: "cancelarPedido", solicitacaoId: numeroPedido, status: "falhou", erro: (err as Error)?.message ?? "falha no cancelarPedido" }, agoraMs);
+    throw err;
+  }
+  const estado = await confirmar();
+  const novoStatus: "enviado" | "a_confirmar" | "liberado" = estado === "cancelado" ? "enviado" : estado === "a_confirmar" ? "a_confirmar" : "liberado";
+  await fecharReserva(admin, {
+    tenantId, acao: "cancelarPedido", solicitacaoId: numeroPedido, status: novoStatus,
+    pedidoNumero: estado === "cancelado" ? numeroPedido : null,
+    erro: estado === "nao_cancelado" ? "status nao confirmado pela XBZ" : estado === "a_confirmar" ? "cancelamento sem confirmacao da XBZ" : null,
+  }, agoraMs);
+  return { estado, reserva: { dona: true, status: novoStatus, motivo: null }, enviado: true };
+}
+/**
  * Le o status do pedido na XBZ e grava no espelho. Devolve o que a XBZ disse:
  * so' `cancelado` quando o status logistico e' o de cancelado.
  */

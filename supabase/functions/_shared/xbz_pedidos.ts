@@ -119,25 +119,26 @@ interface ReservaRow {
  */
 export async function reservarCompra(
   admin: SupabaseClient,
-  params: { tenantId: string; solicitacaoId: string; userId: string },
+  params: { tenantId: string; solicitacaoId: string; userId: string; acao?: "gerarPedidos" | "cancelarPedido" },
   agoraMs = Date.now(),
 ): Promise<ReservaCompra> {
   const { tenantId, solicitacaoId, userId } = params;
+  const acao = params.acao ?? "gerarPedidos";
   const agora = new Date(agoraMs).toISOString();
   const jaGerada = { dona: false, criadaAgora: false, motivo: jaTemPedido(solicitacaoId), resultadoAConfirmar: false };
 
   // 1. O pedido ja pode estar no espelho sem passar por esta reserva.
-  if (await pedidoJaEspelhado(admin, tenantId, solicitacaoId)) return jaGerada;
+  if (acao === "gerarPedidos" && await pedidoJaEspelhado(admin, tenantId, solicitacaoId)) return jaGerada;
 
   const { data: existente, error: erroLeitura } = await admin
     .from("xbz_envio_reservas")
     .select("status, reservado_por, reservado_em")
     .eq("tenant_id", tenantId)
-    .eq("acao", "gerarPedidos")
+    .eq("acao", acao)
     .eq("chave", solicitacaoId)
     .maybeSingle();
   if (erroLeitura) {
-    return { dona: false, criadaAgora: false, motivo: `Falha ao reservar o envio: ${erroLeitura.message}`, resultadoAConfirmar: false };
+    return { dona: false, criadaAgora: false, motivo: `Falha ao reservar o envio: ${(erroLeitura as { message?: string }).message}`, resultadoAConfirmar: false };
   }
 
   if (existente) {
@@ -163,13 +164,13 @@ export async function reservarCompra(
     }
   }
 
-  // 2. Tenta gravar a reserva. `ignoreDuplicates` faz o banco recusar a corrida.
+  // 2. Tenta gravar a reserva. \ignoreDuplicates\ faz o banco recusar a corrida.
   const { data: criada, error: erroInsert } = await admin
     .from("xbz_envio_reservas")
     .upsert(
       {
         tenant_id: tenantId,
-        acao: "gerarPedidos",
+        acao,
         chave: solicitacaoId,
         status: "reservado",
         reservado_por: userId,
@@ -181,7 +182,7 @@ export async function reservarCompra(
     )
     .select("id");
   if (erroInsert) {
-    return { dona: false, criadaAgora: false, motivo: `Falha ao reservar o envio: ${erroInsert.message}`, resultadoAConfirmar: false };
+    return { dona: false, criadaAgora: false, motivo: `Falha ao reservar o envio: ${(erroLeitura as { message?: string }).message}`, resultadoAConfirmar: false };
   }
   if (criada && (criada as unknown[]).length > 0) return { dona: true, criadaAgora: true, motivo: null, resultadoAConfirmar: false };
 
@@ -190,7 +191,7 @@ export async function reservarCompra(
     .from("xbz_envio_reservas")
     .update({ status: "reservado", reservado_por: userId, reservado_em: agora, erro: null })
     .eq("tenant_id", tenantId)
-    .eq("acao", "gerarPedidos")
+    .eq("acao", acao)
     .eq("chave", solicitacaoId)
     .in("status", ["falhou", "liberado"])
     .select("id");
@@ -204,10 +205,10 @@ export async function reservarCompra(
   };
 }
 
-/** Fecha a reserva. `a_confirmar` = a chamada nao voltou: pode ter comprado. */
+/** Fecha a reserva. \_confirmar\ = a chamada nao voltou: pode ter comprado. */
 export async function fecharReserva(
   admin: SupabaseClient,
-  params: { tenantId: string; solicitacaoId: string; status: "enviado" | "falhou" | "a_confirmar"; pedidoNumero?: string | null; erro?: string | null },
+  params: { tenantId: string; solicitacaoId: string; acao?: "gerarPedidos" | "cancelarPedido"; status: "enviado" | "falhou" | "a_confirmar" | "liberado"; pedidoNumero?: string | null; erro?: string | null },
 ): Promise<void> {
   const { error } = await admin
     .from("xbz_envio_reservas")
@@ -217,7 +218,7 @@ export async function fecharReserva(
       erro: params.erro ?? null,
     })
     .eq("tenant_id", params.tenantId)
-    .eq("acao", "gerarPedidos")
+    .eq("acao", params.acao ?? "gerarPedidos")
     .eq("chave", params.solicitacaoId);
   if (error) console.error("[xbz] falha ao fechar a reserva do envio:", error.message);
 }
