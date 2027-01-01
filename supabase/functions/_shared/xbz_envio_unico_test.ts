@@ -64,15 +64,17 @@ function executar(sql: string): unknown[] {
   if (!r.success && !saida) {
     throw new Error(`psql: ${new TextDecoder().decode(r.stderr).trim().slice(0, 400)}`);
   }
-  const linhas = saida.split("\n").filter((l) => l.trim().startsWith("["));
-  const ultima = linhas[linhas.length - 1];
-  if (!ultima) return [];
-  const v = JSON.parse(ultima.trim());
+  // psql -tA sai em uma linha so quando o resultado e JSON de uma linha; com
+  // varias linhas o psql indentar/quebrar (alinhamento). Por isso lemos o stdout
+  // inteiro: o JSON comeca no primeiro "[" e vai ate o fecha-colchete do arquivo.
+  const i = saida.indexOf("[");
+  const v = i < 0 ? [] : JSON.parse(saida.slice(i));
   return Array.isArray(v) ? v : [v];
 }
 
 // ---------- SQL ----------
 function texto(v: unknown): string {
+  if (v !== null && typeof v === "object") return `'${JSON.stringify(v).replace(/'/g, "''")}'`;
   if (v === null || v === undefined) return "null";
   if (typeof v === "boolean") return v ? "true" : "false";
   if (typeof v === "number") return String(v);
@@ -200,7 +202,8 @@ function xbzSimulada(c: Cenario) {
       e.status = c.erro.status;
       throw e;
     }
-return { data: { status: 200, data: [{ pedidoId: 1, pedidoNumero: c.pedido, status: 200 }] }, status: 200 };
+// A XBZ responde por pg_net: o corpo ja chega como `{ status, data: [...] }`.
+    return { data: { status: 200, data: [{ pedidoId: 1, pedidoNumero: c.pedido, status: 200 }] }, status: 200 } as unknown as { data: { status: number; data: Array<Record<string, unknown>> }; status: number };
   };
 }
 

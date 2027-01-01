@@ -295,10 +295,16 @@ export async function gerarPedidosComTrava<T>(
 export function pedidoNumeroGerado(data: unknown): string | null {
   if (!data || typeof data !== "object") return null;
   // A XBZ devolve { status, data: [...] }; se vier { data: { status, data } }, abre o envelope.
+  // A XBZ responde { status: 200, data: [...] }; o transporte pode embrulhar
+  // essa resposta em { status, data: { status, data: [...] } } (envelope duplo).
   let env = data as { status?: unknown; data?: unknown };
-  if (env.status === undefined && env.data && typeof env.data === "object" && !Array.isArray(env.data)) {
-    const interno = env.data as { status?: unknown; data?: unknown };
+  for (let nivel = 0; nivel < 3; nivel++) {
+    if (!env || typeof env !== "object" || Array.isArray(env)) break;
+    if (Array.isArray(env.data)) break;
+    const interno = env.data as { status?: unknown; data?: unknown } | null;
+    if (!interno || typeof interno !== "object") break;
     if (interno.status !== undefined || interno.data !== undefined) env = interno;
+    else break;
   }
   const lista = Array.isArray(env.data) ? env.data as unknown[] : null;
   if (!lista) return null;
