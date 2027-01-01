@@ -27,7 +27,7 @@ import { endOfMonth } from "date-fns/endOfMonth";
 import { isWithinInterval } from "date-fns/isWithinInterval";
 import { parseISO } from "date-fns/parseISO";
 import { ptBR } from "date-fns/locale/pt-BR";
-import { cn, formatCurrency , formatCurrencyCompact} from "@/lib/utils";
+import { cn, formatCurrencyCompact} from "@/lib/utils";
 import { DateRange } from "react-day-picker";
 import { usePedidoExportacao } from "@/features/exportacao/estadoPedidoExportacao";
 import { toast } from "@/lib/feedbackToast";
