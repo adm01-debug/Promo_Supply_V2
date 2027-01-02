@@ -42,6 +42,28 @@ function admin() {
  *  aberto mesmo com o dado chegando a cada 30 min. */
 const XBZ_RPC_WAIT_MS = 100_000;
 const XBZ_RPC_POLL_MS = 250;
+/**
+ * Ritmo do polling depois das primeiras consultas. A consulta de pedidos da
+ * XBZ responde entre 52,7s e 53,8s depois de sair (12 de 12 respostas de
+ * 328.392 B medidas em 01/01/2027); consultar de 250 em 250 ms ate o fim
+ * sao ~320 RPCs por chamada, ~640 por rodada, sem ganho nenhum depois dos
+ * primeiros segundos.
+ */
+const XBZ_RPC_POLL_RAPIDO_VEZES = 8;
+const XBZ_RPC_POLL_LENTO_MS = 2_000;
+/**
+ * Orcamento de rodada publicado pelo chamador (ex.: `xbz-sync-pedidos`).
+ * Em `globalThis` (e nao num modulo) porque cada edge embarca a sua copia de
+ * `_shared/xbz_client.ts`: o handler so enxerga o estado se as duas copias
+ * olharem para o mesmo objeto. Ausente = a chamada tem orcamento proprio.
+ */
+type RodadaXbz = { esgotou: () => boolean };
+
+function rodadaEsgotada(): boolean {
+  const g = globalThis as Record<string, unknown>;
+  const r = g.__xbzRodadaXbz as RodadaXbz | undefined;
+  return typeof r?.esgotou === "function" && r.esgotou() === true;
+}
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -57,11 +79,19 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 async function persistBody(reqId: number): Promise<boolean> {
   const res = await admin().rpc("xbz_api_cache_put", { _req_id: reqId });
   if (res.error) throw new XbzError(502, `Transporte XBZ indisponivel: ${res.error.message}`);
-  return res.data === true;
+  const putOut = res.data as { data?: unknown } | boolean | null;
+  return res.data === true ||
+    (putOut && typeof putOut === "object" ? putOut.data : putOut) === true;
 }
 
 /** Normaliza o id devolvido por `xbz_api_enqueue` (bigint pode chegar como string). */
 export function toRequestId(value: unknown): number | null {
+  // O supabase-js do runtime entrega res.data como o corpo inteiro da RPC ({data, error});
+  // o acesso direto ao PostgREST entrega o valor solto. Desembrulha uma camada.
+  if (value && typeof value === "object" && "data" in value) {
+    return toRequestId((value as { data: unknown }).data);
+  }
+
   if (typeof value === "number") return Number.isSafeInteger(value) && value > 0 ? value : null;
   if (typeof value === "string" && /^\d+$/.test(value.trim())) {
     const n = Number(value.trim());
@@ -91,7 +121,12 @@ async function downloadBody(reqId: number, length: number): Promise<string> {
       _len: Math.min(XBZ_BODY_CHUNK, length - offset),
     });
     if (error) throw new XbzError(502, `Transporte XBZ indisponivel: ${error.message}`);
-    if (typeof data !== "string") break;
+    // O supabase-js do runtime entrega o retorno da RPC embrulhado em `{data, error}`;
+    // o acesso direto ao PostgREST entrega o valor solto. Aceita os dois.
+    const pedaco = typeof data === "object" && data !== null
+      ? (data as { data?: unknown }).data
+      : data;
+    if (typeof pedaco !== "string") break;
     out += data;
   }
   return out;
@@ -134,45 +169,69 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
   // repetir meses de "sem resposta" quando o problema e' o transporte.
   let lastError = "";
   let polls = 0;
+  let esperou = false;
 
-  while (Date.now() < deadline) {
-    const res = await admin().rpc("xbz_api_result", { _req_id: reqId });
-    polls++;
-    if (res.error) {
-      lastError = res.error.message;
-      await sleep(XBZ_RPC_POLL_MS);
-      continue;
-    }
-    const current = res.data as Result | null;
-    if (current && !current.pending) {
-      payload = current;
-      // `length` zero sem erro significa resposta publicada e ainda fora do
-      // cache: grava antes de ler. (204 legitimo volta como `body` vazio.)
-      //
-      // Nao exigir `status != null` aqui: o ramo "publicado e ainda nao
-      // gravado" de `xbz_api_result` devolve justamente `status: null` com
-      // `length: 0`. Exigindo status, a gravacao nunca era chamada e toda sync
-      // caia no throw 502 "sem resposta" com a XBZ tendo respondido 200
-      // (medido em 06/12/2026: 14 respostas 200 em 48h, 0 gravadas).
-      const semCorpoNoCache = current.body == null && !current.length && !current.error;
-      if (semCorpoNoCache) {
-        const gravado = await persistBody(reqId);
-        if (!gravado) {
-          lastError = "resposta nao gravada no cache (xbz_api_cache_put)";
-          await sleep(XBZ_RPC_POLL_MS);
-          continue;
-        }
-        const confirm = await admin().rpc("xbz_api_result", { _req_id: reqId });
-        if (confirm.error) {
-          lastError = confirm.error.message;
-          await sleep(XBZ_RPC_POLL_MS);
-          continue;
-        }
-        payload = (confirm.data as Result | null) ?? current;
+  try {
+    while (Date.now() < deadline) {
+      // Orcamento da rodada (quando ha): uma sync que enfileira a consulta
+      // seguinte depois de o teto da rodada estourar nunca teria a resposta lida.
+      if (rodadaEsgotada()) {
+        lastError = "orcamento da rodada esgotado";
+        break;
       }
-      break;
+      // Espera curta nas primeiras consultas (resposta imediata nao paga 2s) e
+      // ritmo lento depois: a XBZ so responde a consulta de pedidos por volta
+      // dos 53s, entao 250 ms ate o fim so gasta RPC.
+      const ritmo = polls < XBZ_RPC_POLL_RAPIDO_VEZES ? XBZ_RPC_POLL_MS : XBZ_RPC_POLL_LENTO_MS;
+      const res = await admin().rpc("xbz_api_result", { _req_id: reqId });
+      polls++;
+      if (res.error) {
+        lastError = res.error.message;
+        await sleep(ritmo);
+        continue;
+      }
+      const resOut = res.data as (Result & { data?: unknown }) | null;
+      const current = (resOut && typeof resOut === "object" && "data" in resOut && resOut.data &&
+          typeof resOut.data === "object"
+        ? resOut.data
+        : resOut) as Result | null;
+      if (current && !current.pending) {
+        payload = current;
+        // `length` zero sem erro significa resposta publicada e ainda fora do
+        // cache: grava antes de ler. (204 legitimo volta como `body` vazio.)
+        //
+        // Nao exigir `status != null` aqui: o ramo "publicado e ainda nao
+        // gravado" de `xbz_api_result` devolve justamente `status: null` com
+        // `length: 0`. Exigindo status, a gravacao nunca era chamada e toda sync
+        // caia no throw 502 "sem resposta" com a XBZ tendo respondido 200
+        // (medido em 06/12/2026: 14 respostas 200 em 48h, 0 gravadas).
+        const semCorpoNoCache = current.body == null && !current.length && !current.error;
+        if (semCorpoNoCache) {
+          const gravado = await persistBody(reqId);
+          if (!gravado) {
+            lastError = "resposta nao gravada no cache (xbz_api_cache_put)";
+            await sleep(ritmo);
+            continue;
+          }
+          const confirm = await admin().rpc("xbz_api_result", { _req_id: reqId });
+          if (confirm.error) {
+            lastError = confirm.error.message;
+            await sleep(ritmo);
+            continue;
+          }
+          const confOut = confirm.data as (Result & { data?: unknown }) | null;
+          payload = ((confOut && typeof confOut === "object" && "data" in confOut && confOut.data &&
+              typeof confOut.data === "object"
+            ? confOut.data
+            : confOut) as Result | null) ?? current;
+        }
+        break;
+      }
+      esperou = true;
+      await sleep(ritmo);
     }
-    await sleep(XBZ_RPC_POLL_MS);
+  } finally {
+    // nada a liberar: o estado da rodada pertence ao chamador
   }
 
   if (!payload) {
@@ -182,7 +241,22 @@ async function xbzGet(url: string): Promise<{ status: number; text: string; ok: 
   if (payload.error || payload.status == null) {
     throw new XbzError(502, `Falha de rede na XBZ: ${payload.error ?? "sem resposta"}`);
   }
-  const text = decodificaCorpo(payload.body ?? (await downloadBody(reqId, payload.length ?? 0)));
+  // Pedido dado como vencido pelo pg_net mas que a XBZ respondeu: 12 de 12
+  // respostas grandes de 01/01/2027 chegaram 52,7s-53,8s depois do `Date`, com
+  // 200 e 328.392 B. O que nao pode acontecer e' a rodada seguir para a
+  // proxima chamada depois de o orcamento estourar.
+  if (esperou && rodadaEsgotada()) {
+    throw new XbzError(504, `Orcamento da rodada esgotado no meio da chamada XBZ (req ${reqId})`);
+  }
+  // O supabase-js do runtime entrega o retorno da RPC embrulhado em `{data, error}`;
+  // o acesso direto ao PostgREST entrega o valor solto. `body` do resultado e'
+  // sempre texto (o JSON da XBZ): desembrulha uma camada quando vier objeto.
+  const bodyBruto = payload.body ?? (await downloadBody(reqId, payload.length ?? 0));
+  const bodyOut = bodyBruto as unknown;
+  const bodyTxt = typeof bodyOut === "object" && bodyOut !== null && "data" in (bodyOut as object)
+    ? (bodyOut as { data: unknown }).data
+    : bodyOut;
+  const text = decodificaCorpo(typeof bodyTxt === "string" ? bodyTxt : String(bodyTxt ?? ""));
   return { status: payload.status, text, ok: payload.status >= 200 && payload.status < 300 };
 }
 

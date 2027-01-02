@@ -28,6 +28,38 @@ import { recordCronHeartbeat } from "../_shared/cronHealth.ts";
  */
 const JOB_CRON = "xbz-sync-pedidos-30min";
 
+/**
+ * Orcamento de uma rodada do cron da sync XBZ.
+ *
+ * A consulta de pedidos leva ~53s; o teto de cada chamada XBZ e' 100s. Com
+ * mais de uma chamada, ou com perda da resposta do gateway, a rodada passava
+ * do tempo de execucao da edge e morria sem gravar o batimento nem os pedidos
+ * ja baixados. Em 01/01/2027 a resposta 200 chegava 8s antes do teto de 100s,
+ * mas o heartbeat terminava em error com "XBZ sem resposta em 100s (req
+ * 214315)". Com este teto a rodada fecha dentro do tempo, com o que baixou.
+ *
+ * O cliente XBZ (`_shared/xbz_client.ts`) consulta `globalThis.__xbzRodadaXbz`
+ * a cada volta do polling e para quando `esgotou()` e' verdadeiro. O chamador
+ * precisa chamar `tick()` antes de cada passo (ou usar o laco abaixo), porque
+ * a promessa em espera nao e' interrompida sozinha; tick() pode ser
+ * chamado pelo chamador a qualquer passo.
+ */
+const XBZ_SYNC_RODADA_MS = 135_000;
+
+function criarRodada(limiteMs = XBZ_SYNC_RODADA_MS) {
+  const inicio = Date.now();
+  const estado = {
+    esgotou: () => Date.now() - inicio >= limiteMs,
+    tick: () => estado.esgotou(),
+  };
+  (globalThis as Record<string, unknown>).__xbzRodadaXbz = estado;
+  return estado;
+}
+
+function fecharRodada() {
+  delete (globalThis as Record<string, unknown>).__xbzRodadaXbz;
+}
+
 interface SyncSummary {
   tenantId: string;
   fetched: number;
@@ -94,6 +126,15 @@ async function syncTenant(
   const summary: SyncSummary = { tenantId, fetched: 0, upserted: 0, pagamentosDetectados: [] };
 
   const creds = await loadCredentials(admin, tenantId);
+  // O login da XBZ (se houver) tambem gasta o orcamento da rodada: se ele
+  // estourar aqui, a consulta nem e' enfileirada (pedido enfileirado depois do
+  // teto nunca teria a resposta lida).
+  const rodada = (globalThis as Record<string, unknown>).__xbzRodadaXbz as
+    | { esgotou?: () => boolean }
+    | undefined;
+  if (rodada?.esgotou?.() === true) {
+    throw new XbzError(504, "Orcamento da rodada XBZ esgotado antes da consulta de pedidos");
+  }
   const { data: pedidos } = await xbzConsultaPedidos(creds.portal, {
     idPeriodoSelecionado: 1,
     idStatusFinanceiroSelecionado: 0,
@@ -242,14 +283,29 @@ Deno.serve(async (req) => {
     }
 
     const results: SyncSummary[] = [];
-    for (const tenantId of tenantIds) {
-      try {
-        results.push(await syncTenant(admin, tenantId, logger));
-      } catch (err) {
-        const message = err instanceof Error ? err.message : "Erro desconhecido";
-        logger.warn("sync XBZ falhou para tenant", { tenantId, message });
-        results.push({ tenantId, fetched: 0, upserted: 0, pagamentosDetectados: [], error: message });
+    const rodada = criarRodada();
+    try {
+      for (const tenantId of tenantIds) {
+        if (rodada.esgotou()) {
+          results.push({
+            tenantId,
+            fetched: 0,
+            upserted: 0,
+            pagamentosDetectados: [],
+            error: `Orcamento da rodada XBZ esgotado (${Math.round(XBZ_SYNC_RODADA_MS / 1000)}s)`,
+          });
+          continue;
+        }
+        try {
+          results.push(await syncTenant(admin, tenantId, logger));
+        } catch (err) {
+          const message = err instanceof Error ? err.message : "Erro desconhecido";
+          logger.warn("sync XBZ falhou para tenant", { tenantId, message });
+          results.push({ tenantId, fetched: 0, upserted: 0, pagamentosDetectados: [], error: message });
+        }
       }
+    } finally {
+      fecharRodada();
     }
 
     // So a rodada do cron escreve o batimento: chamada de usuario nao pode
