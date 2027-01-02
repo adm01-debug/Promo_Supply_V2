@@ -38,10 +38,15 @@ export function XbzPortadorDialog({ open, onOpenChange, canManage }: XbzPortador
     setAtual(data && data.motoristaNome ? data : null);
   }, [getPortador]);
 
+  // Relê ao abrir; a resposta só chega depois, então o estado muda fora do corpo do efeito.
   useEffect(() => {
     if (!open) return;
-    void carregar();
-  }, [open, carregar]);
+    let vivo = true;
+    void getPortador().then((data) => {
+      if (vivo) setAtual(data && data.motoristaNome ? data : null);
+    });
+    return () => { vivo = false; };
+  }, [open, getPortador]);
 
   const cpfOk = cpfValido(cpf);
   const placaOk = placaValida(placa);
