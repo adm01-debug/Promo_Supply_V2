@@ -262,6 +262,37 @@ export type Database = {
           },
         ]
       }
+      alcada_dd135_regras_copia: {
+        Row: {
+          ativo_antes: boolean | null
+          ativo_depois: boolean | null
+          escalacao_automatica_antes: boolean | null
+          escalacao_automatica_depois: boolean | null
+          escalacao_para_antes: string | null
+          escalacao_para_depois: string | null
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo_antes?: boolean | null
+          ativo_depois?: boolean | null
+          escalacao_automatica_antes?: boolean | null
+          escalacao_automatica_depois?: boolean | null
+          escalacao_para_antes?: string | null
+          escalacao_para_depois?: string | null
+          id: string
+        }
+        Update: {
+          ativo_antes?: boolean | null
+          ativo_depois?: boolean | null
+          escalacao_automatica_antes?: boolean | null
+          escalacao_automatica_depois?: boolean | null
+          escalacao_para_antes?: string | null
+          escalacao_para_depois?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
       alert_subscriptions: {
         Row: {
           alert_type: string | null
@@ -1057,6 +1088,7 @@ export type Database = {
       budget_transactions: {
         Row: {
           amount: number
+          competencia: string
           cost_center_id: string | null
           created_at: string | null
           created_by: string | null
@@ -1070,6 +1102,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           amount: number
+          competencia?: string
           cost_center_id?: string | null
           created_at?: string | null
           created_by?: string | null
@@ -1082,6 +1115,7 @@ export type Database = {
         }
         Update: {
           amount?: number
+          competencia?: string
           cost_center_id?: string | null
           created_at?: string | null
           created_by?: string | null
@@ -3720,6 +3754,78 @@ export type Database = {
           },
         ]
       }
+      fornecedor_usuarios: {
+        Row: {
+          aceito_em: string | null
+          ativo: boolean
+          convidado_por: string | null
+          convite_expira_em: string | null
+          convite_hash: string | null
+          created_at: string
+          email: string
+          fornecedor_id: string
+          id: string
+          tenant_id: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          aceito_em?: string | null
+          ativo?: boolean
+          convidado_por?: string | null
+          convite_expira_em?: string | null
+          convite_hash?: string | null
+          created_at?: string
+          email: string
+          fornecedor_id: string
+          id?: string
+          tenant_id: string
+          user_id?: string | null
+        }
+        Update: {
+          aceito_em?: string | null
+          ativo?: boolean
+          convidado_por?: string | null
+          convite_expira_em?: string | null
+          convite_hash?: string | null
+          created_at?: string
+          email?: string
+          fornecedor_id?: string
+          id?: string
+          tenant_id?: string
+          user_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "fornecedor_usuarios_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "fornecedores"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_usuarios_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "supplier_compliance_summary"
+            referencedColumns: ["fornecedor_id"]
+          },
+          {
+            foreignKeyName: "fornecedor_usuarios_fornecedor_id_fkey"
+            columns: ["fornecedor_id"]
+            isOneToOne: false
+            referencedRelation: "v_fornecedores_ativos"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "fornecedor_usuarios_tenant_id_fkey"
+            columns: ["tenant_id"]
+            isOneToOne: false
+            referencedRelation: "tenants"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       fornecedores: {
         Row: {
           api_endpoint: string | null
@@ -4770,6 +4876,7 @@ export type Database = {
           tenant_id: string
           updated_at: string
           valor: number
+          valor_antes_do_encerramento: number | null
           valor_pago: number | null
         }
         ComputedFields: never
@@ -4804,6 +4911,7 @@ export type Database = {
           tenant_id: string
           updated_at?: string
           valor: number
+          valor_antes_do_encerramento?: number | null
           valor_pago?: number | null
         }
         Update: {
@@ -4837,6 +4945,7 @@ export type Database = {
           tenant_id?: string
           updated_at?: string
           valor?: number
+          valor_antes_do_encerramento?: number | null
           valor_pago?: number | null
         }
         Relationships: [
@@ -5107,12 +5216,17 @@ export type Database = {
       pedido_ocorrencias: {
         Row: {
           aberta_em: string
+          atualizada_em: string | null
           champions_item_id: string | null
           champions_pedido_id: string | null
           data_limite_reclamacao: string | null
+          desconto_combinado: number | null
+          desfecho: string | null
           detalhes: NonNullable<Json>
           evento_id: string | null
+          historico: NonNullable<Json>
           id: string
+          ja_reprovadas: boolean | null
           motivo: string
           ocorrencia_id: string
           origem: string
@@ -5120,22 +5234,33 @@ export type Database = {
           quantidade_divergente: number | null
           recebida_em: string
           resolucao: string | null
+          resolucao_automatica: boolean
           resolvida_em: string | null
           resolvida_por: string | null
           responsavel_custo: string | null
           singu_fornecedor_id: string | null
           situacao_prazo: string | null
           tenant_id: string
+          valor_abatimento: number | null
+          ocorrencia_hora_da_resolucao: string | null
+          ocorrencia_resolucao_atual: Json | null
         }
-        ComputedFields: never
+        ComputedFields:
+          | "ocorrencia_hora_da_resolucao"
+          | "ocorrencia_resolucao_atual"
         Insert: {
           aberta_em: string
+          atualizada_em?: string | null
           champions_item_id?: string | null
           champions_pedido_id?: string | null
           data_limite_reclamacao?: string | null
+          desconto_combinado?: number | null
+          desfecho?: string | null
           detalhes?: NonNullable<Json>
           evento_id?: string | null
+          historico?: NonNullable<Json>
           id?: string
+          ja_reprovadas?: boolean | null
           motivo: string
           ocorrencia_id: string
           origem?: string
@@ -5143,21 +5268,28 @@ export type Database = {
           quantidade_divergente?: number | null
           recebida_em?: string
           resolucao?: string | null
+          resolucao_automatica?: boolean
           resolvida_em?: string | null
           resolvida_por?: string | null
           responsavel_custo?: string | null
           singu_fornecedor_id?: string | null
           situacao_prazo?: string | null
           tenant_id: string
+          valor_abatimento?: number | null
         }
         Update: {
           aberta_em?: string
+          atualizada_em?: string | null
           champions_item_id?: string | null
           champions_pedido_id?: string | null
           data_limite_reclamacao?: string | null
+          desconto_combinado?: number | null
+          desfecho?: string | null
           detalhes?: NonNullable<Json>
           evento_id?: string | null
+          historico?: NonNullable<Json>
           id?: string
+          ja_reprovadas?: boolean | null
           motivo?: string
           ocorrencia_id?: string
           origem?: string
@@ -5165,12 +5297,14 @@ export type Database = {
           quantidade_divergente?: number | null
           recebida_em?: string
           resolucao?: string | null
+          resolucao_automatica?: boolean
           resolvida_em?: string | null
           resolvida_por?: string | null
           responsavel_custo?: string | null
           singu_fornecedor_id?: string | null
           situacao_prazo?: string | null
           tenant_id?: string
+          valor_abatimento?: number | null
         }
         Relationships: [
           {
@@ -5185,10 +5319,13 @@ export type Database = {
       pedidos: {
         Row: {
           aprovador_id: string | null
+          arquivado_em: string | null
+          arquivado_por: string | null
           codigo_rastreamento: string | null
           coleta_autorizada_em: string | null
           coleta_autorizada_por: string | null
           coleta_tipo: string | null
+          compra_retrato: Json | null
           comprador_id: string | null
           condicao_pagamento: string | null
           cotacao_id: string | null
@@ -5198,6 +5335,11 @@ export type Database = {
           data_entrega: string | null
           data_previsao: string | null
           desconto: number | null
+          devolvidas_descontadas: number | null
+          encerrada_em: string | null
+          encerrada_por: string | null
+          encerramento_motivo: string | null
+          encerramento_triagens: Json | null
           endereco_entrega: string | null
           fornecedor_id: string
           id: string
@@ -5208,6 +5350,8 @@ export type Database = {
           organization_id: string | null
           producao_inicio_em: string | null
           producao_inicio_origem: string | null
+          quantidade_base: number | null
+          quantidade_final: number | null
           solicitacao_id: string | null
           status: string
           taxa_conversao: number | null
@@ -5216,16 +5360,21 @@ export type Database = {
           triagem_ok_em: string | null
           triagem_resumo: Json | null
           updated_at: string
+          valor_devido: number | null
+          valor_encerramento: number | null
           valor_frete: number | null
           valor_total: number
         }
         ComputedFields: never
         Insert: {
           aprovador_id?: string | null
+          arquivado_em?: string | null
+          arquivado_por?: string | null
           codigo_rastreamento?: string | null
           coleta_autorizada_em?: string | null
           coleta_autorizada_por?: string | null
           coleta_tipo?: string | null
+          compra_retrato?: Json | null
           comprador_id?: string | null
           condicao_pagamento?: string | null
           cotacao_id?: string | null
@@ -5235,6 +5384,11 @@ export type Database = {
           data_entrega?: string | null
           data_previsao?: string | null
           desconto?: number | null
+          devolvidas_descontadas?: number | null
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          encerramento_motivo?: string | null
+          encerramento_triagens?: Json | null
           endereco_entrega?: string | null
           fornecedor_id: string
           id?: string
@@ -5245,6 +5399,8 @@ export type Database = {
           organization_id?: string | null
           producao_inicio_em?: string | null
           producao_inicio_origem?: string | null
+          quantidade_base?: number | null
+          quantidade_final?: number | null
           solicitacao_id?: string | null
           status?: string
           taxa_conversao?: number | null
@@ -5253,15 +5409,20 @@ export type Database = {
           triagem_ok_em?: string | null
           triagem_resumo?: Json | null
           updated_at?: string
+          valor_devido?: number | null
+          valor_encerramento?: number | null
           valor_frete?: number | null
           valor_total: number
         }
         Update: {
           aprovador_id?: string | null
+          arquivado_em?: string | null
+          arquivado_por?: string | null
           codigo_rastreamento?: string | null
           coleta_autorizada_em?: string | null
           coleta_autorizada_por?: string | null
           coleta_tipo?: string | null
+          compra_retrato?: Json | null
           comprador_id?: string | null
           condicao_pagamento?: string | null
           cotacao_id?: string | null
@@ -5271,6 +5432,11 @@ export type Database = {
           data_entrega?: string | null
           data_previsao?: string | null
           desconto?: number | null
+          devolvidas_descontadas?: number | null
+          encerrada_em?: string | null
+          encerrada_por?: string | null
+          encerramento_motivo?: string | null
+          encerramento_triagens?: Json | null
           endereco_entrega?: string | null
           fornecedor_id?: string
           id?: string
@@ -5281,6 +5447,8 @@ export type Database = {
           organization_id?: string | null
           producao_inicio_em?: string | null
           producao_inicio_origem?: string | null
+          quantidade_base?: number | null
+          quantidade_final?: number | null
           solicitacao_id?: string | null
           status?: string
           taxa_conversao?: number | null
@@ -5289,6 +5457,8 @@ export type Database = {
           triagem_ok_em?: string | null
           triagem_resumo?: Json | null
           updated_at?: string
+          valor_devido?: number | null
+          valor_encerramento?: number | null
           valor_frete?: number | null
           valor_total?: number
         }
@@ -7050,6 +7220,8 @@ export type Database = {
         Row: {
           anexos: Json | null
           aprovador_id: string | null
+          arquivado_em: string | null
+          arquivado_por: string | null
           categoria_id: string | null
           centro_custo: string | null
           champions_item_id: string | null
@@ -7098,6 +7270,8 @@ export type Database = {
         Insert: {
           anexos?: Json | null
           aprovador_id?: string | null
+          arquivado_em?: string | null
+          arquivado_por?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
           champions_item_id?: string | null
@@ -7145,6 +7319,8 @@ export type Database = {
         Update: {
           anexos?: Json | null
           aprovador_id?: string | null
+          arquivado_em?: string | null
+          arquivado_por?: string | null
           categoria_id?: string | null
           centro_custo?: string | null
           champions_item_id?: string | null
@@ -7853,6 +8029,7 @@ export type Database = {
           invitation_id: string
           observacoes: string | null
           ranking: number | null
+          respostas: NonNullable<Json>
           submitted_at: string | null
           tenant_id: string
           termos_aceitos: boolean
@@ -7869,6 +8046,7 @@ export type Database = {
           invitation_id: string
           observacoes?: string | null
           ranking?: number | null
+          respostas?: NonNullable<Json>
           submitted_at?: string | null
           tenant_id: string
           termos_aceitos?: boolean
@@ -7884,6 +8062,7 @@ export type Database = {
           invitation_id?: string
           observacoes?: string | null
           ranking?: number | null
+          respostas?: NonNullable<Json>
           submitted_at?: string | null
           tenant_id?: string
           termos_aceitos?: boolean
@@ -11119,6 +11298,7 @@ export type Database = {
       }
       _invoke_spot_sync: { Args: { _action: string }; Returns: number }
       _invoke_xbz_sync: { Args: Record<PropertyKey, never>; Returns: number }
+      aceitas_sem_aprovacao: { Args: { p_pedido_id: string }; Returns: number }
       acesso_auditar: {
         Args: {
           p_acao: string
@@ -11215,6 +11395,35 @@ export type Database = {
           scan_name: string
           sla_minutes: number
         }[]
+      }
+      alcada_destino_por_papel:
+        | {
+            Args: { p_papel: Database["public"]["Enums"]["app_role"] }
+            Returns: {
+              error: true
+            } & "Could not choose the best candidate function between: public.alcada_destino_por_papel(p_papel => text), public.alcada_destino_por_papel(p_papel => app_role). Try renaming the parameters or the function itself in the database so function overloading can be resolved"
+          }
+        | {
+            Args: { p_papel: string }
+            Returns: {
+              error: true
+            } & "Could not choose the best candidate function between: public.alcada_destino_por_papel(p_papel => text), public.alcada_destino_por_papel(p_papel => app_role). Try renaming the parameters or the function itself in the database so function overloading can be resolved"
+          }
+      alcada_deve_subir: {
+        Args: {
+          p_aprovador?: string
+          p_prazo_limite: string
+          p_rule_id: string
+        }
+        Returns: string
+      }
+      alcada_papel_da_faixa: {
+        Args: { p_max: number; p_min: number }
+        Returns: Database["public"]["Enums"]["app_role"]
+      }
+      alcada_papel_do_destino: {
+        Args: { p_max: number; p_min: number }
+        Returns: string
       }
       alert_subscribers_for: {
         Args: { _alert_type: string; _severity: string }
@@ -11520,6 +11729,22 @@ export type Database = {
         Returns: number
       }
       clear_login_lockout: { Args: { _email: string }; Returns: undefined }
+      compra_fechar: {
+        Args: {
+          p_motivo: string
+          p_motivo_do_aviso: string
+          p_pedido_id: string
+        }
+        Returns: Json
+      }
+      compra_guardar_retrato: {
+        Args: { p_pedido_id: string }
+        Returns: undefined
+      }
+      compra_recalcular: {
+        Args: { p_em_curso?: string; p_pedido_id: string }
+        Returns: number
+      }
       count_legacy_storage_urls: {
         Args: Record<PropertyKey, never>
         Returns: {
@@ -11538,8 +11763,27 @@ export type Database = {
       cron_intervalo_minutos: { Args: { p_schedule: string }; Returns: number }
       cron_watchdog: { Args: Record<PropertyKey, never>; Returns: undefined }
       current_tenant_id: { Args: Record<PropertyKey, never>; Returns: string }
+      dados_da_compra: { Args: { p_pedido_id: string }; Returns: Json }
+      descontos_da_compra: {
+        Args: { p_pedido_id: string }
+        Returns: {
+          aprovadas_no_lote: number
+          certo: boolean
+          efetivo: number
+          ligada: boolean
+          lote: string
+          minimo: number
+          ocorrencia: string
+          pecas: number
+          tipo: string
+        }[]
+      }
       edge_sync_check_respostas: {
         Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      encerrar_compra: {
+        Args: { p_motivo: string; p_pedido_id: string }
         Returns: Json
       }
       evento_inbox_processar: {
@@ -11629,7 +11873,13 @@ export type Database = {
         Returns: number
       }
       fechar_ocorrencia_fornecedor: {
-        Args: { p_ocorrencia_id: string; p_resolucao?: string }
+        Args: {
+          p_desfecho?: string
+          p_ja_reprovadas?: boolean
+          p_ocorrencia_id: string
+          p_resolucao?: string
+          p_valor_abatimento?: number
+        }
         Returns: Json
       }
       find_approval_rule: {
@@ -11793,6 +12043,7 @@ export type Database = {
       is_valid_cnpj: { Args: { _cnpj: string }; Returns: boolean }
       ler_segredos_gifts: { Args: Record<PropertyKey, never>; Returns: Json }
       ler_segredos_singu: { Args: Record<PropertyKey, never>; Returns: Json }
+      linhas_da_compra: { Args: { p_pedido_id: string }; Returns: Json }
       log_audit_event: {
         Args: {
           p_action: string
@@ -11841,10 +12092,42 @@ export type Database = {
       }
       mask_sensitive_data: { Args: { data: Json }; Returns: Json }
       normalize_phone_br: { Args: { _raw: string }; Returns: string }
+      numero_do_aviso: { Args: { p_texto: string }; Returns: number }
+      ocorrencia_hora_da_resolucao: {
+        Args: {
+          p_oc: Omit<
+            Database["public"]["Tables"]["pedido_ocorrencias"]["Row"],
+            Database["public"]["Tables"]["pedido_ocorrencias"]["ComputedFields"]
+          >
+        }
+        Returns: string
+      }
+      ocorrencia_publicar_resolvida: {
+        Args: { p_ocorrencia_id: string; p_sempre_com_valor: boolean }
+        Returns: undefined
+      }
+      ocorrencia_resolucao_atual: {
+        Args: {
+          p_oc: Omit<
+            Database["public"]["Tables"]["pedido_ocorrencias"]["Row"],
+            Database["public"]["Tables"]["pedido_ocorrencias"]["ComputedFields"]
+          >
+        }
+        Returns: Json
+      }
       ocorrencias_abertas_do_pedido: {
         Args: { p_pedido_id: string }
         Returns: number
       }
+      orcamento_saldo_do_razao: {
+        Args: { p_ano: number; p_cc: string; p_mes: number }
+        Returns: Record<string, unknown>
+      }
+      orcamento_sincronizar: {
+        Args: { p_id: string; p_tipo: string }
+        Returns: undefined
+      }
+      pecas_devolvidas: { Args: { p_pedido_id: string }; Returns: number }
       pedido_de_cotacao_fechar_tarefa: {
         Args: {
           p: Omit<
@@ -11862,6 +12145,22 @@ export type Database = {
       pg_activity_watchdog: {
         Args: Record<PropertyKey, never>
         Returns: number
+      }
+      portal_convite: { Args: { p_invitation_id: string }; Returns: Json }
+      portal_convites: { Args: Record<PropertyKey, never>; Returns: Json }
+      portal_enviar_proposta: {
+        Args: {
+          p_invitation_id: string
+          p_itens: Json
+          p_observacoes: string
+          p_respostas: Json
+          p_termos: boolean
+        }
+        Returns: Json
+      }
+      portal_recusar: {
+        Args: { p_invitation_id: string; p_motivo: string }
+        Returns: Json
       }
       prazo_reclamacao: {
         Args: {
@@ -11893,6 +12192,7 @@ export type Database = {
         }
         Returns: number
       }
+      quantidade_da_compra: { Args: { p_pedido_id: string }; Returns: number }
       recalculate_department_budgets: {
         Args: { p_cost_center_id?: string }
         Returns: number
@@ -12037,6 +12337,7 @@ export type Database = {
         Returns: number
       }
       saldo_retido_por: { Args: { p_pedido_id: string }; Returns: string }
+      saldo_retido_tarefa: { Args: { p_pedido_id: string }; Returns: undefined }
       scan_autovacuum_starvation: {
         Args: {
           crit_dead_pct?: number
@@ -12317,6 +12618,7 @@ export type Database = {
         Args: { p_scenarios?: number; p_seed?: number }
         Returns: Json
       }
+      situacao_da_compra: { Args: { p_pedido_id: string }; Returns: Json }
       sla_minutos_do_job: { Args: { p_jobname: string }; Returns: number }
       solicitacao_anexos: {
         Args: { p_solicitacao_id: string }
@@ -12682,6 +12984,10 @@ export type Database = {
       tarefas_varrer_atrasos: { Args: { p_agora?: string }; Returns: number }
       tarefas_varrer_prazos: { Args: { p_agora?: string }; Returns: number }
       tenant_in_my_group: { Args: { _tenant_id: string }; Returns: boolean }
+      tirar_desconto_da_ocorrencia: {
+        Args: { p_motivo: string; p_ocorrencia_id: string }
+        Returns: Json
+      }
       triagem_somada: {
         Args: { p_pedido_id: string }
         Returns: {
@@ -12689,6 +12995,17 @@ export type Database = {
           avisos: number
           repetida: boolean
           teve_reprovada: boolean
+        }[]
+      }
+      triagens_da_compra: {
+        Args: { p_pedido_id: string }
+        Returns: {
+          aprovada: number
+          id: string
+          lote: string
+          raiz: string
+          refeita: boolean
+          reprovada: number
         }[]
       }
       upsert_cron_heartbeat: {
@@ -12727,6 +13044,10 @@ export type Database = {
       xbz_api_cache_put: { Args: { _req_id: number }; Returns: boolean }
       xbz_api_enqueue: { Args: { _url: string }; Returns: number }
       xbz_api_result: { Args: { _req_id: number }; Returns: Json }
+      xbz_api_write: {
+        Args: { _corpo?: string; _metodo: string; _url: string }
+        Returns: Json
+      }
       xbz_sync_watchdog: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
