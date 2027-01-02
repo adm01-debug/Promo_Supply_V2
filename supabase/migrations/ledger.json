@@ -3035,6 +3035,10 @@
     {
       "arquivo": "20270117090000_xbz_envio_reservas_e_compra.sql",
       "sha256": "4de7b9dae9c644d67d3b29309faebb1b00fc2858756e8159aa0565cbb0d59e0b"
+    },
+    {
+      "arquivo": "20270118090000_saldo_retido_vira_tarefa.sql",
+      "sha256": "494c020a403ec23a6bd9cd8a0287ceb64067a9fa1d4deffd861d1af921be5e0c"
     }
   ]
 }

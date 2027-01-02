@@ -9,7 +9,8 @@
 // (`x-webhook-signature` + `x-timestamp`, janela de 5 min). Cada emissor tem o seu segredo:
 // PROMO_EVENTOS_SUPPLY (Finance, `pagamento.efetuado`, e Promo Champions, `pedido.prazo_iniciado`)
 // PROMO_EVENTOS_SUPPLY_ESTOKI (Estoki, `triagem.ok`), PROMO_EVENTOS_SUPPLY_DESIGN (Promo Design,
-// `os.fechada`) e PROMO_EVENTOS_SUPPLY_GIFTS (Gifts, `cotacao.*`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
+// `os.fechada`), PROMO_EVENTOS_SUPPLY_CHAMPIONS (Promo Champions, `pedido.*`; enquanto ela nao for a unica, `pedido.*`
+// aceita tambem PROMO_EVENTOS_SUPPLY) e PROMO_EVENTOS_SUPPLY_GIFTS (Gifts, `cotacao.*`); varios separados por virgula = rotacao. Segredo ausente = aquele tipo recusa
 // tudo (500). Compartilhar um segredo so deixava o Finance assinar triagem e vice-versa.
 // `kit.rota.teste` (teste de rota do kit) entra com o segredo de qualquer emissor e so fica registrado.
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.49.4';
@@ -107,13 +108,20 @@ const bancoTriagem = {
 
 /** Segredo do Finance (`pagamento.efetuado`) e do Promo Champions (`pedido.prazo_iniciado`). */
 const segredosFinance = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY'));
+/**
+ * Segredo proprio do Promo Champions (`pedido.*`). Soma-se ao compartilhado em vez de troca-lo: trocar o
+ * PROMO_EVENTOS_SUPPLY derrubaria o aviso de pagamento do Finance. Sem a variavel, nada muda.
+ */
+const segredosChampions = [
+  ...new Set([...segredosFinance, ...lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_CHAMPIONS'))]),
+];
 /** Segredo do Estoki (`triagem.ok` e `ocorrencia.aberta`) -- separado de proposito, ver o cabecalho. */
 const segredosEstoki = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_ESTOKI'));
 /** Segredo do Promo Design (`os.fechada`): sem ele cadastrado, o tipo recusa tudo. */
 const segredosDesign = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_DESIGN'));
 /** Segredo do Gifts (`cotacao.solicitada` e `cotacao.cancelada`): sem ele, os dois recusam tudo. */
 const segredosGifts = lerSegredos(Deno.env.get('PROMO_EVENTOS_SUPPLY_GIFTS'));
-const todosOsSegredos = [...new Set([...segredosFinance, ...segredosEstoki, ...segredosDesign, ...segredosGifts])];
+const todosOsSegredos = [...new Set([...segredosChampions, ...segredosEstoki, ...segredosDesign, ...segredosGifts])];
 
 const bancoPrazo = {
   async registrar(e: {
@@ -203,12 +211,12 @@ Deno.serve(criarRoteadorDeEventos({
       },
     }),
     'triagem.ok': criarHandlerTriagemOk({ segredos: segredosEstoki, banco: bancoTriagem }),
-    'pedido.prazo_iniciado': criarHandlerPrazoIniciado({ segredos: segredosFinance, banco: bancoPrazo }),
+    'pedido.prazo_iniciado': criarHandlerPrazoIniciado({ segredos: segredosChampions, banco: bancoPrazo }),
     // destino `supply` do Estoki (o mesmo de `pedido.prazo_iniciado`), como diz ocorrenciaAberta.ts:
     // usar segredosEstoki aqui fazia o evento morrer em 401 sem a variavel PROMO_EVENTOS_SUPPLY_ESTOKI.
     'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos: segredosFinance, banco: bancoOcorrencia }),
-    'pedido.formalizado': criarHandlerTarefaDeCompras({ tipo: 'pedido.formalizado', segredos: segredosFinance, banco: bancoCompras }),
-    'pedido.criado': criarHandlerTarefaDeCompras({ tipo: 'pedido.criado', segredos: segredosFinance, banco: bancoCompras }),
+    'pedido.formalizado': criarHandlerTarefaDeCompras({ tipo: 'pedido.formalizado', segredos: segredosChampions, banco: bancoCompras }),
+    'pedido.criado': criarHandlerTarefaDeCompras({ tipo: 'pedido.criado', segredos: segredosChampions, banco: bancoCompras }),
     'os.fechada': criarHandlerTarefaDeCompras({ tipo: 'os.fechada', segredos: segredosDesign, banco: bancoCompras }),
     'cotacao.solicitada': criarHandlerCotacaoDoGifts({ tipo: 'cotacao.solicitada', segredos: segredosGifts, banco: bancoCotacao }),
     'cotacao.cancelada': criarHandlerCotacaoDoGifts({ tipo: 'cotacao.cancelada', segredos: segredosGifts, banco: bancoCotacao }),
