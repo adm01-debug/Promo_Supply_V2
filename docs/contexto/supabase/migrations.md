@@ -610,3 +610,4 @@ SQL em `migrations/<versao>_<nome>.sql`. Mudanças feitas pelo Dashboard/SQL Edi
 | 20270115110000 | [alcada_escalacao_por_papel_dd135](migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql) | 13 |
 | 20270115120000 | [alcada_dd135_faixas_e_subida](migrations/20270115120000_alcada_dd135_faixas_e_subida.sql) | 25 |
 | 20270116090000 | [arquivar_em_vez_de_apagar](migrations/20270116090000_arquivar_em_vez_de_apagar.sql) | 13 |
+| 20270118090000 | [saldo_retido_vira_tarefa](migrations/20270118090000_saldo_retido_vira_tarefa.sql) | 6 |

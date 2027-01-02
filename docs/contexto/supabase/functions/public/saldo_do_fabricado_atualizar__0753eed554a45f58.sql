@@ -22,6 +22,7 @@ begin
     end if;
   end if;
   perform set_config('request.jwt.claim.role', v_papel, true);
+  perform public.saldo_retido_tarefa(p_pedido_id);
   return v_n;
 end;
 $function$

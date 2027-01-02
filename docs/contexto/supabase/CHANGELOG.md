@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 03:12 UTC
+
+- **functions** adicionado (1): `public.saldo_retido_tarefa(p_pedido_id uuid)`
+- **functions** alterado (3): `public.saldo_do_fabricado_atualizar(p_pedido_id uuid, p_aprovar boolean)`, `public.saldo_retido_por(p_pedido_id uuid)`, `public.supply_processar_evento_tarefas(p_evento_id uuid, p_tipo text, p_origem text, p_dados jsonb)`
+- **migrations** adicionado (1): `20270118090000_saldo_retido_vira_tarefa`
+
 ## 2027-01-01 10:11 UTC
 
 - **colunas** adicionado (4): `public.pedidos.arquivado_em`, `public.pedidos.arquivado_por`, `public.solicitacoes.arquivado_em`, `public.solicitacoes.arquivado_por`

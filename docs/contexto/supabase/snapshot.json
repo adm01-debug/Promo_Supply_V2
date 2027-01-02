@@ -56115,9 +56115,13 @@
             {
               "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
               "hits": 5
+            },
+            {
+              "file": "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.compra_fechar",
@@ -56135,7 +56139,7 @@
           "search_path=\"\""
         ],
         "definition": null,
-        "definition_sha": "237b7a83b019f0f9",
+        "definition_sha": "c0961acdf22725f3",
         "execute_api_roles": null,
         "execute_public": false,
         "is_trigger_fn": false,
@@ -56165,15 +56169,20 @@
             {
               "file": "supabase/migrations/20270111190000_ocorrencia_resolvida.sql",
               "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [
             "public.encerrar_compra",
             "public.fechar_ocorrencia_fornecedor",
             "public.registrar_triagem_ok",
             "public.saldo_do_fabricado_atualizar",
+            "public.saldo_retido_tarefa",
             "public.situacao_da_compra"
           ],
           "triggers": [],
@@ -56198,6 +56207,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "p_pedido_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.saldo_do_fabricado_atualizar"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=\"\""
+        ],
+        "definition": null,
+        "definition_sha": "30511b8fb19f11ba",
+        "execute_api_roles": null,
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "saldo_retido_tarefa",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -58139,15 +58185,20 @@
             {
               "file": "supabase/migrations/20270112090000_cotacao_de_item_fora_do_catalogo.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.pedido_de_cotacao_fechar_tarefa",
             "public.registrar_cotacao_solicitada",
             "public.registrar_ocorrencia_aberta",
-            "public.registrar_pagamento_efetuado"
+            "public.registrar_pagamento_efetuado",
+            "public.saldo_retido_tarefa"
           ],
           "triggers": [],
           "views": []
@@ -80428,6 +80479,12 @@
         "statements": 13,
         "statements_sha": "b9bbf9590bc85e22",
         "version": "20270116090000"
+      },
+      {
+        "name": "saldo_retido_vira_tarefa",
+        "statements": 6,
+        "statements_sha": "da10d7b2ef5eff7a",
+        "version": "20270118090000"
       }
     ],
     "policies": [
