@@ -6434,13 +6434,13 @@
   {
    "arquivo": "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
    "tipo": "unit",
-   "linhas": 206,
+   "linhas": 217,
    "testa": [
     "supabase/functions/_shared/promo-tarefas/assinatura.ts",
     "supabase/functions/_shared/tarefasDeCompras.ts",
     "supabase/functions/eventos-inbox/tarefaDeCompras.ts"
    ],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "supabase/functions/eventos-inbox/triagemOk_test.ts",

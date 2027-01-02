@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "92632fd13375d2e94348b6a2560e68220152906b",
+  "commit": "17605fb4961701f40912fb9621e3dad8775a7a76",
   "branch": "main",
-  "data_commit": "2027-01-01T23:23:59-03:00",
+  "data_commit": "2027-01-02T07:44:57-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "17605fb",
+    "data": "2027-01-02",
+    "assunto": "feat(eventos): o Champions ganha chave própria na porta do Supply (#1630)"
+   },
    {
     "sha": "92632fd",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "332176e",
     "data": "2026-12-30",
     "assunto": "feat(cotacao): cota item que nao esta no catalogo (resgate #1526) (#1577)"
-   },
-   {
-    "sha": "22088af",
-    "data": "2026-12-30",
-    "assunto": "fix(aprovacoes): quem criou a solicitacao nao aprova nem aumenta depois (#1585)"
    }
   ],
-  "arquivos_mudados_7d": 566,
+  "arquivos_mudados_7d": 551,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "supabase/functions/eventos-inbox",
-    "mudancas": 45
+    "mudancas": 47
    },
    {
     "pasta": "src/pages/pedidos",
@@ -218,6 +218,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": "supabase/functions/eventos-inbox/index.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/ci/README.md",
     "mudancas": 10
    },
@@ -227,10 +231,6 @@
    },
    {
     "arquivo": "src/pages/solicitacoes/Solicitacoes.tsx",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "supabase/functions/eventos-inbox/index.ts",
     "mudancas": 10
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 2836,
   "arquivos_codigo": 1670,
-  "linhas_codigo": 306348,
+  "linhas_codigo": 306367,
   "rotas": 68,
   "rotas_http_backend": 0,
   "vistas_por_id": 0,
@@ -508,7 +508,7 @@
   },
   "supabase/functions": {
    "arquivos": 274,
-   "linhas": 48064
+   "linhas": 48083
   },
   "tailwind.config.ts": {
    "arquivos": 1,

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `92632fd13375d2e94348b6a2560e68220152906b` (2027-01-01T23:23:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `17605fb4961701f40912fb9621e3dad8775a7a76` (2027-01-02T07:44:57-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 2836 |
 | arquivos_codigo | 1670 |
-| linhas_codigo | 306348 |
+| linhas_codigo | 306367 |
 | rotas | 68 |
 | rotas_http_backend | 0 |
 | vistas_por_id | 0 |
@@ -381,10 +381,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (17)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (13)
 - src/pages/pedidos/PedidoDetailsDialog.tsx (12)
+- supabase/functions/eventos-inbox/index.ts (11)
 - docs/ci/README.md (10)
 - package-lock.json (10)
 - src/pages/solicitacoes/Solicitacoes.tsx (10)
-- supabase/functions/eventos-inbox/index.ts (10)
 - bun.lock (9)
 - package.json (9)
 - src/components/compras/SolicitacaoCard.tsx (9)
@@ -469,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-02 `17605fb` feat(eventos): o Champions ganha chave própria na porta do Supply (#1630)
 - 2027-01-01 `92632fd` fix(e354): saldo retido por divergencia vira tarefa em Compras (#1629)
 - 2027-01-01 `457da61` test(e181): prova nas telas de que exclusao virou arquivamento e exportacao virou pedido (#1623)
 - 2027-01-01 `4c05798` fix: arquivar em vez de apagar e pedir exportacao registrada (E181) (#1619)
@@ -483,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `22a619f` feat(orcamento): reserva na aprovação, consumo no pagamento e as telas que faltavam (#1600)
 - 2026-12-31 `c1b34b3` fix(plano): registra E032 e E055 como concluídas (#1601)
 - 2026-12-31 `dc30276` fix(plano): devolve o status concluida de E045 a E048, apagado pela PR 1424 (#1599)
-- 2026-12-31 `5da4d11` feat(portal): portal do fornecedor isolado por empresa, com convite desligado (#1596)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

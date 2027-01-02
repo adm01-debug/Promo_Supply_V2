@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "92632fd13375d2e94348b6a2560e68220152906b",
+  "sha": "17605fb4961701f40912fb9621e3dad8775a7a76",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2027-01-02 02:24 UTC",
+  "generated_at": "2027-01-02 10:46 UTC",
   "files_total": 2838,
   "code_files": 2554,
-  "code_lines": 430857,
+  "code_lines": 430876,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "44673b9570e6e249",
+ "facts_hash": "8e94c96f42b74f73",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -54426,6 +54426,7 @@
     ],
     "env": [
      "PROMO_EVENTOS_SUPPLY",
+     "PROMO_EVENTOS_SUPPLY_CHAMPIONS",
      "PROMO_EVENTOS_SUPPLY_DESIGN",
      "PROMO_EVENTOS_SUPPLY_ESTOKI",
      "PROMO_EVENTOS_SUPPLY_GIFTS",
@@ -59684,7 +59685,7 @@
   {
    "module": "supabase/functions",
    "files": 274,
-   "lines": 48064,
+   "lines": 48083,
    "tables": [
     "approval_history",
     "approval_steps",
@@ -63614,6 +63615,9 @@
     "supabase/functions/eventos-despachante/index.ts"
    ],
    "PROMO_EVENTOS_SUPPLY": [
+    "supabase/functions/eventos-inbox/index.ts"
+   ],
+   "PROMO_EVENTOS_SUPPLY_CHAMPIONS": [
     "supabase/functions/eventos-inbox/index.ts"
    ],
    "PROMO_EVENTOS_SUPPLY_DESIGN": [
@@ -206141,7 +206145,7 @@
   },
   "supabase/functions/eventos-inbox/index.ts": {
    "path": "supabase/functions/eventos-inbox/index.ts",
-   "lines": 225,
+   "lines": 233,
    "rpc": [
     "anexar_arquivo_comprovante",
     "registrar_falha_arquivo_comprovante",
@@ -206152,6 +206156,7 @@
    ],
    "env": [
     "PROMO_EVENTOS_SUPPLY",
+    "PROMO_EVENTOS_SUPPLY_CHAMPIONS",
     "PROMO_EVENTOS_SUPPLY_DESIGN",
     "PROMO_EVENTOS_SUPPLY_ESTOKI",
     "PROMO_EVENTOS_SUPPLY_GIFTS",
@@ -206500,7 +206505,7 @@
   },
   "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts": {
    "path": "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
-   "lines": 206,
+   "lines": 217,
    "params": [
     {
      "name": "SEGREDO",
@@ -215567,10 +215572,20 @@
   }
  },
  "git": {
-  "sha": "92632fd13375d2e94348b6a2560e68220152906b",
+  "sha": "17605fb4961701f40912fb9621e3dad8775a7a76",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "17605fb",
+    "date": "2027-01-02",
+    "author": "adm01-debug",
+    "subject": "feat(eventos): o Champions ganha chave própria na porta do Supply (#1630)",
+    "files": [
+     "supabase/functions/eventos-inbox/index.ts",
+     "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts"
+    ]
+   },
    {
     "sha": "92632fd",
     "date": "2027-01-01",
@@ -216089,26 +216104,12 @@
     "files": [
      "docs/garimpo/INVENTARIO.md"
     ]
-   },
-   {
-    "sha": "64ce6c8",
-    "date": "2026-12-30",
-    "author": "adm01-debug",
-    "subject": "security(db): desafios de passkey passam a ser acessados so pelo servidor (#1572)",
-    "files": [
-     "supabase/migrations/20270111160000_webauthn_challenges_somente_servidor.sql",
-     "supabase/migrations/ledger.json",
-     "supabase/rollbacks/20270111160000_revert_webauthn_challenges_somente_servidor.sql",
-     "supabase/tests/sql/webauthn_challenges_somente_servidor.sh",
-     "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
-     "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    14
+    13
    ],
    [
     "docs/auditoria-branches-261231.md",
@@ -216121,6 +216122,10 @@
    [
     "docs/mapa/MATRIZ_EDGE_TABELA.md",
     3
+   ],
+   [
+    "supabase/functions/eventos-inbox/index.ts",
+    2
    ],
    [
     "src/pages/pedidos/__tests__/exclusaoBloqueada.test.tsx",
@@ -216175,15 +216180,11 @@
     2
    ],
    [
+    "supabase/functions/eventos-inbox/tarefaDeCompras_test.ts",
+    1
+   ],
+   [
     "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql",
-    1
-   ],
-   [
-    "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql",
-    1
-   ],
-   [
-    "supabase/tests/sql/e076_tarefas_compras.sh",
     1
    ]
   ]

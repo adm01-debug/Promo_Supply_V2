@@ -753,7 +753,7 @@
    "nome": "eventos-inbox",
    "entrada": "supabase/functions/eventos-inbox/index.ts",
    "arquivos": 10,
-   "linhas": 1465,
+   "linhas": 1473,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -769,6 +769,7 @@
    ],
    "env": [
     "PROMO_EVENTOS_SUPPLY",
+    "PROMO_EVENTOS_SUPPLY_CHAMPIONS",
     "PROMO_EVENTOS_SUPPLY_DESIGN",
     "PROMO_EVENTOS_SUPPLY_ESTOKI",
     "PROMO_EVENTOS_SUPPLY_GIFTS",
