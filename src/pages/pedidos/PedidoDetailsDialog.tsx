@@ -33,6 +33,7 @@ import { resolveStoredFileUrl } from "@/lib/storageFiles";
 import { OrderPreviewModal } from "@/components/compras/OrderPreviewModal";
 import { NovaDevolucaoModal } from "@/pages/devolucoes/DevolucoesModals";
 import { PedirPagamentoBotao } from "@/components/pedidos/SolicitarPagamentoDialog";
+import { HistoricoDoPedido } from "@/components/pedidos/HistoricoDoPedido";
 import { LiberarColetaBotao } from "@/components/pedidos/LiberarColetaDialog";
 import { ComprovantesPagamentoPedido } from "@/components/pedidos/ComprovantesPagamentoPedido";
 import { SituacaoDaCompra } from "@/components/pedidos/SituacaoDaCompra";
@@ -839,6 +840,7 @@ export const PedidoDetailsDialog = ({ open, onOpenChange, pedido }: Props) => {
                 </TabsContent>
 
                 <TabsContent value="history" className="mt-0 focus-visible:ring-0">
+                  <HistoricoDoPedido pedido={pedido} />
                   <Card className="p-6 bg-white/[0.02] border-white/5 rounded-3xl backdrop-blur-2xl">
                     <h4 className="text-[10px] font-black text-zinc-500 uppercase tracking-[0.3em] mb-4">Trilha de auditoria deste pedido</h4>
                     {carregandoTrilha ? (
