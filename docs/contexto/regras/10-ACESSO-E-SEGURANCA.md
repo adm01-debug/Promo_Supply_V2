@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `457da6115f` · branch `main` · 2027-01-01 18:17 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `92632fd133` · branch `main` · 2027-01-02 02:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -503,6 +503,7 @@
 - `resolve_alert`
 - `resolve_stale_system_error_alerts`
 - `run_all_health_scans`
+- `saldo_do_fabricado_atualizar`
 - `saldo_retido_por`
 - `sanitize_audit_metadata`
 - `sanitize_session_token`
@@ -789,7 +790,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | public, anon | execute | `get_pagamentos_kpis`, `get_fornecedores_kpis`, `get_compras_dashboard_metrics`, `get_pedidos_kpis`, `get_solicitacoes_kpis`, `update_estoque_saldo` |
 | revoke | public, anon, authenticated | all | `fill_tenant_id_from_profile`, `eventos_publicar`, `eventos_reservar_lote`, `eventos_finalizar`, `eventos_receber`, `eventos_reenfileirar`, `eventos_reprocessar_entrada`, `eventos_reenviar_janela`, `evento_fila_saude`, `tarefas_publicar_ponte`, `tarefas_registrar_evento`, `tarefas_conferir_checklist`, `tarefas_conferir_fechamento`, `tarefas_conferir_coluna`, `tarefas_varrer_atrasos` … +246 |
 | revoke | public, anon, authenticated | execute | `scan_rollback_rate`, `scan_connection_saturation`, `scan_cache_hit_ratio`, `scan_long_running_queries`, `scan_unindexed_fks`, `sla_minutos_do_job`, `aprovador_pode_decidir_etapa`, `scan_pagamento_xbz_pendente`, `registrar_alerta_pagamento_xbz`, `scan_fk_without_cascade`, `scan_schema_hygiene`, `scan_slow_query_hotspots`, `scan_slow_query_hotspots` |
-| revoke | public, anon, authenticated, service_role | all | `saldo_do_fabricado_atualizar`, `compra_guardar_retrato`, `compra_fechar`, `compra_recalcular`, `compra_guardar_retrato`, `ocorrencia_publicar_resolvida`, `pedidos_de_cotacao`, `pedido_de_cotacao_fechar_tarefa` |
+| revoke | public, anon, authenticated, service_role | all | `saldo_do_fabricado_atualizar`, `compra_guardar_retrato`, `compra_fechar`, `compra_recalcular`, `compra_guardar_retrato`, `ocorrencia_publicar_resolvida`, `pedidos_de_cotacao`, `pedido_de_cotacao_fechar_tarefa`, `saldo_retido_tarefa`, `saldo_do_fabricado_atualizar`, `saldo_do_fabricado_atualizar` |
 | revoke | public, anon, service_role | all | `responder_pedido_de_cotacao` |
 | revoke | service_role | truncate | `audit_logs` |
 

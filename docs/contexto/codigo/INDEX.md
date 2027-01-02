@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `457da6115f71cde75b95f20122f3d84f1c24d797` (2027-01-01T15:16:15-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada hora pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `92632fd13375d2e94348b6a2560e68220152906b` (2027-01-01T23:23:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (1578), SQL (879), Markdown (164), JavaScript (89), Shell (38), JSON (28), YAML (24), CSS (6)
+- linguagens: TypeScript (1578), SQL (883), Markdown (164), JavaScript (89), Shell (38), JSON (28), YAML (24), CSS (6)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 2832 |
+| arquivos_total | 2836 |
 | arquivos_codigo | 1670 |
 | linhas_codigo | 306348 |
 | rotas | 68 |
@@ -46,9 +46,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 123 |
 | edge_functions | 51 |
 | tabelas | 192 |
-| migrations | 606 |
+| migrations | 607 |
 | cron_jobs | 98 |
-| testes | 831 |
+| testes | 833 |
 | workflows | 21 |
 | scripts | 62 |
 | docs_md | 164 |
@@ -376,7 +376,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - não gerado neste run. uvx --from "graphifyy[sql]" graphify update .  (ou: bun run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- supabase/migrations/ledger.json (51)
+- supabase/migrations/ledger.json (52)
 - src/integrations/supabase/types.ts (19)
 - docs/plano-execucao-2026-12-25/plano_200_etapas.csv (17)
 - docs/mapa/MATRIZ_EDGE_TABELA.md (13)
@@ -469,6 +469,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 
 ## Últimos commits
+- 2027-01-01 `92632fd` fix(e354): saldo retido por divergencia vira tarefa em Compras (#1629)
 - 2027-01-01 `457da61` test(e181): prova nas telas de que exclusao virou arquivamento e exportacao virou pedido (#1623)
 - 2027-01-01 `4c05798` fix: arquivar em vez de apagar e pedir exportacao registrada (E181) (#1619)
 - 2027-01-01 `01b6a2e` fix(e369): alcada por papel renumerada e faixas DD-135 sobre a juncao da #1595 (#1621)
@@ -483,7 +484,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-31 `c1b34b3` fix(plano): registra E032 e E055 como concluídas (#1601)
 - 2026-12-31 `dc30276` fix(plano): devolve o status concluida de E045 a E048, apagado pela PR 1424 (#1599)
 - 2026-12-31 `5da4d11` feat(portal): portal do fornecedor isolado por empresa, com convite desligado (#1596)
-- 2026-12-31 `57a7fe2` feat(ocorrencias): encerrar pede o desfecho, e o valor devido sai dos fatos (#1550)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

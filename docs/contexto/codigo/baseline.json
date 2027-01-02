@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "457da6115f71cde75b95f20122f3d84f1c24d797",
+  "commit": "92632fd13375d2e94348b6a2560e68220152906b",
   "branch": "main",
-  "data_commit": "2027-01-01T15:16:15-03:00",
+  "data_commit": "2027-01-01T23:23:59-03:00",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "ultimos_commits": [
+   {
+    "sha": "92632fd",
+    "data": "2027-01-01",
+    "assunto": "fix(e354): saldo retido por divergencia vira tarefa em Compras (#1629)"
+   },
    {
     "sha": "457da61",
     "data": "2027-01-01",
@@ -126,14 +131,9 @@
     "sha": "22088af",
     "data": "2026-12-30",
     "assunto": "fix(aprovacoes): quem criou a solicitacao nao aprova nem aumenta depois (#1585)"
-   },
-   {
-    "sha": "109ddc9",
-    "data": "2026-12-30",
-    "assunto": "fix(eventos): Finance assina so ocorrencia.resolvida (tira compra.encerrada) (#1583)"
    }
   ],
-  "arquivos_mudados_7d": 615,
+  "arquivos_mudados_7d": 566,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/compras",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "supabase/tests/sql",
-    "mudancas": 130
+    "mudancas": 133
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "supabase/migrations/ledger.json",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "supabase/functions/eventos-inbox",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "supabase/migrations/ledger.json",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 2832,
+  "arquivos_total": 2836,
   "arquivos_codigo": 1670,
   "linhas_codigo": 306348,
   "rotas": 68,
@@ -326,9 +326,9 @@
   "hooks": 123,
   "edge_functions": 51,
   "tabelas": 192,
-  "migrations": 606,
+  "migrations": 607,
   "cron_jobs": 98,
-  "testes": 831,
+  "testes": 833,
   "workflows": 21,
   "scripts": 62,
   "docs_md": 164

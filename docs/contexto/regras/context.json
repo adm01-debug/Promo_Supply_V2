@@ -1,16 +1,16 @@
 {
  "meta": {
-  "sha": "457da6115f71cde75b95f20122f3d84f1c24d797",
+  "sha": "92632fd13375d2e94348b6a2560e68220152906b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
-  "generated_at": "2027-01-01 18:17 UTC",
-  "files_total": 2834,
-  "code_files": 2550,
-  "code_lines": 430523,
+  "generated_at": "2027-01-02 02:24 UTC",
+  "files_total": 2838,
+  "code_files": 2554,
+  "code_lines": 430857,
   "schema_ref": "`context.json` → `schema` (derivado das migrations; snapshot do banco real ainda não gerado — NÃO VERIFICADO)"
  },
  "version": "1.4.0",
- "facts_hash": "0b35f14f067b6543",
+ "facts_hash": "44673b9570e6e249",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -326,7 +326,7 @@
   ],
   "package_manager": "bun",
   "languages": {
-   ".sql": 879,
+   ".sql": 883,
    ".ts": 862,
    ".tsx": 715,
    ".mjs": 85,
@@ -30210,6 +30210,19 @@
     "raises": [],
     "tables": []
    },
+   "saldo_do_fabricado_atualizar": {
+    "args": "p_pedido_id uuid, p_aprovar boolean",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n integer := 0; v_papel text := coalesce(current_setting('request.jwt.claim.role', true), ''); begin perform set_config('request.jwt.claim.role', 'service_role', true); if public.saldo_retido_por(p_pedido_id) is not null then update public.pagamentos set parcela_retida_em = now() where pedido_id = p_pedido_id and gatilho = 'triagem_aprovada' and parcela_retida_em is null; else update public.pagamentos set parcela_retida_em = null where pedido_id = p_pedido_id and parcela_retida_em is not null; if p_aprovar then update public.pagamentos set status = 'aprovado' where pedido_id = p_pedido_id and gatilho = 'triagem_aprovada' and status in ('pendente', 'atrasado'); get diagnostics v_n = …",
+    "raises": [],
+    "tables": [
+     "pagamentos"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -30303,18 +30316,21 @@
     "tables": []
    },
    "confere": {
-    "args": "p_caso text, p_ped uuid, p_solto boolean",
+    "args": "p_caso text, p_ped uuid, p_solto boolean, p_abertas int, p_todas int",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v record; BEGIN SELECT status, parcela_retida_em IS NOT NULL selo INTO v FROM public.pagamentos WHERE pedido_id = p_ped; IF (v.status = 'aprovado') <> p_solto OR v.selo = p_solto THEN RAISE EXCEPTION '%: parcela % selo % (esperava solto=%)', p_caso, v.status, v.selo, p_solto; END IF; END",
+    "body": "DECLARE v record; a int; n int; s text; BEGIN SELECT status, parcela_retida_em IS NOT NULL selo INTO v FROM public.pagamentos WHERE pedido_id = p_ped; SELECT count(*) FILTER (WHERE t.status NOT IN ('done', 'cancelled')), count(*), string_agg(t.status, ',') INTO a, n, s FROM public.tarefas t JOIN public.regras_tarefa r ON r.id = t.regra_id WHERE t.pedido_id = p_ped AND r.nome LIKE 'E354%'; IF (v.status = 'aprovado') <> p_solto OR a <> p_abertas OR n <> p_todas THEN RAISE EXCEPTION '%: parcela % retida=% tarefas abertas=% todas=% (esperava solto=% abertas=% todas=%)', p_caso, v.status, v.selo, a, n, p_solto, p_abertas, p_todas; END IF; RAISE NOTICE 'OK %: parcela=% retida=% motivo=% tarefas=% …",
     "raises": [
-     "%: parcela % selo % (esperava solto=%)"
+     "%: parcela % retida=% tarefas abertas=% todas=% (esperava solto=% abertas=% todas=%)"
     ],
     "tables": [
+     "a",
      "pagamentos",
+     "regras_tarefa",
+     "tarefas",
      "v"
     ]
    },
@@ -30336,36 +30352,35 @@
     "args": "p text",
     "returns": "void",
     "lang": "sql",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT set_config('request.jwt.claims', json_build_object('role', p)::text, true)",
+    "body": "SELECT set_config('request.jwt.claims', json_build_object('role', p, 'sub', current_setting('prova.uid'))::text, true); SELECT set_config('request.jwt.claim.sub', current_setting('prova.uid'), true)",
     "raises": [],
     "tables": []
    },
    "triar": {
-    "args": "p_ped uuid, p_triagem text, p_apr int, p_rec int, p_rep int, p_lib int DEFAULT NULL, p_origem text DEFAULT NULL, p_lote text DEFAULT 'L1'",
+    "args": "p_ped uuid, p_tri text, p_apr int, p_rec int, p_rep int, p_evento uuid DEFAULT NULL, p_origem text DEFAULT NULL, p_lote text DEFAULT 'L1'",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT public.registrar_triagem_ok(gen_random_uuid(), 'estoki', now(), jsonb_build_object('supply_pedido_compra_id', p_ped), jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_triagem, 'estoki_lote_id', p_lote, 'triagem_origem_id', p_origem, 'resultado', 'x', 'liberacao', CASE WHEN p_rep = 0 AND coalesce(p_lib, p_apr) = p_apr THEN 'total' ELSE 'parcial' END, 'quantidade_aprovada', p_apr, 'quantidade_recebida', p_rec, 'quantidade_reprovada', p_rep, 'quantidade_liberada', p_lib)))",
+    "body": "SELECT public.registrar_triagem_ok(coalesce(p_evento, gen_random_uuid()), 'estoki', now(), jsonb_build_object('supply_pedido_compra_id', p_ped), jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_tri, 'estoki_lote_id', p_lote, 'triagem_origem_id', p_origem, 'resultado', 'x', 'liberacao', CASE WHEN p_rep = 0 THEN 'total' ELSE 'parcial' END, 'quantidade_aprovada', p_apr, 'quantidade_recebida', p_rec, 'quantidade_reprovada', p_rep)))",
     "raises": [],
     "tables": []
    },
    "ordem": {
-    "args": "p_itens int DEFAULT 1",
+    "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v uuid := gen_random_uuid(); f uuid := gen_random_uuid(); t uuid := gen_random_uuid(); BEGIN INSERT INTO public.fornecedores (id) VALUES (f); INSERT INTO public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total) VALUES (v, left(v::text, 8), f, 'entregue', t, 1000); INSERT INTO public.pedido_itens (pedido_id, quantidade, tenant_id) SELECT v, 100, t FROM generate_series(1, p_itens); INSERT INTO public.pagamentos (numero, pedido_id, fornecedor_id, valor, status, tenant_id, gatilho, parcela, percentual, idempotency_key) VALUES ('PG' || left(v::text, 8), v, f, 500, 'pendente', t, 'triagem_aprovada', 2, 50, v::text); RETURN v; END",
+    "body": "DECLARE v uuid := gen_random_uuid(); f uuid := gen_random_uuid(); t uuid := current_setting('prova.tenant')::uuid; BEGIN INSERT INTO public.fornecedores (id, codigo, razao_social, tenant_id) VALUES (f, 'F-' || left(f::text, 8), 'Fornecedor ficticio', t); INSERT INTO public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total) VALUES (v, 'OC-' || left(v::text, 8), f, 'entregue', t, 1000); INSERT INTO public.pedido_itens (pedido_id, descricao, quantidade, valor_unitario, valor_total, tenant_id) VALUES (v, 'item ficticio', 100, 10, 1000, t); INSERT INTO public.pagamentos (numero, pedido_id, fornecedor_id, valor, data_vencimento, status, tenant_id, gatilho, parcela, percentual, ide …",
     "raises": [],
     "tables": [
      "fornecedores",
-     "generate_series",
      "pagamentos",
      "pedido_itens",
      "pedidos"
@@ -31337,17 +31352,6 @@
     "tables": []
    },
    "responder_pedido_de_cotacao": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "saldo_do_fabricado_atualizar": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -38112,6 +38116,7 @@
    "supabase/migrations/20270115110000_alcada_escalacao_por_papel_dd135.sql",
    "supabase/migrations/20270115120000_alcada_dd135_faixas_e_subida.sql",
    "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql",
+   "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql",
    "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "supabase/promo-tarefas/promo_acessos_modelo.sql",
    "supabase/promo-tarefas/promo_eventos_modelo.sql",
@@ -38276,6 +38281,7 @@
    "supabase/rollbacks/20270115110000_revert_alcada_escalacao_por_papel_dd135.sql",
    "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql",
    "supabase/rollbacks/20270116090000_revert_arquivar_em_vez_de_apagar.sql",
+   "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql",
    "supabase/tests/sql/alcada_dd135.casos.sql",
    "supabase/tests/sql/alcada_dd135.dados.sql",
    "supabase/tests/sql/alcada_dd135.final.sql",
@@ -38343,6 +38349,8 @@
    "supabase/tests/sql/rls_auth_subselect.stub.sql",
    "supabase/tests/sql/rls_auth_subselect.test.sql",
    "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+   "supabase/tests/sql/saldo_retido_tarefa.real.sql",
+   "supabase/tests/sql/saldo_retido_tarefa.test.sql",
    "supabase/tests/sql/triagem_ok.stub.sql",
    "supabase/tests/sql/triagem_ok.test.sql",
    "supabase/tests/sql/uma_compra_por_item.stub.sql",
@@ -49595,6 +49603,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "saldo_retido_tarefa",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saldo_do_fabricado_atualizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -51865,6 +51889,14 @@
     "src": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql"
    },
    {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saldo_do_fabricado_atualizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql"
+   },
+   {
     "kind": "grant",
     "privs": "execute",
     "object": "auth.uid",
@@ -53313,8 +53345,8 @@
    },
    {
     "function": "confere",
-    "msg": "%: parcela % selo % (esperava solto=%)",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql"
+    "msg": "%: parcela % retida=% tarefas abertas=% todas=% (esperava solto=% abertas=% todas=%)",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql"
    },
    {
     "function": "http",
@@ -59855,8 +59887,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 606,
-   "lines": 89957,
+   "files": 607,
+   "lines": 90073,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -59964,8 +59996,8 @@
   },
   {
    "module": "supabase/rollbacks",
-   "files": 159,
-   "lines": 13210,
+   "files": 160,
+   "lines": 13243,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -60056,8 +60088,8 @@
   },
   {
    "module": "supabase/tests",
-   "files": 75,
-   "lines": 12268,
+   "files": 77,
+   "lines": 12453,
    "tables": [],
    "exports": [],
    "docs": [],
@@ -60131,6 +60163,8 @@
     "supabase/tests/sql/rls_auth_subselect.stub.sql",
     "supabase/tests/sql/rls_auth_subselect.test.sql",
     "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "supabase/tests/sql/saldo_retido_tarefa.real.sql",
+    "supabase/tests/sql/saldo_retido_tarefa.test.sql",
     "supabase/tests/sql/triagem_ok.stub.sql",
     "supabase/tests/sql/triagem_ok.test.sql",
     "supabase/tests/sql/uma_compra_por_item.stub.sql",
@@ -134513,6 +134547,19 @@
     "raises": [],
     "tables": []
    },
+   "saldo_do_fabricado_atualizar": {
+    "args": "p_pedido_id uuid, p_aprovar boolean",
+    "returns": "integer",
+    "lang": "plpgsql",
+    "src": "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "declare v_n integer := 0; v_papel text := coalesce(current_setting('request.jwt.claim.role', true), ''); begin perform set_config('request.jwt.claim.role', 'service_role', true); if public.saldo_retido_por(p_pedido_id) is not null then update public.pagamentos set parcela_retida_em = now() where pedido_id = p_pedido_id and gatilho = 'triagem_aprovada' and parcela_retida_em is null; else update public.pagamentos set parcela_retida_em = null where pedido_id = p_pedido_id and parcela_retida_em is not null; if p_aprovar then update public.pagamentos set status = 'aprovado' where pedido_id = p_pedido_id and gatilho = 'triagem_aprovada' and status in ('pendente', 'atrasado'); get diagnostics v_n = …",
+    "raises": [],
+    "tables": [
+     "pagamentos"
+    ]
+   },
    "uid": {
     "args": "",
     "returns": "uuid",
@@ -134606,18 +134653,21 @@
     "tables": []
    },
    "confere": {
-    "args": "p_caso text, p_ped uuid, p_solto boolean",
+    "args": "p_caso text, p_ped uuid, p_solto boolean, p_abertas int, p_todas int",
     "returns": "void",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v record; BEGIN SELECT status, parcela_retida_em IS NOT NULL selo INTO v FROM public.pagamentos WHERE pedido_id = p_ped; IF (v.status = 'aprovado') <> p_solto OR v.selo = p_solto THEN RAISE EXCEPTION '%: parcela % selo % (esperava solto=%)', p_caso, v.status, v.selo, p_solto; END IF; END",
+    "body": "DECLARE v record; a int; n int; s text; BEGIN SELECT status, parcela_retida_em IS NOT NULL selo INTO v FROM public.pagamentos WHERE pedido_id = p_ped; SELECT count(*) FILTER (WHERE t.status NOT IN ('done', 'cancelled')), count(*), string_agg(t.status, ',') INTO a, n, s FROM public.tarefas t JOIN public.regras_tarefa r ON r.id = t.regra_id WHERE t.pedido_id = p_ped AND r.nome LIKE 'E354%'; IF (v.status = 'aprovado') <> p_solto OR a <> p_abertas OR n <> p_todas THEN RAISE EXCEPTION '%: parcela % retida=% tarefas abertas=% todas=% (esperava solto=% abertas=% todas=%)', p_caso, v.status, v.selo, a, n, p_solto, p_abertas, p_todas; END IF; RAISE NOTICE 'OK %: parcela=% retida=% motivo=% tarefas=% …",
     "raises": [
-     "%: parcela % selo % (esperava solto=%)"
+     "%: parcela % retida=% tarefas abertas=% todas=% (esperava solto=% abertas=% todas=%)"
     ],
     "tables": [
+     "a",
      "pagamentos",
+     "regras_tarefa",
+     "tarefas",
      "v"
     ]
    },
@@ -134639,36 +134689,35 @@
     "args": "p text",
     "returns": "void",
     "lang": "sql",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT set_config('request.jwt.claims', json_build_object('role', p)::text, true)",
+    "body": "SELECT set_config('request.jwt.claims', json_build_object('role', p, 'sub', current_setting('prova.uid'))::text, true); SELECT set_config('request.jwt.claim.sub', current_setting('prova.uid'), true)",
     "raises": [],
     "tables": []
    },
    "triar": {
-    "args": "p_ped uuid, p_triagem text, p_apr int, p_rec int, p_rep int, p_lib int DEFAULT NULL, p_origem text DEFAULT NULL, p_lote text DEFAULT 'L1'",
+    "args": "p_ped uuid, p_tri text, p_apr int, p_rec int, p_rep int, p_evento uuid DEFAULT NULL, p_origem text DEFAULT NULL, p_lote text DEFAULT 'L1'",
     "returns": "jsonb",
     "lang": "sql",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "SELECT public.registrar_triagem_ok(gen_random_uuid(), 'estoki', now(), jsonb_build_object('supply_pedido_compra_id', p_ped), jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_triagem, 'estoki_lote_id', p_lote, 'triagem_origem_id', p_origem, 'resultado', 'x', 'liberacao', CASE WHEN p_rep = 0 AND coalesce(p_lib, p_apr) = p_apr THEN 'total' ELSE 'parcial' END, 'quantidade_aprovada', p_apr, 'quantidade_recebida', p_rec, 'quantidade_reprovada', p_rep, 'quantidade_liberada', p_lib)))",
+    "body": "SELECT public.registrar_triagem_ok(coalesce(p_evento, gen_random_uuid()), 'estoki', now(), jsonb_build_object('supply_pedido_compra_id', p_ped), jsonb_strip_nulls(jsonb_build_object('estoki_triagem_id', p_tri, 'estoki_lote_id', p_lote, 'triagem_origem_id', p_origem, 'resultado', 'x', 'liberacao', CASE WHEN p_rep = 0 THEN 'total' ELSE 'parcial' END, 'quantidade_aprovada', p_apr, 'quantidade_recebida', p_rec, 'quantidade_reprovada', p_rep)))",
     "raises": [],
     "tables": []
    },
    "ordem": {
-    "args": "p_itens int DEFAULT 1",
+    "args": "",
     "returns": "uuid",
     "lang": "plpgsql",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql",
     "security_definer": false,
     "search_path": false,
-    "body": "DECLARE v uuid := gen_random_uuid(); f uuid := gen_random_uuid(); t uuid := gen_random_uuid(); BEGIN INSERT INTO public.fornecedores (id) VALUES (f); INSERT INTO public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total) VALUES (v, left(v::text, 8), f, 'entregue', t, 1000); INSERT INTO public.pedido_itens (pedido_id, quantidade, tenant_id) SELECT v, 100, t FROM generate_series(1, p_itens); INSERT INTO public.pagamentos (numero, pedido_id, fornecedor_id, valor, status, tenant_id, gatilho, parcela, percentual, idempotency_key) VALUES ('PG' || left(v::text, 8), v, f, 500, 'pendente', t, 'triagem_aprovada', 2, 50, v::text); RETURN v; END",
+    "body": "DECLARE v uuid := gen_random_uuid(); f uuid := gen_random_uuid(); t uuid := current_setting('prova.tenant')::uuid; BEGIN INSERT INTO public.fornecedores (id, codigo, razao_social, tenant_id) VALUES (f, 'F-' || left(f::text, 8), 'Fornecedor ficticio', t); INSERT INTO public.pedidos (id, numero, fornecedor_id, status, tenant_id, valor_total) VALUES (v, 'OC-' || left(v::text, 8), f, 'entregue', t, 1000); INSERT INTO public.pedido_itens (pedido_id, descricao, quantidade, valor_unitario, valor_total, tenant_id) VALUES (v, 'item ficticio', 100, 10, 1000, t); INSERT INTO public.pagamentos (numero, pedido_id, fornecedor_id, valor, data_vencimento, status, tenant_id, gatilho, parcela, percentual, ide …",
     "raises": [],
     "tables": [
      "fornecedores",
-     "generate_series",
      "pagamentos",
      "pedido_itens",
      "pedidos"
@@ -135640,17 +135689,6 @@
     "tables": []
    },
    "responder_pedido_de_cotacao": {
-    "args": "",
-    "returns": "?",
-    "lang": "",
-    "src": "src/integrations/supabase/types.ts",
-    "security_definer": false,
-    "search_path": false,
-    "body": "",
-    "raises": [],
-    "tables": []
-   },
-   "saldo_do_fabricado_atualizar": {
     "args": "",
     "returns": "?",
     "lang": "",
@@ -136927,8 +136965,8 @@
    },
    {
     "function": "confere",
-    "msg": "%: parcela % selo % (esperava solto=%)",
-    "src": "supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql"
+    "msg": "%: parcela % retida=% tarefas abertas=% todas=% (esperava solto=% abertas=% todas=%)",
+    "src": "supabase/tests/sql/saldo_retido_tarefa.real.sql"
    },
    {
     "function": "http",
@@ -143255,6 +143293,7 @@
    "resolve_alert",
    "resolve_stale_system_error_alerts",
    "run_all_health_scans",
+   "saldo_do_fabricado_atualizar",
    "saldo_retido_por",
    "sanitize_audit_metadata",
    "sanitize_session_token",
@@ -154455,6 +154494,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "saldo_retido_tarefa",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saldo_do_fabricado_atualizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "chaves_mestras_aplicar",
     "objkind": "function",
     "roles": "public, anon, authenticated",
@@ -156723,6 +156778,14 @@
     "objkind": "function",
     "roles": "authenticated, service_role",
     "src": "supabase/rollbacks/20270115120000_revert_alcada_dd135_faixas_e_subida.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "saldo_do_fabricado_atualizar",
+    "objkind": "function",
+    "roles": "public, anon, authenticated, service_role",
+    "src": "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql"
    },
    {
     "kind": "grant",
@@ -213918,6 +213981,10 @@
    "path": "supabase/migrations/20270116090000_arquivar_em_vez_de_apagar.sql",
    "lines": 115
   },
+  "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql": {
+   "path": "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql",
+   "lines": 116
+  },
   "supabase/promo-tarefas/modelo_chaves_mestras.sql": {
    "path": "supabase/promo-tarefas/modelo_chaves_mestras.sql",
    "lines": 183
@@ -214747,6 +214814,10 @@
    "path": "supabase/rollbacks/20270116090000_revert_arquivar_em_vez_de_apagar.sql",
    "lines": 77
   },
+  "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql": {
+   "path": "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql",
+   "lines": 33
+  },
   "supabase/tests/sql/alcada_dd135.casos.sql": {
    "path": "supabase/tests/sql/alcada_dd135.casos.sql",
    "lines": 74,
@@ -215189,6 +215260,16 @@
    "lines": 128,
    "is_test": true
   },
+  "supabase/tests/sql/saldo_retido_tarefa.real.sql": {
+   "path": "supabase/tests/sql/saldo_retido_tarefa.real.sql",
+   "lines": 140,
+   "is_test": true
+  },
+  "supabase/tests/sql/saldo_retido_tarefa.test.sql": {
+   "path": "supabase/tests/sql/saldo_retido_tarefa.test.sql",
+   "lines": 45,
+   "is_test": true
+  },
   "supabase/tests/sql/triagem_ok.stub.sql": {
    "path": "supabase/tests/sql/triagem_ok.stub.sql",
    "lines": 63,
@@ -215486,10 +215567,24 @@
   }
  },
  "git": {
-  "sha": "457da6115f71cde75b95f20122f3d84f1c24d797",
+  "sha": "92632fd13375d2e94348b6a2560e68220152906b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Promo_Supply_V2",
   "commits": [
+   {
+    "sha": "92632fd",
+    "date": "2027-01-01",
+    "author": "adm01-debug",
+    "subject": "fix(e354): saldo retido por divergencia vira tarefa em Compras (#1629)",
+    "files": [
+     "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql",
+     "supabase/migrations/ledger.json",
+     "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql",
+     "supabase/tests/sql/e076_tarefas_compras.sh",
+     "supabase/tests/sql/saldo_retido_tarefa.real.sql",
+     "supabase/tests/sql/saldo_retido_tarefa.test.sql"
+    ]
+   },
    {
     "sha": "457da61",
     "date": "2027-01-01",
@@ -216008,21 +216103,12 @@
      "supabase/tests/sql/webauthn_challenges_somente_servidor.stub.sql",
      "supabase/tests/sql/webauthn_challenges_somente_servidor.test.sql"
     ]
-   },
-   {
-    "sha": "176c430",
-    "date": "2026-12-30",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump minimatch from 11.0.12 to 11.0.31 (#1576)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "supabase/migrations/ledger.json",
-    13
+    14
    ],
    [
     "docs/auditoria-branches-261231.md",
@@ -216089,15 +216175,15 @@
     2
    ],
    [
-    "src/__tests__/e181TelasSemExcluirNemExportar.test.tsx",
+    "supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql",
     1
    ],
    [
-    "scripts/ci/lint-ratchet.baseline.json",
+    "supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql",
     1
    ],
    [
-    "src/components/compras/BulkOperationsPreview.tsx",
+    "supabase/tests/sql/e076_tarefas_compras.sh",
     1
    ]
   ]

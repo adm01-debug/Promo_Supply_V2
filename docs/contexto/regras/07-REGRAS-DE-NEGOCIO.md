@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.4.0 · commit `457da6115f` · branch `main` · 2027-01-01 18:17 UTC
+> Gerado automaticamente por AI Context Sync v1.4.0 · commit `92632fd133` · branch `main` · 2027-01-02 02:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1089,7 +1089,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `guard_profile_org_change` | Usuário sem vínculo com a organização % | `supabase/tests/sql/portal_isolamento.stub.sql` |
 | `espera_excecao` | %: excecao errada (%) | `supabase/tests/sql/prazo_prometido.test.sql` |
 | `espera_excecao` | %: deveria recusar com % | `supabase/tests/sql/prazo_prometido.test.sql` |
-| `confere` | %: parcela % selo % (esperava solto=%) | `supabase/tests/sql/saldo_com_mercadoria_aprovada.test.sql` |
+| `confere` | %: parcela % retida=% tarefas abertas=% todas=% (esperava solto=% abertas=% todas=%) | `supabase/tests/sql/saldo_retido_tarefa.real.sql` |
 | `http` | http_request.content_type is NULL | `supabase/tests/sql/xbz_api_write.stub.sql` |
 | `http` | http_request.content is NULL | `supabase/tests/sql/xbz_api_write.stub.sql` |
 | `http` | Couldn''t connect to % | `supabase/tests/sql/xbz_api_write.stub.sql` |

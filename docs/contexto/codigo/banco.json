@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 606,
+ "migrations": 607,
  "seeds": [],
  "avisos": [
   "109 bloco(s) com DDL dinâmico (EXECUTE format/...) não modelado — policies/colunas criadas dinamicamente podem faltar; confira no banco vivo"
@@ -402,6 +402,7 @@
   "run_all_health_scans",
   "saldo_do_fabricado_atualizar",
   "saldo_retido_por",
+  "saldo_retido_tarefa",
   "sanitize_audit_metadata",
   "sanitize_session_token",
   "scan_autovacuum_starvation",
