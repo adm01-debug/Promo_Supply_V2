@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2027-01-02 11:09 UTC
+
+- **edge functions** alterado (51): `admin-usuarios`, `ai-demand-prediction`, `ai-negotiation`, `ai-supplier-risk`, `ai-supplier-suggestion`, `alert-dispatcher`, `check-approval-escalations`, `check-cotacao-followup`, `check-expiry-alerts`, `check-sla-alerts`, `cotacao-followup-request`, `dependency-health`, `erp-credential-encrypt`, `erp-sync`, `escalate-solicitacao`, `eventos-despachante`, `eventos-inbox`, `external-db-bridge`, `fiscal-orchestrator`, `generate-contract-pdf`, `guided-buying-ai`, `health-dashboard`, `maintain-partitions`, `migrate-storage-paths`, `portal-fornecedor-convite`, `process-invoice-idp`, `process-outbox`, `process-solicitacao-neural`, `punchout-encrypt`, `punchout-receive`, `punchout-setup`, `receive-os-sync`, `run-audit`, `scim-v2`, `security-event`, `send-push-notification`, `sincronizar-cadastros-singu`, `sincronizar-produtos-gifts`, `spot-api`, `spot-proxy` … (+11)
+
 ## 2027-01-02 03:12 UTC
 
 - **functions** adicionado (1): `public.saldo_retido_tarefa(p_pedido_id uuid)`

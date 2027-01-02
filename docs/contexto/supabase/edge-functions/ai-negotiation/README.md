@@ -4,7 +4,7 @@
 |---|---|
 | nome | ai-negotiation |
 | status | ACTIVE |
-| versão | 96 |
+| versão | 97 |
 | verify_jwt | sim |
 | entrypoint | file:///home/runner/work/Promo_Supply_V2/Promo_Supply_V2/supabase/functions/ai-negotiation/index.ts |
 | import_map |  |

@@ -4,7 +4,7 @@
 |---|---|
 | nome | portal-fornecedor-convite |
 | status | ACTIVE |
-| versão | 5 |
+| versão | 6 |
 | verify_jwt | não |
 | entrypoint | file:///app/supabase/functions/portal-fornecedor-convite/index.ts |
 | import_map |  |

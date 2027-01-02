@@ -4,7 +4,7 @@
 |---|---|
 | nome | run-audit |
 | status | ACTIVE |
-| versão | 98 |
+| versão | 99 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/run-audit/index.ts |
 | import_map |  |

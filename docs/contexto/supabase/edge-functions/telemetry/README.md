@@ -4,7 +4,7 @@
 |---|---|
 | nome | telemetry |
 | status | ACTIVE |
-| versão | 112 |
+| versão | 113 |
 | verify_jwt | sim |
 | entrypoint | file:///app/supabase/functions/telemetry/index.ts |
 | import_map |  |
