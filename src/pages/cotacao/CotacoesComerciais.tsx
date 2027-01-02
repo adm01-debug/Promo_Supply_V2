@@ -24,6 +24,7 @@ import {
   TECNICAS_DE_GRAVACAO, agruparPropostas, resumoDoGrupo, totalDaProposta, validarNovaProposta,
   type NovaProposta, type PropostaParaRanking, type TipoDeCotacaoComercial,
 } from "./cotacaoComercial";
+import { PedidosDoOrcamento } from "./PedidosDoOrcamento";
 
 const FORMULARIO_VAZIO = {
   tipo: "comercial" as TipoDeCotacaoComercial,
@@ -168,6 +169,8 @@ export default function CotacoesComerciais() {
           </Card>
         )}
 
+        <PedidosDoOrcamento />
+
         {mostrarForm && (
           <Card>
             <CardContent className="p-4 grid gap-3 md:grid-cols-2">
@@ -256,7 +259,7 @@ export default function CotacoesComerciais() {
                 />
               </div>
               <div>
-                <Label htmlFor="cc-prazo">Prazo de entrega (dias)</Label>
+                <Label htmlFor="cc-prazo">Prazo de entrega (dias úteis)</Label>
                 <Input
                   id="cc-prazo" inputMode="numeric"
                   value={form.prazo_entrega}
