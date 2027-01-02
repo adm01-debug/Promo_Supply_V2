@@ -106,4 +106,18 @@ psql_ -d com_gatilho -c "alter view public.evento_fila_saude set (security_invok
 psql_ -d com_gatilho -f "$CARIMBO"
 psql_ -d com_gatilho -f "$CARIMBO"
 psql_ -d com_gatilho -f "$DIR/e076_tarefas_compras.test.sql"
+echo "== E354: saldo retido vira tarefa (motor real; o motivo da retencao vem de uma tabela de prova)"
+psql_ <<'SQL'
+create schema prova;
+create table prova.retido (pedido_id uuid primary key, motivo text);
+create function public.saldo_retido_por(p_pedido_id uuid) returns text language sql stable
+  as 'select motivo from prova.retido where pedido_id = p_pedido_id';
+SQL
+MIG_SALDO="$RAIZ/supabase/migrations/20270118090000_saldo_retido_vira_tarefa.sql"
+psql_ -f "$MIG_SALDO"
+psql_ -f "$MIG_SALDO"
+psql_ -f "$DIR/saldo_retido_tarefa.test.sql"
+psql_ -1 -f "$RAIZ/supabase/rollbacks/20270118090000_revert_saldo_retido_vira_tarefa.sql"
+psql_ -f "$MIG_SALDO"
+psql_ -f "$DIR/saldo_retido_tarefa.test.sql"
 echo "OK e076_tarefas_compras"

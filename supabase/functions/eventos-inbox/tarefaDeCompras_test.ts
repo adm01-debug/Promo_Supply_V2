@@ -182,8 +182,19 @@ Deno.test('recusa assinatura errada, origem trocada, versao desconhecida e campo
 
 Deno.test('a eventos-inbox tem tratador para os tres tipos, e o Design tem segredo proprio', async () => {
   const fonte = await Deno.readTextFile(new URL('./index.ts', import.meta.url));
-  for (const [tipo, segredo] of [['pedido.formalizado', 'Finance'], ['pedido.criado', 'Finance'], ['os.fechada', 'Design']]) {
+  for (const [tipo, segredo] of [['pedido.formalizado', 'Champions'], ['pedido.criado', 'Champions'], ['os.fechada', 'Design']]) {
     assertEquals(fonte.includes(`'${tipo}': criarHandlerTarefaDeCompras({ tipo: '${tipo}', segredos: segredos${segredo},`), true, tipo);
+  }
+});
+
+Deno.test('a chave do Champions soma-se a compartilhada e nao abre o aviso de pagamento', async () => {
+  const fonte = await Deno.readTextFile(new URL('./index.ts', import.meta.url));
+  assertEquals(
+    /const segredosChampions = \[\s*\.\.\.new Set\(\[\.\.\.segredosFinance, \.\.\.lerSegredos\(Deno\.env\.get\('PROMO_EVENTOS_SUPPLY_CHAMPIONS'\)\)\]\)/.test(fonte),
+    true,
+  );
+  for (const tipo of ['criarHandlerPagamentoEfetuado({\n      segredos: segredosFinance,', "'ocorrencia.aberta': criarHandlerOcorrenciaAberta({ segredos: segredosFinance,"]) {
+    assertEquals(fonte.includes(tipo), true, tipo);
   }
 });
 
